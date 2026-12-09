@@ -26,8 +26,8 @@ func exercise() -> void:
 	lost.cash_returned = 12
 	lost.final_opponent = "The Undertaker"
 	defeat.display(lost)
-	check((defeat.get_node("%Outcome") as Label).text == "The House Wins", "defeat conclusion")
-	check((defeat.get_node("%Progress") as Label).text == "Stage  3 / 7", "stage progress")
+	check((defeat.get_node("%Subtitle") as Label).text == "- DEFEAT -", "defeat conclusion")
+	check((defeat.get_node("%Progress") as Label).text == "3 / 7", "stage progress")
 	check((defeat.get_node("%Bounties") as Label).text.ends_with("2"), "bounty count")
 	check((defeat.get_node("%Duration") as Label).text.ends_with("01:01:01"), "duration")
 	check((defeat.get_node("%SignatureName") as Label).text == "None", "zero combo")
@@ -53,12 +53,12 @@ func exercise() -> void:
 	var combo := preload("uid://dqqokh0ilws3j") as ComboDefinition  # res://data/combos/AA.tres
 	won.combo_activations[combo.id] = 3
 	victory.display(won)
-	check((victory.get_node("%Outcome") as Label).text == "The Last Wager Won", "victory conclusion")
+	check((victory.get_node("%Subtitle") as Label).text == "VICTORY", "victory conclusion")
 	check(not (victory.get_node("%DefeatedBy") as Label).visible, "victory hides opponent")
 	check((victory.get_node("%Return") as Button).has_focus(), "return focus on victory")
 	check((victory.get_node("%SignatureName") as Label).text.contains("x3"), "signature count")
 	check((victory.get_node("%SignatureIcons") as HBoxContainer).get_child_count() > 0, "signature icons")
-	check((victory.get_node("%RetainedMoney") as Label).text.contains("$50 deposited"), "retained savings")
+	check((victory.get_node("%EarnedMoney") as Label).text.contains("$70"), "earned money")
 	await get_tree().create_timer(0.45).timeout
 	check((victory.get_node("%Jingle") as AudioStreamPlayer).playing, "victory jingle plays")
 	check((victory.get_node("%Jingle") as AudioStreamPlayer).stream == victory.victory_jingle, "victory selects its jingle")
@@ -75,7 +75,9 @@ func check_run_flow() -> void:
 	get_tree().root.add_child(game)
 	var runs := game.get_node("RunManager") as RunManager
 	var campaign := game.get_node("CampaignManager") as CampaignManager
-	runs.start_run()
+	var final_chapter := campaign.chapters.back() as ChapterData
+	campaign.data.unlocked_chapter_ids.append(final_chapter.id)
+	runs.start_chapter(final_chapter)
 	var first := runs.data
 	check(first.elapsed_seconds == 0.0 and first.combo_activations.is_empty() and first.favors_earned == 0, "fresh statistics")
 	runs._process(2.0)
@@ -112,7 +114,7 @@ func check_run_flow() -> void:
 	check(runs.data != first and runs.data.elapsed_seconds == 0.0 and runs.data.combo_activations.is_empty(), "retry resets statistics")
 	check(campaign.data.total_victories == 1, "retry preserves permanent progression")
 	town = runs.current as TownHub
-	runs.select_contract(runs.data.chapter.gang_leader, town)
+	runs.select_contract(runs.offered[0], town)
 	combat = runs.current as CombatScreen
 	combat.combat_finished.emit(false, 0, combat.duel.pouch)
 	await get_tree().process_frame

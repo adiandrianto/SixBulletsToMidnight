@@ -19,6 +19,11 @@ enum Rarity { COMMON, UNCOMMON, RARE }
 @export var minimum_hunter_rank: HunterRankData
 @export var requires_redesign := false
 
+@export_group("Presentation")
+## Seconds to hold after firing this round before moving to the next chamber.
+## -1 uses the volley animation timing. 0 starts the next chamber move immediately.
+@export_range(-1.0, 5.0, 0.01, "or_greater", "suffix:s") var next_shot_delay := -1.0
+
 @export_group("Starting pouch")
 @export var starting_loadout_eligible := true
 ## Leave at -1 to use the rarity cost (Common 1, Uncommon 2, Rare 3).

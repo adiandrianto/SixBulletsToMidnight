@@ -176,6 +176,8 @@ func run() -> void:
 	check(not trick(GREASE, [Vector2i(0, 0)]) and duel.ammo.chambers[1].jammed, "Grease rejects an unjammed chamber")
 
 	# 5. The Saboteur jams one loaded chamber at the start of your turn.
+	var jammer := SABOTEUR.duplicate() as EnemyDefinition
+	jammer.actions = [EnemyActionSlot.new([preload("res://data/enemy_actions/jam_1.tres")])]
 	for seed_value: int in [7, 8]:
 		if duel:
 			duel.free()
@@ -183,7 +185,7 @@ func run() -> void:
 		duel.pouch = DuelCatalog.starting_pouch()
 		var signalled: Array[int] = []
 		duel.chambers_jammed.connect(func(indices: Array[int]) -> void: signalled.assign(indices))
-		duel.start(SABOTEUR, 40, seed_value)
+		duel.start(jammer, 40, seed_value)
 		var jammed: Array[int] = []
 		for chamber in duel.ammo.chambers:
 			if chamber.jammed:
@@ -194,7 +196,7 @@ func run() -> void:
 		check(intents[0].category == EnemyIntentData.Category.DISRUPTION and "Jams 1" in intents[0].details, "Intent shows Disruption: Jams 1 chamber")
 	var replay := Duel.new()
 	replay.pouch = DuelCatalog.starting_pouch()
-	replay.start(SABOTEUR, 40, 8)
+	replay.start(jammer, 40, 8)
 	var same := true
 	for i in replay.ammo.chambers.size():
 		same = same and replay.ammo.chambers[i].jammed == duel.ammo.chambers[i].jammed

@@ -9,7 +9,7 @@ const SELECTED_BORDER := Color("ffd36b")
 const IDLE_BORDER := Color("7a5a32")
 
 @onready var title: Label = %Title
-@onready var bar: ProgressBar = %Bar
+@onready var bar: TextureProgressBar = %Bar
 @onready var hp_label: Label = %HP
 @onready var block_label: Label = %Block
 const StatusEffectsLabel := preload("uid://b0uon62v3ppxm")  # res://ui/status_effects_label.gd

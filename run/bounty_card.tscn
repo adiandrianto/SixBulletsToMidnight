@@ -136,12 +136,13 @@ theme_override_constants/margin_bottom = 2
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=870246550]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1364528122]
+[node name="PrizeLabel" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1364528122]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 offset_transform_position = Vector2(4, 0)
 theme_override_colors/font_color = Color(0.69803923, 0.62352943, 0.49803922, 1)
-text = "REWARD"
+text = "Ammo Pack"
 
 [node name="Favor" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1957762525]
 layout_mode = 2
@@ -169,24 +170,13 @@ theme_override_colors/font_color = Color(0.9137255, 0.76862746, 0.41568628, 1)
 theme_override_fonts/font = ExtResource("4_uxqdl")
 text = "65"
 
-[node name="PrizeHBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=2093357296]
-layout_mode = 2
-
-[node name="PrizeLabel" type="Label" parent="MarginContainer/VBoxContainer/PrizeHBoxContainer" unique_id=41408373]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.16470589, 0.101960786, 0.07058824, 1)
-text = "Ammo Pack"
-autowrap_mode = 3
-
 [node name="DetailsLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1464436934]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.16470589, 0.101960786, 0.07058824, 1)
 autowrap_mode = 3
 text_overrun_behavior = 3
-max_lines_visible = 2
+max_lines_visible = 1
 
 [node name="ButtonSpacer" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1209137821]
 layout_mode = 2

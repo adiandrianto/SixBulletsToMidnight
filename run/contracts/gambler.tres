@@ -8,5 +8,5 @@ script = ExtResource("1")
 id = &"gambler"
 enemy = ExtResource("2")
 difficulty = "Medium"
-contract_type = 1
+contract_type = 0
 fighting_style = "Attacks and poison"

@@ -1,17 +1,14 @@
 [gd_resource type="Resource" script_class="BountyData" format=3 uid="uid://en6brihssus8"]
 
 [ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
-[ext_resource type="Resource" uid="uid://dk0uhp55dsno2" path="res://data/enemies/undertaker.tres" id="2"]
+[ext_resource type="Resource" uid="uid://dk0uhp55dsno2" path="res://data/enemies/chapter 3/undertaker.tres" id="2"]
 [ext_resource type="Resource" uid="uid://c0w6legynksv8" path="res://run/rewards/balanced.tres" id="3"]
-
 
 [resource]
 script = ExtResource("1")
-contract_type = 2
 id = &"undertaker"
 enemy = ExtResource("2")
 difficulty = "Easy"
 fighting_style = "Healing and guard"
-reward_profile = ExtResource("3")
 threat_rating = 1
 veteran_amount_bonus = Array[int]([0, 3, 0])

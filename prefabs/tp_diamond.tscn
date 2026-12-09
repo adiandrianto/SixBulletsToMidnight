@@ -58,11 +58,13 @@ color = Color(0.8509804, 0.68235296, 0.37254903, 1)
 polygon = PackedVector2Array(-2.5, -6.5, 1.5, -2.5, -2.5, 1.5, -6.5, -2.5)
 
 [node name="Edge" type="Polygon2D" parent="Visual" unique_id=1592842394]
+visible = false
 position = Vector2(2.5, 2.5)
 color = Color(0.2901961, 0.20392157, 0.23921569, 1)
 polygon = PackedVector2Array(-2.5, -5.5, 0.5, -2.5, -2.5, 0.5, -5.5, -2.5)
 
 [node name="Fill" type="Polygon2D" parent="Visual" unique_id=1054272103]
+visible = false
 position = Vector2(2.5, 2.5)
 color = Color(0.8509804, 0.68235296, 0.37254903, 1)
 polygon = PackedVector2Array(-2.5, -5.5, 0.5, -2.5, -2.5, 0.5, -5.5, -2.5)

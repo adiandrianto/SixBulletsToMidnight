@@ -101,7 +101,7 @@ var hit_feedback := CombatHitFeedback.new(self)
 var volley := CombatVolleyPresenter.new(self)
 var dialogs := CombatDialogs.new(self)
 
-@onready var turn_label: Label = %TurnLabel
+@onready var turn_label: PanelContainer = %TurnLabelContainer
 @onready var enemy_art: TextureRect = $Enemy
 @onready var duel: Duel = $Duel
 @onready var wheel: Control = %Wheel
@@ -126,8 +126,8 @@ var dialogs := CombatDialogs.new(self)
 @onready var player_effects: StatusEffectsLabel = %PlayerEffects
 @onready var enemy_effects: StatusEffectsLabel = %EnemyEffects
 @onready var chamber_odds: Label = %ChamberOdds
-@onready var player_bar: ProgressBar = %PlayerBar
-@onready var enemy_bar: ProgressBar = %EnemyBar
+@onready var player_bar: TextureProgressBar = %PlayerBar
+@onready var enemy_bar: TextureProgressBar = %EnemyBar
 @onready var fire: Button = %Fire
 @onready var weapon_sfx: Node = (UiSfx as Sfx).create_weapon_players(self)
 @onready var spin_sfx: AudioStreamPlayer = weapon_sfx.get_node("SpinSfx")
@@ -259,7 +259,6 @@ func _ready() -> void:
 	ammo_feedback = AmmoFeedback.new()
 	add_child(ammo_feedback)
 	ammo_feedback.bind(self, ammo_feedback_set, cue_feedback)
-	style_turn_banner()
 	enemy_sprites.setup()
 	hit_feedback.capture_rest()
 	volley.setup()
@@ -337,16 +336,6 @@ func add_boss_modifier_badges() -> void:
 		badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		badge.tooltip_text = modifier.title + "\n" + modifier.description
 		%EnemyName.get_parent().add_child(badge)
-
-
-func style_turn_banner() -> void:
-	turn_label.add_theme_font_override("font", DAMAGE_FONT)
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.06, 0.04, 0.07, 0.95)
-	style.border_color = Color("bd9560")
-	style.border_width_top = 1
-	style.border_width_bottom = 1
-	turn_label.add_theme_stylebox_override("normal", style)
 
 
 ## Roots whose input is suppressed while the attack layout is shown.

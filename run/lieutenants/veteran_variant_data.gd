@@ -31,8 +31,7 @@ func build_enemy(contract: BountyData) -> EnemyDefinition:
 	veteran.base_definition = base
 	veteran.title = "%s %s" % [title_prefix, base.title] if not title_prefix.is_empty() else base.title
 	veteran.max_hp = max_hp_for(base.max_hp)
-	for slot in mini(contract.veteran_amount_bonus.size(), veteran.amounts.size()):
-		veteran.amounts[slot] = maxi(0, veteran.amounts[slot] + contract.veteran_amount_bonus[slot])
+	veteran.action_amount_bonuses.assign(contract.veteran_amount_bonus)
 	return veteran
 
 func difficulty_for(contract: BountyData) -> String:
@@ -45,9 +44,11 @@ func difficulty_for(contract: BountyData) -> String:
 func describe(contract: BountyData) -> String:
 	var parts := PackedStringArray(["HP %d→%d" % [contract.enemy.max_hp, max_hp_for(contract.enemy.max_hp)]])
 	var enemy := contract.enemy
-	for slot in mini(contract.veteran_amount_bonus.size(), enemy.amounts.size()):
+	for slot in mini(contract.veteran_amount_bonus.size(), enemy.actions.size()):
 		var bonus := contract.veteran_amount_bonus[slot]
-		if bonus != 0 and slot < enemy.actions.size():
-			var action: String = EnemyDefinition.Action.keys()[enemy.actions[slot]].capitalize()
-			parts.append("%s %d→%d" % [action, enemy.amounts[slot], maxi(0, enemy.amounts[slot] + bonus)])
+		if bonus != 0 and enemy.actions[slot]:
+			for move in enemy.actions[slot].options:
+				if move:
+					var action: String = EnemyDefinition.Action.keys()[move.action_type].capitalize()
+					parts.append("%s %d?%d" % [action, move.amount, maxi(0, move.amount + bonus)])
 	return "%s · %s" % [title_prefix, ", ".join(parts)]

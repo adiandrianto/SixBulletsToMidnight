@@ -43,7 +43,9 @@ func eligible_for(enemy: EnemyDefinition, pouch: Array[BulletDefinition], revolv
 			effect_ok = true
 	if categories.size() < min_distinct_categories or not effect_ok:
 		return false
-	for action in required_enemy_actions:
-		if action in enemy.actions:
-			return true
+	for slot in enemy.actions:
+		if slot:
+			for move in slot.options:
+				if move and move.action_type in required_enemy_actions:
+					return true
 	return required_enemy_actions.is_empty()

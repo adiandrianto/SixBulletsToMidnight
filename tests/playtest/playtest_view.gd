@@ -102,9 +102,9 @@ static func capture(duel: Duel) -> PlaytestView:
 		info.alive = foe.alive
 		if foe.alive:
 			duel.inspect_index = foe.index
-			info.action = duel.enemy.actions[duel.intent] as EnemyDefinition.Action
+			info.action = duel.focus.action() as EnemyDefinition.Action
 			info.amount = duel.intent_amount
-			info.hits = duel.enemy.hits[duel.intent]
+			info.hits = duel.focus.hit_count()
 		view.enemies.append(info)
 	duel.inspect_index = previous_inspect
 	for trick in Trick.limit_loadout(duel.tricks, duel.max_trick):

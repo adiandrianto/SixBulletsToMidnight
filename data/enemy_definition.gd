@@ -4,20 +4,18 @@ extends Resource
 ## JAM marks random loaded chambers at the start of the player's turn; their
 ## rounds remain beneath the jam (amount = chambers). Append new actions at the end:
 ## resources store these as numbers.
-enum Action { ATTACK, BLOCK, POISON, HEAL, COUNTER, JAM }
+const Action = EnemyAction.Type
+enum Tier { NORMAL, ELITE, BOSS }
+@export var tier := Tier.NORMAL
+## Regular bounty victories in this chapter needed to hunt this Elite.
+@export_range(0, 100, 1, "or_greater") var required_bounty_wins := 1
 @export var title: String
 @export var max_hp: int
 @export var bounty: int
-## Attack	0	Damage per hit
-## BLOCK	1	Block gained
-## POISON	2	Poison applied
-## HEAL	3	HP recovered
-## COUNTER	4
-## JAM	5	Chambers jammed
-@export var actions: Array[int]
-@export var amounts: Array[int]
-## How many times
-@export var hits: Array[int]
+## The enemy picks one slot, then picks one move from that slot?s Options.
+@export var actions: Array[EnemyActionSlot] = []
+## Runtime Veteran bonuses by slot; shared EnemyAction resources stay reusable.
+var action_amount_bonuses: Array[int] = []
 @export var low_health_attack_bonus: int
 @export var counter_block: int
 @export var portrait: Texture2D = preload("uid://kf1s42trfo17")  # res://ui/portrait_siluet.png
@@ -44,22 +42,29 @@ func get_id() -> StringName:
 		return base_definition.get_id()
 	return resource_path.get_file().get_basename()
 
-func acts_in_preparation(intent: int) -> bool:
-	return action_at(intent) in [Action.BLOCK, Action.COUNTER, Action.JAM]
+func move_at(slot: int, option: int = 0) -> EnemyAction:
+	if slot < 0 or slot >= actions.size() or not actions[slot]:
+		return null
+	var options := actions[slot].options
+	return options[option] if option >= 0 and option < options.size() else null
 
 
-## The action list is read by index everywhere; out-of-range slots fall back to
-## a harmless value instead of crashing mid-fight. validate() reports them.
-func action_at(intent: int) -> int:
-	return actions[intent] if intent >= 0 and intent < actions.size() else Action.ATTACK
+func action_at(slot: int, option: int = 0) -> int:
+	var move := move_at(slot, option)
+	return move.action_type if move else Action.ATTACK
 
 
-func amount_at(intent: int) -> int:
-	return amounts[intent] if intent >= 0 and intent < amounts.size() else 0
+func amount_at(slot: int, option: int = 0) -> int:
+	var move := move_at(slot, option)
+	if not move:
+		return 0
+	var bonus := action_amount_bonuses[slot] if slot < action_amount_bonuses.size() else 0
+	return maxi(0, move.amount + bonus)
 
 
-func hits_at(intent: int) -> int:
-	return hits[intent] if intent >= 0 and intent < hits.size() else 1
+func hits_at(slot: int, option: int = 0) -> int:
+	var move := move_at(slot, option)
+	return move.hits if move else 1
 
 
 ## Problems that would break combat. Empty when the definition is usable.
@@ -67,16 +72,15 @@ func validate() -> PackedStringArray:
 	var problems := PackedStringArray()
 	if actions.is_empty():
 		problems.append("no actions")
-	if amounts.size() != actions.size():
-		problems.append("%d amounts for %d actions" % [amounts.size(), actions.size()])
-	if hits.size() != actions.size():
-		problems.append("%d hit counts for %d actions" % [hits.size(), actions.size()])
-	for action in actions:
-		if action < 0 or action >= Action.size():
-			problems.append("unknown action %d" % action)
-	for count in hits:
-		if count < 1:
-			problems.append("hit count %d below 1" % count)
+	for i in actions.size():
+		var slot := actions[i]
+		if not slot or slot.options.is_empty():
+			problems.append("empty action slot %d" % i)
+			continue
+		for j in slot.options.size():
+			var move := slot.options[j]
+			if not move or move.hits < 1 or move.amount < 0 or move.action_type not in Action.values():
+				problems.append("invalid action in slot %d option %d" % [i, j])
 	if max_hp <= 0:
 		problems.append("max_hp %d" % max_hp)
 	var phase := next_phase

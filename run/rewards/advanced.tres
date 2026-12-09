@@ -4,5 +4,6 @@
 
 [resource]
 script = ExtResource("1")
+lieutenant_trinket = true
 title = "Uncommon focus"
 rarity_weights = Array[float]([2.0, 5.0, 3.0])

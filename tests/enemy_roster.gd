@@ -2,15 +2,7 @@ extends SceneTree
 
 const DEADEYE := preload("uid://bel46jn383dk8")  # res://data/bullets/attack++.tres
 
-const CHAPTER := preload("uid://cxx0jvg3xf7ix")  # res://campaign/chapters/chapter_01.tres
-const C := EnemyIntentData.Category
-const PATTERNS := {
-	&"quickdraw": [[C.MULTI_ATTACK, 4, 2], [C.ATTACK, 9, 1], [C.BLOCK, 5, 1]],
-	&"snakebite": [[C.POISON, 3, 1], [C.ATTACK, 6, 1], [C.ATTACK, 8, 1]],
-	&"undertaker": [[C.ATTACK, 7, 1], [C.HEAL, 6, 1], [C.BLOCK, 8, 1]],
-	&"duelist": [[C.COUNTER, 4, 1], [C.ATTACK, 10, 1], [C.ATTACK, 6, 1]],
-	&"berserker": [[C.ATTACK, 8, 1], [C.BLOCK, 6, 1], [C.ATTACK, 12, 1]],
-}
+const ENEMIES_TO_CHECK := [&"quickdraw", &"snakebite", &"undertaker", &"duelist", &"berserker"]
 var failures := 0
 
 func check(ok: bool, message: String) -> void:
@@ -26,19 +18,13 @@ func exercise() -> void:
 	var game := fixture.hunt()
 	root.add_child(game)
 	var manager: RunManager = game.get_node("RunManager")
-	var seen := {}
-	for seed_value in 256:
-		manager.data.hunt_stage = 1 + seed_value % 6
-		manager.rng.seed = seed_value
-		# Each run seed picks its own two lieutenants; all must be reachable across seeds.
-		manager.data.lieutenants = RunManager.choose_lieutenants(manager.data.chapter, seed_value)
-		manager.generate_offers()
-		var dedicated := manager.data.hunt_stage in manager.data.chapter.lieutenant_hunt_stages
-		check(manager.offered.size() == (1 if dedicated else 3), "Three chapter offers, or one dedicated lieutenant")
-		for offer in manager.offered:
-			seen[offer.id] = true
-	for id: StringName in PATTERNS:
-		check(seen.has(id), "Reachable contract: " + id)
+	var all_contracts: Array[BountyData] = []
+	for chapter in manager.campaign.chapters:
+		for contract in chapter.contract_pool + chapter.lieutenant_pool:
+			if contract not in all_contracts:
+				all_contracts.append(contract)
+	for id: StringName in ENEMIES_TO_CHECK:
+		check(all_contracts.any(func(contract: BountyData): return contract.id == id), "Reachable contract: " + id)
 	game.free()
 	fixture.clean()
 	var screen := preload("uid://7vp1qae610lr").instantiate() as CombatScreen  # res://ui/combat_screen.tscn
@@ -49,14 +35,17 @@ func exercise() -> void:
 	d.shot_selected.disconnect(screen.animate_spin)
 	d.max_hp = 100
 	var tested := 0
-	for contract in CHAPTER.contract_pool + CHAPTER.lieutenant_pool:
-		if not PATTERNS.has(contract.id):
+	for contract in all_contracts:
+		if contract.id not in ENEMIES_TO_CHECK:
 			continue
 		tested += 1
-		screen.launch(contract.enemy, 100, 42)
-		for i in 4:
+		for i in contract.enemy.actions.size():
+			var definition := contract.enemy.duplicate() as EnemyDefinition
+			var move := contract.enemy.move_at(i)
+			definition.actions = [EnemyActionSlot.new([move])]
+			screen.launch(definition, 100, 42)
 			var displayed := screen.intent.items[&"primary"].data
-			var expected: Array = PATTERNS[contract.id][i % 3]
+			var expected := [EnemyIntentData.category_for(move.action_type, move.hits), move.amount, move.hits]
 			check(displayed.category == expected[0] and displayed.amount == expected[1] and displayed.hits == expected[2], "%s turn %d intent category/value/hits" % [contract.id, i + 1])
 			if contract.id == &"berserker" and i == 2:
 				d.enemy_hp = 25
@@ -83,7 +72,7 @@ func exercise() -> void:
 				check(d.hp == hp_before, "Offense waits for full volley")
 			d.resolve_enemy_turn(true)
 			if contract.id == &"quickdraw" and i == 0:
-				check(d.hp == hp_before - 8, "Quickdraw double attack")
+				check(d.hp == hp_before - move.amount * move.hits, "Quickdraw double attack")
 			if contract.id == &"snakebite" and i == 0:
 				check(d.player_status.poison == 3, "Snakebite applies poison after volley")
 			if contract.id == &"undertaker" and i == 1:

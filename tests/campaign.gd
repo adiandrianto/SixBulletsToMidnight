@@ -24,9 +24,7 @@ func exercise() -> void:
 	first = preload("uid://cxx0jvg3xf7ix").duplicate() as ChapterData  # res://campaign/chapters/chapter_01.tres
 	second = ChapterData.new()
 	second.id = &"fixture_02"
-	second.gang_leader = first.contract_pool[0]
-	second.contract_pool.assign([first.contract_pool[1]])
-	second.total_hunt_stages = 0
+	second.assigned_contracts = first.assigned_contracts.duplicate()
 	first.next_chapter_id = second.id
 	var game := launch()
 	var runs: RunManager = game.get_node("RunManager")

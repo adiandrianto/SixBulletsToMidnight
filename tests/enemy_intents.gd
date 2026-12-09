@@ -19,9 +19,11 @@ func _initialize() -> void:
 func opponent(action: EnemyDefinition.Action, amount := 7, hits := 1) -> EnemyDefinition:
 	var enemy := DuelCatalog.ENEMIES[0].duplicate() as EnemyDefinition
 	enemy.max_hp = 100
-	enemy.actions.assign([action])
-	enemy.amounts.assign([amount])
-	enemy.hits.assign([hits])
+	var move := EnemyAction.new()
+	move.action_type = action
+	move.amount = amount
+	move.hits = hits
+	enemy.actions.assign([EnemyActionSlot.new([move])])
 	return enemy
 
 func launch(enemy: EnemyDefinition) -> void:

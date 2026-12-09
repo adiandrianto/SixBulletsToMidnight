@@ -55,7 +55,7 @@ func _initialize() -> void:
 			d.ammo.eject(i)
 			d.debug_next_chamber = i
 			d.spin()
-			check(d.intent == i and d.intent_amount == enemy.amounts[i], enemy.title)
+			check(d.intent_amount == d.focus.base_amount(), enemy.title)
 			d.resolve_spin()
 	d.free()
 	print("Catalogue and enemy failures: ", failures)

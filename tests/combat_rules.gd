@@ -14,7 +14,9 @@ func check(ok: bool, why: String) -> void:
 
 func fresh(seed_value := 1, opponent := 0) -> void:
 	d.pouch = DuelCatalog.starting_pouch()
-	d.start(DuelCatalog.ENEMIES[opponent], 40, seed_value)
+	var definition := DuelCatalog.ENEMIES[opponent].duplicate() as EnemyDefinition
+	definition.actions.assign([definition.actions[0]])
+	d.start(definition, 40, seed_value)
 
 func fire_bullet(id: int, index := 1) -> ShotRecord:
 	DuelDebugPanel.new().set_slot(d.ammo, index, DuelCatalog.BULLETS[id - 1] if id else null)
@@ -86,7 +88,7 @@ func effects() -> void:
 	fresh()
 	d.player_status.loaded = 50
 	var misfire := fire_bullet(0)
-	var first_attack: int = d.enemy.amounts[0] * d.enemy.hits[0]
+	var first_attack: int = d.enemy.amount_at(0) * d.enemy.hits_at(0)
 	check(misfire.misfire and d.player_status.loaded == 50 and d.hp == 40 - first_attack, "Misfire leaves Loaded intact and takes one enemy attack")
 	var shot := fire_bullet(11, 0)
 	check(shot.values.get("damage") == 24 and d.combos.recent.size() == 1 and d.player_status.loaded == 0, "Golden Loaded Ricochet records one shot")
@@ -94,12 +96,12 @@ func effects() -> void:
 	d.hp = 39
 	d.tp = 4
 	fire_bullet(4,0)
-	check(d.hp == 40 - d.enemy.amounts[0] * d.enemy.hits[0], "Healing capped before attack")
+	check(d.hp == 40 - d.enemy.amount_at(0) * d.enemy.hits_at(0), "Healing capped before attack")
 	fire_bullet(5,0)
 	check(d.tp == 5, "TP capped")
 	fresh()
 	var counter_round := DuelCatalog.BULLETS[6]
-	var attack: int = d.enemy.amounts[0] * d.enemy.hits[0]
+	var attack: int = d.enemy.amount_at(0) * d.enemy.hits_at(0)
 	fire_bullet(7)
 	check(d.hp == 40 - maxi(0, attack - counter_round.amount) and d.enemy_hp == d.enemy.max_hp - counter_round.secondary and d.block == 0 and d.player_status.counter == 0, "Counter and block expire")
 	fresh()
@@ -110,12 +112,14 @@ func effects() -> void:
 	check(d.hp == 38 and d.block == 1 and d.player_status.poison == 1 and d.player_status.burn == 1, "Burn respects block and Poison bypasses")
 	fresh(1,1)
 	check(d.enemy_block == 10, "Sheriff opens with block before player input")
+	d.enemy.actions.assign([EnemyActionSlot.new([preload("res://data/enemy_actions/attack_8.tres")])])
 	fire_bullet(0)
 	check(d.enemy_block == 0, "Unused guard expires after its own attack window")
 	fire_bullet(1)
 	check(d.enemy_hp == 42 and d.enemy_block == 0 and d.hp == 32, "Next attack turn has no guard")
 	fresh(1,3)
 	d.enemy_hp = 30
+	d.enemy.actions.assign([DuelCatalog.ENEMIES[3].actions[2]])
 	d.turn = 3
 	d.begin_turn()
 	check(d.intent_amount == 16, "Enraged intent")
@@ -227,9 +231,7 @@ func roulette() -> void:
 func defensive_intents() -> void:
 	d.shots_per_turn = 3
 	var enemy := DuelCatalog.ENEMIES[1].duplicate() as EnemyDefinition
-	enemy.actions.assign([EnemyDefinition.Action.BLOCK, EnemyDefinition.Action.COUNTER, EnemyDefinition.Action.ATTACK])
-	enemy.amounts.assign([5, 4, 8])
-	enemy.hits.assign([1, 1, 1])
+	enemy.actions.assign([EnemyActionSlot.new([preload("res://data/enemy_actions/block_5.tres")])])
 	d.start(enemy, 40, 1, true)
 	d.prepare_turn()
 	force_sequence(1, [1, 1, 0])
@@ -244,6 +246,7 @@ func defensive_intents() -> void:
 	d.resolve_enemy_turn(true)
 	d.resolve_enemy_turn(true)
 	check(d.turn == 1 and d.state == Duel.State.TURN_END and d.enemy_block == 0 and d.hp == 40, "Block consumes one action")
+	enemy.actions.assign([EnemyActionSlot.new([preload("res://data/enemy_actions/counter_4.tres")])])
 	d.complete_turn()
 	check(d.foe_status.counter == 4, "Counter armed before input")
 	d.block = 2
@@ -255,11 +258,20 @@ func defensive_intents() -> void:
 	d.fire_next_shot()
 	check(d.hp == 38 and d.block == 0 and d.foe_status.counter == 0, "Multi-hit shot triggers one blockable counter")
 	d.fire_next_shot()
-	d.finish_shot_sequence()
+	d.finish_shot_sequence(true)
+	d.resolve_enemy_turn(true)
+	enemy.actions.assign([EnemyActionSlot.new([preload("res://data/enemy_actions/attack_8.tres")])])
+	d.complete_turn()
 	check(d.turn == 3 and d.hp == 38 and d.foe_status.counter == 0, "Later shots and enemy phase do not repeat Counter")
 	force_sequence(1, [0, 0, 0])
 	d.spin()
-	d.resolve_spin()
+	d.begin_shot_sequence()
+	for i in 3:
+		d.fire_next_shot()
+	d.finish_shot_sequence(true)
+	d.resolve_enemy_turn(true)
+	enemy.actions.assign([EnemyActionSlot.new([preload("res://data/enemy_actions/block_5.tres")])])
+	d.complete_turn()
 	check(d.hp == 30 and d.turn == 4 and d.enemy_block == 5, "Attack follows volley and next guard arms")
 	d.enemy_block = 2
 	d.begin_turn()

@@ -58,12 +58,12 @@ var offered: Array[BountyData]:
 
 func _ready() -> void:
 	router = ScreenRouter.new(container)
-	FeedbackManager.quit_confirmed.connect(abandon_run.bind(false))
+	FeedbackManager.quit_confirmed.connect(save_before_quit)
 	campaign.money_changed.connect(money_changed.emit)
 	if container.is_node_ready():
-		show_hideout()
+		open_campaign()
 	else:
-		container.ready.connect(show_hideout, CONNECT_ONE_SHOT)
+		container.ready.connect(open_campaign, CONNECT_ONE_SHOT)
 
 
 func _process(delta: float) -> void:
@@ -93,6 +93,8 @@ func show_hideout() -> void:
 func setup_hideout(hideout: HuntersHideout) -> void:
 	hideout.campaign = campaign
 	hideout.economy = economy
+	if campaign.data.expedition_id != 0:
+		hideout.resume_chapter = campaign.find_chapter(campaign.data.checkpoint.get("chapter", ""))
 	hideout.initial_budget = mini(planned_budget, max_budget())
 
 
@@ -119,7 +121,10 @@ func return_from_practice(practice: TutorialScreen) -> void:
 
 func start_from_hideout(screen: HuntersHideout) -> void:
 	if router.is_current(screen):
-		start_chapter(campaign.preferred_chapter(), screen.selected_budget())
+		if campaign.data.expedition_id != 0 and not campaign.data.checkpoint.is_empty():
+			resume_expedition()
+		else:
+			start_chapter(campaign.preferred_chapter(), screen.selected_budget())
 
 
 func show_town() -> void:
@@ -127,6 +132,7 @@ func show_town() -> void:
 	if not data.offers_generated:
 		generate_offers()
 	router.open(TOWN, Callable(), bind_town)
+	checkpoint()
 
 
 func bind_town(town: TownHub) -> void:
@@ -140,16 +146,27 @@ func bind_town(town: TownHub) -> void:
 
 
 func refresh_town() -> void:
+	checkpoint()
 	if current is TownHub:
 		(current as TownHub).refresh_stats()
 
 
 func show_reward(contract: BountyData, recovered: int, payout: Vector2i, progress: ObjectiveProgress) -> void:
-	var item := TrinketManager.random_unowned(data, rng) if contract.grants_trinket else null
+	var item := TrinketManager.random_unowned(data, rng) if contract.awards_trinket() else null
 	if item:
 		data.owned_trinkets.append(item.id)
 	var options := AmmunitionRewards.draw(rng, contract.reward_profile, DuelCatalog.ammunition_for_ids(data.eligible_ammunition_ids))
+	if not contract.awards_ammunition():
+		options.clear()
 	refresh_shop_stock()
+	var pending := {"contract": contract.id, "options": options.map(func(b: BulletDefinition): return str(b.id)),
+		"objective": progress.objective.id if progress else "",
+		"objective_status": progress.status if progress else 0, "recovered": recovered, "favor": payout.x, "money": payout.y, "item": item.id if item else ""}
+	checkpoint(pending)
+	open_reward(contract, recovered, options, payout, item, progress)
+
+
+func open_reward(contract: BountyData, recovered: int, options: Array[BulletDefinition], payout: Vector2i, item: TrinketData, progress: ObjectiveProgress) -> void:
 	var screen := router.open(REWARD) as RewardScreen
 	screen.display(contract, recovered, options, payout, item, progress)
 	screen.choice_requested.connect(claim_reward.bind(screen, options))
@@ -198,6 +215,9 @@ func max_budget() -> int:
 func start_chapter(chapter: ChapterData, budget := -1) -> void:
 	if not chapter or chapter not in campaign.chapters or chapter.id not in campaign.data.unlocked_chapter_ids:
 		return
+	if not chapter.roster_problem().is_empty():
+		push_error("%s: %s" % [chapter.display_name, chapter.roster_problem()])
+		return
 	var loadout := StartingLoadout.new(campaign.data, campaign.current_rank())
 	if not loadout.problem.is_empty():
 		return
@@ -221,9 +241,7 @@ func start_chapter(chapter: ChapterData, budget := -1) -> void:
 	planned_budget = budget
 	var previous := data
 	data = RunData.new()
-	wallet = RunWallet.new(data, campaign)
-	wallet.money_changed.connect(money_changed.emit)
-	wallet.favors_changed.connect(favors_changed.emit)
+	bind_wallet()
 	data.max_trinket = duel_config.max_trinket
 	data.expedition_id = expedition
 	data.expedition_budget = budget
@@ -238,7 +256,7 @@ func start_chapter(chapter: ChapterData, budget := -1) -> void:
 	data.total_hunt_stages = chapter.total_hunt_stages
 	rng.randomize()
 	data.run_seed = rng.seed
-	data.lieutenants = choose_lieutenants(chapter, data.run_seed)
+	data.lieutenants = chapter.lieutenant_pool.duplicate()
 	campaign.begin_attempt(data)
 	UiSfxPlayer.cue(self, &"ride_out")
 	refresh_shop_stock()
@@ -247,34 +265,6 @@ func start_chapter(chapter: ChapterData, budget := -1) -> void:
 		favors_changed.emit(data.favors)
 	if previous and previous.hp != data.hp:
 		hp_changed.emit(data.hp)
-
-
-## Two distinct chapter-eligible lieutenants from the run seed, ordered by
-## threat_rating (lower first, for the earlier lieutenant hunt). A dedicated RNG
-## keeps the run's offer and shop sequence independent of this draw. The pair is
-## drawn first, so ordering never changes which lieutenants a seed selects;
-## equal ratings are then ordered by further draws from the same seeded RNG.
-static func choose_lieutenants(chapter: ChapterData, run_seed: int) -> Array[BountyData]:
-	var picker := RandomNumberGenerator.new()
-	picker.seed = run_seed
-	var pool: Array[BountyData] = []
-	var enemies: Array[EnemyDefinition] = []
-	var leader := chapter.gang_leader
-	for contract in chapter.lieutenant_pool:
-		if contract and contract != leader and (leader == null or contract.enemy != leader.enemy) and contract.enemy not in enemies:
-			pool.append(contract)
-			enemies.append(contract.enemy)
-	var chosen: Array[BountyData] = []
-	while chosen.size() < mini(2, chapter.lieutenant_hunt_stages.size()) and not pool.is_empty():
-		chosen.append(pool.pop_at(picker.randi_range(0, pool.size() - 1)))
-	var tiebreak := {}
-	for lieutenant in chosen:
-		tiebreak[lieutenant] = picker.randi()
-	chosen.sort_custom(func(a: BountyData, b: BountyData) -> bool:
-		if a.threat_rating != b.threat_rating:
-			return a.threat_rating < b.threat_rating
-		return tiebreak[a] < tiebreak[b])
-	return chosen
 
 
 ## Ends the run: unspent cash back to savings (once).
@@ -430,12 +420,7 @@ func generate_offers() -> void:
 	data.current_offers.clear()
 	data.offers_generated = true
 	# Preparation ends after the configured hunts; only the showdown remains.
-	if data.preparation_complete:
-		return
-	# Dedicated lieutenant hunts offer exactly that lieutenant.
-	var lieutenant := data.lieutenant_for_stage(data.hunt_stage)
-	if lieutenant and lieutenant.id not in data.defeated_lieutenant_ids:
-		data.current_offers.append(lieutenant)
+	if data.regular_bounty_wins >= data.chapter.regular_limit:
 		return
 	var pool: Array[BountyData] = []
 	var enemies: Array[StringName] = [data.chapter.gang_leader.enemy.get_id()]
@@ -446,7 +431,7 @@ func generate_offers() -> void:
 	var weights: Dictionary = data.chapter.difficulty_weights[band]
 	for contract in data.chapter.contract_pool:
 		var enemy_id := contract.enemy.get_id()
-		if contract == data.chapter.gang_leader or data.hunt_stage < contract.first_stage:
+		if contract.contract_type != BountyData.ContractType.REGULAR or data.hunt_stage < contract.first_stage:
 			continue
 		if contract.last_stage > 0 and data.hunt_stage > contract.last_stage:
 			continue
@@ -488,10 +473,16 @@ func generate_objectives() -> void:
 func select_contract(contract: BountyData, town: TownHub) -> void:
 	if not router.is_current(town) or data.active_contract or data.status != RunData.Status.ACTIVE:
 		return
-	# The showdown is available at any point of the run; offers only during preparation.
+	# Reject stale board signals before constructing an encounter.
 	var showdown := contract == data.chapter.gang_leader
-	if not showdown and (contract not in offered or data.preparation_complete):
+	if not data.can_hunt(contract):
 		return
+	if showdown:
+		var next := campaign.find_chapter(data.chapter.next_chapter_id)
+		if next and not next.roster_problem().is_empty():
+			push_error("%s: %s" % [next.display_name, next.roster_problem()])
+			return
+	checkpoint()
 	data.active_contract = contract
 	UiSfxPlayer.cue(self, &"showdown_started" if showdown else &"contract_accepted")
 	var group: Array[EnemyDefinition] = []
@@ -544,6 +535,7 @@ func record_run_combo(combo: ComboDefinition, screen: CombatScreen) -> void:
 func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition], screen: CombatScreen) -> void:
 	if not router.is_current(screen) or not data.active_contract:
 		return
+	campaign.resolving_encounter = true
 	var contract := data.active_contract
 	var duel := screen.duel
 	var opponent_index := duel.target_index if won else duel.acting_index
@@ -562,13 +554,6 @@ func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition],
 		data.completed_ids.append(contract.id)
 		campaign.reward_encounter(data, contract, objective_complete)
 		var payout := economy.reward_for(contract, data.chapter) if showdown else data.contract_reward(contract)
-		if showdown:
-			# Showdown rewards are granted once, after the whole encounter is won.
-			for member in showdown_lieutenants():
-				data.defeated_lieutenant_ids.append(member.id)
-				data.completed_ids.append(member.id)
-				campaign.reward_encounter(data, member, false, true)
-				payout += economy.reward_for(member, data.chapter, true)
 		payout.y += duel.trinkets.trigger(&"blood_money", duel.turn)
 		payout.x += duel.trinkets.trigger(&"badge", duel.turn)
 		# Objective bonuses are paid in permanent money.
@@ -580,7 +565,26 @@ func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition],
 			payout.y += data.early_bonus_paid.x
 		add_favors(payout.x)
 		if showdown:
+			data.boss_completed = true
 			deposit_savings(payout.y)
+			var next := campaign.find_chapter(data.chapter.next_chapter_id)
+			if next:
+				campaign.complete_chapter(data.chapter)
+				data.chapter = next
+				campaign.data.selected_chapter_id = next.id
+				data.hunt_stage = 1
+				data.total_hunt_stages = next.total_hunt_stages
+				data.regular_bounty_wins = 0
+				data.boss_completed = false
+				data.defeated_lieutenant_ids.clear()
+				data.defeated_enemies.clear()
+				data.showdown_roster_ids.clear()
+				data.lieutenants = next.lieutenant_pool.duplicate()
+				data.offers_generated = false
+				set_hp(health)
+				refresh_shop_stock()
+				show_town()
+				return
 		else:
 			earn_money(payout.y)
 			complete_hunt(contract, health, payout, progress, duel)
@@ -588,6 +592,7 @@ func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition],
 	set_hp(health)
 	data.status = RunData.Status.VICTORY if won else RunData.Status.DEFEAT
 	settle_run()
+	campaign.resolving_encounter = false
 	run_finished.emit(data)
 	screen.handoff_music_to_result = true
 	show_result(won)
@@ -598,6 +603,8 @@ func complete_hunt(contract: BountyData, health: int, payout: Vector2i, progress
 	data.defeated_enemies.append(contract.enemy.get_id())
 	if contract in data.lieutenants and contract.id not in data.defeated_lieutenant_ids:
 		data.defeated_lieutenant_ids.append(contract.id)
+	else:
+		data.regular_bounty_wins += 1
 	data.hunt_stage += 1
 	data.current_offers.clear()
 	data.offer_objectives.clear()
@@ -609,10 +616,155 @@ func complete_hunt(contract: BountyData, health: int, payout: Vector2i, progress
 	show_reward(contract, data.hp - health, payout, progress)
 
 
-## Lieutenants that stood beside the Gang Leader in the active showdown.
-func showdown_lieutenants() -> Array[BountyData]:
-	var members: Array[BountyData] = []
-	for lieutenant in data.lieutenants:
-		if lieutenant.id in data.showdown_roster_ids and lieutenant.id not in data.defeated_lieutenant_ids:
-			members.append(lieutenant)
-	return members
+func bind_wallet() -> void:
+	wallet = RunWallet.new(data, campaign)
+	wallet.money_changed.connect(money_changed.emit)
+	wallet.favors_changed.connect(favors_changed.emit)
+
+
+func save_before_quit() -> void:
+	if current is TownHub:
+		checkpoint()
+
+const CHECKPOINT_COUNTS := ["regular_bounty_wins", "hunt_stage", "hp", "expedition_budget",
+	"favors", "favors_earned", "money_earned", "money_deposited", "xp_encounters"]
+const CHECKPOINT_LISTS := ["defeated_lieutenant_ids", "defeated_enemies", "completed_ids",
+	"owned_trinkets", "equipped_trinkets"]
+
+func checkpoint(pending := {}) -> void:
+	var state := {"chapter": data.chapter.id, "expedition_id": data.expedition_id,
+		"seed": str(data.run_seed), "rng": str(rng.state), "pending": pending,
+		"pouch": data.pouch.map(func(b: BulletDefinition): return str(b.id)),
+		"assigned_elites": true, "lieutenants": data.lieutenants.map(func(target: BountyData): return target.id),
+		"combos": data.combo_activations, "new_tricks": data.new_trick_ids, "new_ammo": data.new_ammunition_ids,
+		"ranks": data.ranks_gained.map(func(rank: HunterRankData): return rank.id),
+		"revolver": data.revolver.id, "tricks": data.starting_tricks.map(func(t: TrickDefinition): return t.get_id()),
+		"eligible": data.eligible_ammunition_ids, "xp": data.xp_breakdown,
+		"elapsed": data.elapsed_seconds, "stock": [], "offers": [], "objectives": {},
+		"shop_item": data.shop_trinket.id if data.shop_trinket else "", "sold": data.shop_trinket_sold}
+	for field in CHECKPOINT_COUNTS + CHECKPOINT_LISTS:
+		state[field] = data.get(field)
+	for offer in data.shop_stock:
+		state.stock.append([str(offer.bullet.id), offer.sold])
+	for contract in data.current_offers:
+		state.offers.append(contract.id)
+		if data.offer_objectives.has(contract.id):
+			state.objectives[contract.id] = data.offer_objectives[contract.id].id
+	campaign.data.checkpoint = state
+	campaign.resolving_encounter = false
+	campaign.data.emit_changed()
+
+
+func open_campaign() -> void:
+	var state := campaign.data.checkpoint
+	if campaign.data.expedition_id != 0:
+		if not campaign.find_chapter(state.get("chapter", "")):
+			campaign.settle_expedition(campaign.data.expedition_id)
+		elif not state.has("revolver"):
+			# Older checkpoints derived equipment from the Hideout loadout.
+			# Capture it before the player can edit equipment for future runs.
+			var loadout := StartingLoadout.new(campaign.data, campaign.current_rank())
+			state.revolver = loadout.revolver.id
+			state.tricks = loadout.tricks.map(func(t: TrickDefinition): return t.get_id())
+			campaign.data.emit_changed()
+	show_hideout()
+
+
+func resume_expedition() -> void:
+	var state := campaign.data.checkpoint
+	if state.is_empty() or campaign.data.expedition_id == 0:
+		show_hideout()
+		return
+	var chapter := campaign.find_chapter(state.get("chapter", ""))
+	if not chapter or state.get("expedition_id") != campaign.data.expedition_id:
+		campaign.settle_expedition(campaign.data.expedition_id)
+		show_hideout()
+		return
+	data = RunData.new()
+	data.chapter = chapter
+	data.economy = economy
+	data.total_hunt_stages = chapter.total_hunt_stages
+	data.run_seed = int(state.seed)
+	data.lieutenants = chapter.lieutenant_pool.duplicate()
+	for id: String in state.combos:
+		data.combo_activations[id] = int(state.combos[id])
+	data.new_ammunition_ids = PackedStringArray(state.new_ammo)
+	data.new_trick_ids = PackedStringArray(state.new_tricks)
+	for rank in campaign.ranks:
+		if rank.id in state.ranks:
+			data.ranks_gained.append(rank)
+	rng.state = int(state.rng)
+	data.expedition_id = campaign.data.expedition_id
+	data.expedition_cash = campaign.data.expedition_cash
+	data.max_trinket = duel_config.max_trinket
+	var revolver := DuelCatalog.revolver_for_id(state.revolver)
+	data.revolver = (revolver if revolver else DuelCatalog.DEFAULT_REVOLVER).duplicate(true)
+	data.starting_tricks = StartingLoadout.resolve_tricks(PackedStringArray(state.tricks), campaign.data)
+	if data.starting_tricks.is_empty():
+		data.starting_tricks = DuelCatalog.STARTING_TRICKS.duplicate()
+	data.eligible_ammunition_ids = PackedStringArray(state.eligible)
+	data.elapsed_seconds = state.elapsed
+	for source: String in state.xp:
+		data.xp_breakdown[source] = int(state.xp[source])
+	for field in CHECKPOINT_COUNTS:
+		data.set(field, int(state[field]))
+	for field in CHECKPOINT_LISTS:
+		var list: Array = data.get(field)
+		list.assign(state[field])
+	# Earlier saves drew different elites into these same chapter threshold slots.
+	if not state.has("assigned_elites"):
+		var previous := data.defeated_lieutenant_ids.duplicate()
+		data.defeated_lieutenant_ids.clear()
+		for i in mini(state.lieutenants.size(), data.lieutenants.size()):
+			if state.lieutenants[i] in previous:
+				data.defeated_lieutenant_ids.append(data.lieutenants[i].id)
+	else:
+		for id in data.defeated_lieutenant_ids.duplicate():
+			if not data.lieutenants.any(func(elite: BountyData): return elite.id == id):
+				data.defeated_lieutenant_ids.erase(id)
+	data.pouch.clear()
+	for id: String in state.pouch:
+		data.pouch.append(DuelCatalog.bullet_by_id(id))
+	for row: Array in state.stock:
+		var offer := AmmunitionOffer.new()
+		offer.bullet = DuelCatalog.bullet_by_id(row[0])
+		offer.price = economy.ammunition_prices[offer.bullet.rarity]
+		offer.sold = row[1]
+		data.shop_stock.append(offer)
+	data.shop_trinket = TrinketManager.ITEMS.get(StringName(state.shop_item))
+	data.shop_trinket_sold = state.sold
+	bind_wallet()
+	campaign.active_attempt = data
+	var pending: Dictionary = state.pending
+	var reward_contracts := chapter.contract_pool + data.lieutenants
+	# The pending choice can belong to a contract removed from this chapter.
+	if not pending.is_empty() and not reward_contracts.any(func(b: BountyData): return b.id == pending.contract):
+		for file in ResourceLoader.list_directory("res://run/contracts"):
+			if file.get_basename() == pending.contract and file.get_extension() == "tres":
+				reward_contracts.append(load("res://run/contracts".path_join(file)))
+	for contract in reward_contracts:
+		if pending.get("contract", "") == contract.id:
+			var options: Array[BulletDefinition] = []
+			for id: String in pending.options:
+				options.append(DuelCatalog.bullet_by_id(id))
+			var progress: ObjectiveProgress
+			for objective in objectives:
+				if objective.id == pending.objective:
+					progress = ObjectiveProgress.new()
+					progress.objective = objective
+					progress.status = int(pending.objective_status) as ObjectiveProgress.Status
+					break
+			open_reward(contract, pending.recovered, options, Vector2i(pending.favor, pending.money),
+				TrinketManager.ITEMS.get(StringName(pending.item)), progress)
+			return
+	for id: String in state.offers:
+		for contract in chapter.contract_pool:
+			if contract.id == id:
+				data.current_offers.append(contract)
+				break
+		for objective in objectives:
+			if state.objectives.get(id, "") == objective.id:
+				data.offer_objectives[StringName(id)] = objective
+				break
+	data.offers_generated = not offered.is_empty() or data.regular_bounty_wins >= chapter.regular_limit
+	show_town()

@@ -5,8 +5,7 @@ enum Status { ACTIVE, VICTORY, DEFEAT }
 
 var revolver: RevolverData
 var chapter: ChapterData
-# Two distinct lieutenants chosen from the run seed, in hunt order: lower
-# threat first. Assigned once at run start and never reordered.
+# Assigned chapter elites, ordered by their individual unlock thresholds.
 var lieutenants: Array[BountyData] = []
 # Built once per run for the Veteran hunt so every screen shows the same stats.
 var _veteran_enemy: EnemyDefinition
@@ -29,7 +28,7 @@ func showdown_roster() -> Array[BountyData]:
 	return roster
 
 var preparation_complete: bool:
-	get: return hunt_stage > total_hunt_stages
+	get: return surviving_lieutenants().is_empty()
 
 ## Midnight clock: one hour per completed hunt, up to the chapter's hunt count.
 var hours_passed: int:
@@ -53,10 +52,18 @@ func early_showdown_bonus() -> Vector2i:
 		return Vector2i.ZERO
 	return chapter.midnight_clock.early_bonus_per_hour() * hours_left
 
-# The lieutenant owning this hunt stage, or null for a regular hunt.
-func lieutenant_for_stage(stage: int) -> BountyData:
-	var slot := chapter.lieutenant_hunt_stages.find(stage)
-	return lieutenants[slot] if slot >= 0 and slot < lieutenants.size() else null
+var regular_bounty_wins := 0
+var boss_completed := false
+
+func can_hunt(contract: BountyData) -> bool:
+	if not contract or status != Status.ACTIVE or boss_completed:
+		return false
+	if contract == chapter.gang_leader:
+		return preparation_complete
+	var slot := lieutenants.find(contract)
+	if slot >= 0:
+		return contract.id not in defeated_lieutenant_ids and regular_bounty_wins >= contract.enemy.required_bounty_wins
+	return regular_bounty_wins < chapter.regular_limit and contract in current_offers
 
 # The lieutenant fielded as a Veteran in its own hunt: the last of two or more.
 func veteran_lieutenant() -> BountyData:
@@ -81,9 +88,11 @@ func encounter_difficulty(contract: BountyData) -> String:
 
 # Favors (x) and money (y) for winning this contract as a standalone hunt.
 func contract_reward(contract: BountyData) -> Vector2i:
-	if is_veteran(contract):
-		return chapter.veteran_variant.reward
-	return economy.reward_for(contract, chapter) if economy else Vector2i.ZERO
+	if contract in lieutenants or not economy:
+		return Vector2i.ZERO
+	var reward := economy.reward_for(contract, chapter)
+	return reward if contract == chapter.gang_leader else Vector2i(reward.x, 0)
+
 var owned_trinkets: Array[StringName] = []
 var equipped_trinkets: Array[StringName] = []
 var max_trinket := TrinketManager.MAX_EQUIPPED

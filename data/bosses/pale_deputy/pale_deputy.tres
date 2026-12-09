@@ -2,12 +2,45 @@
 
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="1"]
 
+[ext_resource type="Script" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
+[ext_resource type="Resource" path="res://data/enemy_actions/block_14.tres" id="block_14"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_12.tres" id="attack_12"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_7x2.tres" id="attack_7x2"]
+[ext_resource type="Resource" path="res://data/enemy_actions/poison_3.tres" id="poison_3"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_16.tres" id="attack_16"]
+
+[ext_resource type="Script" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
+
+[sub_resource type="Resource" id="Slot_1"]
+resource_name = "Slot 1"
+script = ExtResource("slot_script")
+options = Array[ExtResource("action_script")]([ExtResource("block_14")])
+
+[sub_resource type="Resource" id="Slot_2"]
+resource_name = "Slot 2"
+script = ExtResource("slot_script")
+options = Array[ExtResource("action_script")]([ExtResource("attack_12")])
+
+[sub_resource type="Resource" id="Slot_3"]
+resource_name = "Slot 3"
+script = ExtResource("slot_script")
+options = Array[ExtResource("action_script")]([ExtResource("attack_7x2")])
+
+[sub_resource type="Resource" id="Slot_4"]
+resource_name = "Slot 4"
+script = ExtResource("slot_script")
+options = Array[ExtResource("action_script")]([ExtResource("poison_3")])
+
+[sub_resource type="Resource" id="Slot_5"]
+resource_name = "Slot 5"
+script = ExtResource("slot_script")
+options = Array[ExtResource("action_script")]([ExtResource("attack_16")])
+
 [resource]
 script = ExtResource("1")
+tier = 2
 title = "The Pale Deputy"
 max_hp = 95
 bounty = 100
-actions = Array[int]([1, 0, 0, 2, 0])
-amounts = Array[int]([14, 12, 7, 3, 16])
-hits = Array[int]([1, 1, 2, 1, 1])
+actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4"), SubResource("Slot_5")])
 low_health_attack_bonus = 4

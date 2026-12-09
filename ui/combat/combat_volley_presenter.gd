@@ -16,6 +16,7 @@ var spin_started := false
 var pending_spin_start_angle := 0.0
 var pending_spin_angles: Array[float] = []
 var spin_rotation_finished := false
+var next_shot_hold := 0.0
 var spin_animation_pause_finished := false
 var reload_tween: Tween
 ## Bumping this cancels any pending resume from a volley hold.
@@ -191,7 +192,7 @@ func start_cylinder_spin() -> void:
 		else:
 			var hold := CombatMotion.length(&"first_shot_hold" if i == 0 else &"shot_hold")
 			spin_tween.tween_callback(fire_volley_shot.bind(hold))
-			spin_tween.tween_interval(hold)
+			spin_tween.tween_callback(wait_before_next_chamber)
 			spin_tween.tween_callback(func() -> void: screen.pointer.modulate = Color.WHITE)
 	screen.spin_sfx.play()
 
@@ -260,13 +261,25 @@ func equip_shooting_revolver() -> void:
 ## Fires the next shot; if it was lethal, skip the rest of the volley animation.
 func fire_volley_shot(base_hold: float) -> void:
 	var target := duel.focus
+	next_shot_hold = base_hold
+	if not duel.pending_chambers.is_empty():
+		var chamber := duel.ammo.chambers[duel.pending_chambers.front()]
+		if chamber.bullet and not chamber.jammed:
+			var delay := chamber.bullet.definition.next_shot_delay
+			if delay >= 0.0:
+				next_shot_hold = delay
 	var shot := duel.fire_next_shot()
 	if duel.pending_chambers.is_empty() and duel.state == Duel.State.SHOT_RESOLUTION:
 		spin_tween.kill()
 		finish_spin(shot)
 	elif target and target.alive and applies_enemy_status(shot):
 		# A combo already pauses the volley when it resolves during this shot.
-		hold_volley(screen.status_shot_hold_seconds - base_hold, false)
+		hold_volley(screen.status_shot_hold_seconds - next_shot_hold, false)
+
+
+## Runs after any combo or retarget pause triggered by the shot.
+func wait_before_next_chamber() -> void:
+	hold_volley(next_shot_hold, false)
 
 
 func fire_final_shot() -> void:
@@ -435,23 +448,23 @@ func show_turn_banner(enemy_turn: bool) -> void:
 	if screen.turn_banner_seconds <= 0:
 		return
 	var sequence_id := turn_sequence_id
-	var label := screen.turn_label
+	var label := screen.turn_label.get_child(0)
 	if enemy_turn:
 		label.text = "ENEMY TURN"
 	else:
 		label.text = "PLAYER TURN"
 		screen.turn_count_label.text = str(duel.turn)
-	label.modulate = Color("ff9477") if enemy_turn else Color("85d7bc")
-	label.modulate.a = 0.0
-	label.show()
+	screen.turn_label.self_modulate = Color("ff9477") if enemy_turn else Color("85d7bc")
+	screen.turn_label.modulate.a = 0.0
+	screen.turn_label.show()
 	turn_banner_tween = screen.create_tween().set_ignore_time_scale(true)
-	CombatMotion.append(turn_banner_tween, label, &"turn_banner", func(p: Node2D) -> void:
-		label.modulate.a = p.modulate.a, screen.turn_banner_seconds / CombatMotion.length(&"turn_banner"))
+	CombatMotion.append(turn_banner_tween, screen.turn_label, &"turn_banner", func(p: Node2D) -> void:
+		screen.turn_label.modulate.a = p.modulate.a, screen.turn_banner_seconds / CombatMotion.length(&"turn_banner"))
 	await turn_banner_tween.finished
 	if sequence_id != turn_sequence_id:
 		return
 	turn_banner_tween = null
-	label.hide()
+	screen.turn_label.hide()
 
 
 func announce_player_turn() -> void:

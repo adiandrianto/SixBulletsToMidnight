@@ -133,12 +133,14 @@ layout_mode = 2
 theme_override_constants/separation = 6
 alignment = 2
 
-[node name="Quit" type="Button" parent="Layout/Footer"]
+[node name="Quit" type="Button" parent="Layout/Footer" unique_id=211901895]
 unique_name_in_owner = true
+layout_mode = 2
 text = "Quit"
 
-[node name="GiveFeedback" type="Button" parent="Layout/Footer"]
+[node name="GiveFeedback" type="Button" parent="Layout/Footer" unique_id=2007803315]
 unique_name_in_owner = true
+layout_mode = 2
 text = "Give Feedback"
 
 [node name="Practice" type="Button" parent="Layout/Footer" unique_id=755939179]

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3 uid="uid://b2814q3dhk6j4"]
+
+[ext_resource type="Script" uid="uid://bvdjif7lm7ews" path="res://campaign/chapter_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="2"]
+[ext_resource type="Resource" uid="uid://d3ibhj7n7wtyx" path="res://data/bosses/marshal_of_ash/marshal_of_ash_contract.tres" id="3"]
+[ext_resource type="Resource" uid="uid://b6bg3e8xyl8fs" path="res://run/contracts/gambler.tres" id="5"]
+[ext_resource type="Resource" uid="uid://n61kw6jelcv" path="res://run/contracts/snakebite.tres" id="8"]
+[ext_resource type="Resource" uid="uid://en6brihssus8" path="res://run/contracts/undertaker.tres" id="9"]
+[ext_resource type="Resource" uid="uid://bloty4clcrkvy" path="res://run/contracts/duelist.tres" id="10"]
+[ext_resource type="Resource" uid="uid://d0sq7bsi35vfi" path="res://run/contracts/berserker.tres" id="11"]
+[ext_resource type="Resource" uid="uid://cdvjicgvh86t8" path="res://run/contracts/bootlegger.tres" id="r_bootlegger"]
+[ext_resource type="Resource" uid="uid://br21hypff4rwn" path="res://run/contracts/cardsharp.tres" id="r_cardsharp"]
+[ext_resource type="Resource" uid="uid://258nnh0w4q6g" path="res://run/contracts/rustler.tres" id="r_rustler"]
+[ext_resource type="Resource" uid="uid://di6rqjbcs87mw" path="res://run/lieutenants/veteran.tres" id="veteran"]
+
+[resource]
+script = ExtResource("1")
+id = &"chapter_05"
+display_name = "Chapter 5"
+description = "Collect leads and defeat the elites to unlock the showdown."
+enemy_folder = "res://data/enemies/chapter 5"
+assigned_contracts = Array[ExtResource("2")]([ExtResource("3"), ExtResource("5"), ExtResource("10"), ExtResource("11"), ExtResource("r_rustler"), ExtResource("r_bootlegger"), ExtResource("r_cardsharp"), ExtResource("9"), ExtResource("8")])
+veteran_variant = ExtResource("veteran")
+next_chapter_id = &"chapter_06"

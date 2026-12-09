@@ -24,6 +24,7 @@ signal rank_changed(previous: HunterRankData, current: HunterRankData)
 @export var chapters: Array[ChapterData] = []
 var save_path := SaveManager.DEFAULT_PATH
 var data: CampaignData
+var resolving_encounter := false
 var storage: SaveManager
 var in_hideout := false
 var active_attempt: RunData
@@ -44,11 +45,15 @@ func _ready() -> void:
 	if not chapters.is_empty() and chapters[0].id not in data.unlocked_chapter_ids:
 		data.unlocked_chapter_ids.append(chapters[0].id)
 		needs_save = true
+	for chapter in chapters:
+		if chapter.id in data.completed_chapter_ids and find_chapter(chapter.next_chapter_id) and chapter.next_chapter_id not in data.unlocked_chapter_ids:
+			data.unlocked_chapter_ids.append(chapter.next_chapter_id)
+			needs_save = true
 	if grant_revolvers():
 		needs_save = true
 	# Runs are not saved, so an expedition still open at launch was interrupted:
 	# its cash goes back to savings, once.
-	if data.expedition_id != 0:
+	if data.expedition_id != 0 and data.checkpoint.get("expedition_id", 0) != data.expedition_id:
 		var refund := data.expedition_cash
 		data.money += refund
 		data.expedition_cash = 0
@@ -308,6 +313,7 @@ func settle_expedition(id: int) -> int:
 	if id == 0 or id != data.expedition_id:
 		return -1
 	var returned := data.expedition_cash
+	data.checkpoint.clear()
 	data.money += returned
 	data.expedition_cash = 0
 	data.expedition_id = 0
@@ -319,7 +325,7 @@ func _publish_money() -> void:
 	money_changed.emit(data.money)
 
 func persist() -> void:
-	if storage.writable:
+	if storage.writable and not resolving_encounter:
 		var error := storage.save_campaign(data)
 		if error != OK:
 			push_warning("Campaign save failed: %s" % error_string(error))
@@ -362,9 +368,12 @@ func finish_attempt(run: RunData) -> void:
 	active_attempt = null
 	if run.status == RunData.Status.VICTORY:
 		data.total_victories += 1
-		if run.chapter.id not in data.completed_chapter_ids:
-			data.completed_chapter_ids.append(run.chapter.id)
-		var next := find_chapter(run.chapter.next_chapter_id)
-		if next and next.id not in data.unlocked_chapter_ids:
-			data.unlocked_chapter_ids.append(next.id)
+		complete_chapter(run.chapter)
 	data.emit_changed()
+
+func complete_chapter(chapter: ChapterData) -> void:
+	if chapter.id not in data.completed_chapter_ids:
+		data.completed_chapter_ids.append(chapter.id)
+	var next := find_chapter(chapter.next_chapter_id)
+	if next and next.id not in data.unlocked_chapter_ids:
+		data.unlocked_chapter_ids.append(next.id)

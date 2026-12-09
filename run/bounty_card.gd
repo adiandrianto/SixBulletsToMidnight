@@ -67,8 +67,10 @@ func display(contract: BountyData, lock_threshold: int = 0, unowned_available :=
 	health_point_label.text = "HP %d" % _enemy.max_hp
 	reward_favor_label.text = str(reward.x)
 	reward_money_label.text = str(reward.y)
-	prize_label.text = "Ammo Pack"
-	if contract.grants_trinket and unowned_available:
+	reward_money_label.visible = reward.y > 0
+	reward_money_label.get_node("../Money").visible = reward.y > 0
+	prize_label.text = "Ammo Pack" if contract.awards_ammunition() else ""
+	if contract.awards_trinket() and unowned_available:
 		prize_label.text += " + Trinket"
 	details_label.text = ""
 	details_label.hide()

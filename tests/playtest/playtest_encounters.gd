@@ -16,7 +16,15 @@ static func all() -> Dictionary[String, Array]:
 	return result
 
 static func enemy(id: String) -> EnemyDefinition:
-	return load("res://data/enemies/%s.tres" % id) as EnemyDefinition
+	var filename := "%s.tres" % id
+	var directory := "res://data/enemies"
+	if ResourceLoader.exists(directory.path_join(filename)):
+		return load(directory.path_join(filename)) as EnemyDefinition
+	for entry in ResourceLoader.list_directory(directory):
+		var path := directory.path_join(entry).path_join(filename)
+		if entry.ends_with("/") and ResourceLoader.exists(path):
+			return load(path) as EnemyDefinition
+	return null
 
 static func select(ids: PackedStringArray) -> Dictionary[String, Array]:
 	var everything := all()

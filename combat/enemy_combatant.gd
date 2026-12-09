@@ -11,8 +11,8 @@ var block := 0
 var status := DuelStatuses.new()
 ## Position in definition.actions for the current turn.
 var intent := 0
-## Turn-based action counter; intent = action_index % action count.
-var action_index := 0
+var intent_option := 0
+var selected_turn := -1
 var resolved_intent_turn := 0
 
 var alive: bool:
@@ -30,23 +30,28 @@ func _init(enemy: EnemyDefinition, position: int) -> void:
 
 ## Picks this turn's action. Re-entering preparation on the same turn selects
 ## the same action again rather than advancing.
-func select_action(turn: int) -> void:
-	action_index = turn - 1
+func select_action(turn: int, rng: RandomNumberGenerator) -> void:
+	if selected_turn == turn:
+		return
+	selected_turn = turn
 	var count := definition.actions.size()
-	intent = action_index % count if count > 0 else 0
+	intent = rng.randi_range(0, count - 1) if count > 1 else 0
+	var slot := definition.actions[intent] if count > 0 else null
+	var option_count := slot.options.size() if slot else 0
+	intent_option = rng.randi_range(0, option_count - 1) if option_count > 1 else 0
 
 
 func action() -> int:
-	return definition.action_at(intent)
+	return definition.action_at(intent, intent_option)
 
 
 func base_amount() -> int:
-	return definition.amount_at(intent)
+	return definition.amount_at(intent, intent_option)
 
 
 func hit_count() -> int:
-	return definition.hits_at(intent)
+	return definition.hits_at(intent, intent_option)
 
 
 func acts_in_preparation() -> bool:
-	return definition.acts_in_preparation(intent)
+	return action() in [EnemyDefinition.Action.BLOCK, EnemyDefinition.Action.COUNTER, EnemyDefinition.Action.JAM]

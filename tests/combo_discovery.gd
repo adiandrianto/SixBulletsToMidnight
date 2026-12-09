@@ -37,9 +37,9 @@ func run_checks() -> void:
 	var target := EnemyDefinition.new()
 	target.title = "Discovery Target"
 	target.max_hp = 100
-	target.actions = [EnemyDefinition.Action.ATTACK]
-	target.amounts = [100]
-	target.hits = [1]
+	var lethal := EnemyAction.new()
+	lethal.amount = 100
+	target.actions = [EnemyActionSlot.new([lethal])]
 	var screen := COMBAT.instantiate() as CombatScreen
 	screen.campaign = campaign
 	screen.practice_mode = true

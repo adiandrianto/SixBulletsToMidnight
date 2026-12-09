@@ -1,7 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://ctdwby4cs3rwd"]
 
 [ext_resource type="FontFile" uid="uid://b8apseqdivb1i" path="res://assets/fonts/PressStart2P-Regular.ttf" id="press"]
-[ext_resource type="FontFile" uid="uid://dxlrvwa6h0asf" path="res://ui/Smokum-Regular.ttf" id="smokum"]
+[ext_resource type="FontFile" uid="uid://dxlrvwa6h0asf" path="res://ui/font/Smokum-Regular.ttf" id="smokum"]
 
 [sub_resource type="StyleBoxEmpty" id="bare"]
 

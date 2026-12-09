@@ -182,7 +182,7 @@ func economy_and_roster() -> void:
 	var chapter := preload("uid://cxx0jvg3xf7ix") as ChapterData  # res://campaign/chapters/chapter_01.tres
 	var economy := preload("uid://cwqhm18bsmpaj") as EconomyData  # res://run/economy/default_economy.tres
 	var table := {"Easy": Vector2i(3, 10), "Medium": Vector2i(5, 15), "Hard": Vector2i(7, 25)}
-	check(chapter.contract_pool.size() == 10 and chapter.lieutenant_pool.size() == 4, "10 regular contracts and 4 lieutenants")
+	check(chapter.contract_pool.size() == 3 and chapter.lieutenant_pool.size() == 1, "Chapter 1 roster")
 	var ids: Array[StringName] = []
 	var enemies: Array[EnemyDefinition] = []
 	for contract in chapter.contract_pool:
@@ -198,8 +198,8 @@ func economy_and_roster() -> void:
 	var difficulties := {}
 	for contract in chapter.lieutenant_pool:
 		difficulties[contract.id] = contract.difficulty
-	check(difficulties == {&"sheriff": "Hard", &"quickdraw": "Medium", &"snakebite": "Medium", &"undertaker": "Easy"}, "Lieutenant difficulty follows threat")
-	var originals := ["drifter", "gambler", "duelist", "berserker"]
+	check(difficulties == {&"quickdraw": "Medium"}, "Lieutenant difficulty follows threat")
+	var originals := ["drifter", "gambler", "rustler"]
 	for id in originals:
 		check(StringName(id) in ids, "Existing regular %s preserved" % id)
 	check(economy.ammunition_prices[BulletDefinition.Rarity.RARE] == Vector2i(12, 125) and economy.removal_price == Vector2i(5, 50) and economy.trinket_price == Vector2i(12, 125), "Dual shop prices")

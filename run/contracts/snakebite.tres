@@ -1,17 +1,14 @@
 [gd_resource type="Resource" script_class="BountyData" format=3 uid="uid://n61kw6jelcv"]
 
 [ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
-[ext_resource type="Resource" uid="uid://crgsg051fjr5m" path="res://data/enemies/snakebite.tres" id="2"]
+[ext_resource type="Resource" uid="uid://crgsg051fjr5m" path="res://data/enemies/chapter 2/snakebite.tres" id="2"]
 [ext_resource type="Resource" uid="uid://c0w6legynksv8" path="res://run/rewards/balanced.tres" id="3"]
-
 
 [resource]
 script = ExtResource("1")
-contract_type = 2
 id = &"snakebite"
 enemy = ExtResource("2")
 difficulty = "Medium"
 fighting_style = "Poison and attacks"
-reward_profile = ExtResource("3")
 threat_rating = 2
 veteran_amount_bonus = Array[int]([1, 0, 0])

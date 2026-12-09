@@ -23,7 +23,6 @@ func launch() -> RunManager:
 func exercise() -> void:
 	second.id = &"fixture_02"
 	second.display_name = "Chapter II"
-	second.total_hunt_stages = 0
 	first.next_chapter_id = second.id
 	var runs := launch()
 	var home := runs.current as HuntersHideout

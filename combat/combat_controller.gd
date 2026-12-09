@@ -324,7 +324,7 @@ func reset_encounter() -> void:
 	for foe in enemies:
 		foe.status = DuelStatuses.new()
 		foe.intent = 0
-		foe.action_index = 0
+		foe.selected_turn = -1
 		foe.resolved_intent_turn = 0
 	previous = null
 	debug_next_chamber = -1
@@ -369,9 +369,8 @@ func prepare_turn() -> void:
 		automatic_reload.emit(refilled)
 	# Defensive actions resolve now, for every living enemy in roster order.
 	for foe in living_enemies():
-		# Each enemy walks its own action list; reentering preparation on the
-		# same turn reselects the same action rather than advancing it.
-		foe.select_action(turn)
+		# Keep the chosen intent until the next turn or a phase change.
+		foe.select_action(turn, rng)
 		acting_index = foe.index
 		if foe.acts_in_preparation():
 			resolve_enemy_intent(foe)
@@ -810,10 +809,11 @@ func advance_phase(foe: EnemyCombatant) -> void:
 	var previous := foe.definition
 	var next := previous.next_phase
 	foe.definition = next
+	foe.selected_turn = -1
 	foe.hp = next.max_hp
 	foe.block = 0
 	foe.status = DuelStatuses.new()
-	foe.select_action(turn)
+	foe.select_action(turn, rng)
 	foe.resolved_intent_turn = 0
 	log_event(next.phase_line if not next.phase_line.is_empty() else "%s rises again as %s." % [previous.title, next.title])
 	enemy_phase_changed.emit(foe.index)

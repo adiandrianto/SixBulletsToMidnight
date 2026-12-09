@@ -59,6 +59,9 @@ func read_campaign(source: String) -> CampaignData:
 
 func decode(fields: Dictionary) -> CampaignData:
 	var result := CampaignData.new()
+	if not fields.get("checkpoint", {}) is Dictionary:
+		return null
+	result.checkpoint = fields.get("checkpoint", {})
 	var selected: Variant = fields.get("selected_chapter_id", "")
 	if selected is String:
 		result.selected_chapter_id = StringName(selected)
@@ -114,7 +117,7 @@ func valid_count(value: Variant) -> bool:
 func save_campaign(data: CampaignData) -> Error:
 	if not writable:
 		return ERR_UNAVAILABLE
-	var fields := {"save_version": data.save_version, "selected_chapter_id": data.selected_chapter_id, "starting_loadout": data.starting_loadout, "mastery_progress": data.mastery_progress}
+	var fields := {"checkpoint": data.checkpoint, "save_version": data.save_version, "selected_chapter_id": data.selected_chapter_id, "starting_loadout": data.starting_loadout, "mastery_progress": data.mastery_progress}
 	for key: StringName in COUNTERS + ID_LISTS:
 		fields[key] = data.get(key)
 	var temporary := "%s.%d.tmp" % [path, OS.get_process_id()]

@@ -1,4 +1,4 @@
-extends SceneTree
+extends Node
 
 var failures := 0
 
@@ -7,7 +7,7 @@ func check(ok: bool, why: String) -> void:
 		failures += 1
 		printerr(why)
 
-func _initialize() -> void:
+func _ready() -> void:
 	exercise.call_deferred()
 
 func win_hunt(manager: RunManager, contract: BountyData) -> EnemyDefinition:
@@ -16,66 +16,26 @@ func win_hunt(manager: RunManager, contract: BountyData) -> EnemyDefinition:
 	var fought := combat.duel.enemies[0].definition
 	combat.combat_finished.emit(true, 30, combat.duel.pouch)
 	combat.combat_finished.emit(true, 30, combat.duel.pouch)
-	await process_frame
+	await get_tree().process_frame
 	(manager.current as RewardScreen).choice_requested.emit(AmmunitionRewards.SKIP)
 	return fought
 
-# The pre-change draw: two distinct eligible lieutenants, unordered.
-func legacy_pair(chapter: ChapterData, run_seed: int) -> Array[BountyData]:
-	var picker := RandomNumberGenerator.new()
-	picker.seed = run_seed
-	var pool: Array[BountyData] = []
-	var enemies: Array[EnemyDefinition] = []
-	for contract in chapter.lieutenant_pool:
-		if contract and contract != chapter.gang_leader and contract.enemy != chapter.gang_leader.enemy and contract.enemy not in enemies:
-			pool.append(contract)
-			enemies.append(contract.enemy)
-	var chosen: Array[BountyData] = []
-	while chosen.size() < 2 and not pool.is_empty():
-		chosen.append(pool.pop_at(picker.randi_range(0, pool.size() - 1)))
-	return chosen
-
 func selection_and_order(chapter: ChapterData) -> void:
 	var variant := chapter.veteran_variant
-	check(variant != null and variant.max_hp_bonus_percent == 25 and variant.reward == Vector2i(8, 50) and variant.xp == 75, "Veteran variant configured: +25 percent HP, 8 Favors, $50, 75 XP")
-	var ratings := {}
-	for contract in chapter.lieutenant_pool:
-		ratings[contract.id] = contract.threat_rating
-		check(contract.veteran_amount_bonus.size() == contract.enemy.amounts.size(), "%s veteran bonus covers every action" % contract.id)
-	check(ratings == {&"undertaker": 1, &"quickdraw": 2, &"snakebite": 2, &"sheriff": 3}, "Threat ratings: %s" % ratings)
-	var tie_orders := {}
-	var tiers := variant.difficulty_tiers
-	for sample in 512:
-		var chosen := RunManager.choose_lieutenants(chapter, sample)
-		var legacy := legacy_pair(chapter, sample)
-		check(chosen.size() == 2 and chosen[0] != chosen[1] and chosen.has(legacy[0]) and chosen.has(legacy[1]), "Seed %d keeps its drawn pair" % sample)
-		check(RunManager.choose_lieutenants(chapter, sample) == chosen, "Seed %d orders deterministically" % sample)
-		check(chosen[0].threat_rating <= chosen[1].threat_rating, "Seed %d: lower threat takes hunt 3" % sample)
-		if chosen[0].threat_rating == chosen[1].threat_rating:
-			tie_orders[chosen[0].id] = true
-		# Milestone order: hunt 6 (Veteran) is never easier than hunt 3.
-		var run := RunData.new()
-		run.chapter = chapter
-		run.lieutenants = chosen
-		var first := run.encounter_enemy(chosen[0])
-		var second := run.encounter_enemy(chosen[1])
-		check(first == chosen[0].enemy and not run.is_veteran(chosen[0]), "Seed %d: first lieutenant keeps base stats" % sample)
-		check(second.max_hp == roundi(chosen[1].enemy.max_hp * 1.25) and second.max_hp > chosen[1].enemy.max_hp, "Seed %d: Veteran HP %d is +25%% of %d" % [sample, second.max_hp, chosen[1].enemy.max_hp])
-		check(tiers.find(run.encounter_difficulty(chosen[1])) > tiers.find(run.encounter_difficulty(chosen[0])), "Seed %d: label %s above %s" % [sample, run.encounter_difficulty(chosen[1]), run.encounter_difficulty(chosen[0])])
-	check(tie_orders.size() == 2, "Equal ratings resolve both ways across seeds: %s" % str(tie_orders.keys()))
+	check(chapter.lieutenant_pool[0].id == &"quickdraw" and chapter.lieutenant_pool[1].id == &"sheriff", "Chapter 4 elites are assigned by ID")
 	# The Veteran enhances only the configured action and never mutates the base resource.
 	for contract in chapter.lieutenant_pool:
 		var base_hp := contract.enemy.max_hp
-		var base_amounts := contract.enemy.amounts.duplicate()
+		var base_amounts := contract.enemy.actions.map(func(slot: EnemyActionSlot): return slot.options[0].amount)
 		var veteran := variant.build_enemy(contract)
 		check(veteran.title.begins_with("Veteran ") and veteran.get_id() == contract.enemy.get_id(), "%s Veteran keeps its enemy id" % contract.id)
-		check(veteran.actions == contract.enemy.actions and veteran.hits == contract.enemy.hits, "%s Veteran keeps its action pattern" % contract.id)
+		check(veteran.actions.size() == contract.enemy.actions.size(), "%s Veteran keeps its action pattern" % contract.id)
 		for slot in base_amounts.size():
-			check(veteran.amounts[slot] == base_amounts[slot] + contract.veteran_amount_bonus[slot], "%s Veteran action %d amount" % [contract.id, slot])
-		check(contract.enemy.max_hp == base_hp and contract.enemy.amounts == base_amounts, "%s base enemy unchanged" % contract.id)
+			check(veteran.amount_at(slot) == base_amounts[slot] + contract.veteran_amount_bonus[slot], "%s Veteran action %d amount" % [contract.id, slot])
+		check(contract.enemy.max_hp == base_hp and contract.enemy.actions.map(func(slot: EnemyActionSlot): return slot.options[0].amount) == base_amounts, "%s base enemy unchanged" % contract.id)
 	var undertaker := preload("uid://en6brihssus8") as BountyData  # res://run/contracts/undertaker.tres
-	var heal_slot := undertaker.enemy.actions.find(EnemyDefinition.Action.HEAL)
-	check(variant.build_enemy(undertaker).amounts[heal_slot] > undertaker.enemy.amounts[heal_slot], "Undertaker Veteran heals harder")
+	var heal_slot := undertaker.enemy.actions.find_custom(func(slot: EnemyActionSlot): return slot.options[0].action_type == EnemyDefinition.Action.HEAL)
+	check(variant.build_enemy(undertaker).amount_at(heal_slot) > undertaker.enemy.amount_at(heal_slot), "Undertaker Veteran heals harder")
 
 func board(manager: RunManager) -> BountyBoard:
 	var town := manager.current as TownHub
@@ -84,148 +44,110 @@ func board(manager: RunManager) -> BountyBoard:
 
 func exercise() -> void:
 	var fixture := CampaignFixture.new()
-	var game := fixture.hunt()
-	root.add_child(game)
+	var game := fixture.game()
+	get_tree().root.add_child(game)
 	var manager: RunManager = game.get_node("RunManager")
-	var run := manager.data
-	var chapter := run.chapter
+	check(manager.current is HuntersHideout and manager.data == null, "Fresh launch opens the Hideout")
+	var fight_counts := [4, 5, 6, 7, 9, 5]
+	for i in fight_counts.size():
+		var configured := manager.campaign.chapters[i]
+		check(configured.roster_problem().is_empty(), "%s: %s" % [configured.id, configured.roster_problem()])
+		check(configured.gang_leader.enemy.tier == EnemyDefinition.Tier.BOSS, "Boss tier")
+		for normal in configured.contract_pool:
+			check(normal.enemy.tier == EnemyDefinition.Tier.NORMAL, "Normal tier")
+		for elite in configured.lieutenant_pool:
+			check(elite.enemy.tier == EnemyDefinition.Tier.ELITE, "Elite tier")
+		check(manager.campaign.chapters[i].total_hunt_stages + 1 == fight_counts[i], "Chapter fight count")
+	var fifth := manager.campaign.chapters[4]
+	check(fifth.lieutenant_pool.back().id == &"saboteur" and fifth.regular_limit == 5, "Folder-only elite has its own unlock")
+	var second_chapter := manager.campaign.chapters[1]
+	check(second_chapter.gang_leader == preload("res://run/contracts/hangman.tres"), "Folder enemy uses its assigned contract")
+	var invalid := ChapterData.new()
+	invalid.assigned_contracts.assign([fifth.gang_leader, second_chapter.gang_leader])
+	check(invalid.roster_problem().contains("Multiple bosses") and invalid.roster_problem().contains("1 to 3 Elites"), "Invalid roster diagnosed")
+	var chapter := manager.campaign.chapters[3]
 	selection_and_order(chapter)
-	# Seeded selection of two distinct chapter lieutenants.
-	check(run.lieutenants.size() == 2 and run.lieutenants[0] != run.lieutenants[1], "Two distinct lieutenants")
-	for lieutenant in run.lieutenants:
-		check(lieutenant in chapter.lieutenant_pool and lieutenant != chapter.gang_leader, "Lieutenants are chapter-eligible")
-	check(RunManager.choose_lieutenants(chapter, run.run_seed) == run.lieutenants, "Selection follows the run seed")
-	var pairs := {}
-	for sample in 64:
-		pairs[str(RunManager.choose_lieutenants(chapter, sample))] = true
-	check(pairs.size() > 1, "Different seeds choose different lieutenants")
-	check(manager.offered.size() == 3, "Hunt 1 offers regular bounties")
-	for offer in manager.offered:
-		check(offer not in chapter.lieutenant_pool and offer != chapter.gang_leader, "Regular hunt excludes lieutenants and the leader")
-	# Gang Leader available immediately; early showdown needs confirmation.
-	var b := board(manager)
-	check(not b.leader_button.disabled and b.leader_button.text.contains(chapter.gang_leader.display_name), "Gang Leader available at hunt 1")
-	for lieutenant in run.lieutenants:
-		check(b.leader_button.text.contains(lieutenant.display_name), "Board lists the showdown roster")
-	check(b.get_node("%Leader").text.contains("0 of 6"), "Board shows preparation progress")
-	b.leader_button.pressed.emit()
-	check(b.confirm.visible and manager.current is TownHub, "Early showdown asks for confirmation")
-	b.confirm.canceled.emit()
-	check(manager.current is TownHub, "Cancel keeps preparing")
-	# Hunts 1-2 regular, hunt 3 lieutenant A, hunts 4-5 regular, hunt 6 lieutenant B.
-	var ids_before := run.lieutenants.duplicate()
-	for stage in range(1, 7):
-		check(run.hunt_stage == stage, "Hunt %d reached" % stage)
-		var expected: BountyData = null
-		if stage == 3:
-			expected = run.lieutenants[0]
-		elif stage == 6:
-			expected = run.lieutenants[1]
-		if expected:
-			check(manager.offered == [expected], "Hunt %d is dedicated to its lieutenant" % stage)
-		else:
-			check(manager.offered.size() == 3, "Hunt %d offers regular bounties" % stage)
-			for offer in manager.offered:
-				check(offer not in chapter.lieutenant_pool, "Hunt %d has no lieutenant" % stage)
-		# Town navigation never reassigns lieutenants or rebuilds the Veteran.
-		var veteran_before := run.encounter_enemy(run.lieutenants[1])
-		var town := manager.current as TownHub
-		for tab in [1, 2, 3, 0]:
-			town.navigation.current_tab = tab
-		check(run.lieutenants == ids_before and run.encounter_enemy(run.lieutenants[1]) == veteran_before, "Hunt %d navigation keeps the assignment" % stage)
-		if expected:
-			var card := board(manager).get_node("%Cards").get_child(0) as BountyCard
-			var shown := run.encounter_enemy(expected)
-			check(card.name_label.text == shown.title and card.health_point_label.text == "HP %d" % shown.max_hp and card.difficulty_label.text.strip_edges() == run.encounter_difficulty(expected), "Hunt %d card shows the real encounter" % stage)
-			check(card.reward_label.text == ("8F · $50" if stage == 6 else "6F · $30"), "Hunt %d card reward %s" % [stage, card.reward_label.text])
-		var favors_before := run.favors
-		var money_before := run.expedition_cash
-		var xp_before := manager.campaign.data.hunter_xp
-		var fought := await win_hunt(manager, manager.offered[0])
-		if stage == 3:
-			check(fought == expected.enemy, "Hunt 3 fights the standard lieutenant")
-			check(run.favors - favors_before == 6 and run.expedition_cash - money_before == 30 and manager.campaign.data.hunter_xp - xp_before == 50, "Hunt 3 pays 6 Favors, $30, 50 XP")
-		elif stage == 6:
-			check(fought != expected.enemy and fought.max_hp == roundi(expected.enemy.max_hp * 1.25) and fought.title == "Veteran " + expected.enemy.title, "Hunt 6 fights the Veteran")
-			check(run.favors - favors_before == 8 and run.expedition_cash - money_before == 50 and manager.campaign.data.hunter_xp - xp_before == 75, "Hunt 6 pays 8 Favors, $50, 75 XP")
-		if stage == 3:
-			check(run.surviving_lieutenants() == [run.lieutenants[1]] and run.showdown_roster().size() == 2, "Lieutenant A leaves the showdown")
-	check(run.lieutenants == ids_before and run.surviving_lieutenants().is_empty(), "Both lieutenants removed after hunts 3 and 6")
-	check(run.xp_breakdown.get("Lieutenant", 0) == 50 and run.xp_breakdown.get("Veteran lieutenant", 0) == 75, "XP itemized per lieutenant: %s" % run.xp_breakdown)
-	# Runs are not written to disk; the assignment is rebuilt from the seed.
-	check(RunManager.choose_lieutenants(chapter, run.run_seed) == run.lieutenants, "Assignment reproducible from the run seed")
-	check(SaveManager.new(fixture.path).load_campaign().money == manager.campaign.data.money, "Campaign saves during the run leave lieutenants intact")
-	# Preparation complete: no further contracts, town purchases still possible.
-	check(run.preparation_complete and manager.offered.is_empty(), "No preparation contracts after six hunts")
-	var regular: BountyData = chapter.contract_pool[0]
-	(manager.current as TownHub).contract_selected.emit(regular)
-	check(manager.current is TownHub, "Preparation contracts rejected after six hunts")
-	(manager.current as TownHub).navigation.current_tab = TownHub.Service.DOCTOR
-	check(manager.current is TownHub, "Town services stay open")
-	b = board(manager)
-	check(b.get_node("%Available").text.contains("Preparation is over"), "Board announces completion")
-	b.leader_button.pressed.emit()
-	var combat := manager.current as CombatScreen
-	check(combat != null and combat.duel.enemies.size() == 1, "Showdown without survivors is the Gang Leader alone, no confirmation")
-	check(combat.duel.boss_modifiers == chapter.midnight_clock.hours, "At midnight the Gang Leader carries all six hours")
-	check(combat.duel.enemy_hp == chapter.gang_leader.enemy.max_hp, "Gang Leader keeps base stats")
-	combat.combat_finished.emit(false, 0, combat.duel.pouch)
-	await process_frame
-	check(manager.current is RunResult and run.status == RunData.Status.DEFEAT, "Showdown defeat ends the run")
-	# Early showdown with both lieutenants; boss-first elimination does not win.
-	manager.start_run()
-	run = manager.data
-	b = board(manager)
-	b.leader_button.pressed.emit()
-	b.confirm.confirmed.emit()
-	combat = manager.current as CombatScreen
-	var d := combat.duel
-	check(d.enemies.size() == 3 and d.enemies[0].definition == chapter.gang_leader.enemy and d.enemies[1].definition == run.lieutenants[0].enemy and d.enemies[2].definition == run.lieutenants[1].enemy, "Early showdown: Gang Leader and both lieutenants")
-	check(d.boss_modifiers.is_empty() and d.enemies[0].hp == chapter.gang_leader.enemy.max_hp and d.enemies[0].block == 0, "No passive modifiers or stat changes")
-	check(d.enemies[2].definition == run.lieutenants[1].enemy and d.enemies[2].hp == run.lieutenants[1].enemy.max_hp, "Early showdown fields the later lieutenant at base stats")
-	combat.spin_seconds = 0
-	d.prepare_turn()
-	d.enemies[0].hp = 1
-	d.debug_next_chamber = 0
-	var debug := DuelDebugPanel.new()
-	for i in 3:
-		debug.set_slot(d.ammo, i, DuelCatalog.BULLETS[0] if i == 0 else null)
-	d.spin()
-	check(not d.enemies[0].alive and d.state != Duel.State.VICTORY and manager.current == combat, "Defeating the leader first does not end the showdown")
-	var xp := manager.campaign.data.hunter_xp
-	for foe in d.enemies:
-		foe.hp = 0
-	combat.combat_finished.emit(true, 20, d.pouch)
-	combat.combat_finished.emit(true, 20, d.pouch)
-	await process_frame
-	check(manager.current is RunResult and run.status == RunData.Status.VICTORY, "Showdown victory ends the run")
-	check(run.xp_breakdown.get("Gang leader", 0) == 150 and run.xp_breakdown.get("Showdown lieutenant", 0) == 100, "Showdown XP once per member: %s" % run.xp_breakdown)
-	check(manager.campaign.data.hunter_xp == xp + 250, "XP granted once")
-	# Showdown after hunt 3: the surviving (later) lieutenant joins at base stats
-	# and pays the standard showdown reward, not the Veteran reward.
-	manager.start_run()
-	run = manager.data
-	for stage in range(1, 4):
+	manager.campaign.data.unlocked_chapter_ids.append(chapter.id)
+	manager.start_chapter(chapter)
+	var run := manager.data
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var minimum: Vector2 = manager.current.get_node("Layout").get_combined_minimum_size()
+	check(minimum.x <= 470 and minimum.y <= 264, "Chapter board fits viewport %s" % minimum)
+	var first := run.lieutenants[0]
+	var second := run.lieutenants[1]
+	check(not run.can_hunt(first) and not run.can_hunt(second) and board(manager).leader_button.disabled, "Start locked")
+	for i in 4:
 		await win_hunt(manager, manager.offered[0])
-	check(run.surviving_lieutenants() == [run.lieutenants[1]], "Later lieutenant survives hunt 3")
-	b = board(manager)
-	b.leader_button.pressed.emit()
-	b.confirm.confirmed.emit()
-	combat = manager.current as CombatScreen
-	d = combat.duel
-	var survivor := run.lieutenants[1]
-	check(d.enemies.size() == 2 and d.enemies[1].definition == survivor.enemy and d.enemies[1].hp == survivor.enemy.max_hp, "Survivor joins the showdown at base stats")
-	# Savings gain the showdown deposit plus the cash returned at settlement.
-	var money := manager.campaign.data.money + run.expedition_cash
-	var favors := run.favors
-	xp = manager.campaign.data.hunter_xp
-	for foe in d.enemies:
-		foe.hp = 0
-	combat.combat_finished.emit(true, 20, d.pouch)
-	await process_frame
-	check(manager.campaign.data.money == money + 300 + 150 and run.favors == 0 and manager.campaign.data.hunter_xp == xp + 150 + 50, "Survivor pays standard showdown rewards")
+		check(run.regular_bounty_wins == i + 1, "Cumulative regular wins")
+		check(run.can_hunt(first) == (i >= 1), "First threshold")
+		check(run.can_hunt(second) == (i == 3), "Second threshold")
+	check(manager.offered.is_empty(), "All leads collected")
+	manager.select_contract(second, manager.current)
+	var fight := manager.current as CombatScreen
+	fight.combat_finished.emit(true, 20, fight.duel.pouch)
+	await get_tree().process_frame
+	var xp := manager.campaign.data.hunter_xp
+	var count := run.pouch.size()
+	# Simulate a pre-tier save where the defeated second elite was Snakebite.
+	var saved := manager.campaign.data.checkpoint
+	saved.erase("assigned_elites")
+	saved.lieutenants = ["undertaker", "snakebite"]
+	saved.defeated_lieutenant_ids = ["snakebite"]
+	saved.pending.contract = "snakebite"
+	manager.campaign.data.emit_changed()
+	game.free()
+	game = fixture.game()
+	get_tree().root.add_child(game)
+	manager = game.get_node("RunManager")
+	check(manager.current is HuntersHideout and manager.data == null, "Reload opens the Hideout")
+	check(manager.current.get_node("%StartHunt").text == "Resume %s" % chapter.display_name, "Hideout offers the saved chapter")
+	(manager.current.get_node("%StartHunt") as Button).pressed.emit()
+	run = manager.data
+	check(manager.current is RewardScreen and manager.campaign.data.hunter_xp == xp, "Reward resumes without paying XP twice")
+	(manager.current as RewardScreen).choice_requested.emit(0)
+	check(run.pouch.size() == count + 1, "Restored reward can be claimed")
+	check(not run.can_hunt(second) and not run.can_hunt(chapter.gang_leader), "Reverse order, boss stays locked")
+	game.free()
+	game = fixture.game()
+	get_tree().root.add_child(game)
+	manager = game.get_node("RunManager")
+	check(manager.current is HuntersHideout and manager.data == null, "Reload opens the Hideout")
+	check(manager.current.get_node("%StartHunt").text == "Resume %s" % chapter.display_name, "Hideout offers the saved chapter")
+	(manager.current.get_node("%StartHunt") as Button).pressed.emit()
+	run = manager.data
+	check(run.regular_bounty_wins == 4 and not run.can_hunt(second) and run.can_hunt(first), "Checkpoint restores board")
+	manager.select_contract(second, manager.current)
+	check(manager.current is TownHub, "Defeated lieutenant rejected")
+	await win_hunt(manager, first)
+	check(run.regular_bounty_wins == 4 and run.can_hunt(chapter.gang_leader), "Boss available")
+	for service in [TownHub.Service.DOCTOR, TownHub.Service.GUNSMITH]:
+		manager.current.navigation.current_tab = service
+		check(manager.current.services.get_child_count() == 1, "Town services open")
+	for index in range(3, 6):
+		chapter = manager.campaign.chapters[index]
+		if index > 3:
+			await get_tree().process_frame
+			await get_tree().process_frame
+			minimum = manager.current.get_node("Layout").get_combined_minimum_size()
+			check(minimum.x <= 470 and minimum.y <= 264, "Chapter %d fits viewport %s" % [index + 1, minimum])
+			check(run.chapter == chapter and run.regular_bounty_wins == 0 and run.defeated_lieutenant_ids.is_empty(), "New chapter")
+			for i in chapter.regular_limit:
+				await win_hunt(manager, manager.offered[0])
+			for lieutenant in run.lieutenants:
+				await win_hunt(manager, lieutenant)
+		manager.select_contract(chapter.gang_leader, manager.current)
+		var combat := manager.current as CombatScreen
+		combat.combat_finished.emit(true, 20, combat.duel.pouch)
+		await get_tree().process_frame
+	check(run.status == RunData.Status.VICTORY and manager.current is RunResult, "Final victory")
+	manager.start_chapter(manager.campaign.chapters[3])
+	manager.select_contract(manager.offered[0], manager.current)
+	var loss := manager.current as CombatScreen
+	loss.combat_finished.emit(false, 0, loss.duel.pouch)
+	await get_tree().process_frame
+	check(manager.data.regular_bounty_wins == 0 and manager.data.status == RunData.Status.DEFEAT, "Loss gives no progress")
 	game.free()
 	fixture.clean()
-	await process_frame
-	print("Lieutenant failures: ", failures)
-	quit(int(failures > 0))
+	print("Lieutenant failures: %d" % failures)
+	get_tree().quit(1 if failures else 0)

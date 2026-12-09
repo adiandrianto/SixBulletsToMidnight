@@ -4,16 +4,21 @@
 [ext_resource type="Script" uid="uid://d5htbvy81a6d" path="res://campaign/campaign_manager.gd" id="2"]
 [ext_resource type="Script" uid="uid://bvdjif7lm7ews" path="res://campaign/chapter_data.gd" id="3"]
 [ext_resource type="Resource" uid="uid://cxx0jvg3xf7ix" path="res://campaign/chapters/chapter_01.tres" id="4"]
+[ext_resource type="Resource" path="res://campaign/chapters/chapter_02.tres" id="ch2"]
+[ext_resource type="Resource" path="res://campaign/chapters/chapter_03.tres" id="ch3"]
+[ext_resource type="Resource" path="res://campaign/chapters/chapter_04.tres" id="ch4"]
+[ext_resource type="Resource" path="res://campaign/chapters/chapter_05.tres" id="ch5"]
+[ext_resource type="Resource" path="res://campaign/chapters/chapter_06.tres" id="ch6"]
 
-[node name="GameRoot" type="Node"]
+[node name="GameRoot" type="Node" unique_id=1335107380]
 
-[node name="CampaignManager" type="Node" parent="."]
+[node name="CampaignManager" type="Node" parent="." unique_id=1540173846]
 script = ExtResource("2")
-chapters = Array[ExtResource("3")]([ExtResource("4")])
+chapters = Array[ExtResource("3")]([ExtResource("4"), ExtResource("ch2"), ExtResource("ch3"), ExtResource("ch4"), ExtResource("ch5"), ExtResource("ch6")])
 
-[node name="RunManager" type="Node" parent="."]
+[node name="RunManager" type="Node" parent="." unique_id=1176540745]
 script = ExtResource("1")
 
-[node name="SceneContainer" type="Node" parent="."]
+[node name="SceneContainer" type="Node" parent="." unique_id=822326742]
 
 [connection signal="run_finished" from="RunManager" to="CampaignManager" method="finish_attempt"]

@@ -1,13 +1,45 @@
 [gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://bc4h50ukkngr4"]
 
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://kf1s42trfo17" path="res://ui/portrait_siluet.png" id="1_v2u5d"]
+[ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_6x2.tres" id="attack_6x2"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_8.tres" id="attack_8"]
+[ext_resource type="Resource" path="res://data/enemy_actions/block_8.tres" id="block_8"]
+[ext_resource type="Resource" path="res://data/enemy_actions/heal_8.tres" id="heal_8"]
+[ext_resource type="Resource" path="res://data/enemy_actions/poison_2.tres" id="poison_2"]
+[ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
+
+[sub_resource type="Resource" id="Slot_1"]
+resource_name = "Slot 1"
+script = ExtResource("slot_script")
+options = Array[ExtResource("action_script")]([ExtResource("poison_2")])
+
+[sub_resource type="Resource" id="Slot_2"]
+resource_name = "Slot 2"
+script = ExtResource("slot_script")
+options = Array[ExtResource("action_script")]([ExtResource("attack_8")])
+
+[sub_resource type="Resource" id="Slot_3"]
+resource_name = "Slot 3"
+script = ExtResource("slot_script")
+options = Array[ExtResource("action_script")]([ExtResource("heal_8")])
+
+[sub_resource type="Resource" id="Slot_4"]
+resource_name = "Slot 4"
+script = ExtResource("slot_script")
+options = Array[ExtResource("action_script")]([ExtResource("attack_6x2")])
+
+[sub_resource type="Resource" id="Slot_5"]
+resource_name = "Slot 5"
+script = ExtResource("slot_script")
+options = Array[ExtResource("action_script")]([ExtResource("block_8")])
 
 [resource]
 script = ExtResource("1")
+tier = 2
 title = "Sister Mercy"
 max_hp = 70
 bounty = 70
-actions = Array[int]([2, 0, 3, 0, 1])
-amounts = Array[int]([2, 8, 8, 6, 8])
-hits = Array[int]([1, 1, 1, 2, 1])
+actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4"), SubResource("Slot_5")])
 low_health_attack_bonus = 2

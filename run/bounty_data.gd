@@ -1,13 +1,25 @@
 class_name BountyData
 extends Resource
 
-enum ContractType { REGULAR, ASSOCIATE, LIEUTENANT, BOSS }
+enum ContractType { REGULAR = 0, LIEUTENANT = 2, BOSS = 3 }
 
 @export var id: StringName
 @export var enemy: EnemyDefinition
 @export var difficulty: String
-@export var grants_trinket := false
-@export var contract_type := ContractType.REGULAR
+## Retained for legacy resources. Lieutenant loot is configured on the reward profile.
+@export_storage var grants_trinket := false
+# Legacy contracts can still deserialize their numeric role. An assigned enemy
+# always supplies the gameplay tier.
+var contract_type := ContractType.REGULAR:
+	get:
+		if enemy:
+			match enemy.tier:
+				EnemyDefinition.Tier.ELITE: return ContractType.LIEUTENANT
+				EnemyDefinition.Tier.BOSS: return ContractType.BOSS
+				_: return ContractType.REGULAR
+		return contract_type
+	set(value):
+		contract_type = ContractType.REGULAR if int(value) == 1 else value
 @export var reward_profile: RewardProfile = preload("uid://c0w6legynksv8")  # res://run/rewards/balanced.tres
 @export var fighting_style: String
 ## Earliest stage where the bounty can appear
@@ -26,3 +38,9 @@ enum ContractType { REGULAR, ASSOCIATE, LIEUTENANT, BOSS }
 
 var display_name: String:
 	get: return enemy.title
+
+func awards_ammunition() -> bool:
+	return contract_type == ContractType.REGULAR or (contract_type == ContractType.LIEUTENANT and (not reward_profile or reward_profile.lieutenant_ammunition))
+
+func awards_trinket() -> bool:
+	return contract_type == ContractType.LIEUTENANT and reward_profile and reward_profile.lieutenant_trinket

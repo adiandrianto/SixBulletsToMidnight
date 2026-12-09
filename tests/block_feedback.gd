@@ -16,12 +16,17 @@ func run() -> void:
 	await process_frame
 	var d := screen.duel
 	screen.turn_banner_seconds = 0
-	screen.launch(DuelCatalog.ENEMIES[1], 40, 1)
+	var guard := DuelCatalog.ENEMIES[1].duplicate() as EnemyDefinition
+	guard.actions = [EnemyActionSlot.new([preload("res://data/enemy_actions/block_10.tres")])]
+	screen.launch(guard, 40, 1)
 	screen.refresh()
 	screen.refresh()
 	check(d.enemy_block == 10 and screen.enemy_block.text == "10" and screen.intent.items[&"primary"].data.amount == 10, "Prepared guard is visible and refresh is read-only")
 	var opponent := DuelCatalog.ENEMIES[1].duplicate() as EnemyDefinition
-	opponent.actions[0] = EnemyDefinition.Action.COUNTER
+	var counter := EnemyAction.new()
+	counter.action_type = EnemyDefinition.Action.COUNTER
+	counter.amount = 10
+	opponent.actions = [EnemyActionSlot.new([counter])]
 	screen.launch(opponent, 40, 1)
 	screen.refresh()
 	check(d.foe_status.counter == 10 and screen.enemy_effects.text.contains("Counter 10"), "Prepared Counter is visible before firing")

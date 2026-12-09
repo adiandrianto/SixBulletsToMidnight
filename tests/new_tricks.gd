@@ -72,7 +72,7 @@ func run() -> void:
 	check(shots.size() == 4 and shots[3].bullet_id == STANDARD.id, "The volley fires a 4th chamber")
 	var block_after_volley := duel.block
 	var hp_before := duel.hp
-	var attack: int = duel.enemy.amounts[duel.intent] * duel.enemy.hits[duel.intent] if duel.enemy.actions[duel.intent] == EnemyDefinition.Action.ATTACK else 0
+	var attack: int = duel.focus.base_amount() * duel.focus.hit_count() if duel.focus.action() == EnemyDefinition.Action.ATTACK else 0
 	duel.finish_shot_sequence()
 	check(block_after_volley > 0 and duel.block == 0 and duel.hp == hp_before - attack, "Fan the Hammer discards volley block (%d); the enemy deals %d damage" % [block_after_volley, attack])
 	check(duel.shots_this_turn() == 3 and not duel.fan_the_hammer, "Next turn is back to 3 shots")

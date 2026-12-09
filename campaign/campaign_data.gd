@@ -1,7 +1,9 @@
 class_name CampaignData
 extends Resource
 
-const VERSION := 5
+const VERSION := 6
+
+@export var checkpoint: Dictionary = {}
 
 @export var save_version := VERSION
 @export var unlocked_chapter_ids := PackedStringArray()

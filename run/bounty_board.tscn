@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://cykjsi76vneyp"]
 
 [ext_resource type="Script" uid="uid://8n1weiuwirs6" path="res://run/bounty_board.gd" id="1"]
-[ext_resource type="PackedScene" uid="uid://tc7x661881re" path="res://ui/midnight_clock/midnight_clock.tscn" id="2"]
 
 [node name="BountyBoard" type="PanelContainer" unique_id=802666222]
 anchors_preset = 15
@@ -20,15 +19,11 @@ theme_override_constants/margin_bottom = 2
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="ShowdownRow" type="HBoxContainer" parent="Margin/Rows"]
+[node name="ShowdownRow" type="HBoxContainer" parent="Margin/Rows" unique_id=1961619748]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="MidnightClock" parent="Margin/Rows/ShowdownRow" instance=ExtResource("2")]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="ShowdownInfo" type="VBoxContainer" parent="Margin/Rows/ShowdownRow"]
+[node name="ShowdownInfo" type="VBoxContainer" parent="Margin/Rows/ShowdownRow" unique_id=2099330300]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -38,13 +33,23 @@ theme_override_constants/separation = 2
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
 text = "Gang showdown"
 
 [node name="LeaderSlot" type="VBoxContainer" parent="Margin/Rows/ShowdownRow/ShowdownInfo" unique_id=928454222]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="ClockNext" type="Label" parent="Margin/Rows/ShowdownRow/ShowdownInfo"]
+[node name="LeaderButton" type="Button" parent="Margin/Rows/ShowdownRow/ShowdownInfo/LeaderSlot" unique_id=1575165555]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ShowdownButton"
+theme_override_font_sizes/font_size = 10
+text = "Gang leader"
+alignment = 0
+autowrap_mode = 3
+
+[node name="ClockNext" type="Label" parent="Margin/Rows/ShowdownRow/ShowdownInfo" unique_id=575984993]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -52,13 +57,10 @@ theme_type_variation = &"MutedLabel"
 text = "Next hunt: the Gang Leader gains an advantage"
 autowrap_mode = 3
 
-[node name="LeaderButton" type="Button" parent="Margin/Rows/ShowdownRow/ShowdownInfo/LeaderSlot"]
+[node name="Lieutenants" type="HBoxContainer" parent="Margin/Rows/ShowdownRow"]
+size_flags_horizontal = 3
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"ShowdownButton"
-theme_override_font_sizes/font_size = 10
-alignment = 0
-text = "Gang leader"
 
 [node name="Available" type="Label" parent="Margin/Rows" unique_id=1293615030]
 unique_name_in_owner = true

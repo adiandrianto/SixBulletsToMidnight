@@ -107,7 +107,7 @@ static func describe_turn(duel: Duel) -> String:
 			continue
 		duel.inspect_index = foe.index
 		foes.append("%s %d/%d blk %d · %s %d×%d" % [foe.definition.title, foe.hp, foe.definition.max_hp, foe.block,
-			EnemyDefinition.Action.keys()[duel.enemy.actions[duel.intent]], duel.intent_amount, duel.enemy.hits[duel.intent]])
+			EnemyDefinition.Action.keys()[duel.focus.action()], duel.intent_amount, duel.focus.hit_count()])
 	duel.inspect_index = previous
 	var cylinder := PackedStringArray()
 	for chamber in duel.ammo.chambers:

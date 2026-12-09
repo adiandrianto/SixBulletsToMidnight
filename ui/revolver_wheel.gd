@@ -36,11 +36,6 @@ extends Control
 	set(value):
 		hole_radius = value
 		queue_redraw()
-## Radius of the center pin. 0 hides it.
-@export_range(0.0, 50.0, 0.5, "or_greater") var pin_radius := 5.0:
-	set(value):
-		pin_radius = value
-		queue_redraw()
 ## Rim line drawn around the body and each hole. 0 hides it.
 @export_range(0.0, 8.0, 1.0) var rim_width := 1.0:
 	set(value):
@@ -54,9 +49,9 @@ extends Control
 	set(value):
 		hole_color = value
 		queue_redraw()
-@export var pin_color := Color(0.84, 0.64, 0.31):
+@export var pin_texture : CompressedTexture2D:
 	set(value):
-		pin_color = value
+		pin_texture = value
 		queue_redraw()
 @export var rim_color := Color(0.84, 0.64, 0.31):
 	set(value):
@@ -105,5 +100,5 @@ func _draw() -> void:
 		draw_circle(center, hole_radius, hole_color, true, -1.0, false)
 		if rim_width > 0.0:
 			draw_circle(center, hole_radius, rim_color, false, rim_width, false)
-	if pin_radius > 0.0:
-		draw_circle(Vector2.ZERO, pin_radius, pin_color, true, -1.0, false)
+			
+	draw_texture(pin_texture, Vector2(0 - pin_texture.get_width()/2, 0 - pin_texture.get_height()/2))

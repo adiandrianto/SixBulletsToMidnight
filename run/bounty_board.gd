@@ -8,7 +8,6 @@ var _boss: BountyData
 var _data: RunData
 @onready var leader_button: Button = %LeaderButton
 @onready var confirm: ConfirmationDialog = %ShowdownConfirm
-@onready var midnight_clock: MidnightClock = %MidnightClock
 @onready var clock_next: Label = %ClockNext
 
 func _ready() -> void:
@@ -21,50 +20,51 @@ func display(data: RunData, offers: Array[BountyData], boss: BountyData) -> void
 		child.queue_free()
 	_boss = boss
 	_data = data
-	var done := mini(data.hunt_stage - 1, data.total_hunt_stages)
-	%Leader.text = "Gang showdown, %d of %d hunts prepared" % [done, data.total_hunt_stages]
-	midnight_clock.display(data)
-	var next := data.chapter.next_midnight_modifier(data.hours_passed) if data.midnight_clock else null
-	clock_next.visible = data.midnight_clock
-	if data.midnight_clock:
-		%Leader.text += "  ·  " + ("MIDNIGHT" if data.hours_left == 0 else "midnight in %d" % data.hours_left)
-		clock_next.text = "Next hunt: %s gains %s" % [boss.display_name, next.title] if next else "Midnight: no more hunts"
-	# The showdown is always available while the run is active.
-	leader_button.disabled = data.status != RunData.Status.ACTIVE
-	# Early showdowns open a prompt; a finished preparation starts at once.
-	leader_button.set_meta(&"sfx", &"" if data.preparation_complete else &"showdown_prompt")
-	var names := PackedStringArray()
-	for member in data.showdown_roster():
-		names.append(member.display_name)
-	leader_button.text = "Ride to the showdown: %s" % ", ".join(names)
-	leader_button.tooltip_text = "Showdown roster: %s\nGang Leader HP %d" % [", ".join(names), boss.enemy.max_hp]
-	var standing := PackedStringArray()
+	var payout := data.contract_reward(boss)
+	var prizes := PackedStringArray()
+	if payout.x > 0:
+		prizes.append("Favor")
+	if payout.y > 0:
+		prizes.append("Money")
+	%Leader.text = "%s - Boss" % boss.display_name
+	if not prizes.is_empty():
+		%Leader.text += " - " + " + ".join(prizes)
+	leader_button.icon = boss.enemy.portrait
+	leader_button.add_theme_constant_override("icon_max_width", 18)
+	leader_button.disabled = not data.can_hunt(boss)
+	leader_button.text = "Defeat all elites (%d/%d)" % [data.defeated_lieutenant_ids.size(), data.lieutenants.size()] if leader_button.disabled else "Hunt Target"
+	for child in %Lieutenants.get_children():
+		%Lieutenants.remove_child(child)
+		child.queue_free()
+	%Lieutenants.size_flags_stretch_ratio = maxf(1, data.lieutenants.size())
 	for i in data.lieutenants.size():
-		var lieutenant := data.lieutenants[i]
-		var stage: int = data.chapter.lieutenant_hunt_stages[i] if i < data.chapter.lieutenant_hunt_stages.size() else 0
-		var down := lieutenant.id in data.defeated_lieutenant_ids
-		standing.append("%s (hunt %d) %s" % [lieutenant.display_name, stage, "✗ defeated" if down else "standing"])
-	leader_button.tooltip_text += "\nLieutenants: " + (", ".join(standing) if not standing.is_empty() else "none")
-	if data.economy:
-		var prize := data.economy.reward_for(boss, data.chapter)
-		for member in data.surviving_lieutenants():
-			prize += data.economy.reward_for(member, data.chapter, true)
-		leader_button.tooltip_text += "\nShowdown reward on full victory: $%d" % prize.y
-	leader_button.tooltip_text += "\nDefeat a lieutenant in its hunt to remove it from the showdown."
-	if data.midnight_clock:
-		leader_button.tooltip_text += "\n" + clock_summary(data)
-	%Available.text = "Preparation is over. Only the showdown remains." if data.preparation_complete else "Contracts on the board"
-	%Available.visible = data.preparation_complete or not offers.is_empty()
+		var target := data.lieutenants[i]
+		var button := Button.new()
+		%Lieutenants.add_child(button)
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.add_theme_font_size_override("font_size", 10)
+		button.icon = target.enemy.portrait
+		button.add_theme_constant_override("icon_max_width", 18)
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		button.disabled = not data.can_hunt(target)
+		var state := "Hunt Target"
+		if target.id in data.defeated_lieutenant_ids:
+			state = "DEFEATED"
+		elif button.disabled:
+			state = "Complete bounties (%d/%d)" % [data.regular_bounty_wins, target.enemy.required_bounty_wins]
+		var categories := PackedStringArray()
+		if target.awards_ammunition():
+			categories.append("Ammo")
+		if target.awards_trinket():
+			categories.append("Trinket")
+		button.text = "Elite %s\n%s\n%s" % [target.display_name, " + ".join(categories), state]
+		button.tooltip_text = "Elite: %s" % data.encounter_enemy(target).title
+		button.pressed.connect(contract_selected.emit.bind(target))
+	%Available.text = "Regular Bounties: %d/%d" % [data.regular_bounty_wins, data.chapter.regular_limit]
+	if offers.is_empty():
+		%Available.text += " - All leads collected"
 	for contract in offers:
-		var card := add_card(%Cards, contract, 0, data.owned_trinkets.size() < TrinketManager.ITEMS.size())
-		if contract in data.lieutenants:
-			card.add_detail("Lieutenant hunt · leaves the showdown if defeated")
-		if data.is_veteran(contract):
-			card.add_detail(data.chapter.veteran_variant.describe(contract))
-		if next:
-			# Every hunt costs an hour: show what it hands the Gang Leader.
-			card.add_detail("+1 hour · %s gains %s" % [boss.display_name, next.title])
-			card.tooltip_text += "\n%s: %s" % [next.title, next.description]
+		var card := add_card(%Cards, contract, 0)
 		var objective: BountyObjectiveData = data.offer_objectives.get(contract.id)
 		if objective:
 			card.add_detail("%s · +$%d" % [objective.title, objective.bonus_money])
@@ -83,18 +83,7 @@ func add_card(slot: Container, contract: BountyData, lock_threshold: int, unowne
 	return card
 
 func _on_leader_pressed() -> void:
-	if not _boss or leader_button.disabled:
-		return
-	if _data and _data.preparation_complete:
-		contract_selected.emit(_boss)
-		return
-	var survivors := _data.surviving_lieutenants().size() if _data else 0
-	confirm.dialog_text = "Preparation is not finished (%d/%d hunts). Face %s with %d lieutenant%s now? Win or lose, the run ends." % [
-		mini(_data.hunt_stage - 1, _data.total_hunt_stages), _data.total_hunt_stages,
-		_boss.display_name, survivors, "" if survivors == 1 else "s"]
-	if _data and _data.midnight_clock:
-		confirm.dialog_text += "\n\n" + clock_summary(_data)
-	confirm.popup_centered()
+	_on_showdown_confirmed()
 
 func _on_showdown_confirmed() -> void:
 	if _boss and not leader_button.disabled:

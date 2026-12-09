@@ -9,7 +9,6 @@ import tempfile
 SUITES = {
     "revolvers": "Revolver failures: 0",
     "objectives": "Objective failures: 0",
-    "lieutenants": "Lieutenant failures: 0",
     "round_feedback": "Round feedback failures: 0",
     "enemy_sprites": "Enemy sprite failures: 0",
     "combat_polish": "Combat polish failures: 0",
@@ -25,7 +24,6 @@ SUITES = {
     "campaign": "Campaign failures: 0",
     "gunsmith": "Gunsmith failures: 0",
     "doctor": "Doctor failures: 0",
-    "bounty_board": "Bounty board failures: 0",
     "block_feedback": "Block feedback failures: 0",
     "bullet_prefab": "Bullet prefab: 0 failures",
     "trick_prefab": "Trick prefab failures: 0",
@@ -77,6 +75,10 @@ def main() -> None:
         print(f"PASS {name}", flush=True)
 
     run("import", ["--import"])
+    run("enemy_actions", ["res://tests/enemy_actions.tscn"], "Enemy action failures: 0")
+    run('shot_delay', ['res://tests/shot_delay.tscn', '--fixed-fps', '60'], 'Per-bullet shot delay: PASS')
+    run("bounty_board", ["res://tests/bounty_board.tscn"], "Bounty board failures: 0")
+    run("lieutenants", ["res://tests/lieutenants.tscn"], "Lieutenant failures: 0")
     for suite, marker in SUITES.items():
         frames = {"turn_pacing": "2400", "combat_polish": "1500", "full_run": "1800"}.get(suite, "600")
         # Turn pacing measures wall time; accelerated fixed steps invalidate it.

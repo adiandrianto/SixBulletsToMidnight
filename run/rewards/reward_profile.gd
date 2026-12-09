@@ -1,6 +1,8 @@
 class_name RewardProfile
 extends Resource
 
+@export var lieutenant_ammunition := true
+@export var lieutenant_trinket := false
 @export var title := "Balanced"
 @export var rarity_weights: Array[float] = [6.0, 3.0, 1.0]
 @export var category_weights: Dictionary[int, float] = {}

@@ -12,6 +12,7 @@ const MODULES: Array[PackedScene] = [
 const HIDEOUT_INTRO := preload("uid://ipps2bvp4g23")  # res://sounds/music/hideout_intro.ogg
 const HIDEOUT_LOOP := preload("uid://crculfgo7df3b")  # res://sounds/music/hideout_loop.ogg
 
+var resume_chapter: ChapterData
 var campaign: CampaignManager
 ## Budget rules (cap and step); set by RunManager before the Hideout is shown.
 var economy: EconomyData
@@ -87,7 +88,12 @@ func refresh() -> void:
 
 	%StartHunt.disabled = not blocking.is_empty()
 	%StartHunt.text = "Ride to %s" % chapter.town_name if chapter and not chapter.town_name.is_empty() else "Ride out"
-	refresh_budget()
+	%Budget.visible = resume_chapter == null
+	if resume_chapter:
+		%StartHunt.disabled = false
+		%StartHunt.text = "Resume %s" % resume_chapter.display_name
+	else:
+		refresh_budget()
 	if module:
 		module.display(campaign, loadout)
 

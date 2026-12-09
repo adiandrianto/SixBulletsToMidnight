@@ -41,9 +41,7 @@ func restart_practice() -> void:
 	var dummy := EnemyDefinition.new()
 	dummy.title = "Practice Target"
 	dummy.max_hp = 30
-	dummy.actions = [EnemyDefinition.Action.ATTACK]
-	dummy.amounts = [0]
-	dummy.hits = [1]
+	dummy.actions = [EnemyActionSlot.new([preload("res://data/enemy_actions/attack_0.tres")])]
 	var pouch: Array[BulletDefinition] = [
 		ATTACK, GUARD, RECOVERY, RECOVERY, FOCUS, GUARD,
 		ATTACK, GUARD, RECOVERY, ATTACK, GUARD, ATTACK,

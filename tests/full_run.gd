@@ -77,7 +77,7 @@ func play(seed_value: int) -> Array:
 	# Re-seed after start so the board, shop, rewards and duel seeds all replay.
 	runs.rng.seed = seed_value
 	runs.data.run_seed = seed_value
-	runs.data.lieutenants = RunManager.choose_lieutenants(runs.data.chapter, seed_value)
+	runs.data.lieutenants = runs.data.chapter.lieutenant_pool.duplicate()
 	runs.data.offers_generated = false
 	runs.refresh_shop_stock()
 	runs.show_town()

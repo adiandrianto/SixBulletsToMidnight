@@ -7,23 +7,28 @@
 [ext_resource type="Resource" uid="uid://dca6hn2e6ba88" path="res://data/tricks/switcheroo.tres" id="4_wbv4s"]
 [ext_resource type="Texture2D" uid="uid://bjg8iyp3eh53n" path="res://ui/cylinder_only.png" id="5_1m7p1"]
 [ext_resource type="Material" uid="uid://jqng0iw7lh0y" path="res://ui/styles/outline_shader.tres" id="5_2sh3c"]
-[ext_resource type="StyleBox" uid="uid://c1ymiv81wqiwx" path="res://ui/styles/basic_frame.tres" id="5_oktko"]
 [ext_resource type="Resource" uid="uid://cljnwtte56686" path="res://data/tricks/eject.tres" id="5_vcj6o"]
 [ext_resource type="Resource" uid="uid://dkupinvsf1fvo" path="res://trinkets/bandolier.tres" id="5_y7foh"]
 [ext_resource type="Theme" uid="uid://c783ixggjldag" path="res://ui/styles/combat_ui.tres" id="6_3k5oe"]
 [ext_resource type="Resource" uid="uid://xi087vxjd67" path="res://trinkets/flask.tres" id="6_iv5w3"]
 [ext_resource type="Resource" uid="uid://co5r5svqbccfm" path="res://data/tricks/jam_buster.tres" id="6_vcj6o"]
-[ext_resource type="FontFile" uid="uid://b8apseqdivb1i" path="res://assets/fonts/PressStart2P-Regular.ttf" id="7_3k5oe"]
 [ext_resource type="Resource" uid="uid://1jx158unv015" path="res://trinkets/spur.tres" id="7_5myrf"]
 [ext_resource type="Texture2D" uid="uid://cwsx606kpa1qa" path="res://ui/hand_only.png" id="8_8krra"]
 [ext_resource type="Texture2D" uid="uid://bgmk2r7sc31jg" path="res://ui/shield_icon.png" id="9_8krra"]
-[ext_resource type="Texture2D" uid="uid://jt5xi16skm4g" path="res://ui/BG_2.png" id="11_y7foh"]
+[ext_resource type="Texture2D" uid="uid://ceb0t5nywbvu7" path="res://ui/BG.png" id="11_y7foh"]
+[ext_resource type="Texture2D" uid="uid://ciiiho3d76y55" path="res://ui/enemy_1.png" id="13_1mmtw"]
+[ext_resource type="Texture2D" uid="uid://3c0jvhvh637e" path="res://ui/revolver/pin_01.png" id="18_ey8bv"]
 [ext_resource type="Texture2D" uid="uid://ddk4yjr3byqfw" path="res://ui/first_shot_indicator.png" id="18_nkvni"]
 [ext_resource type="Animation" uid="uid://cpy3gdvkt0b4b" path="res://assets/animations/attack_ui.res" id="20_g3vpv"]
+[ext_resource type="Texture2D" uid="uid://dv5fv8p22uf2c" path="res://ui/turn_banner_01.png" id="22_y7foh"]
+[ext_resource type="FontFile" uid="uid://cgumqgeqss84w" path="res://ui/font/Rye-Regular.ttf" id="23_iv5w3"]
 [ext_resource type="Shader" uid="uid://dhpd4s1dru4wa" path="res://prefabs/reserve_hover_outline.gdshader" id="26_5myrf"]
 [ext_resource type="Texture2D" uid="uid://ddhe28jx6qhel" path="res://ui/icons/combo_list_icon.png" id="26_ffywg"]
 [ext_resource type="Texture2D" uid="uid://dxewa8vv7yvxk" path="res://ui/icons/spin_and_fire_icon.png" id="27_5lerr"]
-[ext_resource type="FontFile" uid="uid://dxlrvwa6h0asf" path="res://ui/Smokum-Regular.ttf" id="33_ifbjj"]
+[ext_resource type="Texture2D" uid="uid://cvaatakk4rugx" path="res://ui/health_progress_bar/over.png" id="36_ey8bv"]
+[ext_resource type="Texture2D" uid="uid://dmd2uxpjxr48m" path="res://ui/health_progress_bar/progress.png" id="37_5ujqd"]
+[ext_resource type="Texture2D" uid="uid://c6lkjgtqnxp2t" path="res://ui/separation_line.png" id="39_iv5w3"]
+[ext_resource type="Texture2D" uid="uid://cx404epm5065b" path="res://ui/bullets_topdown/burn_topdown_2.png" id="burn_icon"]
 [ext_resource type="PackedScene" uid="uid://bus88myma3o02" path="res://prefabs/bullet_prefab.tscn" id="chamber"]
 [ext_resource type="AnimationLibrary" uid="uid://dgueli8kcjlq2" path="res://ui/combat_feedback/combat_effects.tres" id="combat_effects"]
 [ext_resource type="Shader" uid="uid://dajlsfpp3l4vp" path="res://ui/combat_fog.gdshader" id="combat_fog"]
@@ -31,7 +36,6 @@
 [ext_resource type="PackedScene" uid="uid://6ljnxn0ia11v" path="res://ui/enemy_intent_row.tscn" id="enemy_intents"]
 [ext_resource type="Texture2D" uid="uid://h2vnkmtfpr0k" path="res://ui/revolver_flash.png" id="flash_texture"]
 [ext_resource type="Texture2D" uid="uid://bdcqa483pg46r" path="res://ui/bullets_topdown/poison_topdown_2.png" id="poison_icon"]
-[ext_resource type="Texture2D" uid="uid://cx404epm5065b" path="res://ui/bullets_topdown/burn_topdown_2.png" id="burn_icon"]
 [ext_resource type="PackedScene" uid="uid://ckx11l15fv85a" path="res://prefabs/reserve_prefab.tscn" id="reserve"]
 [ext_resource type="Script" uid="uid://cyjw8k8atvhn5" path="res://ui/revolver_wheel.gd" id="revolver_wheel"]
 [ext_resource type="Texture2D" uid="uid://bfwyudgbnwiyw" path="res://ui/revolver_shoot.png" id="shoot_texture"]
@@ -133,6 +137,9 @@ animations = [{
 "name": &"default",
 "speed": 10.0
 }]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gnmpg"]
+texture = ExtResource("22_y7foh")
 
 [sub_resource type="Animation" id="Animation_ujejv"]
 length = 0.001
@@ -456,39 +463,39 @@ _data = {
 &"muzzle_flash": SubResource("MuzzleFlash")
 }
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_utb63"]
-bg_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="Health"]
-bg_color = Color(0.7882353, 0.3254902, 0.23921569, 1)
-border_blend = true
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_mpd88"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5ujqd"]
 resource_local_to_scene = true
 shader = ExtResource("26_5myrf")
 shader_parameter/hovered = false
+shader_parameter/art_scale = 1.0
+shader_parameter/art_center = Vector2(0.5, 0.5)
 shader_parameter/outline_color = Color(0.85098, 0.68235, 0.37255, 1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jam3t"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y7foh"]
 resource_local_to_scene = true
 shader = ExtResource("26_5myrf")
 shader_parameter/hovered = false
+shader_parameter/art_scale = 1.0
+shader_parameter/art_center = Vector2(0.5, 0.5)
 shader_parameter/outline_color = Color(0.85098, 0.68235, 0.37255, 1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bec85"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iv5w3"]
 resource_local_to_scene = true
 shader = ExtResource("26_5myrf")
 shader_parameter/hovered = false
+shader_parameter/art_scale = 1.0
+shader_parameter/art_center = Vector2(0.5, 0.5)
 shader_parameter/outline_color = Color(0.85098, 0.68235, 0.37255, 1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_l8xgo"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5myrf"]
 resource_local_to_scene = true
 shader = ExtResource("26_5myrf")
 shader_parameter/hovered = false
+shader_parameter/art_scale = 1.0
+shader_parameter/art_center = Vector2(0.5, 0.5)
 shader_parameter/outline_color = Color(0.85098, 0.68235, 0.37255, 1)
 
 [node name="CombatScreen" type="Control" unique_id=619070587]
-texture_filter = 2
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -504,13 +511,21 @@ starting_trinkets = Array[ExtResource("4_5ujqd")]([ExtResource("5_y7foh"), ExtRe
 tricks = Array[Object]([ExtResource("4_wbv4s"), ExtResource("5_vcj6o"), ExtResource("6_vcj6o")])
 
 [node name="Background" type="TextureRect" parent="." unique_id=65951532]
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-scale = Vector2(1.15, 1.15)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -140.0
+offset_right = 250.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("11_y7foh")
-stretch_mode = 2
+stretch_mode = 5
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=139807656]
 position = Vector2(42, 80)
@@ -539,14 +554,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
-offset_top = -157.0
-offset_right = 109.0
-offset_bottom = 150.0
+offset_left = -100.0
+offset_top = -173.0
+offset_right = 104.0
+offset_bottom = 134.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.8, 0.8)
-texture = ExtResource("4_4bgde")
+texture = ExtResource("13_1mmtw")
 stretch_mode = 3
 
 [node name="Enemy2" type="TextureRect" parent="." unique_id=1398840721]
@@ -591,6 +606,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Visual" type="TextureRect" parent="RevolverPanel" unique_id=38980809]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -600,6 +616,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("5_1m7p1")
+stretch_mode = 5
 
 [node name="Wheel" type="Control" parent="RevolverPanel/Visual" unique_id=1362986562]
 unique_name_in_owner = true
@@ -616,68 +633,68 @@ grow_vertical = 0
 offset_transform_position = Vector2(0, -64)
 mouse_filter = 2
 script = ExtResource("revolver_wheel")
-chamber_radius = 32.0
-chamber_size = Vector2(24, 24)
-cylinder_radius = 48.0
-pin_radius = 8.0
-cylinder_color = Color(0.5176471, 0.31764707, 0.14117648, 1)
+chamber_radius = 28.0
+chamber_size = Vector2(26, 26)
+cylinder_radius = 46.0
+hole_radius = 12.0
+cylinder_color = Color(0.5176471, 0.31764707, 0.14117648, 0)
 hole_color = Color(0, 0, 0, 1)
-pin_color = Color(0.2341691, 0.18663472, 0.16287711, 1)
-rim_color = Color(0, 0, 0, 1)
+pin_texture = ExtResource("18_ey8bv")
+rim_color = Color(0, 0, 0, 0)
 
 [node name="Chamber1" parent="RevolverPanel/Visual/Wheel" unique_id=1108014417 instance=ExtResource("chamber")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = -12.000001
-offset_top = -44.0
-offset_right = 11.999999
-offset_bottom = -20.0
-pivot_offset = Vector2(12, 12)
+offset_left = -13.000001
+offset_top = -41.0
+offset_right = 12.999999
+offset_bottom = -15.0
+pivot_offset = Vector2(13, 13)
 
 [node name="Chamber2" parent="RevolverPanel/Visual/Wheel" unique_id=217942108 instance=ExtResource("chamber")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 15.712812
-offset_top = -28.0
-offset_right = 39.712814
-offset_bottom = -4.0
-pivot_offset = Vector2(12, 12)
+offset_left = 11.248711
+offset_top = -27.0
+offset_right = 37.24871
+offset_bottom = -1.0
+pivot_offset = Vector2(13, 13)
 
 [node name="Chamber3" parent="RevolverPanel/Visual/Wheel" unique_id=611947485 instance=ExtResource("chamber")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 15.712812
-offset_top = 4.0
-offset_right = 39.712814
-offset_bottom = 28.0
-pivot_offset = Vector2(12, 12)
+offset_left = 11.248711
+offset_top = 1.0
+offset_right = 37.24871
+offset_bottom = 27.0
+pivot_offset = Vector2(13, 13)
 
 [node name="Chamber4" parent="RevolverPanel/Visual/Wheel" unique_id=1764778562 instance=ExtResource("chamber")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = -12.000001
-offset_top = 20.0
-offset_right = 11.999999
-offset_bottom = 44.0
-pivot_offset = Vector2(12, 12)
+offset_left = -13.000001
+offset_top = 15.0
+offset_right = 12.999999
+offset_bottom = 41.0
+pivot_offset = Vector2(13, 13)
 
 [node name="Chamber5" parent="RevolverPanel/Visual/Wheel" unique_id=524483436 instance=ExtResource("chamber")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = -39.712814
-offset_top = 4.000002
-offset_right = -15.712814
-offset_bottom = 28.000002
-pivot_offset = Vector2(12, 12)
+offset_left = -37.24871
+offset_top = 1.0000019
+offset_right = -11.248711
+offset_bottom = 27.000002
+pivot_offset = Vector2(13, 13)
 
 [node name="Chamber6" parent="RevolverPanel/Visual/Wheel" unique_id=1218384696 instance=ExtResource("chamber")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = -39.712814
-offset_top = -28.0
-offset_right = -15.712814
-offset_bottom = -4.0
-pivot_offset = Vector2(12, 12)
+offset_left = -37.24871
+offset_top = -27.0
+offset_right = -11.248711
+offset_bottom = -1.0
+pivot_offset = Vector2(13, 13)
 
 [node name="LeftHand" type="TextureRect" parent="RevolverPanel/Visual" unique_id=528755783]
 unique_name_in_owner = true
@@ -742,21 +759,24 @@ theme_override_font_sizes/font_size = 8
 text = "Last turn  â€”"
 horizontal_alignment = 1
 
-[node name="TurnLabel" type="Label" parent="." unique_id=2122481946]
+[node name="TurnLabelContainer" type="PanelContainer" parent="." unique_id=875182938]
 unique_name_in_owner = true
-visible = false
-z_index = 10
+custom_minimum_size = Vector2(256, 32)
 layout_mode = 1
-anchors_preset = 14
+anchors_preset = 8
+anchor_left = 0.5
 anchor_top = 0.5
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 0.5
-offset_top = -18.0
-offset_bottom = 18.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.1, 1)
-theme_override_constants/outline_size = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_gnmpg")
+
+[node name="TurnLabel" type="Label" parent="TurnLabelContainer" unique_id=2122481946]
+z_index = 10
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.88235295, 0.78039217, 1)
+theme_override_fonts/font = ExtResource("23_iv5w3")
 theme_override_font_sizes/font_size = 12
 text = "PLAYER TURN"
 horizontal_alignment = 1
@@ -808,6 +828,8 @@ position = Vector2(140, 135)
 texture = ExtResource("trick_preview_side")
 
 [node name="Incoming" type="Node2D" parent="TrickFeedback/speed_loader/Slot1" unique_id=1451847429]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, -10)
 
 [node name="Preview" type="Sprite2D" parent="TrickFeedback/speed_loader/Slot1/Incoming" unique_id=1714905317]
 texture = ExtResource("trick_preview_side_guard")
@@ -821,6 +843,8 @@ position = Vector2(64, 0)
 texture = ExtResource("trick_preview_side_guard")
 
 [node name="Incoming" type="Node2D" parent="TrickFeedback/speed_loader/Slot2" unique_id=277446425]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, -10)
 
 [node name="Preview" type="Sprite2D" parent="TrickFeedback/speed_loader/Slot2/Incoming" unique_id=1717261407]
 texture = ExtResource("trick_preview_side")
@@ -834,6 +858,8 @@ position = Vector2(128, 0)
 texture = ExtResource("trick_preview_side")
 
 [node name="Incoming" type="Node2D" parent="TrickFeedback/speed_loader/Slot3" unique_id=1487064444]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, -10)
 
 [node name="Preview" type="Sprite2D" parent="TrickFeedback/speed_loader/Slot3/Incoming" unique_id=1698331060]
 texture = ExtResource("trick_preview_side_guard")
@@ -847,6 +873,8 @@ position = Vector2(192, 0)
 texture = ExtResource("trick_preview_side_guard")
 
 [node name="Incoming" type="Node2D" parent="TrickFeedback/speed_loader/Slot4" unique_id=117458256]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, -10)
 
 [node name="Preview" type="Sprite2D" parent="TrickFeedback/speed_loader/Slot4/Incoming" unique_id=1547133075]
 texture = ExtResource("trick_preview_side")
@@ -864,6 +892,7 @@ position = Vector2(140, 125)
 texture = ExtResource("trick_preview_attack")
 
 [node name="Incoming" type="Node2D" parent="TrickFeedback/chamber_reroll/Slot1" unique_id=1569242683]
+scale = Vector2(1e-05, 1)
 
 [node name="Preview" type="Sprite2D" parent="TrickFeedback/chamber_reroll/Slot1/Incoming" unique_id=969382579]
 texture = ExtResource("trick_preview_guard")
@@ -881,6 +910,8 @@ position = Vector2(140, 135)
 texture = ExtResource("trick_preview_side")
 
 [node name="Incoming" type="Node2D" parent="TrickFeedback/quick_load/Slot1" unique_id=287959220]
+modulate = Color(1, 1, 1, 0)
+scale = Vector2(1.12, 1.12)
 
 [node name="Preview" type="Sprite2D" parent="TrickFeedback/quick_load/Slot1/Incoming" unique_id=807509761]
 texture = ExtResource("trick_preview_side_guard")
@@ -894,6 +925,8 @@ position = Vector2(64, 0)
 texture = ExtResource("trick_preview_guard")
 
 [node name="Incoming" type="Node2D" parent="TrickFeedback/quick_load/Slot2" unique_id=1133355132]
+modulate = Color(1, 1, 1, 0)
+scale = Vector2(1.12, 1.12)
 
 [node name="Preview" type="Sprite2D" parent="TrickFeedback/quick_load/Slot2/Incoming" unique_id=2141425169]
 texture = ExtResource("trick_preview_attack")
@@ -903,7 +936,7 @@ z_index = 20
 position = Vector2(240, 135)
 
 [node name="MotionPreview" type="Sprite2D" parent="FeedbackPreview" unique_id=1762192989]
-visible = false
+scale = Vector2(0.8, 0.8)
 texture = ExtResource("trick_preview_attack")
 
 [node name="ObjectiveSlot" type="VBoxContainer" parent="." unique_id=265718719]
@@ -971,11 +1004,11 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("33_ifbjj")
-theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8509804, 0.68235296, 0.37254903, 1)
+theme_override_font_sizes/font_size = 12
 text_overrun_behavior = 3
 
-[node name="BurnIcon" type="TextureRect" parent="MarginContainer/EnemyStatus/MarginContainer/VBoxContainer/NameHboxContainer"]
+[node name="BurnIcon" type="TextureRect" parent="MarginContainer/EnemyStatus/MarginContainer/VBoxContainer/NameHboxContainer" unique_id=1199515169]
 visible = false
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 2
@@ -984,7 +1017,7 @@ texture = ExtResource("burn_icon")
 expand_mode = 2
 stretch_mode = 5
 
-[node name="BurnCount" type="Label" parent="MarginContainer/EnemyStatus/MarginContainer/VBoxContainer/NameHboxContainer"]
+[node name="BurnCount" type="Label" parent="MarginContainer/EnemyStatus/MarginContainer/VBoxContainer/NameHboxContainer" unique_id=186431992]
 visible = false
 layout_mode = 2
 mouse_filter = 1
@@ -1012,19 +1045,24 @@ poison_icon = NodePath("../PoisonIcon")
 burn_icon = NodePath("../BurnIcon")
 burn_count = NodePath("../BurnCount")
 
+[node name="Separation" type="TextureRect" parent="MarginContainer/EnemyStatus/MarginContainer/VBoxContainer" unique_id=1896293002]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -2)
+texture = ExtResource("39_iv5w3")
+
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/EnemyStatus/MarginContainer/VBoxContainer" unique_id=143612120]
 layout_mode = 2
 
-[node name="EnemyBar" type="ProgressBar" parent="MarginContainer/EnemyStatus/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1031439532]
+[node name="EnemyBar" type="TextureProgressBar" parent="MarginContainer/EnemyStatus/MarginContainer/VBoxContainer/HBoxContainer" unique_id=485362545]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 1
+size_flags_vertical = 4
 mouse_filter = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_utb63")
-theme_override_styles/fill = SubResource("Health")
-value = 67.5
-show_percentage = false
+value = 68.0
+texture_over = ExtResource("36_ey8bv")
+texture_progress = ExtResource("37_5ujqd")
 
 [node name="EnemyHud" type="Label" parent="MarginContainer/EnemyStatus/MarginContainer/VBoxContainer/HBoxContainer/EnemyBar" unique_id=651025531]
 unique_name_in_owner = true
@@ -1034,21 +1072,17 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -0.5
-offset_top = -7.0
-offset_right = 0.5
-offset_bottom = 7.0
+offset_left = -9.5
+offset_top = -6.5
+offset_right = 9.5
+offset_bottom = 6.5
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 0
+offset_transform_position = Vector2(0, -1)
 mouse_filter = 1
 theme_override_colors/font_color = Color(0.95686, 0.91765, 0.84314, 1)
-theme_override_colors/font_shadow_color = Color(0.019607844, 0.019607844, 0.019607844, 1)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
-theme_override_constants/shadow_outline_size = 1
-theme_override_fonts/font = ExtResource("7_3k5oe")
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 9
 text = "54/54"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -1085,60 +1119,6 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RightPanel" type="VBoxContainer" parent="MarginContainer" unique_id=1270497722]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 8
-offset_transform_enabled = true
-theme_override_constants/separation = 1
-alignment = 2
-
-[node name="Header" type="HBoxContainer" parent="MarginContainer/RightPanel" unique_id=858276257]
-visible = false
-layout_mode = 2
-size_flags_vertical = 2
-mouse_filter = 2
-
-[node name="Pouch" type="Button" parent="MarginContainer/RightPanel/Header" unique_id=754187456]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Pouch"
-
-[node name="Restart" type="Button" parent="MarginContainer/RightPanel/Header" unique_id=1166574510]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Restart"
-
-[node name="Debug" type="Button" parent="MarginContainer/RightPanel/Header" unique_id=1097802041]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Debug Â· F2"
-
-[node name="SequenceOdds" type="Button" parent="MarginContainer/RightPanel/Header" unique_id=814093522]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 9
-text = "odds"
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/RightPanel" unique_id=1131735665]
-layout_mode = 2
-
-[node name="ComboList" type="Button" parent="MarginContainer/RightPanel/HBoxContainer" unique_id=1937288484]
-unique_name_in_owner = true
-texture_filter = 1
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 3
-offset_transform_enabled = true
-icon = ExtResource("26_ffywg")
-
-[node name="Fire" type="Button" parent="MarginContainer/RightPanel/HBoxContainer" unique_id=1433199571]
-unique_name_in_owner = true
-texture_filter = 1
-layout_mode = 2
-text = "FIRE Ã— 3"
-icon = ExtResource("27_5lerr")
-
 [node name="LeftPanel" type="VBoxContainer" parent="MarginContainer" unique_id=953942485]
 layout_mode = 2
 size_flags_horizontal = 0
@@ -1163,14 +1143,12 @@ size_flags_vertical = 4
 
 [node name="Label" type="Label" parent="MarginContainer/LeftPanel/TurnPanel/MarginContainer/Turn" unique_id=1753530731]
 layout_mode = 2
-theme = ExtResource("6_3k5oe")
 text = "TURN"
 
 [node name="TurnCount" type="Label" parent="MarginContainer/LeftPanel/TurnPanel/MarginContainer/Turn" unique_id=211533390]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9372549, 0.8862745, 0.7764706, 1)
-theme_override_fonts/font = ExtResource("7_3k5oe")
+theme_override_font_sizes/font_size = 12
 
 [node name="TPHBoxContainer" type="HBoxContainer" parent="MarginContainer/LeftPanel" unique_id=830502373]
 layout_mode = 2
@@ -1282,28 +1260,28 @@ theme_override_constants/h_separation = -4
 
 [node name="Reserve1" parent="MarginContainer/LeftPanel/ReservePanelContainer/MarginContainer/ReservePanel/ReserveSlots" unique_id=1296715486 instance=ExtResource("reserve")]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_mpd88")
+material = SubResource("ShaderMaterial_5ujqd")
 layout_mode = 2
 ignore_texture_size = true
 stretch_mode = 3
 
 [node name="Reserve2" parent="MarginContainer/LeftPanel/ReservePanelContainer/MarginContainer/ReservePanel/ReserveSlots" unique_id=251822444 instance=ExtResource("reserve")]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_jam3t")
+material = SubResource("ShaderMaterial_y7foh")
 layout_mode = 2
 ignore_texture_size = true
 stretch_mode = 3
 
 [node name="Reserve3" parent="MarginContainer/LeftPanel/ReservePanelContainer/MarginContainer/ReservePanel/ReserveSlots" unique_id=1696969573 instance=ExtResource("reserve")]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_bec85")
+material = SubResource("ShaderMaterial_iv5w3")
 layout_mode = 2
 ignore_texture_size = true
 stretch_mode = 3
 
 [node name="Reserve4" parent="MarginContainer/LeftPanel/ReservePanelContainer/MarginContainer/ReservePanel/ReserveSlots" unique_id=1386414279 instance=ExtResource("reserve")]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_l8xgo")
+material = SubResource("ShaderMaterial_5myrf")
 layout_mode = 2
 ignore_texture_size = true
 stretch_mode = 3
@@ -1320,7 +1298,6 @@ z_index = 1
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 10
-theme_override_styles/panel = ExtResource("5_oktko")
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/LeftPanel/HBoxContainer/PlayerStatus" unique_id=877798363]
 layout_mode = 2
@@ -1339,12 +1316,12 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/LeftPanel/HBoxContainer/PlayerStatus/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=380625235]
 layout_mode = 2
 size_flags_horizontal = 2
-theme_override_fonts/font = ExtResource("33_ifbjj")
-theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8509804, 0.68235296, 0.37254903, 1)
+theme_override_font_sizes/font_size = 12
 text = "The Gambler"
 vertical_alignment = 1
 
-[node name="BurnIcon" type="TextureRect" parent="MarginContainer/LeftPanel/HBoxContainer/PlayerStatus/MarginContainer/VBoxContainer/HBoxContainer2"]
+[node name="BurnIcon" type="TextureRect" parent="MarginContainer/LeftPanel/HBoxContainer/PlayerStatus/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1896804620]
 visible = false
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 2
@@ -1353,7 +1330,7 @@ texture = ExtResource("burn_icon")
 expand_mode = 2
 stretch_mode = 5
 
-[node name="BurnCount" type="Label" parent="MarginContainer/LeftPanel/HBoxContainer/PlayerStatus/MarginContainer/VBoxContainer/HBoxContainer2"]
+[node name="BurnCount" type="Label" parent="MarginContainer/LeftPanel/HBoxContainer/PlayerStatus/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=962329123]
 visible = false
 layout_mode = 2
 mouse_filter = 1
@@ -1382,21 +1359,26 @@ poison_icon = NodePath("../PoisonIcon")
 burn_icon = NodePath("../BurnIcon")
 burn_count = NodePath("../BurnCount")
 
+[node name="Separation" type="TextureRect" parent="MarginContainer/LeftPanel/HBoxContainer/PlayerStatus/MarginContainer/VBoxContainer" unique_id=1221742140]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -2)
+texture = ExtResource("39_iv5w3")
+
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/LeftPanel/HBoxContainer/PlayerStatus/MarginContainer/VBoxContainer" unique_id=1884588072]
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 alignment = 1
 
-[node name="PlayerBar" type="ProgressBar" parent="MarginContainer/LeftPanel/HBoxContainer/PlayerStatus/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1356895133]
+[node name="PlayerBar" type="TextureProgressBar" parent="MarginContainer/LeftPanel/HBoxContainer/PlayerStatus/MarginContainer/VBoxContainer/HBoxContainer" unique_id=960304154]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 1
+size_flags_vertical = 4
 mouse_filter = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_utb63")
-theme_override_styles/fill = SubResource("Health")
-value = 67.5
-show_percentage = false
+value = 68.0
+texture_over = ExtResource("36_ey8bv")
+texture_progress = ExtResource("37_5ujqd")
 
 [node name="Hud" type="Label" parent="MarginContainer/LeftPanel/HBoxContainer/PlayerStatus/MarginContainer/VBoxContainer/HBoxContainer/PlayerBar" unique_id=80313661]
 unique_name_in_owner = true
@@ -1413,14 +1395,10 @@ offset_bottom = 7.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 0
+offset_transform_position = Vector2(0, -2)
 mouse_filter = 1
-theme_override_colors/font_color = Color(0.95686, 0.91765, 0.84314, 1)
-theme_override_colors/font_shadow_color = Color(0.019607844, 0.019607844, 0.019607844, 1)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
-theme_override_constants/shadow_outline_size = 1
-theme_override_fonts/font = ExtResource("7_3k5oe")
-theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.9372549, 0.88235295, 0.78039217, 1)
+theme_override_font_sizes/font_size = 9
 text = "54/54"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -1492,6 +1470,60 @@ layout_mode = 2
 [node name="Trinket3" parent="MarginContainer/LeftPanel/HBoxContainer/VBoxContainer/TrinketSlot" unique_id=435295139 instance=ExtResource("trinket_card")]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="RightPanel" type="VBoxContainer" parent="MarginContainer" unique_id=1270497722]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+offset_transform_enabled = true
+theme_override_constants/separation = 4
+alignment = 2
+
+[node name="Header" type="HBoxContainer" parent="MarginContainer/RightPanel" unique_id=858276257]
+visible = false
+layout_mode = 2
+size_flags_vertical = 2
+mouse_filter = 2
+
+[node name="Pouch" type="Button" parent="MarginContainer/RightPanel/Header" unique_id=754187456]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Pouch"
+
+[node name="Restart" type="Button" parent="MarginContainer/RightPanel/Header" unique_id=1166574510]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Restart"
+
+[node name="Debug" type="Button" parent="MarginContainer/RightPanel/Header" unique_id=1097802041]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Debug Â· F2"
+
+[node name="SequenceOdds" type="Button" parent="MarginContainer/RightPanel/Header" unique_id=814093522]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "odds"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/RightPanel" unique_id=1131735665]
+layout_mode = 2
+
+[node name="ComboList" type="Button" parent="MarginContainer/RightPanel/HBoxContainer" unique_id=1937288484]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 3
+offset_transform_enabled = true
+icon = ExtResource("26_ffywg")
+
+[node name="Fire" type="Button" parent="MarginContainer/RightPanel/HBoxContainer" unique_id=1433199571]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+text = "FIRE Ã— 3"
+icon = ExtResource("27_5lerr")
 
 [node name="EnemyRoster" type="HBoxContainer" parent="." unique_id=1730044512]
 unique_name_in_owner = true

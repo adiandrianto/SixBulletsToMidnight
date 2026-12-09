@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dug4xkch5iukb"]
 
 [ext_resource type="Script" uid="uid://b3opfocfxumbt" path="res://run/town/run_hud.gd" id="1"]
-[ext_resource type="Script" uid="uid://dunp66wacq3ij" path="res://run/town/hunt_trail.gd" id="2"]
 [ext_resource type="Texture2D" uid="uid://cifp85bdchbhb" path="res://ui/icons/favor.png" id="2_nm4y2"]
 [ext_resource type="Texture2D" uid="uid://etffxnpynwom" path="res://ui/icons/money.png" id="3_msajk"]
 
@@ -95,25 +94,3 @@ layout_mode = 2
 theme_type_variation = &"FigureLabel"
 theme_override_colors/font_color = Color(0.949, 0.761, 0.431, 1)
 text = "$0"
-
-[node name="TrailRow" type="HBoxContainer" parent="Rows" unique_id=1104524651]
-layout_mode = 2
-theme_override_constants/separation = 4
-
-[node name="Caption" type="Label" parent="Rows/TrailRow" unique_id=319902329]
-layout_mode = 2
-theme_type_variation = &"MutedLabel"
-text = "Hunts"
-
-[node name="HuntLabel" type="Label" parent="Rows/TrailRow" unique_id=507059729]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"FigureLabel"
-text = "0/6"
-
-[node name="Trail" type="HBoxContainer" parent="Rows/TrailRow" unique_id=1940264327]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 0
-script = ExtResource("2")

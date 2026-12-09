@@ -7,7 +7,7 @@ extends Control
 
 @export var color := Color(1, 1, 1, 0.9)
 
-var bar: ProgressBar
+var bar: TextureProgressBar
 ## Value the white segment currently reaches (in bar units).
 var trail_value := 0.0
 var tween: Tween
@@ -15,7 +15,7 @@ var last_max := 0.0
 var poison := 0
 var burn := 0
 
-static func attach(target: ProgressBar) -> HealthTrail:
+static func attach(target: TextureProgressBar) -> HealthTrail:
 	var trail := HealthTrail.new()
 	trail.bar = target
 	target.add_child(trail)

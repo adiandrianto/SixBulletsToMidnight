@@ -12,4 +12,5 @@ effect = 1
 amount = 3
 description = "Gain 3 block."
 minimum_hunter_rank = ExtResource("rank")
+next_shot_delay = 0.6000000000000001
 loadout_cost = 0

@@ -37,7 +37,7 @@ func exercise() -> void:
 	for restricted in [preload("uid://uasw8xxmevqr"), preload("uid://5dduu6y1lupf"), preload("uid://bs5q0piel2fcq")]:  # res://objectives/tricks.tres, res://objectives/golden.tres, res://objectives/block.tres
 		check(not restricted.eligible(enemy, pouch, probe), "Incompatible loadout filtered")
 	var passive := enemy.duplicate() as EnemyDefinition
-	passive.actions.assign([EnemyDefinition.Action.HEAL])
+	passive.actions.assign([EnemyActionSlot.new([preload("res://data/enemy_actions/heal_6.tres")])])
 	check(not preload("uid://bs5q0piel2fcq").eligible(passive, runs.data.pouch, probe), "Enemy cannot trigger block objective")  # res://objectives/block.tres
 	probe.free()
 	var success := ObjectiveProgress.Status.COMPLETE
