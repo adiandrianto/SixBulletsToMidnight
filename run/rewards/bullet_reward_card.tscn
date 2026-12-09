@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c0yipxck6fuwt"]
+
+[ext_resource type="PackedScene" uid="uid://c8pndexpqy8y1" path="res://prefabs/bullet_card.tscn" id="scene"]
+[ext_resource type="Script" uid="uid://cb6xn4r2m3sbf" path="res://run/rewards/bullet_reward_card.gd" id="script"]
+
+[node name="BulletRewardCard" instance=ExtResource("scene")]
+script = ExtResource("script")

@@ -1,0 +1,264 @@
+[gd_resource type="Resource" script_class="AmmoFeedbackSet" format=3 uid="uid://bbc1pllf1tcpo"]
+
+[ext_resource type="Script" uid="uid://dlbpbvutydweq" path="res://ui/combat_feedback/ammo_feedback_profile.gd" id="1_v08qs"]
+[ext_resource type="Script" uid="uid://bww6xbbr31jt5" path="res://ui/combat_feedback/pixel_particle_spec.gd" id="2_ohsr4"]
+[ext_resource type="Script" uid="uid://rrfe517811d0" path="res://ui/combat_feedback/ammo_feedback_set.gd" id="6_kvsgc"]
+[ext_resource type="Script" uid="uid://b3ujgt25ty7xm" path="res://ui/combat_feedback/status_feedback.gd" id="8_f1wku"]
+
+[sub_resource type="Resource" id="Resource_fallback"]
+script = ExtResource("1_v08qs")
+label = &"special"
+color = Color(1, 0.8627451, 0.33333334, 1)
+sound = &"focus"
+
+[sub_resource type="Resource" id="Resource_e65db"]
+script = ExtResource("1_v08qs")
+label = &"attack"
+color = Color(1, 0.8627451, 0.33333334, 1)
+
+[sub_resource type="Resource" id="Resource_hjs2c"]
+script = ExtResource("2_ohsr4")
+mode = 2
+colors = PackedColorArray(0.38431373, 0.7490196, 1, 1, 0.65882355, 0.8627451, 1, 1, 0.9137255, 0.9647059, 1, 1)
+count = 18
+lifetime = 0.26
+speed_min = 30.0
+speed_max = 55.0
+drag = 3.0
+emit_radius = 9.0
+
+[sub_resource type="Resource" id="Resource_dltj5"]
+script = ExtResource("1_v08qs")
+label = &"guard"
+color = Color(0.38431373, 0.7490196, 1, 1)
+fires = false
+motion_offset = Vector2(-4, -3)
+player_particles = SubResource("Resource_hjs2c")
+player_anchor = 2
+player_shield = true
+edge_pulse = 0.7
+edge_pulse_seconds = 0.26
+sound = &"guard"
+
+[sub_resource type="Resource" id="Resource_r70gm"]
+script = ExtResource("2_ohsr4")
+mode = 1
+colors = PackedColorArray(0.49803922, 0.9019608, 0.49803922, 1, 0.76862746, 0.9607843, 0.65882355, 1, 0.24705882, 0.68235296, 0.3529412, 1)
+count = 20
+lifetime = 0.3
+speed_min = 0.0
+speed_max = 0.0
+emit_radius = 14.0
+size_min = 2
+flow_curve = 14.0
+
+[sub_resource type="Resource" id="Resource_me0k1"]
+script = ExtResource("1_v08qs")
+label = &"recovery"
+color = Color(0.49803922, 0.9019608, 0.49803922, 1)
+fires = false
+motion_offset = Vector2(0, 10)
+motion_seconds = 0.28
+player_particles = SubResource("Resource_r70gm")
+player_anchor = 1
+edge_pulse = 0.25
+sound = &"heal"
+
+[sub_resource type="Resource" id="Resource_tseyp"]
+script = ExtResource("2_ohsr4")
+colors = PackedColorArray(1, 0.8627451, 0.33333334, 1, 1, 0.95686275, 0.73333335, 1)
+count = 8
+lifetime = 0.24
+speed_min = 15.0
+speed_max = 40.0
+spread_degrees = 160.0
+gravity = Vector2(0, 30)
+emit_radius = 8.0
+size_max = 1
+flicker = true
+
+[sub_resource type="Resource" id="Resource_hn5mi"]
+script = ExtResource("2_ohsr4")
+mode = 2
+colors = PackedColorArray(1, 0.8627451, 0.33333334, 1, 1, 0.95686275, 0.73333335, 1, 0.8784314, 0.627451, 0.1882353, 1)
+count = 18
+lifetime = 0.26
+speed_min = 25.0
+speed_max = 55.0
+gravity = Vector2(0, 40)
+drag = 2.5
+emit_radius = 16.0
+flicker = true
+
+[sub_resource type="Resource" id="Resource_j8u6s"]
+script = ExtResource("1_v08qs")
+label = &"focus"
+color = Color(1, 0.8627451, 0.33333334, 1)
+fires = false
+motion_offset = Vector2(0, -2)
+motion_jitter = 1.5
+motion_seconds = 0.2
+revolver_particles = SubResource("Resource_hn5mi")
+player_particles = SubResource("Resource_tseyp")
+player_anchor = 3
+sound = &"focus"
+
+[sub_resource type="Resource" id="Resource_7py15"]
+script = ExtResource("2_ohsr4")
+colors = PackedColorArray(0.56078434, 0.7490196, 0.2901961, 1, 0.3647059, 0.49803922, 0.20392157, 1, 0.7137255, 0.8392157, 0.47843137, 1, 0.23921569, 0.32156864, 0.15686275, 1)
+count = 24
+lifetime = 0.3
+speed_min = 15.0
+speed_max = 50.0
+spread_degrees = 220.0
+gravity = Vector2(0, -25)
+emit_radius = 12.0
+size_min = 2
+size_max = 3
+
+[sub_resource type="Resource" id="Resource_nio7p"]
+script = ExtResource("2_ohsr4")
+colors = PackedColorArray(0.56078434, 0.7490196, 0.2901961, 1, 0.3647059, 0.49803922, 0.20392157, 1, 0.7137255, 0.8392157, 0.47843137, 1)
+count = 8
+lifetime = 0.22
+speed_min = 15.0
+speed_max = 40.0
+spread_degrees = 120.0
+gravity = Vector2(0, -10)
+
+[sub_resource type="Resource" id="Resource_e7p12"]
+script = ExtResource("1_v08qs")
+label = &"poison"
+color = Color(0.56078434, 0.7490196, 0.2901961, 1)
+flash_tint = Color(0.56078434, 0.7490196, 0.2901961, 1)
+muzzle_particles = SubResource("Resource_nio7p")
+impact_particles = SubResource("Resource_7py15")
+sound = &"poison_round"
+applies_status = &"poison"
+
+[sub_resource type="Resource" id="Resource_tejin"]
+script = ExtResource("2_ohsr4")
+colors = PackedColorArray(1, 0.8627451, 0.33333334, 1, 1, 0.47843137, 0.23921569, 1, 0.83137256, 0.22745098, 0.16470589, 1, 0.47843137, 0.16470589, 0.11764706, 1)
+count = 28
+lifetime = 0.3
+speed_min = 30.0
+speed_max = 85.0
+spread_degrees = 200.0
+gravity = Vector2(0, -40)
+emit_radius = 10.0
+size_max = 3
+flicker = true
+
+[sub_resource type="Resource" id="Resource_cysh3"]
+script = ExtResource("2_ohsr4")
+colors = PackedColorArray(1, 0.8627451, 0.33333334, 1, 1, 0.47843137, 0.23921569, 1, 0.83137256, 0.22745098, 0.16470589, 1)
+lifetime = 0.22
+speed_min = 30.0
+speed_max = 70.0
+spread_degrees = 100.0
+gravity = Vector2(0, 60)
+emit_radius = 3.0
+size_max = 1
+flicker = true
+
+[sub_resource type="Resource" id="Resource_3d8vg"]
+script = ExtResource("1_v08qs")
+label = &"burn"
+color = Color(1, 0.47843137, 0.23921569, 1)
+flash_tint = Color(1, 0.3529412, 0.16470589, 1)
+muzzle_particles = SubResource("Resource_cysh3")
+impact_particles = SubResource("Resource_tejin")
+sound = &"burn_round"
+applies_status = &"burn"
+
+[sub_resource type="Resource" id="Resource_2m06a"]
+script = ExtResource("2_ohsr4")
+mode = 2
+colors = PackedColorArray(0.9137255, 0.9647059, 1, 1, 0.65882355, 0.8627451, 1, 1, 0.38431373, 0.7490196, 1, 1)
+count = 12
+lifetime = 0.18
+speed_min = 60.0
+speed_max = 110.0
+drag = 4.0
+emit_radius = 8.0
+size_max = 1
+
+[sub_resource type="Resource" id="Resource_hjb77"]
+script = ExtResource("2_ohsr4")
+colors = PackedColorArray(1, 0.8627451, 0.33333334, 1, 1, 0.47843137, 0.23921569, 1, 0.83137256, 0.22745098, 0.16470589, 1)
+count = 16
+lifetime = 0.3
+speed_min = 25.0
+speed_max = 70.0
+spread_degrees = 200.0
+gravity = Vector2(0, -30)
+emit_radius = 8.0
+flicker = true
+
+[sub_resource type="Resource" id="Resource_rmiww"]
+script = ExtResource("2_ohsr4")
+colors = PackedColorArray(1, 0.8627451, 0.33333334, 1, 1, 0.47843137, 0.23921569, 1, 0.83137256, 0.22745098, 0.16470589, 1)
+lifetime = 0.22
+speed_min = 25.0
+speed_max = 55.0
+spread_degrees = 50.0
+gravity = Vector2(0, -20)
+emit_radius = 12.0
+flicker = true
+
+[sub_resource type="Resource" id="Resource_fmlrc"]
+script = ExtResource("8_f1wku")
+color = Color(1, 0.47843137, 0.23921569, 1)
+apply_sound = &"burn_apply"
+apply_particles = SubResource("Resource_hjb77")
+player_edge_pulse = 0.35
+tick_particles = SubResource("Resource_rmiww")
+
+[sub_resource type="Resource" id="Resource_wl36f"]
+script = ExtResource("2_ohsr4")
+colors = PackedColorArray(0.56078434, 0.7490196, 0.2901961, 1, 0.3647059, 0.49803922, 0.20392157, 1, 0.7137255, 0.8392157, 0.47843137, 1)
+count = 14
+lifetime = 0.3
+speed_min = 15.0
+speed_max = 40.0
+spread_degrees = 240.0
+gravity = Vector2(0, -20)
+emit_radius = 10.0
+size_max = 3
+
+[sub_resource type="Resource" id="Resource_g5o61"]
+script = ExtResource("2_ohsr4")
+colors = PackedColorArray(0.7137255, 0.8392157, 0.47843137, 1, 0.56078434, 0.7490196, 0.2901961, 1)
+count = 6
+lifetime = 0.24
+speed_min = 10.0
+speed_max = 25.0
+spread_degrees = 60.0
+gravity = Vector2(0, -15)
+emit_radius = 12.0
+
+[sub_resource type="Resource" id="Resource_5gk80"]
+script = ExtResource("8_f1wku")
+color = Color(0.56078434, 0.7490196, 0.2901961, 1)
+apply_sound = &"poison_apply"
+apply_particles = SubResource("Resource_wl36f")
+player_edge_pulse = 0.35
+tick_particles = SubResource("Resource_g5o61")
+
+[resource]
+script = ExtResource("6_kvsgc")
+profiles = Dictionary[int, ExtResource("1_v08qs")]({
+0: SubResource("Resource_e65db"),
+1: SubResource("Resource_dltj5"),
+2: SubResource("Resource_me0k1"),
+3: SubResource("Resource_j8u6s"),
+7: SubResource("Resource_e7p12"),
+8: SubResource("Resource_3d8vg")
+})
+fallback = SubResource("Resource_fallback")
+statuses = Dictionary[StringName, ExtResource("8_f1wku")]({
+&"burn": SubResource("Resource_fmlrc"),
+&"poison": SubResource("Resource_5gk80")
+})
+shield_particles = SubResource("Resource_2m06a")
+shield_sound = &"shield_impact"

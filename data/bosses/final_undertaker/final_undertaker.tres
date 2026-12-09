@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://cpp3ntj04xlgn"]
+
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="1"]
+[ext_resource type="Resource" uid="uid://c877lr0bvxq6k" path="res://data/bosses/final_undertaker/final_undertaker_phase_2.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+title = "The Undertaker"
+max_hp = 60
+bounty = 120
+actions = Array[int]([1, 0, 3, 0])
+amounts = Array[int]([12, 10, 8, 12])
+hits = Array[int]([1, 1, 1, 1])
+next_phase = ExtResource("2")

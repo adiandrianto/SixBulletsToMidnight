@@ -1,0 +1,31 @@
+class_name PlaytestEncounters
+extends RefCounted
+## Encounters available to duel simulations. Uses the enemy resources
+## directly, because DuelCatalog.ENEMIES lists only four of them.
+
+const IDS := ["drifter", "rustler", "bootlegger", "quickdraw", "gambler", "undertaker", "snakebite", "snake_oil",
+	"posse_rider", "cardsharp", "sheriff", "duelist", "berserker", "dynamiter", "hangman", "saboteur"]
+
+## id -> enemies in roster order. "showdown" is the Gang Leader with the two
+## highest-threat lieutenants, the hardest showdown a run can produce.
+static func all() -> Dictionary[String, Array]:
+	var result: Dictionary[String, Array] = {}
+	for id: String in IDS:
+		result[id] = [enemy(id)]
+	result["showdown"] = [enemy("hangman"), enemy("snakebite"), enemy("sheriff")]
+	return result
+
+static func enemy(id: String) -> EnemyDefinition:
+	return load("res://data/enemies/%s.tres" % id) as EnemyDefinition
+
+static func select(ids: PackedStringArray) -> Dictionary[String, Array]:
+	var everything := all()
+	if ids.is_empty() or "all" in ids:
+		return everything
+	var picked: Dictionary[String, Array] = {}
+	for id in ids:
+		if everything.has(id):
+			picked[id] = everything[id]
+		else:
+			push_warning("Unknown encounter %s" % id)
+	return picked

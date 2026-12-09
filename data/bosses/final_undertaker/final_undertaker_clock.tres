@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MidnightClockData" format=3 uid="uid://bl1mixw8008bh"]
+
+[ext_resource type="Script" uid="uid://hsv1wpxquufd" path="res://run/midnight_clock_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://dh12erx3gq1ih" path="res://run/boss_modifier_data.gd" id="2"]
+[ext_resource type="Resource" uid="uid://b7kosfkvfit76" path="res://data/bosses/final_undertaker/hours/hour_1_measured_for_a_coffin.tres" id="h1"]
+[ext_resource type="Resource" uid="uid://cyb31peogq5ug" path="res://data/bosses/final_undertaker/hours/hour_2_funeral_hymn.tres" id="h2"]
+[ext_resource type="Resource" uid="uid://dcbep58t3jiex" path="res://data/bosses/final_undertaker/hours/hour_3_grave_laughter.tres" id="h3"]
+[ext_resource type="Resource" uid="uid://bmstsjmrncu1c" path="res://data/bosses/final_undertaker/hours/hour_4_ashes_to_ashes.tres" id="h4"]
+[ext_resource type="Resource" uid="uid://dj1umqxpu60ha" path="res://data/bosses/final_undertaker/hours/hour_5_pale_hand.tres" id="h5"]
+[ext_resource type="Resource" uid="uid://do56jwrq87fro" path="res://data/bosses/final_undertaker/hours/hour_6_midnight_judgment.tres" id="h6"]
+
+[resource]
+script = ExtResource("1")
+hours = Array[ExtResource("2")]([ExtResource("h1"), ExtResource("h2"), ExtResource("h3"), ExtResource("h4"), ExtResource("h5"), ExtResource("h6")])
+early_money_per_hour = 40
+early_xp_per_hour = 40

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dhh0cqmtlt402"]
+
+[ext_resource type="Script" uid="uid://bxrjf7gt27ep7" path="res://tests/reserve_visual.gd" id="1"]
+
+[node name="ReserveVisualChecks" type="Node"]
+script = ExtResource("1")

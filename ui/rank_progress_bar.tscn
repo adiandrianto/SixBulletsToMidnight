@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b7n7rno3vx006"]
+
+[ext_resource type="Script" uid="uid://bi1m6cddoo850" path="res://ui/rank_progress_bar.gd" id="1"]
+
+[node name="RankProgressBar" type="VBoxContainer"]
+script = ExtResource("1")
+theme_override_constants/separation = 0
+
+[node name="Heading" type="HBoxContainer" parent="."]
+
+[node name="Icon" type="TextureRect" parent="Heading"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(14, 14)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Rank" type="Label" parent="Heading"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 16
+
+[node name="Progress" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 5)
+show_percentage = false
+
+[node name="ProgressText" type="Label" parent="."]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 13

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BulletDefinition" format=3 uid="uid://cq5kho7cehsyh"]
+
+[ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="1_ns670"]
+
+[resource]
+script = ExtResource("1_ns670")
+id = 13
+title = "Toxic Round"
+category = 7
+effect = 7
+rarity = 2
+amount = 5
+description = "Apply 5 Poison. Poison deals HP damage through Block and loses 1 stack each turn."
+metadata/_custom_type_script = "uid://ci2rjaljlffhf"

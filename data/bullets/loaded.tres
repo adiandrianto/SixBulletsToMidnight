@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BulletDefinition" format=3 uid="uid://vmi5vd6p5si4"]
+
+[ext_resource type="Resource" uid="uid://c4jyoj4ek51jh" path="res://campaign/ranks/veteran.tres" id="1_e2yo4"]
+[ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="2_ogs51"]
+
+[resource]
+script = ExtResource("2_ogs51")
+id = 17
+title = "Loaded Round"
+category = 4
+effect = 12
+rarity = 1
+amount = 50
+description = "Boost the next fired bullet’s eligible effects by 50%."
+minimum_hunter_rank = ExtResource("1_e2yo4")

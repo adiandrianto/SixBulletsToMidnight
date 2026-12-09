@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ComboDefinition" format=3 uid="uid://q54503neh1bf"]
+
+[ext_resource type="Script" uid="uid://wui3auspnknp" path="res://data/combo_definition.gd" id="1_4vky6"]
+
+[resource]
+script = ExtResource("1_4vky6")
+id = &"AAA"
+title = "Critical Shot"
+pattern = Array[int]([0, 0, 0])
+priority = 500
+amount = 200
+description = "Triple the damage of the last bullet"
+metadata/_custom_type_script = "uid://wui3auspnknp"

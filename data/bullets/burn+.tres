@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BulletDefinition" format=3 uid="uid://dx27m5sjhnu32"]
+
+[ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="1_efauy"]
+
+[resource]
+script = ExtResource("1_efauy")
+id = 15
+title = "Incendiary Round"
+category = 8
+effect = 6
+rarity = 1
+amount = 7
+description = "Apply 7 Burn. Burn consumes Block first, then halves its stacks, rounded down."
+metadata/_custom_type_script = "uid://ci2rjaljlffhf"

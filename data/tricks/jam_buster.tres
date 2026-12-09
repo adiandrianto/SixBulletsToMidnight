@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TrickDefinition" format=3 uid="uid://co5r5svqbccfm"]
+
+[ext_resource type="Texture2D" uid="uid://wd0b7fvvb00e" path="res://ui/trick_icons/jam_buster_hovered.png" id="1_lsjj3"]
+[ext_resource type="Texture2D" uid="uid://dl4514asp6vxf" path="res://ui/trick_icons/jam_buster.png" id="2_d828u"]
+[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/greenhorn.tres" id="3_eu32w"]
+[ext_resource type="Script" uid="uid://76m27cdu5o00" path="res://data/trick_definition.gd" id="4_gtq64"]
+
+[resource]
+script = ExtResource("4_gtq64")
+kind = 8
+title = "Grease"
+description = "Clear the jam from one chamber. Its round stays in place."
+icon = ExtResource("2_d828u")
+hovered_icon = ExtResource("1_lsjj3")
+targeting_mode = 2

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bholmbiak2vjp"]
+
+[ext_resource type="Script" uid="uid://cwnujcbwmyubj" path="res://tests/combo_discovery.gd" id="1"]
+
+[node name="ComboDiscoveryTest" type="Node"]
+script = ExtResource("1")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://3x7qlqyere5y"]
+
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "The Grave Rider"
+max_hp = 60
+bounty = 60
+actions = Array[int]([1, 0, 0, 1, 0])
+amounts = Array[int]([10, 7, 9, 12, 12])
+hits = Array[int]([1, 1, 1, 1, 1])
+low_health_attack_bonus = 2

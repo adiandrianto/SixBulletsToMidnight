@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c0dkwe4pgn11y"]
+
+[ext_resource type="Script" uid="uid://dhxvoax7yx5gv" path="res://tests/jam_rules.gd" id="1"]
+
+[node name="JamRules" type="Node"]
+script = ExtResource("1")

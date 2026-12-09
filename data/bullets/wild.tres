@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BulletDefinition" format=3 uid="uid://7afod163w7m5"]
+
+[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/greenhorn.tres" id="1_s2wi6"]
+[ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="2_opf5f"]
+
+[resource]
+script = ExtResource("2_opf5f")
+id = 10
+title = "Wild Round"
+category = 5
+rarity = 1
+amount = 3
+description = "Deal 3 damage. Matches any combo category."
+minimum_hunter_rank = ExtResource("1_s2wi6")
+starting_copy_limit = 2

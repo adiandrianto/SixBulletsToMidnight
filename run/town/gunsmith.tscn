@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://du1ksdu2708e2"]
+
+[ext_resource type="Script" uid="uid://comipetctkpjw" path="res://run/town/gunsmith/gunsmith.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://b2fhcwljvdoj" path="res://run/town/payment_selector.tscn" id="2"]
+
+[node name="Gunsmith" type="PanelContainer"]
+script = ExtResource("1")
+
+[node name="Column" type="VBoxContainer" parent="."]
+theme_override_constants/separation = 2
+
+[node name="Payment" parent="Column" instance=ExtResource("2")]
+unique_name_in_owner = true
+
+[node name="Tabs" type="TabContainer" parent="Column"]
+unique_name_in_owner = true
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="Buy" type="ScrollContainer" parent="Column/Tabs"]
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="BuyList" type="VBoxContainer" parent="Column/Tabs/Buy"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Stock" type="GridContainer" parent="Column/Tabs/Buy/BuyList"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+columns = 3
+
+[node name="Remove" type="VBoxContainer" parent="Column/Tabs"]
+visible = false
+
+[node name="PouchSize" type="Label" parent="Column/Tabs/Remove"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 14
+
+[node name="Rounds" type="ItemList" parent="Column/Tabs/Remove"]
+unique_name_in_owner = true
+size_flags_vertical = 3
+fixed_icon_size = Vector2i(20, 16)
+theme_override_font_sizes/font_size = 14
+
+[node name="RemoveButton" type="Button" parent="Column/Tabs/Remove"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 14
+
+[node name="Confirm" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "Confirm removal"
+ok_button_text = "Remove"

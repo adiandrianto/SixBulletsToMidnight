@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cuwdvoqrf7rh"]
+
+[ext_resource type="Script" uid="uid://dfmteeum1lsnx" path="res://hideout/modules/ammunition.gd" id="1"]
+
+[node name="Ammunition" type="VBoxContainer" unique_id=1602958400]
+theme_override_constants/separation = 1
+script = ExtResource("1")
+
+[node name="Limits" type="Label" parent="." unique_id=1546947132]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.57, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="Slots" type="GridContainer" parent="." unique_id=1604136846]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 1
+columns = 6
+
+[node name="Details" type="Label" parent="." unique_id=864810428]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="Scroll" type="ScrollContainer" parent="." unique_id=492795246]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Choices" type="GridContainer" parent="Scroll" unique_id=1091027486]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 3
+
+[node name="Actions" type="HBoxContainer" parent="." unique_id=487937346]
+layout_mode = 2
+
+[node name="Save" type="Button" parent="Actions" unique_id=557368484]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Save Loadout"
+
+[node name="Restore" type="Button" parent="Actions" unique_id=871378096]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Reset all 12 slots. Save Loadout to keep the change."
+theme_override_font_sizes/font_size = 14
+text = "Restore Default"

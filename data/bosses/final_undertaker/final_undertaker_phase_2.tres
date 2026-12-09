@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://c877lr0bvxq6k"]
+
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="1"]
+[ext_resource type="Resource" uid="uid://dj48f25dgh8sv" path="res://data/bosses/final_undertaker/final_undertaker_phase_3.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+title = "The Undertaker · Gravedigger"
+max_hp = 55
+bounty = 0
+actions = Array[int]([4, 2, 0, 4])
+amounts = Array[int]([8, 3, 8, 6])
+hits = Array[int]([1, 1, 2, 1])
+counter_block = 4
+next_phase = ExtResource("2")
+phase_line = "The Undertaker climbs out of the grave he dug for you."

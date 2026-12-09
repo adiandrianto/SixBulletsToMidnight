@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BulletDefinition" format=3 uid="uid://bel46jn383dk8"]
+
+[ext_resource type="Resource" uid="uid://c4jyoj4ek51jh" path="res://campaign/ranks/veteran.tres" id="1_1wuh3"]
+[ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="2_xfyl6"]
+
+[resource]
+script = ExtResource("2_xfyl6")
+id = 3
+title = "Deadeye Round"
+rarity = 2
+amount = 10
+description = "Deal 10 damage."
+minimum_hunter_rank = ExtResource("1_1wuh3")

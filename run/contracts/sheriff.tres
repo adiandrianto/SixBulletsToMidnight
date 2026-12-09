@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BountyData" format=3 uid="uid://be6vbjdfpj18c"]
+
+[ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://dxurqciptrnkk" path="res://data/enemies/sheriff.tres" id="2"]
+[ext_resource type="Resource" uid="uid://cggah4wdbcjsg" path="res://run/rewards/advanced.tres" id="3"]
+
+
+[resource]
+script = ExtResource("1")
+id = &"sheriff"
+enemy = ExtResource("2")
+difficulty = "Hard"
+grants_trinket = true
+contract_type = 2
+fighting_style = "Guard and multi-hit attacks"
+reward_profile = ExtResource("3")
+threat_rating = 3
+veteran_amount_bonus = Array[int]([3, 0, 0])

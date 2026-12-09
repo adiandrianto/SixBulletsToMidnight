@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bivjwpcveo68c"]
+
+[ext_resource type="Script" uid="uid://delu8e6352d8i" path="res://tests/bounty_portrait.gd" id="1"]
+
+[node name="BountyPortraitChecks" type="Node"]
+script = ExtResource("1")

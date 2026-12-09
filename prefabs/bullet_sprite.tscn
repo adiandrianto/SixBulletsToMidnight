@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://behqemxiy7867"]
+
+[ext_resource type="Script" uid="uid://lu0sgdetogjx" path="res://prefabs/bullet_prefab.gd" id="1_dk3om"]
+[ext_resource type="Texture2D" uid="uid://fuyvb64k72jt" path="res://ui/bullets_topdown/guard_topdown_2.png" id="2_4163s"]
+[ext_resource type="Resource" uid="uid://cp2yt4niei8so" path="res://data/bullets/attack.tres" id="2_g0chm"]
+[ext_resource type="FontFile" uid="uid://b8apseqdivb1i" path="res://assets/fonts/PressStart2P-Regular.ttf" id="5_4163s"]
+[ext_resource type="Theme" uid="uid://d4kuy1n0ww4b2" path="res://prefabs/bullet_theme.tres" id="theme"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_a2on0"]
+font = ExtResource("5_4163s")
+font_size = 12
+font_color = Color(0.92941177, 0.74509805, 0.4509804, 1)
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="BulletSprite" type="TextureRect" unique_id=1209447960]
+offset_right = 32.0
+offset_bottom = 32.0
+size_flags_horizontal = 6
+size_flags_vertical = 6
+mouse_filter = 2
+theme = ExtResource("theme")
+texture = ExtResource("2_4163s")
+stretch_mode = 3
+script = ExtResource("1_dk3om")
+def = ExtResource("2_g0chm")
+
+[node name="AmountLabel" type="Label" parent="." unique_id=585757923]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -10.0
+offset_right = 8.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(8, 8)
+text = "4"
+label_settings = SubResource("LabelSettings_a2on0")
+horizontal_alignment = 1
+vertical_alignment = 1

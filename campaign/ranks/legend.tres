@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="HunterRankData" format=3 uid="uid://bfht1lusskhx7"]
+
+[ext_resource type="Script" uid="uid://5aeedl8ugk1p" path="res://campaign/hunter_rank_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"legend"
+display_name = "Legend"
+xp_threshold = 3000
+description = "A name told in stories across the frontier."
+pouch_replacements = 4
+pouch_budget = 6

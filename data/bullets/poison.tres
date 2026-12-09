@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BulletDefinition" format=3 uid="uid://7sleu7nrb7tg"]
+
+[ext_resource type="Resource" uid="uid://c8yxjfrw7cehw" path="res://campaign/ranks/deputy.tres" id="1_v3dh5"]
+[ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="2_6b6f8"]
+
+[resource]
+script = ExtResource("2_6b6f8")
+id = 11
+title = "Venom Round"
+category = 7
+effect = 7
+amount = 3
+description = "Apply 3 Poison. Poison deals HP damage through Block and loses 1 stack each turn."
+minimum_hunter_rank = ExtResource("1_v3dh5")

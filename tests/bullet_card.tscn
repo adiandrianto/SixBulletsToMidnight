@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://50dth00gklqk"]
+
+[ext_resource type="Script" uid="uid://cv4nootcp7ceb" path="res://tests/bullet_card.gd" id="1"]
+
+[node name="BulletCardTest" type="Node"]
+script = ExtResource("1")

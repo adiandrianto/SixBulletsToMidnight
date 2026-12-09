@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://co7ge3081aqpu"]
+
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://kf1s42trfo17" path="res://ui/portrait_siluet.png" id="2_jag4y"]
+
+[resource]
+script = ExtResource("1")
+title = "Bootlegger"
+max_hp = 36
+bounty = 60
+actions = Array[int]([2, 0, 3])
+amounts = Array[int]([3, 10, 5])
+hits = Array[int]([1, 1, 1])

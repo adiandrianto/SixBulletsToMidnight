@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TrinketData" format=3 uid="uid://xi087vxjd67"]
+[ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://ywpvqqvccuuk" path="res://ui/trinkets/medicine_flask.png" id="2"]
+[resource]
+script = ExtResource("1")
+id = &"flask"
+title = "Medicine Flask"
+description = "+3 HP recovery after non-boss victory."
+icon = ExtResource("2")
+rarity = 1
+amount = 3
+limit = 0

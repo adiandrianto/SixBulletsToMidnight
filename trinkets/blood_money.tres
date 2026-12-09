@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TrinketData" format=3 uid="uid://b6eknrvh403yv"]
+[ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"blood_money"
+title = "Blood Money"
+description = "+$20 on victory."
+rarity = 1
+amount = 20
+limit = 0

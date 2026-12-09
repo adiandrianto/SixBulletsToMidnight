@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BulletDefinition" format=3 uid="uid://cf0p3ycvcegco"]
+
+[ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="1"]
+[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/greenhorn.tres" id="rank"]
+
+[resource]
+script = ExtResource("1")
+id = 2
+title = "Heavy Round"
+amount = 6
+description = "Deal 6 damage."
+minimum_hunter_rank = ExtResource("rank")

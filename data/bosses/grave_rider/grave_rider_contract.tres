@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BountyData" format=3 uid="uid://d1cnmu8k7y54m"]
+
+[ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://3x7qlqyere5y" path="res://data/bosses/grave_rider/grave_rider.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"grave_rider"
+enemy = ExtResource("2")
+difficulty = "Hard"
+contract_type = 3
+fighting_style = "Guard and steady shots"

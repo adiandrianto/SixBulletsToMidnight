@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ComboDefinition" format=3 uid="uid://c8kpbgdmseh6r"]
+
+[ext_resource type="Script" uid="uid://wui3auspnknp" path="res://data/combo_definition.gd" id="1_2tni8"]
+
+[resource]
+script = ExtResource("1_2tni8")
+id = &"SSS"
+title = "Chain Reaction"
+pattern = Array[int]([4, 4, 4])
+priority = 400
+reward = 10
+amount = 100
+description = "Repeat 100% of the final shot's damage, block, healing and statuses."

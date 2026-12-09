@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BountyData" format=3 uid="uid://bwkpr2fsvnjix"]
+
+[ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://yuw2v4t84gcv" path="res://data/bosses/laughing_jackal/laughing_jackal.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"laughing_jackal"
+enemy = ExtResource("2")
+difficulty = "Hard"
+contract_type = 3
+fighting_style = "Counters every reckless shot"

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="RewardProfile" format=3 uid="uid://c0w6legynksv8"]
+
+[ext_resource type="Script" uid="uid://65lfi4bbb3cf" path="res://run/rewards/reward_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Common focus"

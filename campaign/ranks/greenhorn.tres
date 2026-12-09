@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="HunterRankData" format=3 uid="uid://dtpkpr0mb1w3v"]
+
+[ext_resource type="Script" uid="uid://5aeedl8ugk1p" path="res://campaign/hunter_rank_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"greenhorn"
+display_name = "Greenhorn"
+xp_threshold = 0
+description = "A new hunter on the bounty trail."

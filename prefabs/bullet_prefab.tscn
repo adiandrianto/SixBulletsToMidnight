@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://bus88myma3o02"]
+
+[ext_resource type="PackedScene" uid="uid://behqemxiy7867" path="res://prefabs/bullet_sprite.tscn" id="2_bullet"]
+[ext_resource type="Resource" uid="uid://kyqb458xljy1" path="res://data/bullets/burn.tres" id="3_3qsjt"]
+[ext_resource type="Texture2D" uid="uid://cdbxovovfdcep" path="res://ui/bullets_topdown/jammed_topdown.png" id="3_jam"]
+[ext_resource type="Shader" uid="uid://dhpd4s1dru4wa" path="res://prefabs/reserve_hover_outline.gdshader" id="4_outline"]
+
+[sub_resource type="Gradient" id="Gradient_a2on0"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.6948052)
+colors = PackedColorArray(0.16862746, 0.16862746, 0.16862746, 1, 0.16862746, 0.16862746, 0.16862746, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kv1cf"]
+gradient = SubResource("Gradient_a2on0")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="GoldenFrame"]
+bg_color = Color(0, 0, 0, 0)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8398386, 0.641214, 0.30847314, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 12
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nan86"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.38431373, 0.70980394, 1, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+corner_detail = 12
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lhj1x"]
+resource_local_to_scene = true
+shader = ExtResource("4_outline")
+shader_parameter/hovered = false
+shader_parameter/art_scale = 1.0
+shader_parameter/art_center = Vector2(0.5, 0.5)
+shader_parameter/outline_color = Color(0.85098, 0.68235, 0.37255, 1)
+
+[node name="BulletPrefab" type="TextureButton" unique_id=1477761469]
+texture_filter = 1
+offset_right = 24.0
+offset_bottom = 24.0
+pivot_offset = Vector2(32, 13)
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("GradientTexture2D_kv1cf")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="GoldenFrame" type="Panel" parent="." unique_id=258585372]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 15.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("GoldenFrame")
+
+[node name="TargetFrame" type="Panel" parent="." unique_id=1549045642]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nan86")
+
+[node name="BulletArt" parent="." unique_id=29428173 instance=ExtResource("2_bullet")]
+texture_filter = 1
+material = SubResource("ShaderMaterial_lhj1x")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+def = ExtResource("3_3qsjt")
+
+[node name="JamOverlay" type="TextureRect" parent="." unique_id=1251651297]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_jam")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="Caption" type="Label" parent="." unique_id=271486166]
+visible = false
+texture_filter = 2
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 15.0
+theme_override_colors/font_color = Color(0.95686, 0.91765, 0.84314, 1)
+theme_override_constants/line_spacing = 0
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "Empty"
+horizontal_alignment = 1
+vertical_alignment = 1

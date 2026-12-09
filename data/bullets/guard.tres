@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BulletDefinition" format=3 uid="uid://dgpjgsuru7s6h"]
+
+[ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="1"]
+[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/greenhorn.tres" id="rank"]
+
+[resource]
+script = ExtResource("1")
+id = 4
+title = "Guard Round"
+category = 1
+effect = 1
+amount = 3
+description = "Gain 3 block."
+minimum_hunter_rank = ExtResource("rank")
+loadout_cost = 0

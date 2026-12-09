@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TrinketData" format=3 uid="uid://d32scb8gvbw5i"]
+[ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"resolve"
+title = "Iron Resolve"
+description = "Iron Wall grants +2 block."
+rarity = 0
+amount = 2
+limit = 0

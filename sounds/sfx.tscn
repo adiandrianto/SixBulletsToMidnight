@@ -1,0 +1,366 @@
+[gd_scene format=3 uid="uid://cb5twwl0ul7br"]
+
+[ext_resource type="AudioStream" uid="uid://dtnq3rsutpq8c" path="res://sounds/sfx/Flinttock Pistol Impact 001.ogg" id="counter_impact"]
+[ext_resource type="AudioStream" uid="uid://b7u101m2hk4w3" path="res://sounds/ui/hovered.ogg" id="3_cn16q"]
+[ext_resource type="AudioStream" uid="uid://chksvjy2bn7op" path="res://sounds/ui/clicked.ogg" id="4_y5qq8"]
+[ext_resource type="AudioStream" uid="uid://bx4awfckc3umx" path="res://sounds/sfx/S&WModel29_cylinder_spinning_001.ogg" id="11_2sh3c"]
+[ext_resource type="AudioStream" uid="uid://cgkx623khvpij" path="res://sounds/sfx/S&WModel29_cylinder_spinning_002.ogg" id="12_v8nj8"]
+[ext_resource type="AudioStream" uid="uid://dvlfe4c6n5uov" path="res://sounds/sfx/S&WModel29_cylinder_spinning_003.ogg" id="13_uqs5w"]
+[ext_resource type="AudioStream" uid="uid://dosgao3wx4wia" path="res://sounds/ui/accept_bounty.ogg" id="13_xm4hy"]
+[ext_resource type="AudioStream" uid="uid://ey48qp1qakm6" path="res://sounds/sfx/S&WModel29_cylinder_spinning_004.ogg" id="14_iebx3"]
+[ext_resource type="AudioStream" uid="uid://d2w5gf5e7ftcj" path="res://sounds/sfx/S&WModel29_Shoot_001.ogg" id="15_uqs5w"]
+[ext_resource type="AudioStream" uid="uid://bdwo6bop72qt3" path="res://sounds/sfx/S&WModel29_Shoot_002.ogg" id="16_iebx3"]
+[ext_resource type="AudioStream" uid="uid://d0iu3iphf5mwu" path="res://sounds/sfx/ammo/burn_turn.ogg" id="17_4tfm6"]
+[ext_resource type="AudioStream" uid="uid://styv7hyqp3t5" path="res://sounds/sfx/S&WModel29_Shoot_003.ogg" id="17_wbv4s"]
+[ext_resource type="AudioStream" uid="uid://chivqj8pb46ov" path="res://sounds/sfx/ammo/burn_shot.ogg" id="18_c45i2"]
+[ext_resource type="AudioStream" uid="uid://db4s3ptsm6woc" path="res://sounds/sfx/S&WModel29_Shoot_004.ogg" id="18_vcj6o"]
+[ext_resource type="AudioStream" uid="uid://v3xj6upw7ypr" path="res://sounds/sfx/S&WModel29_Shoot_005.ogg" id="19_sfn51"]
+[ext_resource type="AudioStream" uid="uid://bqo8kyp0gmbix" path="res://sounds/sfx/S&WModel29_Empty_001.ogg" id="20_uqs5w"]
+[ext_resource type="AudioStream" uid="uid://cuu2ttpmrpr85" path="res://sounds/sfx/S&WModel29_Empty_002.ogg" id="21_iebx3"]
+[ext_resource type="AudioStream" uid="uid://0mxradic2re" path="res://sounds/sfx/S&WModel29_Empty_003.ogg" id="22_wbv4s"]
+[ext_resource type="AudioStream" uid="uid://cjstkb6wofm4k" path="res://sounds/sfx/S&WModel29_hammer_001.ogg" id="23_1mmtw"]
+[ext_resource type="AudioStream" uid="uid://cg0buaqmi6k61" path="res://sounds/sfx/S&WModel29_hammer_002.ogg" id="24_ey8bv"]
+[ext_resource type="AudioStream" uid="uid://1hhkpp2t7dea" path="res://sounds/sfx/S&WModel29_hammer_003.ogg" id="25_5ujqd"]
+[ext_resource type="AudioStream" uid="uid://nucif5cw67qd" path="res://sounds/sfx/ammo/focus_shot.ogg" id="25_xojl4"]
+[ext_resource type="AudioStream" uid="uid://cwk4l33gpyakv" path="res://sounds/sfx/ammo/guard_shot.ogg" id="26_w3y35"]
+[ext_resource type="AudioStream" uid="uid://bpt0e2rs6yx4n" path="res://sounds/sfx/S&WModel29_hammer_004.ogg" id="26_y7foh"]
+[ext_resource type="AudioStream" uid="uid://cawi3p1hnquwy" path="res://sounds/sfx/ammo/heal_shot.ogg" id="27_4tfm6"]
+[ext_resource type="AudioStream" uid="uid://bwtda3sje2emm" path="res://sounds/sfx/S&WModel29_hammer_005.ogg" id="27_iv5w3"]
+[ext_resource type="AudioStream" uid="uid://baeni6vi8mns5" path="res://sounds/sfx/pistol_shot_001.ogg" id="28_vcj6o"]
+[ext_resource type="AudioStream" uid="uid://dv1owdw4i3obc" path="res://sounds/sfx/pistol_shot_002.ogg" id="29_sfn51"]
+[ext_resource type="AudioStream" uid="uid://b68n1qto8kwis" path="res://sounds/sfx/pistol_shot_003.ogg" id="30_1mmtw"]
+[ext_resource type="AudioStream" uid="uid://e0epnvi40754" path="res://sounds/sfx/397662__cetsoundcrew__whip-crack-b.ogg" id="31_ey8bv"]
+[ext_resource type="AudioStream" uid="uid://bbi2ho2jkhgm0" path="res://sounds/sfx/ammo/poison_apply.ogg" id="33_yq2os"]
+[ext_resource type="AudioStream" uid="uid://bdmm7sl151j3x" path="res://sounds/sfx/ammo/poison_shot.ogg" id="34_4tfm6"]
+[ext_resource type="AudioStream" uid="uid://djk00afdbk222" path="res://sounds/sfx/bullet_hovered.ogg" id="bullet_hovered"]
+[ext_resource type="AudioStream" uid="uid://bd8tmbyydhvbv" path="res://sounds/sfx/bullet_inserted.ogg" id="bullet_inserted"]
+[ext_resource type="Script" uid="uid://byg1xy8144l5v" path="res://sounds/ui_sfx_cue.gd" id="cue"]
+[ext_resource type="AudioStream" uid="uid://bpxeyj1reusmk" path="res://sounds/ui/death_grunt_01.ogg" id="death_grunt_01"]
+[ext_resource type="AudioStream" uid="uid://btedf4dur8dhp" path="res://sounds/ui/death_grunt_02.ogg" id="death_grunt_02"]
+[ext_resource type="AudioStream" uid="uid://bu5x4nbvsybyj" path="res://sounds/ui/death_grunt_03.ogg" id="death_grunt_03"]
+[ext_resource type="AudioStream" uid="uid://bprhkpgehyiao" path="res://sounds/ui/death_grunt_04.ogg" id="death_grunt_04"]
+[ext_resource type="AudioStream" uid="uid://ch1dihujjgqpj" path="res://sounds/ui/death_grunt_05.ogg" id="death_grunt_05"]
+[ext_resource type="AudioStream" uid="uid://dd3622s3b48ra" path="res://sounds/ui/death_grunt_06.ogg" id="death_grunt_06"]
+[ext_resource type="AudioStream" uid="uid://b3m0wrsk0uh4f" path="res://sounds/ui/grunt_01.ogg" id="grunt_01"]
+[ext_resource type="AudioStream" uid="uid://kqqrngjdhapt" path="res://sounds/ui/grunt_02.ogg" id="grunt_02"]
+[ext_resource type="AudioStream" uid="uid://ddemja530lw6e" path="res://sounds/ui/grunt_03.ogg" id="grunt_03"]
+[ext_resource type="AudioStream" uid="uid://b6pqf6l1mdfrh" path="res://sounds/ui/grunt_04.ogg" id="grunt_04"]
+[ext_resource type="AudioStream" uid="uid://dnie7a3m6h6wr" path="res://sounds/ui/grunt_05.ogg" id="grunt_05"]
+[ext_resource type="AudioStream" uid="uid://oyyqugkc26e6" path="res://sounds/ui/heal.wav" id="heal_wav"]
+[ext_resource type="AudioStream" uid="uid://yfo5o0pem7wy" path="res://sounds/ui/payment_toggle.wav" id="payment_toggle_wav"]
+[ext_resource type="AudioStream" uid="uid://bjheo0lrc4bcq" path="res://sounds/ui/purchase.wav" id="purchase_wav"]
+[ext_resource type="AudioStream" uid="uid://bfn1bqthe3t5c" path="res://sounds/ui/reward_collected.wav" id="reward_collected_wav"]
+[ext_resource type="AudioStream" uid="uid://di2y8kxeics3j" path="res://sounds/ui/ride_out.wav" id="ride_out_wav"]
+[ext_resource type="AudioStream" uid="uid://dk2g3rjbbmquy" path="res://sounds/ui/round_removed.wav" id="round_removed_wav"]
+[ext_resource type="Script" uid="uid://mbu8saa7k4j3" path="res://sounds/ui_sfx.gd" id="script"]
+[ext_resource type="AudioStream" uid="uid://duw4n051tyupv" path="res://sounds/ui/showdown_prompt.wav" id="showdown_prompt_wav"]
+[ext_resource type="AudioStream" uid="uid://crob70kamkh3b" path="res://sounds/ui/showdown_started.wav" id="showdown_started_wav"]
+[ext_resource type="AudioStream" uid="uid://ca5dwdna17cg5" path="res://sounds/ui/trinket_purchase.wav" id="trinket_purchase_wav"]
+[ext_resource type="AudioStream" uid="uid://dr1wbpijvevbx" path="res://sounds/ui/ui_denied.wav" id="ui_denied_wav"]
+[ext_resource type="AudioStream" uid="uid://c2tjel75byxlg" path="res://sounds/ui/ui_tab.wav" id="ui_tab_wav"]
+
+[sub_resource type="Resource" id="contract_accepted"]
+script = ExtResource("cue")
+stream = ExtResource("13_xm4hy")
+volume_db = -2.0
+cooldown = 0.2
+
+[sub_resource type="Resource" id="heal"]
+script = ExtResource("cue")
+stream = ExtResource("heal_wav")
+volume_db = -3.0
+cooldown = 0.05
+
+[sub_resource type="Resource" id="payment_toggle"]
+script = ExtResource("cue")
+stream = ExtResource("payment_toggle_wav")
+volume_db = -6.0
+pitch_variance = 0.03
+cooldown = 0.04
+
+[sub_resource type="Resource" id="purchase"]
+script = ExtResource("cue")
+stream = ExtResource("purchase_wav")
+volume_db = -2.0
+pitch_variance = 0.04
+cooldown = 0.05
+
+[sub_resource type="Resource" id="reward_collected"]
+script = ExtResource("cue")
+stream = ExtResource("reward_collected_wav")
+volume_db = -3.0
+cooldown = 0.1
+
+[sub_resource type="Resource" id="ride_out"]
+script = ExtResource("cue")
+stream = ExtResource("ride_out_wav")
+volume_db = -2.0
+cooldown = 0.2
+
+[sub_resource type="Resource" id="round_removed"]
+script = ExtResource("cue")
+stream = ExtResource("round_removed_wav")
+volume_db = -4.0
+cooldown = 0.05
+
+[sub_resource type="Resource" id="showdown_prompt"]
+script = ExtResource("cue")
+stream = ExtResource("showdown_prompt_wav")
+volume_db = -4.0
+cooldown = 0.2
+
+[sub_resource type="Resource" id="showdown_started"]
+script = ExtResource("cue")
+stream = ExtResource("showdown_started_wav")
+volume_db = -2.0
+cooldown = 0.2
+
+[sub_resource type="Resource" id="trinket_purchase"]
+script = ExtResource("cue")
+stream = ExtResource("trinket_purchase_wav")
+volume_db = -2.0
+cooldown = 0.05
+
+[sub_resource type="Resource" id="ui_click"]
+script = ExtResource("cue")
+stream = ExtResource("4_y5qq8")
+volume_db = -6.0
+pitch_variance = 0.05
+cooldown = 0.04
+
+[sub_resource type="Resource" id="ui_denied"]
+script = ExtResource("cue")
+stream = ExtResource("ui_denied_wav")
+volume_db = -6.0
+cooldown = 0.1
+
+[sub_resource type="Resource" id="ui_hover"]
+script = ExtResource("cue")
+stream = ExtResource("3_cn16q")
+volume_db = -14.0
+pitch_variance = 0.06
+cooldown = 0.06
+
+[sub_resource type="Resource" id="ui_select"]
+script = ExtResource("cue")
+stream = ExtResource("4_y5qq8")
+volume_db = -8.0
+pitch_variance = 0.05
+cooldown = 0.04
+
+[sub_resource type="Resource" id="ui_tab"]
+script = ExtResource("cue")
+stream = ExtResource("ui_tab_wav")
+volume_db = -6.0
+pitch_variance = 0.04
+cooldown = 0.04
+
+[sub_resource type="Resource" id="combat_burn_apply"]
+script = ExtResource("cue")
+stream = ExtResource("17_4tfm6")
+volume_db = -7.0
+pitch_variance = 0.05
+cooldown = 0.06
+
+[sub_resource type="Resource" id="combat_burn_round"]
+script = ExtResource("cue")
+stream = ExtResource("18_c45i2")
+volume_db = -5.0
+pitch_variance = 0.05
+cooldown = 0.06
+
+[sub_resource type="AudioStreamRandomizer" id="death_grunts"]
+streams_count = 6
+stream_0/stream = ExtResource("death_grunt_01")
+stream_1/stream = ExtResource("death_grunt_02")
+stream_2/stream = ExtResource("death_grunt_03")
+stream_3/stream = ExtResource("death_grunt_04")
+stream_4/stream = ExtResource("death_grunt_05")
+stream_5/stream = ExtResource("death_grunt_06")
+
+[sub_resource type="Resource" id="combat_enemy_death"]
+script = ExtResource("cue")
+stream = SubResource("death_grunts")
+volume_db = -2.0
+pitch_variance = 0.06
+cooldown = 0.0
+
+[sub_resource type="Resource" id="combat_focus"]
+script = ExtResource("cue")
+stream = ExtResource("25_xojl4")
+volume_db = -4.0
+pitch_variance = 0.05
+cooldown = 0.06
+
+[sub_resource type="Resource" id="combat_guard"]
+script = ExtResource("cue")
+stream = ExtResource("26_w3y35")
+volume_db = -4.0
+pitch_variance = 0.04
+cooldown = 0.06
+
+[sub_resource type="Resource" id="combat_heal"]
+script = ExtResource("cue")
+stream = ExtResource("27_4tfm6")
+volume_db = -6.0
+pitch_variance = 0.04
+cooldown = 0.06
+
+[sub_resource type="AudioStreamRandomizer" id="grunts"]
+streams_count = 5
+stream_0/stream = ExtResource("grunt_01")
+stream_1/stream = ExtResource("grunt_02")
+stream_2/stream = ExtResource("grunt_03")
+stream_3/stream = ExtResource("grunt_04")
+stream_4/stream = ExtResource("grunt_05")
+
+[sub_resource type="Resource" id="combat_hurt"]
+script = ExtResource("cue")
+stream = SubResource("grunts")
+volume_db = -3.0
+pitch_variance = 0.05
+cooldown = 0.0
+
+[sub_resource type="Resource" id="combat_hurt_critical"]
+script = ExtResource("cue")
+stream = SubResource("grunts")
+pitch_variance = 0.03
+cooldown = 0.0
+
+[sub_resource type="Resource" id="combat_poison_apply"]
+script = ExtResource("cue")
+stream = ExtResource("33_yq2os")
+volume_db = -7.0
+pitch_variance = 0.05
+cooldown = 0.06
+
+[sub_resource type="Resource" id="combat_poison_round"]
+script = ExtResource("cue")
+stream = ExtResource("34_4tfm6")
+volume_db = -6.0
+pitch_variance = 0.05
+cooldown = 0.06
+
+[sub_resource type="Resource" id="combat_shield_impact"]
+script = ExtResource("cue")
+volume_db = -6.0
+pitch_variance = 0.06
+cooldown = 0.06
+
+[sub_resource type="Resource" id="combat_counter"]
+script = ExtResource("cue")
+stream = ExtResource("counter_impact")
+volume_db = -7.0
+pitch_variance = 0.05
+cooldown = 0.0
+
+[sub_resource type="AudioStreamRandomizer" id="SpinSfxPlaylist"]
+streams_count = 4
+stream_0/stream = ExtResource("11_2sh3c")
+stream_1/stream = ExtResource("12_v8nj8")
+stream_2/stream = ExtResource("13_uqs5w")
+stream_3/stream = ExtResource("14_iebx3")
+
+[sub_resource type="AudioStreamRandomizer" id="ShotSfxPlaylist"]
+streams_count = 5
+stream_0/stream = ExtResource("15_uqs5w")
+stream_1/stream = ExtResource("16_iebx3")
+stream_2/stream = ExtResource("17_wbv4s")
+stream_3/stream = ExtResource("18_vcj6o")
+stream_4/stream = ExtResource("19_sfn51")
+
+[sub_resource type="AudioStreamRandomizer" id="MisfireSfxPlaylist"]
+streams_count = 3
+stream_0/stream = ExtResource("20_uqs5w")
+stream_1/stream = ExtResource("21_iebx3")
+stream_2/stream = ExtResource("22_wbv4s")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ea8is"]
+streams_count = 5
+stream_0/stream = ExtResource("23_1mmtw")
+stream_1/stream = ExtResource("24_ey8bv")
+stream_2/stream = ExtResource("25_5ujqd")
+stream_3/stream = ExtResource("26_y7foh")
+stream_4/stream = ExtResource("27_iv5w3")
+
+[sub_resource type="AudioStreamRandomizer" id="ReloadSfxPlaylist"]
+streams_count = 3
+stream_0/stream = ExtResource("28_vcj6o")
+stream_1/stream = ExtResource("29_sfn51")
+stream_2/stream = ExtResource("30_1mmtw")
+
+[node name="UiSfx" type="Node" unique_id=781274340]
+script = ExtResource("script")
+cues = Dictionary[StringName, ExtResource("cue")]({
+&"contract_accepted": SubResource("contract_accepted"),
+&"heal": SubResource("heal"),
+&"payment_toggle": SubResource("payment_toggle"),
+&"purchase": SubResource("purchase"),
+&"reward_collected": SubResource("reward_collected"),
+&"ride_out": SubResource("ride_out"),
+&"round_removed": SubResource("round_removed"),
+&"showdown_prompt": SubResource("showdown_prompt"),
+&"showdown_started": SubResource("showdown_started"),
+&"trinket_purchase": SubResource("trinket_purchase"),
+&"ui_click": SubResource("ui_click"),
+&"ui_denied": SubResource("ui_denied"),
+&"ui_hover": SubResource("ui_hover"),
+&"ui_select": SubResource("ui_select"),
+&"ui_tab": SubResource("ui_tab")
+})
+combat_cues = Dictionary[StringName, ExtResource("cue")]({
+&"burn_apply": SubResource("combat_burn_apply"),
+&"burn_round": SubResource("combat_burn_round"),
+&"counter": SubResource("combat_counter"),
+&"enemy_death": SubResource("combat_enemy_death"),
+&"focus": SubResource("combat_focus"),
+&"guard": SubResource("combat_guard"),
+&"heal": SubResource("combat_heal"),
+&"hurt": SubResource("combat_hurt"),
+&"hurt_critical": SubResource("combat_hurt_critical"),
+&"poison_apply": SubResource("combat_poison_apply"),
+&"poison_round": SubResource("combat_poison_round"),
+&"shield_impact": SubResource("combat_shield_impact")
+})
+
+[node name="Weapons" type="Node" parent="." unique_id=1243397450]
+
+[node name="BulletHoveredSfx" type="AudioStreamPlayer" parent="Weapons" unique_id=1315213545]
+stream = ExtResource("bullet_hovered")
+bus = &"SFX"
+
+[node name="BulletInsertedSfx" type="AudioStreamPlayer" parent="Weapons" unique_id=2027354557]
+stream = ExtResource("bullet_inserted")
+bus = &"SFX"
+
+[node name="SpinSfx" type="AudioStreamPlayer" parent="Weapons" unique_id=2042454359]
+stream = SubResource("SpinSfxPlaylist")
+volume_db = -7.0
+bus = &"SFX"
+
+[node name="ShotSfx" type="AudioStreamPlayer" parent="Weapons" unique_id=39892016]
+stream = SubResource("ShotSfxPlaylist")
+volume_db = -12.0
+max_polyphony = 3
+bus = &"SFX"
+
+[node name="MisfireSfx" type="AudioStreamPlayer" parent="Weapons" unique_id=1966445990]
+stream = SubResource("MisfireSfxPlaylist")
+volume_db = -8.0
+max_polyphony = 2
+bus = &"SFX"
+
+[node name="ReloadSfx" type="AudioStreamPlayer" parent="Weapons" unique_id=1022330260]
+stream = SubResource("AudioStreamRandomizer_ea8is")
+volume_db = -8.0
+bus = &"SFX"
+
+[node name="EnemyShot" type="AudioStreamPlayer" parent="Weapons" unique_id=1089540910]
+stream = SubResource("ReloadSfxPlaylist")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="ComboSfx" type="AudioStreamPlayer" parent="Weapons" unique_id=32359033]
+stream = ExtResource("31_ey8bv")
+volume_db = -9.123
+bus = &"SFX"

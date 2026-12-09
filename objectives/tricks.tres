@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BountyObjectiveData" format=3 uid="uid://uasw8xxmevqr"]
+[ext_resource type="Script" uid="uid://bn06r2vx43bkg" path="res://objectives/bounty_objective_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"tricks"
+title = "Trickster"
+description = "Successfully use 5 Tricks."
+metric = 5
+target = 5
+bonus_money = 25
+requires_tricks = true

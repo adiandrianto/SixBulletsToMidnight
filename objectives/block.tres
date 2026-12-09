@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BountyObjectiveData" format=3 uid="uid://bs5q0piel2fcq"]
+[ext_resource type="Script" uid="uid://bn06r2vx43bkg" path="res://objectives/bounty_objective_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"block"
+title = "Iron Defense"
+description = "Absorb 15 damage with block."
+metric = 2
+target = 15
+bonus_money = 30
+required_enemy_actions = Array[int]([0, 4])
+required_bullet_effects = Array[int]([1, 5])

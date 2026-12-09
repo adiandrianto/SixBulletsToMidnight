@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ComboDefinition" format=3 uid="uid://diqh0n04ne3k4"]
+
+[ext_resource type="Script" uid="uid://wui3auspnknp" path="res://data/combo_definition.gd" id="1_kxpnp"]
+
+[resource]
+script = ExtResource("1_kxpnp")
+id = &"RGA"
+title = "Second Wind"
+pattern = Array[int]([2, 1, 0])
+priority = 300
+reward = 3
+amount = 5
+description = "Heal 5 HP."

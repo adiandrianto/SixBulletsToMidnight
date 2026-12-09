@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://d3hr3v8hvhwww"]
+
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://kf1s42trfo17" path="res://ui/portrait_siluet.png" id="2_iskm1"]
+
+[resource]
+script = ExtResource("1")
+title = "Duelist"
+max_hp = 45
+bounty = 85
+actions = Array[int]([4, 0, 0])
+amounts = Array[int]([4, 10, 6])
+hits = Array[int]([1, 1, 1])
+counter_block = 5

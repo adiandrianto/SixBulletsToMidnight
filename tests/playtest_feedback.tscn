@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ddq0tc6kl0rrd"]
+
+[ext_resource type="Script" uid="uid://cy5uu1juqaet6" path="res://tests/playtest_feedback.gd" id="1"]
+
+[node name="PlaytestFeedback" type="Node"]
+process_mode = 3
+script = ExtResource("1")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://dj48f25dgh8sv"]
+
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "The Undertaker · Last Rites"
+max_hp = 50
+bounty = 0
+actions = Array[int]([5, 0, 0, 5, 0])
+amounts = Array[int]([2, 14, 9, 1, 18])
+hits = Array[int]([1, 1, 2, 1, 1])
+low_health_attack_bonus = 3
+phase_line = "Six bullets. Midnight. The Undertaker reads your last rites."

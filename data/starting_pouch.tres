@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PouchDefinition" format=3 uid="uid://dosow7d1qisyx"]
+
+[ext_resource type="Resource" uid="uid://7sleu7nrb7tg" path="res://data/bullets/poison.tres" id="5_hbkla"]
+[ext_resource type="Resource" uid="uid://kyqb458xljy1" path="res://data/bullets/burn.tres" id="6_f6qch"]
+[ext_resource type="Resource" uid="uid://dgpjgsuru7s6h" path="res://data/bullets/guard.tres" id="b3"]
+[ext_resource type="Resource" uid="uid://dmkn6jutc5r02" path="res://data/bullets/recovery.tres" id="b4"]
+[ext_resource type="Resource" uid="uid://c2yhi5ia40w3f" path="res://data/bullets/focus.tres" id="b5"]
+[ext_resource type="Script" uid="uid://58dh1dm4ef71" path="res://data/pouch_definition.gd" id="deck"]
+[ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="type"]
+
+[resource]
+script = ExtResource("deck")
+rounds = Array[ExtResource("type")]([ExtResource("b4"), ExtResource("b3"), ExtResource("b3"), ExtResource("b3"), ExtResource("b4"), ExtResource("b5"), ExtResource("b5"), ExtResource("5_hbkla"), ExtResource("5_hbkla"), ExtResource("6_f6qch"), ExtResource("6_f6qch")])

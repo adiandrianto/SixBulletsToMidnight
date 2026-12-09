@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MidnightClockData" format=3 uid="uid://cvrtrdlbvl1c4"]
+
+[ext_resource type="Script" uid="uid://hsv1wpxquufd" path="res://run/midnight_clock_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://dh12erx3gq1ih" path="res://run/boss_modifier_data.gd" id="2"]
+[ext_resource type="Resource" uid="uid://dn0tyeprdvlgy" path="res://data/bosses/sister_mercy/hours/hour_1_holy_water.tres" id="h1"]
+[ext_resource type="Resource" uid="uid://c81wi8rqfaf6d" path="res://data/bosses/sister_mercy/hours/hour_2_bitter_sacrament.tres" id="h2"]
+[ext_resource type="Resource" uid="uid://0884m8yri06a" path="res://data/bosses/sister_mercy/hours/hour_3_vestments.tres" id="h3"]
+[ext_resource type="Resource" uid="uid://g5mis2uudxb5" path="res://data/bosses/sister_mercy/hours/hour_4_last_rites.tres" id="h4"]
+[ext_resource type="Resource" uid="uid://cmta5sssxx0dq" path="res://data/bosses/sister_mercy/hours/hour_5_communion_wine.tres" id="h5"]
+[ext_resource type="Resource" uid="uid://b5bqxpmu6tq41" path="res://data/bosses/sister_mercy/hours/hour_6_midnight_mass.tres" id="h6"]
+
+[resource]
+script = ExtResource("1")
+hours = Array[ExtResource("2")]([ExtResource("h1"), ExtResource("h2"), ExtResource("h3"), ExtResource("h4"), ExtResource("h5"), ExtResource("h6")])
+early_money_per_hour = 20
+early_xp_per_hour = 20

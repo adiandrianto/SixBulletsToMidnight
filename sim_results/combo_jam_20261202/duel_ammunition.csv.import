@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://fofkbm75tl2y"
+
+[deps]
+
+files=["res://sim_results/combo_jam_20261202/duel_ammunition.bullet.translation", "res://sim_results/combo_jam_20261202/duel_ammunition.bullet.translation", "res://sim_results/combo_jam_20261202/duel_ammunition.category.translation", "res://sim_results/combo_jam_20261202/duel_ammunition.fired.translation", "res://sim_results/combo_jam_20261202/duel_ammunition.golden.translation", "res://sim_results/combo_jam_20261202/duel_ammunition.damage.translation", "res://sim_results/combo_jam_20261202/duel_ammunition.block.translation", "res://sim_results/combo_jam_20261202/duel_ammunition.healing.translation", "res://sim_results/combo_jam_20261202/duel_ammunition.tp.translation", "res://sim_results/combo_jam_20261202/duel_ammunition.status.translation"]
+
+source_file="res://sim_results/combo_jam_20261202/duel_ammunition.csv"
+dest_files=["res://sim_results/combo_jam_20261202/duel_ammunition.bullet.translation", "res://sim_results/combo_jam_20261202/duel_ammunition.bullet.translation", "res://sim_results/combo_jam_20261202/duel_ammunition.category.translation", "res://sim_results/combo_jam_20261202/duel_ammunition.fired.translation", "res://sim_results/combo_jam_20261202/duel_ammunition.golden.translation", "res://sim_results/combo_jam_20261202/duel_ammunition.damage.translation", "res://sim_results/combo_jam_20261202/duel_ammunition.block.translation", "res://sim_results/combo_jam_20261202/duel_ammunition.healing.translation", "res://sim_results/combo_jam_20261202/duel_ammunition.tp.translation", "res://sim_results/combo_jam_20261202/duel_ammunition.status.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

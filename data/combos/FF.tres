@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ComboDefinition" format=3 uid="uid://bnbqrnpjy6ewe"]
+
+[ext_resource type="Script" uid="uid://wui3auspnknp" path="res://data/combo_definition.gd" id="1_qtq45"]
+
+[resource]
+script = ExtResource("1_qtq45")
+id = &"FF"
+title = "Concentration"
+pattern = Array[int]([3, 3])
+priority = 300
+reward = 4
+bonus_tp = 2
+description = "Gain +1 TP"
+metadata/_custom_type_script = "uid://wui3auspnknp"

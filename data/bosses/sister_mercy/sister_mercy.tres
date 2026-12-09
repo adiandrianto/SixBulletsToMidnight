@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://bc4h50ukkngr4"]
+
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Sister Mercy"
+max_hp = 70
+bounty = 70
+actions = Array[int]([2, 0, 3, 0, 1])
+amounts = Array[int]([2, 8, 8, 6, 8])
+hits = Array[int]([1, 1, 1, 2, 1])
+low_health_attack_bonus = 2

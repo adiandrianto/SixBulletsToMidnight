@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BountyData" format=3 uid="uid://di46ldsma32y3"]
+
+[ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://hvtcumjavjmm" path="res://data/enemies/hangman.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"hangman"
+enemy = ExtResource("2")
+difficulty = "Hard"
+contract_type = 3
+fighting_style = "Attacks, guard and healing"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ComboDefinition" format=3 uid="uid://d07qkha32ntym"]
+
+[ext_resource type="Script" uid="uid://wui3auspnknp" path="res://data/combo_definition.gd" id="1_ta5j2"]
+
+[resource]
+script = ExtResource("1_ta5j2")
+id = &"GAA"
+title = "Counter Draw"
+pattern = Array[int]([1, 0, 0])
+priority = 300
+reward = 1
+amount = 8
+bonus_block = 3
+description = "Deal 8 bonus damage."

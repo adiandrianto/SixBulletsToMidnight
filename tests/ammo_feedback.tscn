@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://fewtp64l12jl"]
+
+[ext_resource type="Script" uid="uid://c6b18o4fx7qro" path="res://tests/ammo_feedback.gd" id="1"]
+
+[node name="AmmoFeedback" type="Node" unique_id=659432388]
+script = ExtResource("1")

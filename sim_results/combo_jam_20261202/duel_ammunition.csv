@@ -1,0 +1,11 @@
+profile,bullet_id,bullet,category,fired,golden,damage,block,healing,tp,status_stacks
+expert/combo/tricks,1,Standard Round,ATTACK,247,50,793,0,0,0,0
+expert/combo/tricks,3,Guard Round,GUARD,97,12,0,436,0,0,0
+expert/combo/tricks,8,Wild Round,WILD,60,20,222,0,0,0,0
+expert/combo/tricks,5,Focus Round,FOCUS,78,9,0,0,0,78,0
+expert/combo/tricks,4,Recovery Round,RECOVERY,11,0,0,0,12,0,0
+expert/balanced/tricks,1,Standard Round,ATTACK,252,57,824,0,0,0,0
+expert/balanced/tricks,3,Guard Round,GUARD,110,7,0,468,0,0,0
+expert/balanced/tricks,8,Wild Round,WILD,73,17,242,0,0,0,0
+expert/balanced/tricks,5,Focus Round,FOCUS,92,8,0,0,0,92,0
+expert/balanced/tricks,4,Recovery Round,RECOVERY,10,1,0,0,18,0,0

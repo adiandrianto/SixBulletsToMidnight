@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://qwf38iva3ym7"]
+[ext_resource type="Script" uid="uid://cte17ivyf3sky" path="res://trinkets/trinket_inventory.gd" id="1"]
+[node name="TrinketInventory" type="VBoxContainer"]
+script = ExtResource("1")
+[node name="Slot" type="OptionButton" parent="."]
+unique_name_in_owner = true
+[node name="Empty" type="Label" parent="."]
+unique_name_in_owner = true
+text = "No Trinkets yet. Buy one at the Gunsmith or earn one from a Hard bounty."
+autowrap_mode = 3
+[node name="Scroll" type="ScrollContainer" parent="."]
+size_flags_vertical = 3
+follow_focus = true
+[node name="Items" type="VBoxContainer" parent="Scroll"]
+unique_name_in_owner = true
+size_flags_horizontal = 3

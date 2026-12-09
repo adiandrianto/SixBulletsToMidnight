@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="CombatCueSet" format=3 uid="uid://cjq78xxlpf4ym"]
+
+[ext_resource type="Script" uid="uid://c5q3305tm0iw7" path="res://ui/combat_cue_set.gd" id="1"]
+[ext_resource type="Script" uid="uid://bl4c2wwrcf5dj" path="res://ui/combat_cue.gd" id="2"]
+
+[sub_resource type="Resource" id="enemy_death"]
+script = ExtResource("2")
+text_format = ""
+sound = &"enemy_death"
+
+[sub_resource type="Resource" id="focus"]
+script = ExtResource("2")
+color = Color(1, 0.863, 0.333, 1)
+text_format = "+%d TP"
+sound = &"focus"
+
+[sub_resource type="Resource" id="guard"]
+script = ExtResource("2")
+color = Color(0.384, 0.749, 1, 1)
+text_format = "+%d GUARD"
+sound = &"guard"
+
+[sub_resource type="Resource" id="heal"]
+script = ExtResource("2")
+color = Color(0.498, 0.902, 0.498, 1)
+text_format = "+%d HP"
+sound = &"heal"
+
+[sub_resource type="Resource" id="hurt"]
+script = ExtResource("2")
+color = Color(1, 0.55, 0.4, 1)
+text_format = ""
+sound = &"hurt"
+
+[sub_resource type="Resource" id="hurt_critical"]
+script = ExtResource("2")
+color = Color(1, 0.3, 0.3, 1)
+text_format = ""
+sound = &"hurt_critical"
+
+[sub_resource type="Resource" id="status"]
+script = ExtResource("2")
+color = Color(0.851, 0.569, 1, 1)
+text_format = "+%s %d"
+
+[resource]
+script = ExtResource("1")
+guard = SubResource("guard")
+heal = SubResource("heal")
+focus = SubResource("focus")
+status = SubResource("status")
+hurt = SubResource("hurt")
+hurt_critical = SubResource("hurt_critical")
+enemy_death = SubResource("enemy_death")

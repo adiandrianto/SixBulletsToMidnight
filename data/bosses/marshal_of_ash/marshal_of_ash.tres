@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://da00leqjoi3lo"]
+
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Marshal of Ash"
+max_hp = 85
+bounty = 90
+actions = Array[int]([5, 0, 4, 0, 1, 5])
+amounts = Array[int]([1, 10, 7, 8, 10, 2])
+hits = Array[int]([1, 1, 1, 2, 1, 1])
+low_health_attack_bonus = 3
+counter_block = 3

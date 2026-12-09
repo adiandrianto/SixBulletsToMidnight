@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TrinketData" format=3 uid="uid://cbbbbhvwk6guf"]
+[ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"tooth"
+title = "Vulture's Tooth"
+description = "First successful damaging attack per combat adds 3 damage."
+rarity = 0
+amount = 3
+limit = 1

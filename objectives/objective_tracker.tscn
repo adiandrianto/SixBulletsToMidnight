@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c7qlxnqk6hvie"]
+[ext_resource type="Script" uid="uid://bfn8fke4kte1y" path="res://objectives/objective_tracker.gd" id="1"]
+[node name="ObjectiveTracker" type="Label"]
+theme_override_font_sizes/font_size = 10
+mouse_filter = 1
+script = ExtResource("1")

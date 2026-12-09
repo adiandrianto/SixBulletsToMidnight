@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BossModifierData" format=3 uid="uid://dj1umqxpu60ha"]
+
+[ext_resource type="Script" uid="uid://dh12erx3gq1ih" path="res://run/boss_modifier_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://v14yvvocudrj" path="res://ui/action_icons/poison_action.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"pale_hand"
+title = "Pale Hand"
+description = "Every 3 turns you gain 3 Poison."
+icon = ExtResource("2")
+effect = 2
+amount = 3
+interval = 3

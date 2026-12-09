@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BulletDefinition" format=3 uid="uid://25h0pkf7th1d"]
+
+[ext_resource type="Resource" uid="uid://d36dmnxh8htx2" path="res://campaign/ranks/gunslinger.tres" id="1_vxk2h"]
+[ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="2_rrhvl"]
+
+[resource]
+script = ExtResource("2_rrhvl")
+id = 9
+title = "Medic Round"
+category = 2
+effect = 9
+rarity = 1
+amount = 3
+description = "Restore 3 HP and clear one negative status type."
+minimum_hunter_rank = ExtResource("1_vxk2h")

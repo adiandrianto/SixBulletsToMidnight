@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TrinketData" format=3 uid="uid://1jx158unv015"]
+[ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bswn01wgmopgb" path="res://ui/trinkets/silver_spur.png" id="2"]
+[resource]
+script = ExtResource("1")
+id = &"spur"
+title = "Silver Spur"
+description = "First successful Switcheroo per combat costs 0 TP."
+icon = ExtResource("2")
+rarity = 1
+amount = 1
+limit = 1

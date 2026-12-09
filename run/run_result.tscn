@@ -1,0 +1,289 @@
+[gd_scene format=3 uid="uid://btjlli41hckxj"]
+
+[ext_resource type="Script" uid="uid://ovpcsi141ih3" path="res://run/run_result.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cccsg0sgr84mc" path="res://ui/run_conclusion_ninepatch.png" id="1_likek"]
+[ext_resource type="FontFile" uid="uid://dxlrvwa6h0asf" path="res://ui/Smokum-Regular.ttf" id="3_5kc4g"]
+[ext_resource type="Texture2D" uid="uid://c0s6p1pguoexg" path="res://ui/frame_ninepatch_1.png" id="3_jm8fy"]
+[ext_resource type="Texture2D" uid="uid://etffxnpynwom" path="res://ui/icons/money.png" id="4"]
+[ext_resource type="Script" uid="uid://g5d1u8cgq6mp" path="res://ui/combo_icon_row.gd" id="5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_likek"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6p6bc"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+bg_color = Color(0.08627451, 0.0627451, 0.050980393, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8, 0.65882355, 0.48235294, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f2752"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+bg_color = Color(0.08627451, 0.0627451, 0.050980393, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8, 0.65882355, 0.48235294, 1)
+
+[node name="RunResult" type="NinePatchRect" unique_id=1435020487 groups=["ui_sfx_scope"]]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("1_likek")
+patch_margin_left = 17
+patch_margin_top = 17
+patch_margin_right = 17
+patch_margin_bottom = 17
+script = ExtResource("1")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1074538963]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 479.0
+offset_bottom = 269.0
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 5
+
+[node name="Rows" type="VBoxContainer" parent="Margin" unique_id=1572748373]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Subtitle" type="Label" parent="Margin/Rows" unique_id=367190121]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5kc4g")
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="Details" type="PanelContainer" parent="Margin/Rows" unique_id=1256718722]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_likek")
+
+[node name="Breakdown" type="VBoxContainer" parent="Margin/Rows/Details" unique_id=1704270954]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Margin/Rows/Details/Breakdown" unique_id=10872027]
+layout_mode = 2
+alignment = 1
+
+[node name="StagePanel" type="NinePatchRect" parent="Margin/Rows/Details/Breakdown/HBoxContainer" unique_id=490221438]
+custom_minimum_size = Vector2(120, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("3_jm8fy")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Margin/Rows/Details/Breakdown/HBoxContainer/StagePanel" unique_id=879983991]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Margin/Rows/Details/Breakdown/HBoxContainer/StagePanel/VBoxContainer" unique_id=1959192638]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5kc4g")
+theme_override_font_sizes/font_size = 16
+text = "STAGE"
+horizontal_alignment = 1
+
+[node name="Progress" type="Label" parent="Margin/Rows/Details/Breakdown/HBoxContainer/StagePanel/VBoxContainer" unique_id=1082849266]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5kc4g")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BountiesPanel" type="NinePatchRect" parent="Margin/Rows/Details/Breakdown/HBoxContainer" unique_id=1109664958]
+custom_minimum_size = Vector2(120, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("3_jm8fy")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Margin/Rows/Details/Breakdown/HBoxContainer/BountiesPanel" unique_id=1736019286]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -20.0
+offset_right = 46.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label2" type="Label" parent="Margin/Rows/Details/Breakdown/HBoxContainer/BountiesPanel/VBoxContainer" unique_id=905380561]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5kc4g")
+theme_override_font_sizes/font_size = 16
+text = "BOUNTIES"
+horizontal_alignment = 1
+
+[node name="Bounties" type="Label" parent="Margin/Rows/Details/Breakdown/HBoxContainer/BountiesPanel/VBoxContainer" unique_id=1023284986]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5kc4g")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="DurationPanel" type="NinePatchRect" parent="Margin/Rows/Details/Breakdown/HBoxContainer" unique_id=192779266]
+custom_minimum_size = Vector2(120, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("3_jm8fy")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Margin/Rows/Details/Breakdown/HBoxContainer/DurationPanel" unique_id=194480864]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = -14.0
+offset_right = 23.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label3" type="Label" parent="Margin/Rows/Details/Breakdown/HBoxContainer/DurationPanel/VBoxContainer" unique_id=1667180381]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5kc4g")
+theme_override_font_sizes/font_size = 16
+text = "DURATION"
+horizontal_alignment = 1
+
+[node name="Duration" type="Label" parent="Margin/Rows/Details/Breakdown/HBoxContainer/DurationPanel/VBoxContainer" unique_id=580300168]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5kc4g")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="DefeatedBy" type="Label" parent="Margin/Rows/Details/Breakdown" unique_id=1948183070]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5kc4g")
+theme_override_font_sizes/font_size = 16
+
+[node name="RewardsHeading" type="Label" parent="Margin/Rows/Details/Breakdown" unique_id=1770789299]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5kc4g")
+theme_override_font_sizes/font_size = 16
+text = "- REWARDS -"
+
+[node name="EarnedMoneyRow" type="HBoxContainer" parent="Margin/Rows/Details/Breakdown" unique_id=1519683580]
+layout_mode = 2
+
+[node name="MoneyIcon" type="TextureRect" parent="Margin/Rows/Details/Breakdown/EarnedMoneyRow" unique_id=447061921]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EarnedMoney" type="Label" parent="Margin/Rows/Details/Breakdown/EarnedMoneyRow" unique_id=690941616]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5kc4g")
+theme_override_font_sizes/font_size = 16
+
+[node name="SignatureHeading" type="Label" parent="Margin/Rows/Details/Breakdown" unique_id=585565666]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5kc4g")
+theme_override_font_sizes/font_size = 16
+text = "- SIGNATURE COMBO -"
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Margin/Rows/Details/Breakdown" unique_id=497350997]
+layout_mode = 2
+texture = ExtResource("3_jm8fy")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Margin/Rows/Details/Breakdown/NinePatchRect" unique_id=815772050]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="SignatureName" type="Label" parent="Margin/Rows/Details/Breakdown/NinePatchRect/HBoxContainer" unique_id=640769771]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_5kc4g")
+theme_override_font_sizes/font_size = 16
+
+[node name="SignatureIcons" type="HBoxContainer" parent="Margin/Rows/Details/Breakdown/NinePatchRect/HBoxContainer" unique_id=1607534425]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+script = ExtResource("5")
+
+[node name="Actions" type="HBoxContainer" parent="Margin/Rows" unique_id=111969520]
+layout_mode = 2
+alignment = 1
+
+[node name="Retry" type="Button" parent="Margin/Rows/Actions" unique_id=1360224134]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5kc4g")
+theme_override_styles/normal = SubResource("StyleBoxFlat_6p6bc")
+text = "Retry Run"
+
+[node name="Return" type="Button" parent="Margin/Rows/Actions" unique_id=794480659]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5kc4g")
+theme_override_styles/normal = SubResource("StyleBoxFlat_f2752")
+text = "Return to Hideout"
+
+[node name="GiveFeedback" type="Button" parent="Margin/Rows/Actions" unique_id=942152258]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5kc4g")
+theme_override_styles/normal = SubResource("StyleBoxFlat_f2752")
+text = "Give Feedback"
+
+[node name="Jingle" type="AudioStreamPlayer" parent="." unique_id=742963478]
+unique_name_in_owner = true
+volume_db = -5.0
+bus = &"Music"

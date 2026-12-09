@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://c3wjc315dtb03"]
+
+[ext_resource type="Script" uid="uid://b4v44ntlr0krk" path="res://prefabs/tp_diamond.gd" id="1"]
+
+[sub_resource type="Animation" id="reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="change"]
+resource_name = "change"
+length = 0.16
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.75, 0.75), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="animations"]
+_data = {
+&"RESET": SubResource("reset"),
+&"change": SubResource("change")
+}
+
+[node name="TPDiamond" type="Control" unique_id=1971864096]
+custom_minimum_size = Vector2(13, 13)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 13.0
+offset_bottom = 13.0
+mouse_filter = 2
+script = ExtResource("1")
+filled_color = Color(0.8509804, 0.68235296, 0.37254903, 1)
+
+[node name="Visual" type="Node2D" parent="." unique_id=803625555]
+position = Vector2(6, 6)
+
+[node name="Outline" type="Polygon2D" parent="Visual" unique_id=610527467]
+position = Vector2(2.5, 2.5)
+color = Color(0.8509804, 0.68235296, 0.37254903, 1)
+polygon = PackedVector2Array(-2.5, -6.5, 1.5, -2.5, -2.5, 1.5, -6.5, -2.5)
+
+[node name="Edge" type="Polygon2D" parent="Visual" unique_id=1592842394]
+position = Vector2(2.5, 2.5)
+color = Color(0.2901961, 0.20392157, 0.23921569, 1)
+polygon = PackedVector2Array(-2.5, -5.5, 0.5, -2.5, -2.5, 0.5, -5.5, -2.5)
+
+[node name="Fill" type="Polygon2D" parent="Visual" unique_id=1054272103]
+position = Vector2(2.5, 2.5)
+color = Color(0.8509804, 0.68235296, 0.37254903, 1)
+polygon = PackedVector2Array(-2.5, -5.5, 0.5, -2.5, -2.5, 0.5, -5.5, -2.5)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=758710003]
+libraries/ = SubResource("animations")

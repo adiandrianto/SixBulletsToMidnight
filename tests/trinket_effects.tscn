@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b2tb28ipbx1x0"]
+
+[ext_resource type="Script" uid="uid://yyr4nkwmbt5" path="res://tests/trinket_effects.gd" id="1"]
+
+[node name="TrinketEffects" type="Node"]
+script = ExtResource("1")

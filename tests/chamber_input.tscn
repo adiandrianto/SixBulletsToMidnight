@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://rounppk76v5i"]
+
+[ext_resource type="Script" uid="uid://c0pgptjl5jnyk" path="res://tests/chamber_input.gd" id="1"]
+
+[node name="ChamberInputTest" type="Node"]
+script = ExtResource("1")

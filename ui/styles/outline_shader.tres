@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://jqng0iw7lh0y"]
+
+[ext_resource type="Shader" uid="uid://cflevudu6deg2" path="res://ui/enemy_sprite.gdshader" id="1_ciaj3"]
+
+[resource]
+shader = ExtResource("1_ciaj3")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 2.000000095
+shader_parameter/softness = 1.0

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://577ywvk6v3a1"]
+
+[ext_resource type="Script" uid="uid://dt10a0pkrs8cr" path="res://sounds/combat_music.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://dhiyswmvwc1w6" path="res://sounds/music/results/victory.ogg" id="2_e8iiq"]
+[ext_resource type="AudioStream" uid="uid://dsaa3eawprwat" path="res://sounds/music/results/defeated.ogg" id="3_6r4dx"]
+
+[node name="Music" type="AudioStreamPlayer" unique_id=624147068]
+process_mode = 3
+volume_db = -10.0
+bus = &"Music"
+playback_type = 1
+script = ExtResource("1")
+victory_music = ExtResource("2_e8iiq")
+defeat_music = ExtResource("3_6r4dx")

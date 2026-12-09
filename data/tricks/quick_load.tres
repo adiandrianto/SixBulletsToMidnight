@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TrickDefinition" format=3 uid="uid://c8f0xa0an3xxw"]
+
+[ext_resource type="Script" uid="uid://76m27cdu5o00" path="res://data/trick_definition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://btsptily7t10t" path="res://ui/trick_icons/quick_load_hovered.png" id="1_f8ub4"]
+[ext_resource type="Texture2D" uid="uid://lio0pa2aggcx" path="res://ui/trick_icons/quick_load.png" id="1_u1a6y"]
+[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/greenhorn.tres" id="2_f8ub4"]
+
+[resource]
+script = ExtResource("1")
+kind = 1
+title = "Quick Load"
+description = "Exchange a reserve and chamber bullet."
+icon = ExtResource("1_u1a6y")
+hovered_icon = ExtResource("1_f8ub4")
+targeting_mode = 1

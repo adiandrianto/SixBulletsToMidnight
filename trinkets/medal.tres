@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="TrinketData" format=3 uid="uid://2optas2s0xwo"]
+[ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"medal"
+title = "Doctor's Medal"
+description = "Excess healing is converted into block."
+rarity = 1
+amount = 1

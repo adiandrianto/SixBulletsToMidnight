@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://b0vngjscra5un"]
+
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://kf1s42trfo17" path="res://ui/portrait_siluet.png" id="2_g0owa"]
+
+[resource]
+script = ExtResource("1")
+title = "Posse Rider"
+max_hp = 46
+bounty = 75
+actions = Array[int]([1, 0, 0])
+amounts = Array[int]([8, 11, 5])
+hits = Array[int]([1, 1, 2])

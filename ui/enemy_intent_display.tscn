@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://1vjhlmkltv5e"]
+
+[ext_resource type="Script" uid="uid://bep5jgfxlbhjp" path="res://ui/enemy_intent_display.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cprthihay58e2" path="res://ui/action_icons/attack_action.png" id="2_5xofb"]
+[ext_resource type="FontFile" uid="uid://b8apseqdivb1i" path="res://assets/fonts/PressStart2P-Regular.ttf" id="3_vqxwq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2sh3c"]
+
+[node name="EnemyIntentDisplay" type="PanelContainer" unique_id=595966575]
+custom_minimum_size = Vector2(32, 16)
+offset_right = 32.0
+offset_bottom = 16.0
+focus_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxEmpty_2sh3c")
+script = ExtResource("1")
+
+[node name="Content" type="VBoxContainer" parent="." unique_id=1516850751]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Value" type="HBoxContainer" parent="Content" unique_id=161324951]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Content/Value" unique_id=770994532]
+texture_filter = 1
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_5xofb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Amount" type="Label" parent="Content/Value" unique_id=459547089]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92941177, 0.74509805, 0.4509804, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("3_vqxwq")
+theme_override_font_sizes/font_size = 12
+
+[node name="FocusTooltip" type="PopupPanel" parent="." unique_id=1387669427]
+unfocusable = true
+popup_window = false
+
+[node name="Details" type="Label" parent="FocusTooltip" unique_id=1918772666]
+custom_minimum_size = Vector2(212, 0)
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 216.0
+offset_bottom = 96.0
+theme_override_font_sizes/font_size = 9
+autowrap_mode = 3

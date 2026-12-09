@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BossModifierData" format=3 uid="uid://bsv2mtnad3rkb"]
+
+[ext_resource type="Script" uid="uid://dh12erx3gq1ih" path="res://run/boss_modifier_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dyv2d0ri3trxo" path="res://ui/action_icons/block_action.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"saddled_up"
+title = "Saddled Up"
+description = "The Grave Rider starts the showdown with 3 Block."
+icon = ExtResource("2")
+effect = 0
+amount = 3
+interval = 3

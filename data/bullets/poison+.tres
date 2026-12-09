@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BulletDefinition" format=3 uid="uid://cms4a3bpqe1g8"]
+
+[ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="1_xe8le"]
+
+[resource]
+script = ExtResource("1_xe8le")
+id = 12
+title = "Acid Round"
+category = 7
+effect = 7
+rarity = 1
+amount = 4
+description = "Apply 4 Poison. Poison deals HP damage through Block and loses 1 stack each turn."
+metadata/_custom_type_script = "uid://ci2rjaljlffhf"

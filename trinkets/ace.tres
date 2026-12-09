@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TrinketData" format=3 uid="uid://e4g0nexgcrpp"]
+[ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dxm3ylnk6guun" path="res://ui/trinkets/golden_ace.png" id="2"]
+[resource]
+script = ExtResource("1")
+id = &"ace"
+title = "Golden Ace"
+description = "Gain 1 TP the first time you successfully fire a round from a Golden chamber each turn."
+icon = ExtResource("2")
+rarity = 2
+amount = 1
+limit = 2

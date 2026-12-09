@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ComboDefinition" format=3 uid="uid://b7aknbx6rrnlh"]
+
+[ext_resource type="Script" uid="uid://wui3auspnknp" path="res://data/combo_definition.gd" id="1_viptx"]
+
+[resource]
+script = ExtResource("1_viptx")
+id = &"RR"
+title = "Field Dressing"
+pattern = Array[int]([2, 2])
+priority = 200
+reward = 3
+amount = 2
+description = "Heal 2 HP."

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TreatmentData" format=3 uid="uid://bhmiteup588mf"]
+
+[ext_resource type="Script" uid="uid://dqfjjhutp3xaj" path="res://run/town/doctor/treatment_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Full Recovery"
+cost = 120
+favor_cost = 12
+full_recovery = true

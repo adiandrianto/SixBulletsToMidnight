@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b8gfuhscgr3jd"]
+
+[ext_resource type="Script" uid="uid://cwrv7gy306x5t" path="res://ui/feedback_manager.gd" id="manager"]
+[ext_resource type="Theme" uid="uid://ctdwby4cs3rwd" path="res://ui/styles/frontier_theme.tres" id="theme"]
+
+[node name="FeedbackManager" type="Node"]
+process_mode = 3
+script = ExtResource("manager")
+
+[node name="QuitPrompt" type="ConfirmationDialog" parent="."]
+title = "Quit Bounty Roulette?"
+exclusive = true
+theme = ExtResource("theme")
+dialog_text = "Would you like to give feedback before you quit?"
+ok_button_text = "Just Quit"
+cancel_button_text = "Cancel"
+
+[node name="OpenError" type="AcceptDialog" parent="."]
+title = "Give Feedback"
+exclusive = true
+theme = ExtResource("theme")
+dialog_text = "Couldn't open the questionnaire in your browser."

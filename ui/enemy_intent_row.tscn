@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://6ljnxn0ia11v"]
+[ext_resource type="Script" uid="uid://diwxf0burnti7" path="res://ui/enemy_intent_row.gd" id="1"]
+[node name="EnemyIntentRow" type="HBoxContainer"]
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 3
+script = ExtResource("1")

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bvkvvetd7o4si"]
+
+[ext_resource type="Script" uid="uid://t46xx7qhi2gf" path="res://tests/shoot_transition.gd" id="1"]
+
+[node name="ShootTransitionChecks" type="Node"]
+script = ExtResource("1")

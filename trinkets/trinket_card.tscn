@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cyvd8ax3m0ms5"]
+
+[ext_resource type="Script" uid="uid://frkdjybbemur" path="res://trinkets/trinket_card.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cifp85bdchbhb" path="res://ui/icons/favor.png" id="2_35bhv"]
+[ext_resource type="FontFile" uid="uid://b8apseqdivb1i" path="res://assets/fonts/PressStart2P-Regular.ttf" id="3_6t1ia"]
+[ext_resource type="Texture2D" uid="uid://etffxnpynwom" path="res://ui/icons/money.png" id="4_tldeh"]
+
+[sub_resource type="StyleBoxFlat" id="TooltipBackground"]
+bg_color = Color(0.129412, 0.109804, 0.12549, 1)
+
+[node name="TrinketCard" type="Button" unique_id=1466164734]
+theme_override_constants/icon_max_width = 16
+theme_override_font_sizes/font_size = 12
+expand_icon = true
+script = ExtResource("1")
+
+[node name="ActionRow" type="HBoxContainer" parent="." unique_id=1543549762]
+visible = false
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -6.0
+offset_right = -6.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Detail" type="Label" parent="." unique_id=856308063]
+visible = false
+top_level = true
+z_index = 100
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("TooltipBackground")
+
+[node name="TextureRect" type="TextureRect" parent="ActionRow" unique_id=825617998]
+mouse_filter = 2
+layout_mode = 2
+size_flags_horizontal = 10
+texture = ExtResource("2_35bhv")
+stretch_mode = 3
+
+[node name="FavorLabel" type="Label" parent="ActionRow" unique_id=946153281]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(0.08627451, 0.0627451, 0.050980393, 1)
+theme_override_fonts/font = ExtResource("3_6t1ia")
+theme_override_font_sizes/font_size = 12
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="ActionRow" unique_id=585326014]
+mouse_filter = 2
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("4_tldeh")
+stretch_mode = 3
+
+[node name="MoneyLabel" type="Label" parent="ActionRow" unique_id=1467622044]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(0.08627451, 0.0627451, 0.050980393, 1)
+theme_override_fonts/font = ExtResource("3_6t1ia")
+theme_override_font_sizes/font_size = 12
+text = "55"
+horizontal_alignment = 1
+vertical_alignment = 1

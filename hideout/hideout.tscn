@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://cm52u13dnl680"]
+
+[ext_resource type="Script" uid="uid://bfwwcq3ecup8s" path="res://hideout/hideout.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://ceb0t5nywbvu7" path="res://ui/BG.png" id="2"]
+[ext_resource type="PackedScene" uid="uid://b7n7rno3vx006" path="res://ui/rank_progress_bar.tscn" id="3"]
+[ext_resource type="Theme" uid="uid://ctdwby4cs3rwd" path="res://ui/styles/frontier_theme.tres" id="4"]
+[ext_resource type="FontFile" uid="uid://dxlrvwa6h0asf" path="res://ui/Smokum-Regular.ttf" id="5_exbcu"]
+
+[node name="Hideout" type="Control" unique_id=38774556 groups=["ui_sfx_scope"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4")
+script = ExtResource("1")
+
+[node name="HideoutMusic" type="AudioStreamPlayer" parent="." unique_id=1014470999]
+unique_name_in_owner = true
+volume_db = -10.0
+bus = &"Music"
+playback_type = 1
+
+[node name="Background" type="TextureRect" parent="." unique_id=1284822231]
+modulate = Color(0.42, 0.37, 0.34, 1)
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Layout" type="VBoxContainer" parent="." unique_id=73425417]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = -8.0
+offset_bottom = -6.0
+theme_override_constants/separation = 4
+
+[node name="Header" type="HBoxContainer" parent="Layout" unique_id=210422780]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Layout/Header" unique_id=1860070456]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 23
+text = "Hunter's Hideout"
+vertical_alignment = 1
+
+[node name="Career" parent="Layout/Header" unique_id=1460231128 instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MoneyChip" type="PanelContainer" parent="Layout/Header" unique_id=186289667]
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Money: yours to keep after every run, win or lose."
+theme_type_variation = &"Chip"
+
+[node name="Money" type="Label" parent="Layout/Header/MoneyChip" unique_id=1632998345]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"FigureLabel"
+theme_override_colors/font_color = Color(0.949, 0.761, 0.431, 1)
+text = "$0"
+
+[node name="Body" type="HBoxContainer" parent="Layout" unique_id=2142435891]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="Navigation" type="ItemList" parent="Layout/Body" unique_id=892545580]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(122, 0)
+layout_mode = 2
+theme_override_constants/v_separation = 4
+theme_override_font_sizes/font_size = 14
+item_count = 6
+item_0/text = "Campaign"
+item_1/text = "Armory"
+item_2/text = "Ammunition"
+item_3/text = "Tricks"
+item_4/text = "Collection"
+item_5/text = "Hunter Journal"
+
+[node name="Panel" type="PanelContainer" parent="Layout/Body" unique_id=846641765]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ModuleContainer" type="MarginContainer" parent="Layout/Body/Panel" unique_id=1808740030]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_right = 5
+
+[node name="Budget" type="HBoxContainer" parent="Layout" unique_id=762338008]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Savings taken on this expedition. Shops in town only accept this cash or Favors; whatever is left comes back to your savings when the run ends."
+theme_override_constants/separation = 6
+
+[node name="BudgetTitle" type="Label" parent="Layout/Budget" unique_id=748743311]
+layout_mode = 2
+text = "Budget"
+vertical_alignment = 1
+
+[node name="BudgetSpin" type="SpinBox" parent="Layout/Budget" unique_id=2000451198]
+unique_name_in_owner = true
+layout_mode = 2
+step = 10.0
+rounded = true
+prefix = "$"
+select_all_on_focus = true
+
+[node name="BudgetSummary" type="Label" parent="Layout/Budget" unique_id=1433550806]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_type_variation = &"MutedLabel"
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Footer" type="HBoxContainer" parent="Layout" unique_id=90682282]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="Quit" type="Button" parent="Layout/Footer"]
+unique_name_in_owner = true
+text = "Quit"
+
+[node name="GiveFeedback" type="Button" parent="Layout/Footer"]
+unique_name_in_owner = true
+text = "Give Feedback"
+
+[node name="Practice" type="Button" parent="Layout/Footer" unique_id=755939179]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_exbcu")
+theme_override_font_sizes/font_size = 16
+text = "Tutorial
+"
+
+[node name="StartHunt" type="Button" parent="Layout/Footer" unique_id=297407132]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Ride out"
+metadata/sfx = &""

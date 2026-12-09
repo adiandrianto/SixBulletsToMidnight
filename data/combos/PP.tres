@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ComboDefinition" format=3 uid="uid://cb4yii2kawawx"]
+
+[ext_resource type="Script" uid="uid://wui3auspnknp" path="res://data/combo_definition.gd" id="1_7wp3t"]
+
+[resource]
+script = ExtResource("1_7wp3t")
+id = &"PP"
+title = "Toxic "
+pattern = Array[int]([7, 7])
+priority = 250
+reward = 11
+amount = 2
+description = "Apply 2 Poison. Poison deals HP damage through Block and loses 1 stack each tick."
+metadata/_custom_type_script = "uid://wui3auspnknp"

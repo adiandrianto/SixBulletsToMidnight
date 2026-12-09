@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BossModifierData" format=3 uid="uid://cmclpaadmwg2x"]
+
+[ext_resource type="Script" uid="uid://dh12erx3gq1ih" path="res://run/boss_modifier_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://8jm8vphfl2ha" path="res://ui/action_icons/counter_action.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"mocking_grin"
+title = "Mocking Grin"
+description = "Every 2 turns the Jackal arms a 4-damage Counter before you fire."
+icon = ExtResource("2")
+effect = 6
+amount = 4
+interval = 2

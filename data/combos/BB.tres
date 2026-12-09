@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ComboDefinition" format=3 uid="uid://cqxl31wfukooo"]
+
+[ext_resource type="Script" uid="uid://wui3auspnknp" path="res://data/combo_definition.gd" id="1_5gyso"]
+
+[resource]
+script = ExtResource("1_5gyso")
+id = &"BB"
+title = "Ignition"
+pattern = Array[int]([8, 8])
+priority = 250
+reward = 12
+amount = 2
+description = "Apply 2 Burn. Burn consumes Block first, then halves its stacks, rounded down."
+metadata/_custom_type_script = "uid://wui3auspnknp"

@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://cykjsi76vneyp"]
+
+[ext_resource type="Script" uid="uid://8n1weiuwirs6" path="res://run/bounty_board.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://tc7x661881re" path="res://ui/midnight_clock/midnight_clock.tscn" id="2"]
+
+[node name="BountyBoard" type="PanelContainer" unique_id=802666222]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=451266631]
+layout_mode = 2
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 1
+theme_override_constants/margin_bottom = 2
+
+[node name="Rows" type="VBoxContainer" parent="Margin" unique_id=1999693262]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="ShowdownRow" type="HBoxContainer" parent="Margin/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="MidnightClock" parent="Margin/Rows/ShowdownRow" instance=ExtResource("2")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ShowdownInfo" type="VBoxContainer" parent="Margin/Rows/ShowdownRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+
+[node name="Leader" type="Label" parent="Margin/Rows/ShowdownRow/ShowdownInfo" unique_id=1240355970]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Gang showdown"
+
+[node name="LeaderSlot" type="VBoxContainer" parent="Margin/Rows/ShowdownRow/ShowdownInfo" unique_id=928454222]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ClockNext" type="Label" parent="Margin/Rows/ShowdownRow/ShowdownInfo"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Next hunt: the Gang Leader gains an advantage"
+autowrap_mode = 3
+
+[node name="LeaderButton" type="Button" parent="Margin/Rows/ShowdownRow/ShowdownInfo/LeaderSlot"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ShowdownButton"
+theme_override_font_sizes/font_size = 10
+alignment = 0
+text = "Gang leader"
+
+[node name="Available" type="Label" parent="Margin/Rows" unique_id=1293615030]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Available contracts"
+
+[node name="Cards" type="HBoxContainer" parent="Margin/Rows" unique_id=872347983]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 2
+
+[node name="ShowdownConfirm" type="ConfirmationDialog" parent="." unique_id=1520331907]
+unique_name_in_owner = true
+title = "Early showdown"
+ok_button_text = "Start showdown"
+dialog_autowrap = true

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ComboDefinition" format=3 uid="uid://dqqokh0ilws3j"]
+
+[ext_resource type="Script" uid="uid://wui3auspnknp" path="res://data/combo_definition.gd" id="1_lh3bn"]
+
+[resource]
+script = ExtResource("1_lh3bn")
+id = &"AA"
+title = "Double Tap"
+pattern = Array[int]([0, 0])
+priority = 400
+reward = 1
+amount = 3
+description = "Deal 3 bonus damage.l to the final matching shot's direct damage before block."

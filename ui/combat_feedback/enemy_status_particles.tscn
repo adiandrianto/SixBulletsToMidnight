@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://d33k16fkrpo1q"]
+
+[ext_resource type="Script" uid="uid://rc0bghcyenpa" path="res://ui/combat_feedback/enemy_status_particles.gd" id="1"]
+
+[sub_resource type="Gradient" id="Gradient_burn"]
+offsets = PackedFloat32Array(0, 0.24, 0.7, 1)
+colors = PackedColorArray(1, 0.86, 0.33, 0, 1, 0.72, 0.28, 1, 1, 0.48, 0.24, 0.85, 0.83, 0.23, 0.16, 0)
+
+[sub_resource type="Gradient" id="Gradient_poison"]
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(0.56, 0.75, 0.29, 0, 0.71, 0.84, 0.48, 0.9, 0.56, 0.75, 0.29, 0.72, 0.36, 0.5, 0.2, 0)
+
+[sub_resource type="Gradient" id="Gradient_ring"]
+offsets = PackedFloat32Array(0.2, 0.4, 0.65, 0.74)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bubble"]
+gradient = SubResource("Gradient_ring")
+width = 5
+height = 5
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="StatusParticles" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="Burn" type="CPUParticles2D" parent="."]
+visible = false
+emitting = false
+amount = 12
+lifetime = 0.78
+randomness = 0.5
+local_coords = true
+emission_shape = 3
+direction = Vector2(0, -1)
+spread = 31.0
+gravity = Vector2(0, -22)
+initial_velocity_min = 20.0
+initial_velocity_max = 43.0
+scale_amount_min = 1.0
+scale_amount_max = 3.0
+color_ramp = SubResource("Gradient_burn")
+
+[node name="Poison" type="CPUParticles2D" parent="."]
+visible = false
+emitting = false
+amount = 9
+lifetime = 1.4
+randomness = 0.5
+local_coords = true
+texture = SubResource("GradientTexture2D_bubble")
+emission_shape = 3
+direction = Vector2(0, -1)
+spread = 49.0
+gravity = Vector2(0, -4)
+initial_velocity_min = 11.0
+initial_velocity_max = 21.0
+scale_amount_min = 0.8
+scale_amount_max = 1.4
+color_ramp = SubResource("Gradient_poison")

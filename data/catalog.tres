@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="CatalogData" format=3 uid="uid://dh4kf4bkgjsxj"]
+
+[ext_resource type="Script" uid="uid://bdmq0moi25b0f" path="res://data/catalog_data.gd" id="1_cat"]
+[ext_resource type="Script" uid="uid://dinlfj723nuyy" path="res://data/revolver_data.gd" id="s1_cat"]
+[ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="s2_cat"]
+[ext_resource type="Script" uid="uid://76m27cdu5o00" path="res://data/trick_definition.gd" id="s3_cat"]
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="s4_cat"]
+[ext_resource type="Resource" uid="uid://rxfgwase3pb3" path="res://data/revolvers/peacemaker.tres" id="2_cat"]
+[ext_resource type="Resource" uid="uid://bpvvbht4j22lg" path="res://data/revolvers/quickdraw.tres" id="3_cat"]
+[ext_resource type="Resource" uid="uid://bx64n5u3b4gax" path="res://data/revolvers/longshot.tres" id="4_cat"]
+[ext_resource type="Resource" uid="uid://cp2yt4niei8so" path="res://data/bullets/attack.tres" id="5_cat"]
+[ext_resource type="Resource" uid="uid://cf0p3ycvcegco" path="res://data/bullets/attack+.tres" id="6_cat"]
+[ext_resource type="Resource" uid="uid://bel46jn383dk8" path="res://data/bullets/attack++.tres" id="7_cat"]
+[ext_resource type="Resource" uid="uid://bh35ygbwee872" path="res://data/bullets/lucky.tres" id="8_cat"]
+[ext_resource type="Resource" uid="uid://dmkn6jutc5r02" path="res://data/bullets/recovery.tres" id="9_cat"]
+[ext_resource type="Resource" uid="uid://25h0pkf7th1d" path="res://data/bullets/recovery+.tres" id="10_cat"]
+[ext_resource type="Resource" uid="uid://c2yhi5ia40w3f" path="res://data/bullets/focus.tres" id="11_cat"]
+[ext_resource type="Resource" uid="uid://cupxc3i8k8bfl" path="res://data/bullets/focus+.tres" id="12_cat"]
+[ext_resource type="Resource" uid="uid://dgpjgsuru7s6h" path="res://data/bullets/guard.tres" id="13_cat"]
+[ext_resource type="Resource" uid="uid://dffo8afxrr3nf" path="res://data/bullets/guard+.tres" id="14_cat"]
+[ext_resource type="Resource" uid="uid://7sleu7nrb7tg" path="res://data/bullets/poison.tres" id="15_cat"]
+[ext_resource type="Resource" uid="uid://kyqb458xljy1" path="res://data/bullets/burn.tres" id="16_cat"]
+[ext_resource type="Resource" uid="uid://c0nnchhreo87d" path="res://data/bullets/counter.tres" id="17_cat"]
+[ext_resource type="Resource" uid="uid://7afod163w7m5" path="res://data/bullets/wild.tres" id="18_cat"]
+[ext_resource type="Resource" uid="uid://dca6hn2e6ba88" path="res://data/tricks/switcheroo.tres" id="19_cat"]
+[ext_resource type="Resource" uid="uid://c8f0xa0an3xxw" path="res://data/tricks/quick_load.tres" id="20_cat"]
+[ext_resource type="Resource" uid="uid://p841mij68rn2" path="res://data/tricks/chamber_reroll.tres" id="21_cat"]
+[ext_resource type="Resource" uid="uid://nvo8m3825ijd" path="res://data/tricks/speed_loader.tres" id="22_cat"]
+[ext_resource type="Resource" uid="uid://dfe7fcm703pg6" path="res://data/tricks/wild_card.tres" id="23_cat"]
+[ext_resource type="Resource" uid="uid://qd5pcq2pxjr2" path="res://data/tricks/fan_the_hammer.tres" id="24_cat"]
+[ext_resource type="Resource" uid="uid://h6jqwcdvykur" path="res://data/tricks/steady_hand.tres" id="25_cat"]
+[ext_resource type="Resource" uid="uid://co5r5svqbccfm" path="res://data/tricks/jam_buster.tres" id="26_cat"]
+[ext_resource type="Resource" uid="uid://dyj3bjf1q5m24" path="res://data/enemies/drifter.tres" id="27_cat"]
+[ext_resource type="Resource" uid="uid://dxurqciptrnkk" path="res://data/enemies/sheriff.tres" id="28_cat"]
+[ext_resource type="Resource" uid="uid://bn81sslxqiner" path="res://data/enemies/gambler.tres" id="29_cat"]
+[ext_resource type="Resource" uid="uid://hvtcumjavjmm" path="res://data/enemies/hangman.tres" id="30_cat"]
+[ext_resource type="Resource" uid="uid://dosow7d1qisyx" path="res://data/starting_pouch.tres" id="31_cat"]
+
+[resource]
+script = ExtResource("1_cat")
+revolvers = Array[ExtResource("s1_cat")]([ExtResource("2_cat"), ExtResource("3_cat"), ExtResource("4_cat")])
+bullets = Array[ExtResource("s2_cat")]([ExtResource("5_cat"), ExtResource("6_cat"), ExtResource("7_cat"), ExtResource("8_cat"), ExtResource("9_cat"), ExtResource("10_cat"), ExtResource("11_cat"), ExtResource("12_cat"), ExtResource("13_cat"), ExtResource("14_cat"), ExtResource("15_cat"), ExtResource("16_cat"), ExtResource("17_cat"), ExtResource("18_cat")])
+starting_tricks = Array[ExtResource("s3_cat")]([ExtResource("19_cat"), ExtResource("20_cat"), ExtResource("21_cat"), ExtResource("22_cat")])
+unlockable_tricks = Array[ExtResource("s3_cat")]([ExtResource("22_cat"), ExtResource("23_cat"), ExtResource("24_cat"), ExtResource("25_cat"), ExtResource("26_cat")])
+enemies = Array[ExtResource("s4_cat")]([ExtResource("27_cat"), ExtResource("28_cat"), ExtResource("29_cat"), ExtResource("30_cat")])
+starting_pouch = ExtResource("31_cat")
+speed_loader = ExtResource("22_cat")
+fan_the_hammer = ExtResource("24_cat")
+wild_card = ExtResource("23_cat")
+steady_hand = ExtResource("25_cat")
+grease = ExtResource("26_cat")

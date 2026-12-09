@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ComboDefinition" format=3 uid="uid://dk62lrchc1k45"]
+
+[ext_resource type="Script" uid="uid://wui3auspnknp" path="res://data/combo_definition.gd" id="1_1sgq7"]
+
+[resource]
+script = ExtResource("1_1sgq7")
+id = &"WWW"
+title = "Jackpot"
+pattern = Array[int]([5, 5, 5])
+match_mode = 1
+priority = 700
+reward = 1
+amount = 15
+bonus_block = 10
+bonus_tp = 2
+description = "Deal 15 damage, gain 10 block and 2 TP. Requires three actual Wilds."

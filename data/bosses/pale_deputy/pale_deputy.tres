@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://ce6lav3dhckyf"]
+
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "The Pale Deputy"
+max_hp = 95
+bounty = 100
+actions = Array[int]([1, 0, 0, 2, 0])
+amounts = Array[int]([14, 12, 7, 3, 16])
+hits = Array[int]([1, 1, 2, 1, 1])
+low_health_attack_bonus = 4

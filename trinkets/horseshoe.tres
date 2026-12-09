@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TrinketData" format=3 uid="uid://0hmx3yny8p7q"]
+[ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"horseshoe"
+title = "Lucky Horseshoe"
+description = "Requires redesign: combo preservation is obsolete for volley combos. No active effect."
+amount = 1
+limit = 1
+requires_redesign = true

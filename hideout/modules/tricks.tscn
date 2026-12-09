@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cobprmnkk6ul4"]
+
+[ext_resource type="Script" uid="uid://bspgo0sl526gk" path="res://hideout/modules/tricks.gd" id="1"]
+
+[node name="Tricks" type="VBoxContainer"]
+theme_override_constants/separation = 1
+script = ExtResource("1")
+
+[node name="Heading" type="Label" parent="."]
+theme_override_colors/font_color = Color(1, 0.84, 0.57, 1)
+theme_override_font_sizes/font_size = 15
+text = "Starting Tricks   /   Quick Load fixed in slot 3"
+
+[node name="Slots" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+
+[node name="Contents" type="Label" parent="."]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 14
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Choices" type="VBoxContainer" parent="Scroll"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+
+[node name="Actions" type="HBoxContainer" parent="."]
+
+[node name="Save" type="Button" parent="Actions"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 14
+text = "Save Loadout"
+
+[node name="Restore" type="Button" parent="Actions"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 14
+text = "Restore Defaults"

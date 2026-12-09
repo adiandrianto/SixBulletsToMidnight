@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ComboSet" format=3 uid="uid://28mvukrvx457"]
+
+[ext_resource type="Script" uid="uid://wui3auspnknp" path="res://data/combo_definition.gd" id="1_smmly"]
+[ext_resource type="Resource" uid="uid://dqqokh0ilws3j" path="res://data/combos/AA.tres" id="2_tjpw5"]
+[ext_resource type="Resource" uid="uid://cslgilitgkaax" path="res://data/combos/GG.tres" id="3_nwbyv"]
+[ext_resource type="Resource" uid="uid://bnbqrnpjy6ewe" path="res://data/combos/FF.tres" id="4_b1ow1"]
+[ext_resource type="Resource" uid="uid://b7aknbx6rrnlh" path="res://data/combos/RR.tres" id="5_smmly"]
+[ext_resource type="Resource" uid="uid://q54503neh1bf" path="res://data/combos/AAA.tres" id="6_t21b3"]
+[ext_resource type="Resource" uid="uid://smffciexp6j5" path="res://data/combos/GGG.tres" id="7_h6ie7"]
+[ext_resource type="Resource" uid="uid://cdma1c2y2a0d3" path="res://data/combos/FFF.tres" id="8_hlutr"]
+[ext_resource type="Resource" uid="uid://dk62lrchc1k45" path="res://data/combos/WWW.tres" id="9_387uv"]
+[ext_resource type="Resource" uid="uid://d3e10j8yhsnxm" path="res://data/combos/RRR.tres" id="9_t21b3"]
+[ext_resource type="Resource" uid="uid://d2aq8lp5t10fo" path="res://data/combos/FA.tres" id="10_smmly"]
+[ext_resource type="Resource" uid="uid://bjhhr7ibmcyr6" path="res://data/combos/FAA.tres" id="11_t21b3"]
+[ext_resource type="Resource" uid="uid://d07qkha32ntym" path="res://data/combos/GAA.tres" id="12_h6ie7"]
+[ext_resource type="Script" uid="uid://dn51nv8bhlqc" path="res://data/combo_set.gd" id="13_rthq7"]
+[ext_resource type="Resource" uid="uid://by5ygruqvboir" path="res://data/combos/EA.tres" id="14_ea"]
+[ext_resource type="Resource" uid="uid://cb4yii2kawawx" path="res://data/combos/PP.tres" id="15_387uv"]
+[ext_resource type="Resource" uid="uid://cqxl31wfukooo" path="res://data/combos/BB.tres" id="16_68ggg"]
+
+[resource]
+script = ExtResource("13_rthq7")
+combos = Array[ExtResource("1_smmly")]([ExtResource("2_tjpw5"), ExtResource("3_nwbyv"), ExtResource("4_b1ow1"), ExtResource("5_smmly"), ExtResource("6_t21b3"), ExtResource("7_h6ie7"), ExtResource("8_hlutr"), ExtResource("9_t21b3"), ExtResource("9_387uv"), ExtResource("10_smmly"), ExtResource("11_t21b3"), ExtResource("12_h6ie7"), ExtResource("14_ea"), ExtResource("15_387uv"), ExtResource("16_68ggg")])

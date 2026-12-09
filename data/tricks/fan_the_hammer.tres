@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TrickDefinition" format=3 uid="uid://qd5pcq2pxjr2"]
+
+[ext_resource type="Script" uid="uid://76m27cdu5o00" path="res://data/trick_definition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cvf3cw5grxcnj" path="res://ui/trick_icons/second_chance.png" id="2"]
+[ext_resource type="Resource" uid="uid://d36dmnxh8htx2" path="res://campaign/ranks/gunslinger.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+kind = 5
+title = "Fan the Hammer"
+description = "Fire one extra shot this turn. Your block drops to 0 before enemies act."
+cost = 2
+minimum_hunter_rank = ExtResource("3")
+icon = ExtResource("2")
+targeting_mode = 3

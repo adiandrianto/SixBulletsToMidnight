@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://clesu4mnj1l03"]
+
+[ext_resource type="Script" uid="uid://bt1n3swpt1uwx" path="res://hideout/modules/hunter_journal.gd" id="1"]
+
+[node name="HunterJournal" type="VBoxContainer"]
+script = ExtResource("1")
+
+[node name="Heading" type="Label" parent="."]
+theme_override_colors/font_color = Color(1, 0.84, 0.57, 1)
+theme_override_font_sizes/font_size = 20
+text = "Hunter Journal"
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Contents" type="Label" parent="Scroll"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3

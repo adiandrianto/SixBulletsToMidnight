@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://fbjnbp036d8v"]
+
+[ext_resource type="Script" uid="uid://dorv4q55nlhxj" path="res://ui/duel_dialog.gd" id="dialog"]
+
+[sub_resource type="StyleBoxFlat" id="Surface"]
+bg_color = Color(0.14902, 0.16471, 0.14902, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.53333, 0.45098, 0.30588, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="DuelDialog" type="ColorRect" unique_id=375910084]
+z_index = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.04, 0.06, 0.05, 0.91)
+script = ExtResource("dialog")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1812798047]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 6.0
+offset_right = -10.0
+offset_bottom = -6.0
+theme_override_styles/panel = SubResource("Surface")
+
+[node name="Margin" type="MarginContainer" parent="Panel" unique_id=55163192]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/Margin" unique_id=1461970176]
+layout_mode = 2
+
+[node name="Body" type="VBoxContainer" parent="Panel/Margin/Scroll" unique_id=1362705042]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4

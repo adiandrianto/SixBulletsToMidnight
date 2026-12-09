@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BountyObjectiveData" format=3 uid="uid://o437fycabl7n"]
+[ext_resource type="Script" uid="uid://bn06r2vx43bkg" path="res://objectives/bounty_objective_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"hp_loss"
+title = "Untouchable"
+description = "Win without losing HP."
+metric = 3
+target = 0
+bonus_money = 50

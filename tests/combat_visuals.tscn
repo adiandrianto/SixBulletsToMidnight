@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://5dhow44sqs44"]
+
+[ext_resource type="Script" uid="uid://chn6qtrhk34gf" path="res://tests/combat_visuals.gd" id="1"]
+
+[node name="CombatVisuals" type="Node"]
+script = ExtResource("1")

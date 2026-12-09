@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cl4f62qid77yj"]
+
+[ext_resource type="StyleBox" uid="uid://c1ymiv81wqiwx" path="res://ui/styles/basic_frame.tres" id="frame"]
+
+[sub_resource type="StyleBoxFlat" id="GoldenFrame"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.78, 0.27, 1)
+
+[sub_resource type="StyleBoxFlat" id="Flash"]
+bg_color = Color(0.8666667, 0.8117647, 0.6, 1)
+
+[node name="VolleySlot" type="PanelContainer" unique_id=517162336]
+custom_minimum_size = Vector2(18, 18)
+scale = Vector2(4, 4)
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("frame")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=479206638]
+texture_filter = 1
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Dash" type="Label" parent="." unique_id=1759684241]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6627451, 0.6117647, 0.5529412, 1)
+theme_override_font_sizes/font_size = 8
+text = "-"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Flash" type="Panel" parent="." unique_id=759964081]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Flash")
+
+[node name="GoldenFrame" type="Panel" parent="." unique_id=304692987]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("GoldenFrame")

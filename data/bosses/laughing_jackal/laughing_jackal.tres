@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://yuw2v4t84gcv"]
+
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "The Laughing Jackal"
+max_hp = 75
+bounty = 80
+actions = Array[int]([4, 0, 4, 0, 1])
+amounts = Array[int]([6, 6, 8, 12, 6])
+hits = Array[int]([1, 2, 1, 1, 1])
+low_health_attack_bonus = 2
+counter_block = 4

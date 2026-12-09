@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TrickDefinition" format=3 uid="uid://h6jqwcdvykur"]
+
+[ext_resource type="Script" uid="uid://76m27cdu5o00" path="res://data/trick_definition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://ibe6c51kyg0w" path="res://ui/trick_icons/safety_lock.png" id="2"]
+[ext_resource type="Resource" uid="uid://c4jyoj4ek51jh" path="res://campaign/ranks/veteran.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+kind = 7
+title = "Steady Hand"
+description = "Choose the chamber your next volley starts from. Once per fight."
+cost = 4
+minimum_hunter_rank = ExtResource("3")
+icon = ExtResource("2")
+targeting_mode = 2

@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://ckx11l15fv85a"]
+
+[ext_resource type="Texture2D" uid="uid://ep2shcr2rgum" path="res://ui/bullets_side/bullet_attack_side.png" id="1_67py8"]
+[ext_resource type="Shader" uid="uid://dhpd4s1dru4wa" path="res://prefabs/reserve_hover_outline.gdshader" id="outline"]
+[ext_resource type="Script" uid="uid://cfhokalgsn257" path="res://prefabs/reserve_prefab.gd" id="script"]
+[ext_resource type="Theme" uid="uid://d4kuy1n0ww4b2" path="res://prefabs/bullet_theme.tres" id="theme"]
+
+[sub_resource type="ShaderMaterial" id="HoverOutline"]
+resource_local_to_scene = true
+shader = ExtResource("outline")
+shader_parameter/hovered = false
+shader_parameter/outline_color = Color(0.85098, 0.68235, 0.37255, 1)
+
+[sub_resource type="StyleBoxFlat" id="TargetFrame"]
+bg_color = Color(0, 0, 0, 0)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.51765, 0.84314, 0.73725, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="Animation" id="Animation_67py8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_e0cl2"]
+resource_name = "hovered"
+length = 0.05
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -4)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_huvmb"]
+_data = {
+&"RESET": SubResource("Animation_67py8"),
+&"hovered": SubResource("Animation_e0cl2")
+}
+
+[node name="Reserve" type="TextureButton" unique_id=1268063230]
+texture_filter = 1
+material = SubResource("HoverOutline")
+custom_minimum_size = Vector2(24, 24)
+pivot_offset = Vector2(0, -4)
+offset_transform_enabled = true
+mouse_default_cursor_shape = 2
+theme = ExtResource("theme")
+texture_normal = ExtResource("1_67py8")
+stretch_mode = 4
+script = ExtResource("script")
+
+[node name="BulletName" type="Label" parent="." unique_id=1844693879]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = -55.0
+offset_bottom = 11.0
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Summary" type="Label" parent="." unique_id=103997146]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -56.0
+offset_top = -18.0
+offset_right = -55.0
+offset_bottom = -7.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+
+[node name="TargetFrame" type="Panel" parent="." unique_id=50556268]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -56.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("TargetFrame")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1882157541]
+libraries/ = SubResource("AnimationLibrary_huvmb")

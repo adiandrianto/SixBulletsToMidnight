@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ComboDefinition" format=3 uid="uid://d3e10j8yhsnxm"]
+
+[ext_resource type="Script" uid="uid://wui3auspnknp" path="res://data/combo_definition.gd" id="1_gg4g6"]
+
+[resource]
+script = ExtResource("1_gg4g6")
+id = &"RRR"
+title = "Miracle Cure"
+pattern = Array[int]([2, 2, 2])
+priority = 400
+reward = 5
+amount = 6
+description = "Heal 6 HP and cleanse all negative statuses."

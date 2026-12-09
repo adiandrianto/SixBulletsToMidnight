@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TrinketData" format=3 uid="uid://bi730bmsjiq1v"]
+[ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"fang"
+title = "Snake Fang"
+description = "Your first Poison application each combat adds 2 stacks. Poison ticks bypass Block and lose 1 stack."
+rarity = 1
+amount = 2
+limit = 1

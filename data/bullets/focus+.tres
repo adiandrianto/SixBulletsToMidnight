@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BulletDefinition" format=3 uid="uid://cupxc3i8k8bfl"]
+
+[ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="1"]
+[ext_resource type="Resource" uid="uid://d36dmnxh8htx2" path="res://campaign/ranks/gunslinger.tres" id="rank"]
+
+[resource]
+script = ExtResource("1")
+id = 7
+title = "Gambler's Round"
+category = 3
+effect = 10
+rarity = 1
+amount = 1
+secondary = 3
+description = "Restore 1–3 TP."
+minimum_hunter_rank = ExtResource("rank")

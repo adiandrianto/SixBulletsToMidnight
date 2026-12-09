@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BountyObjectiveData" format=3 uid="uid://5dduu6y1lupf"]
+[ext_resource type="Script" uid="uid://bn06r2vx43bkg" path="res://objectives/bounty_objective_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"golden"
+title = "Golden Gunslinger"
+description = "Fire 3 loaded Golden Chamber shots."
+metric = 4
+target = 3
+bonus_money = 25
+requires_golden = true

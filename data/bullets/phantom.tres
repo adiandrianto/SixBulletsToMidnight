@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://bj5mqg4uv2a61"]
+
+[ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="1"]
+
+[ext_resource type="Resource" uid="uid://bijdru72uo62j" path="res://campaign/ranks/marshal.tres" id="rank"]
+
+[resource]
+script = ExtResource("1")
+minimum_hunter_rank = ExtResource("rank")
+id = 18
+title = "Phantom Round"
+category = 4
+effect = 13
+rarity = 2
+amount = 0
+secondary = 0
+description = "Repeat the previous bullet effect at base strength."

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://dk0uhp55dsno2"]
+
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://kf1s42trfo17" path="res://ui/portrait_siluet.png" id="2_qoib4"]
+
+[resource]
+script = ExtResource("1")
+title = "Undertaker"
+max_hp = 44
+bounty = 65
+actions = Array[int]([0, 3, 1])
+amounts = Array[int]([10, 6, 8])
+hits = Array[int]([1, 1, 1])

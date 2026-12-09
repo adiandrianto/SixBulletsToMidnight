@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BulletDefinition" format=3 uid="uid://dffo8afxrr3nf"]
+
+[ext_resource type="Resource" uid="uid://c8yxjfrw7cehw" path="res://campaign/ranks/deputy.tres" id="1_v760f"]
+[ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="2_rcnxu"]
+
+[resource]
+script = ExtResource("2_rcnxu")
+id = 5
+title = "Fortified Round"
+category = 1
+effect = 1
+rarity = 1
+amount = 8
+description = "Gain 8 block."
+minimum_hunter_rank = ExtResource("1_v760f")

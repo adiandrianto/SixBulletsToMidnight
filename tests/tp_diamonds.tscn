@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://b787i1wp3hoj"]
+
+[ext_resource type="Script" uid="uid://rm00jjkjyl7" path="res://tests/tp_diamonds.gd" id="1"]
+
+[node name="TPDiamondsTest" type="Node"]
+script = ExtResource("1")

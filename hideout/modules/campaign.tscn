@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ca26ai0dns460"]
+
+[ext_resource type="Script" uid="uid://karo2fg5wtdj" path="res://hideout/modules/campaign.gd" id="1"]
+
+[node name="Campaign" type="VBoxContainer"]
+script = ExtResource("1")
+
+[node name="Heading" type="Label" parent="."]
+theme_override_colors/font_color = Color(1, 0.84, 0.57, 1)
+theme_override_font_sizes/font_size = 20
+text = "Campaign"
+
+[node name="Chapters" type="ItemList" parent="."]
+unique_name_in_owner = true
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 15

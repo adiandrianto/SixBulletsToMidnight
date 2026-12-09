@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dk7g8ywktrfss"]
+
+[ext_resource type="Script" uid="uid://27lp5mrwhbva" path="res://tests/group_targeting.gd" id="1"]
+
+[node name="GroupTargeting" type="Node"]
+script = ExtResource("1")

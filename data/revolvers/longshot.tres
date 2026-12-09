@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RevolverData" format=3 uid="uid://bx64n5u3b4gax"]
+
+[ext_resource type="Script" uid="uid://dinlfj723nuyy" path="res://data/revolver_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://3x7qlqyere5y" path="res://data/bosses/grave_rider/grave_rider.tres" id="enemy"]
+
+[resource]
+script = ExtResource("1")
+id = &"longshot"
+display_name = "Longshot"
+description = "A stronger Golden Chamber with less room for spare rounds."
+golden_multiplier = 3.0
+reserve_capacity = 2
+required_defeat = ExtResource("enemy")

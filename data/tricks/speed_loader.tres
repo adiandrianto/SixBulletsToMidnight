@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TrickDefinition" format=3 uid="uid://nvo8m3825ijd"]
+
+[ext_resource type="Script" uid="uid://76m27cdu5o00" path="res://data/trick_definition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://5s1uccqkrr5w" path="res://ui/trick_icons/mulligan_hovered.png" id="1_b6d2s"]
+[ext_resource type="Texture2D" uid="uid://cuwd0s7wjrkvs" path="res://ui/trick_icons/mulligan.png" id="1_d24xb"]
+[ext_resource type="Resource" uid="uid://c8yxjfrw7cehw" path="res://campaign/ranks/deputy.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+kind = 4
+title = "Speed Loader"
+description = "Discard your reserve and draw a new hand. Your next Quick Load this turn costs 0 TP."
+cost = 2
+minimum_hunter_rank = ExtResource("2")
+icon = ExtResource("1_d24xb")
+hovered_icon = ExtResource("1_b6d2s")
+targeting_mode = 3

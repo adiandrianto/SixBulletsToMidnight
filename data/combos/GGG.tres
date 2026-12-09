@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ComboDefinition" format=3 uid="uid://smffciexp6j5"]
+
+[ext_resource type="Script" uid="uid://wui3auspnknp" path="res://data/combo_definition.gd" id="1_wmtks"]
+
+[resource]
+script = ExtResource("1_wmtks")
+id = &"GGG"
+title = "Iron Fortress"
+pattern = Array[int]([1, 1, 1])
+priority = 400
+reward = 2
+amount = 8
+description = "Gain 8 block."

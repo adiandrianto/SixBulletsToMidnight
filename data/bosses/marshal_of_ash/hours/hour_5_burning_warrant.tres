@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BossModifierData" format=3 uid="uid://ciwsvkpvmn05r"]
+
+[ext_resource type="Script" uid="uid://dh12erx3gq1ih" path="res://run/boss_modifier_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dofa06hmoiav6" path="res://ui/action_icons/burn_action.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"burning_warrant"
+title = "Burning Warrant"
+description = "Every 2 turns you gain 3 Burn."
+icon = ExtResource("2")
+effect = 4
+amount = 3
+interval = 2

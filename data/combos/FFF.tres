@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ComboDefinition" format=3 uid="uid://cdma1c2y2a0d3"]
+
+[ext_resource type="Script" uid="uid://wui3auspnknp" path="res://data/combo_definition.gd" id="1_6y8ew"]
+
+[resource]
+script = ExtResource("1_6y8ew")
+id = &"FFF"
+title = "Perfect Focus"
+pattern = Array[int]([3, 3, 3])
+priority = 400
+reward = 6
+bonus_tp = 7
+description = "Gain Max TP. Your next Trick is free."

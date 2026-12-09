@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BountyData" format=3 uid="uid://b8ncgy32wemaq"]
+
+[ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://dr0omdilat3t2" path="res://data/enemies/dynamiter.tres" id="2"]
+[ext_resource type="Resource" uid="uid://cggah4wdbcjsg" path="res://run/rewards/advanced.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"dynamiter"
+enemy = ExtResource("2")
+difficulty = "Hard"
+fighting_style = "Double blasts, poison and a big charge"
+reward_profile = ExtResource("3")
+grants_trinket = true

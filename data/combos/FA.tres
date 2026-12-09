@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ComboDefinition" format=3 uid="uid://d2aq8lp5t10fo"]
+
+[ext_resource type="Script" uid="uid://wui3auspnknp" path="res://data/combo_definition.gd" id="1_3gty6"]
+
+[resource]
+script = ExtResource("1_3gty6")
+id = &"FA"
+title = "Steady Aim"
+pattern = Array[int]([3, 0])
+priority = 200
+reward = 1
+amount = 4
+description = "Deal 4 bonus damage."

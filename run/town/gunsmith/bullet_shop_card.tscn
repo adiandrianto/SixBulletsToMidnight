@@ -1,0 +1,228 @@
+[gd_scene format=3 uid="uid://d4jpbds5eufwn"]
+
+[ext_resource type="Theme" uid="uid://d4kuy1n0ww4b2" path="res://prefabs/bullet_theme.tres" id="1_wj32d"]
+[ext_resource type="Texture2D" uid="uid://dhdin0sn4oykf" path="res://ui/reserve_bullet_icon.png" id="3_t2ce7"]
+[ext_resource type="FontFile" uid="uid://b8apseqdivb1i" path="res://assets/fonts/PressStart2P-Regular.ttf" id="4_nkl5u"]
+[ext_resource type="FontFile" uid="uid://xnlgsydtlo2i" path="res://assets/fonts/Pikzel-Regular.ttf" id="5_nlt5h"]
+[ext_resource type="Texture2D" uid="uid://cifp85bdchbhb" path="res://ui/icons/favor.png" id="6_vpiuh"]
+[ext_resource type="Texture2D" uid="uid://etffxnpynwom" path="res://ui/icons/money.png" id="7_lkwfb"]
+[ext_resource type="Script" uid="uid://dbslqmvb4ncok" path="res://run/town/gunsmith/bullet_shop_card.gd" id="script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o11t1"]
+bg_color = Color(0, 0, 0, 0)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gnmpg"]
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_612qp"]
+bg_color = Color(0.8509804, 0.68235296, 0.37254903, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxEmpty" id="hit_empty"]
+
+[sub_resource type="StyleBoxFlat" id="hit_pressed"]
+bg_color = Color(1, 0.83, 0.42, 0.14)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.83, 0.42, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="hit_hover"]
+bg_color = Color(1, 1, 1, 0.07)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="hit_focus"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.83, 0.42, 0.9)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[node name="BulletShopCard" type="PanelContainer" unique_id=715697906]
+custom_minimum_size = Vector2(0, 96)
+offset_right = 240.0
+offset_bottom = 72.0
+size_flags_horizontal = 3
+theme = ExtResource("1_wj32d")
+theme_type_variation = &"Bullet"
+script = ExtResource("script")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=369922094]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=806948671]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=288396632]
+layout_mode = 2
+size_flags_vertical = 2
+
+[node name="RarityFrame" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1994762009]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_o11t1")
+
+[node name="Icon" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer/RarityFrame" unique_id=1582758382]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_t2ce7")
+stretch_mode = 3
+
+[node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1926223462]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Heavy Rounds"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="RarityBadge" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1593472584]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/panel = SubResource("StyleBoxFlat_gnmpg")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/RarityBadge" unique_id=2079176246]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_right = 4
+
+[node name="RarityLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/RarityBadge/MarginContainer" unique_id=2028385348]
+unique_name_in_owner = true
+layout_mode = 2
+text = "COMMON"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1444913383]
+layout_mode = 2
+
+[node name="Amount" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=438906719]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.77254903, 0.2784314, 1)
+theme_override_fonts/font = ExtResource("4_nkl5u")
+theme_override_font_sizes/font_size = 16
+text = "9"
+
+[node name="Effect" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1870228380]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.77254903, 0.2784314, 1)
+theme_override_fonts/font = ExtResource("5_nlt5h")
+theme_override_font_sizes/font_size = 16
+text = "Attack"
+
+[node name="ActionBar" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1560530292]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_styles/panel = SubResource("StyleBoxFlat_612qp")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ActionBar" unique_id=1754456066]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 2
+
+[node name="ActionRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ActionBar/MarginContainer" unique_id=1302718846]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ActionLabel" type="Label" parent="MarginContainer/VBoxContainer/ActionBar/MarginContainer/ActionRow" unique_id=292206697]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08627451, 0.0627451, 0.050980393, 1)
+theme_override_fonts/font = ExtResource("4_nkl5u")
+theme_override_font_sizes/font_size = 12
+text = "BUY"
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/ActionBar/MarginContainer/ActionRow" unique_id=717169328]
+layout_mode = 2
+size_flags_horizontal = 10
+texture = ExtResource("6_vpiuh")
+stretch_mode = 3
+
+[node name="FavorLabel" type="Label" parent="MarginContainer/VBoxContainer/ActionBar/MarginContainer/ActionRow" unique_id=1983717038]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(0.08627451, 0.0627451, 0.050980393, 1)
+theme_override_fonts/font = ExtResource("4_nkl5u")
+theme_override_font_sizes/font_size = 12
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="MarginContainer/VBoxContainer/ActionBar/MarginContainer/ActionRow" unique_id=822947322]
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("7_lkwfb")
+stretch_mode = 3
+
+[node name="MoneyLabel" type="Label" parent="MarginContainer/VBoxContainer/ActionBar/MarginContainer/ActionRow" unique_id=605696058]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(0.08627451, 0.0627451, 0.050980393, 1)
+theme_override_fonts/font = ExtResource("4_nkl5u")
+theme_override_font_sizes/font_size = 12
+text = "55"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HitArea" type="Button" parent="." unique_id=1907755301]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("hit_empty")
+theme_override_styles/pressed = SubResource("hit_pressed")
+theme_override_styles/hover = SubResource("hit_hover")
+theme_override_styles/hover_pressed = SubResource("hit_pressed")
+theme_override_styles/disabled = SubResource("hit_empty")
+theme_override_styles/focus = SubResource("hit_focus")

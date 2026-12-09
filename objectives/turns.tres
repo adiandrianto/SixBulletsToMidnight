@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BountyObjectiveData" format=3 uid="uid://d3kjr8jelxerc"]
+[ext_resource type="Script" uid="uid://bn06r2vx43bkg" path="res://objectives/bounty_objective_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = &"turns"
+title = "Quick Justice"
+description = "Win by the end of turn 5."
+metric = 1
+target = 5
+bonus_money = 35

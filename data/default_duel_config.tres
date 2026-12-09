@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DuelConfig" format=3 uid="uid://csy4s1lqxpawu"]
+
+[ext_resource type="Script" uid="uid://b7mvdy2ign6ud" path="res://data/duel_config.gd" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")
+max_hp = 40
+starting_tp = 3
+tp_regen = 1
+shots_per_turn = 3
+victory_recovery = 5
+max_trinket = 3
+max_trick = 4

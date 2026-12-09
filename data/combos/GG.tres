@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ComboDefinition" format=3 uid="uid://cslgilitgkaax"]
+
+[ext_resource type="Script" uid="uid://wui3auspnknp" path="res://data/combo_definition.gd" id="1_liqtj"]
+
+[resource]
+script = ExtResource("1_liqtj")
+id = &"C15"
+title = "Iron Wall"
+pattern = Array[int]([1, 1])
+priority = 200
+reward = 2
+amount = 4
+description = "Gain 4 block."

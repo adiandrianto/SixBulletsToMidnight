@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://hvtcumjavjmm"]
+
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://kf1s42trfo17" path="res://ui/portrait_siluet.png" id="2_ogci8"]
+
+[resource]
+script = ExtResource("1")
+title = "The Hangman"
+max_hp = 65
+bounty = 60
+actions = Array[int]([0, 1, 0, 3])
+amounts = Array[int]([8, 12, 14, 6])
+hits = Array[int]([1, 1, 1, 1])
+low_health_attack_bonus = 2

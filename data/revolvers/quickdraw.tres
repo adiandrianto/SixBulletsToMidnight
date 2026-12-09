@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RevolverData" format=3 uid="uid://bpvvbht4j22lg"]
+
+[ext_resource type="Script" uid="uid://dinlfj723nuyy" path="res://data/revolver_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://d36dmnxh8htx2" path="res://campaign/ranks/gunslinger.tres" id="rank"]
+[ext_resource type="Resource" uid="uid://c8f0xa0an3xxw" path="res://data/tricks/quick_load.tres" id="trick"]
+
+[resource]
+script = ExtResource("1")
+id = &"quickdraw"
+display_name = "Quickdraw"
+description = "A fast reload at the cost of Trick Point capacity."
+max_tp = 4
+minimum_rank = ExtResource("rank")
+free_trick_each_turn = ExtResource("trick")

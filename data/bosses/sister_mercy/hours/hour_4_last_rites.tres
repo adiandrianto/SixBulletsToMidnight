@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BossModifierData" format=3 uid="uid://g5mis2uudxb5"]
+
+[ext_resource type="Script" uid="uid://dh12erx3gq1ih" path="res://run/boss_modifier_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://ir00scwj5p7l" path="res://ui/action_icons/heal_action.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"last_rites"
+title = "Last Rites"
+description = "Every 2 turns Sister Mercy heals 5 HP."
+icon = ExtResource("2")
+effect = 3
+amount = 5
+interval = 2

@@ -1,0 +1,118 @@
+"""Run the Godot import, regression suites, and the main-scene smoke check."""
+
+import argparse
+from pathlib import Path
+import subprocess
+import tempfile
+
+
+SUITES = {
+    "revolvers": "Revolver failures: 0",
+    "objectives": "Objective failures: 0",
+    "lieutenants": "Lieutenant failures: 0",
+    "round_feedback": "Round feedback failures: 0",
+    "enemy_sprites": "Enemy sprite failures: 0",
+    "combat_polish": "Combat polish failures: 0",
+    "expedition_budget": "Expedition budget failures: 0",
+    "enemy_roster": "Enemy roster failures: 0",
+    "enemy_intents": "checks, 0 failures",
+    "trinkets": "Trinket failures: 0",
+    "starting_tricks": "Starting Trick failures: 0",
+    "starting_pouch": "Starting pouch failures: 0",
+    "ammunition_unlocks": "Ammunition unlock failures: 0",
+    "hunter_xp": "Hunter XP failures: 0",
+    "hideout": "Hideout failures: 0",
+    "campaign": "Campaign failures: 0",
+    "gunsmith": "Gunsmith failures: 0",
+    "doctor": "Doctor failures: 0",
+    "bounty_board": "Bounty board failures: 0",
+    "block_feedback": "Block feedback failures: 0",
+    "bullet_prefab": "Bullet prefab: 0 failures",
+    "trick_prefab": "Trick prefab failures: 0",
+    "reserve_prefab": "Reserve prefab failures: 0",
+    "foundation": "Foundation check true",
+    "targeting": "Targeting check true",
+    "chamber_clicks": "checks, 0 failures",
+    "combos": "Combo check true",
+    "volley_ui": "checks, 0 failures",
+    "volley_tracker": "checks, 0 failures",
+    "catalogue": "Catalogue and enemy failures: 0",
+    "combat_rules": "checks, 0 failures",
+    "ui_inputs": "checks, 0 failures",
+    "hit_feedback": "Hit feedback failures: 0",
+    "turn_pacing": "Turn pacing failures: 0",
+    "progression": "Progression and launch scene failures: 0",
+    "full_run": "Full run invariants:",
+    "rule_changes": "checks, 0 failures",
+    "multi_enemy": "checks, 0 failures",
+    "economy": "Economy failures: 0",
+    "midnight_clock": "Midnight clock:",
+}
+PROJECT = Path(__file__).resolve().parents[1]
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--godot", default="godot", help="Godot 4.7 executable")
+    binary = parser.parse_args().godot
+    logs = Path(tempfile.mkdtemp(prefix="bounty-tests-"))
+    print(f"Validation logs: {logs}", flush=True)
+
+    def run(name: str, args: list[str], marker: str = "") -> None:
+        log = logs / f"{name}.log"
+        result = subprocess.run(
+            [binary, "--headless", "--path", str(PROJECT), "--log-file", str(log), *args],
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120,
+        )
+        output = result.stdout.decode("utf-8", errors="replace")
+        for line in output.splitlines():
+            if line == "ERROR: Failed to read the root certificate store.":
+                continue  # Known offline Windows sandbox diagnostic.
+            if line.startswith("ERROR:") and line.endswith("resources still in use at exit (run with --verbose for details)."):
+                continue  # Exit-time leak report from test scripts quitting with live objects; not a gameplay error.
+            if "SCRIPT ERROR" in line or line.startswith("ERROR:"):
+                raise SystemExit(f"{name}: {line}\n{output}")
+        if result.returncode or marker not in output:
+            raise SystemExit(f"{name} failed\n{output}")
+        print(f"PASS {name}", flush=True)
+
+    run("import", ["--import"])
+    for suite, marker in SUITES.items():
+        frames = {"turn_pacing": "2400", "combat_polish": "1500", "full_run": "1800"}.get(suite, "600")
+        # Turn pacing measures wall time; accelerated fixed steps invalidate it.
+        timing = "--max-fps" if suite in ("turn_pacing", "combat_polish") else "--fixed-fps"
+        run(suite, ["--script", f"res://tests/{suite}.gd", timing, "60", "--quit-after", frames], marker)
+    # Scene-launched suites: autoloads (UiSfx, Music) exist only when a scene runs.
+    run("group_targeting", ["res://tests/group_targeting.tscn"], "Group targeting:")
+    if "checks, 0 failures" not in (logs / "group_targeting.log").read_text(errors="replace"):
+        raise SystemExit("group_targeting reported failures")
+    run("jam_rules", ["res://tests/jam_rules.tscn"], "Jam rules:")
+    if "checks, 0 failures" not in (logs / "jam_rules.log").read_text(errors="replace"):
+        raise SystemExit("jam_rules reported failures")
+    run("combo_lab", ["res://tests/combo_lab.tscn"], "Combo lab:")
+    if "checks, 0 failures" not in (logs / "combo_lab.log").read_text(errors="replace"):
+        raise SystemExit("combo_lab reported failures")
+    # Playtest framework: launched through its scene so autoloads exist.
+    run("playtest_smoke", ["res://tests/playtest/playtest_runner.tscn", "--", "--mode", "smoke"], "Playtest smoke:")
+    if "checks, 0 failures" not in (logs / "playtest_smoke.log").read_text(errors="replace"):
+        raise SystemExit("playtest_smoke reported failures")
+    run("new_tricks", ["res://tests/new_tricks.tscn"], "New tricks:")
+    if "checks, 0 failures" not in (logs / "new_tricks.log").read_text(errors="replace"):
+        raise SystemExit("new_tricks reported failures")
+    run("tutorial", ["res://tests/tutorial.tscn", "--quit-after", "1800"], "Tutorial checks:")
+    if "0 failures" not in (logs / "tutorial.log").read_text(errors="replace"):
+        raise SystemExit("tutorial reported failures")
+    run("combo_discovery", ["res://tests/combo_discovery.tscn"], "Combo discovery checks:")
+    if "0 failures" not in (logs / "combo_discovery.log").read_text(errors="replace"):
+        raise SystemExit("combo discovery reported failures")
+    run("ammo_feedback", ["res://tests/ammo_feedback.tscn"], "Ammo feedback:")
+    if "checks, 0 failures" not in (logs / "ammo_feedback.log").read_text(errors="replace"):
+        raise SystemExit("ammo_feedback reported failures")
+    run("bullet_card", ["res://tests/bullet_card.tscn"], "Bullet card:")
+    if "checks, 0 failures" not in (logs / "bullet_card.log").read_text(errors="replace"):
+        raise SystemExit("bullet_card reported failures")
+    run("launch", ["--script", "res://tests/launch.gd", "--fixed-fps", "60", "--quit-after", "180"])
+
+
+if __name__ == "__main__":
+    main()
