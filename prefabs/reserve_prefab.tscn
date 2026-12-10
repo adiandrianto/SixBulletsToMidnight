@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ckx11l15fv85a"]
 
-[ext_resource type="Texture2D" uid="uid://ep2shcr2rgum" path="res://ui/bullets_side/bullet_attack_side.png" id="1_67py8"]
+[ext_resource type="Texture2D" uid="uid://ep2shcr2rgum" path="res://assets/bullets_side/bullet_attack_side.png" id="1_67py8"]
 [ext_resource type="Shader" uid="uid://dhpd4s1dru4wa" path="res://prefabs/reserve_hover_outline.gdshader" id="outline"]
 [ext_resource type="Script" uid="uid://cfhokalgsn257" path="res://prefabs/reserve_prefab.gd" id="script"]
 [ext_resource type="Theme" uid="uid://d4kuy1n0ww4b2" path="res://prefabs/bullet_theme.tres" id="theme"]
@@ -9,7 +9,9 @@
 resource_local_to_scene = true
 shader = ExtResource("outline")
 shader_parameter/hovered = false
-shader_parameter/outline_color = Color(0.85098, 0.68235, 0.37255, 1)
+shader_parameter/art_scale = 1.0
+shader_parameter/art_center = Vector2(0.5, 0.5)
+shader_parameter/outline_color = Color(0.9372549, 0.88235295, 0.78039217, 1)
 
 [sub_resource type="StyleBoxFlat" id="TargetFrame"]
 bg_color = Color(0, 0, 0, 0)

@@ -498,6 +498,7 @@ func select_contract(contract: BountyData, town: TownHub) -> void:
 	var seed_value := rng.randi()
 	var screen := COMBAT.instantiate() as CombatScreen
 	screen.campaign = campaign
+	screen.cylinder_spin_count = campaign.current_spin_count
 	screen.configure_group(group, data.hp, data.max_hp, data.pouch, seed_value)
 	bind_combat(screen, contract)
 	router.show(screen)
@@ -571,6 +572,7 @@ func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition],
 			if next:
 				campaign.complete_chapter(data.chapter)
 				data.chapter = next
+				campaign.setup_chapter_spin_count(next)
 				campaign.data.selected_chapter_id = next.id
 				data.hunt_stage = 1
 				data.total_hunt_stages = next.total_hunt_stages
@@ -735,6 +737,7 @@ func resume_expedition() -> void:
 	data.shop_trinket_sold = state.sold
 	bind_wallet()
 	campaign.active_attempt = data
+	campaign.setup_chapter_spin_count(chapter)
 	var pending: Dictionary = state.pending
 	var reward_contracts := chapter.contract_pool + data.lieutenants
 	# The pending choice can belong to a contract removed from this chapter.

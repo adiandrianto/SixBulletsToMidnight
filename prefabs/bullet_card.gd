@@ -113,7 +113,7 @@ func refresh_card() -> void:
 	tooltip_text = text
 	%Icon.texture = BulletPresentation.CATEGORY_ART.get(bullet.category)
 	%NameLabel.text = bullet.title.trim_suffix(" Round")
-	%RarityFrame.modulate = get_theme_color(BulletPresentation.rarity(bullet).to_lower(), &"Bullet")
+	%RarityFrame.self_modulate = get_theme_color(BulletPresentation.rarity(bullet).to_lower(), &"Bullet")
 	%RarityLabel.text = rarity.to_upper()
 	%Amount.text = values
 	%Amount.visible = not values.is_empty()

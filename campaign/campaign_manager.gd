@@ -28,6 +28,7 @@ var resolving_encounter := false
 var storage: SaveManager
 var in_hideout := false
 var active_attempt: RunData
+var current_spin_count := 1
 ## Shown once in the Hideout when a saved loadout had to be repaired at load.
 var loadout_notice := ""
 ## Shown once in the Hideout when an interrupted expedition was refunded at load.
@@ -354,10 +355,22 @@ func preferred_chapter() -> ChapterData:
 			return chapter
 	return chapters[0] if not chapters.is_empty() else null
 
+## Adds or removes full rotations before the selected chamber lines up.
+func adjust_cylinder_spin_count(count: int) -> void:
+	current_spin_count = maxi(0, current_spin_count + count)
+
+
+func setup_chapter_spin_count(chapter: ChapterData) -> void:
+	current_spin_count = 1
+	if chapter.id == &"chapter_01":
+		adjust_cylinder_spin_count(2 if chapter.id in data.completed_chapter_ids else 1)
+
+
 func begin_attempt(run: RunData) -> void:
 	if run == active_attempt or run.status != RunData.Status.ACTIVE:
 		return
 	active_attempt = run
+	setup_chapter_spin_count(run.chapter)
 	data.selected_chapter_id = run.chapter.id
 	data.total_attempts += 1
 	data.emit_changed()
@@ -374,6 +387,8 @@ func finish_attempt(run: RunData) -> void:
 func complete_chapter(chapter: ChapterData) -> void:
 	if chapter.id not in data.completed_chapter_ids:
 		data.completed_chapter_ids.append(chapter.id)
+		if chapter.id == &"chapter_01":
+			adjust_cylinder_spin_count(1)
 	var next := find_chapter(chapter.next_chapter_id)
 	if next and next.id not in data.unlocked_chapter_ids:
 		data.unlocked_chapter_ids.append(next.id)

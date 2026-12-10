@@ -7,3 +7,4 @@ shader = ExtResource("1_ciaj3")
 shader_parameter/outline_color = Color(1, 1, 1, 1)
 shader_parameter/outline_width = 2.000000095
 shader_parameter/softness = 1.0
+shader_parameter/flash_amount = 0.0

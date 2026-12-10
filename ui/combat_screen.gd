@@ -82,6 +82,7 @@ var contract_enemy: EnemyDefinition
 ## Every enemy of a configured encounter; contract_enemy is the first of them.
 var contract_enemies: Array[EnemyDefinition] = []
 var contract_max_hp: int
+var cylinder_spin_count := 1
 var completion_reported := false
 ## Set by the run manager; absent in standalone workbench fights.
 var campaign: CampaignManager
@@ -242,7 +243,6 @@ func _ready() -> void:
 	volley.revolver_flash_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	create_playback(&"atmosphere", &"fog_drift")
 	create_playback(&"atmosphere", &"first_shot_marker")
-	create_playback(&"lighting", &"light_flicker")
 	hand_animation.animation_finished.connect(volley.on_attack_ui_animation_finished)
 	hand_animation.animation_finished.connect(volley.on_cylinder_spin_finished)
 	add_boss_modifier_badges()

@@ -22,7 +22,6 @@
 [ext_resource type="Animation" uid="uid://cpy3gdvkt0b4b" path="res://assets/animations/attack_ui.res" id="20_g3vpv"]
 [ext_resource type="Texture2D" uid="uid://dv5fv8p22uf2c" path="res://assets/turn_banner_01.png" id="22_y7foh"]
 [ext_resource type="FontFile" uid="uid://cgumqgeqss84w" path="res://ui/font/Rye-Regular.ttf" id="23_iv5w3"]
-[ext_resource type="Shader" uid="uid://dhpd4s1dru4wa" path="res://prefabs/reserve_hover_outline.gdshader" id="26_5myrf"]
 [ext_resource type="Texture2D" uid="uid://ddhe28jx6qhel" path="res://ui/icons/combo_list_icon.png" id="26_ffywg"]
 [ext_resource type="Texture2D" uid="uid://dxewa8vv7yvxk" path="res://ui/icons/spin_and_fire_icon.png" id="27_5lerr"]
 [ext_resource type="Texture2D" uid="uid://cvaatakk4rugx" path="res://assets/health_progress_bar/over.png" id="36_ey8bv"]
@@ -51,24 +50,6 @@
 [ext_resource type="PackedScene" uid="uid://bswaxqujrryxy" path="res://ui/volley_hud.tscn" id="volley"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gik00"]
-
-[sub_resource type="Gradient" id="Gradient_vtyai"]
-offsets = PackedFloat32Array(0, 0.3433735, 1)
-colors = PackedColorArray(0.8962801, 0.7446073, 0.33521828, 1, 0.96862745, 0.9254902, 0.80784315, 0, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_612qp"]
-gradient = SubResource("Gradient_vtyai")
-width = 196
-height = 196
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_vtyai"]
-gradient = SubResource("Gradient_vtyai")
-width = 196
-height = 196
-fill = 1
-fill_from = Vector2(0.5, 0.5)
 
 [sub_resource type="Gradient" id="Gradient_fiaf2"]
 offsets = PackedFloat32Array(0.45180723, 1)
@@ -376,70 +357,6 @@ _data = {
 &"fog_drift": SubResource("FogDrift")
 }
 
-[sub_resource type="Animation" id="LightReset"]
-resource_name = "RESET"
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("PointLight2D2:energy")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("PointLight2D:energy")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-
-[sub_resource type="Animation" id="Animation_v0nyx"]
-resource_name = "light_flicker"
-length = 4.0
-loop_mode = 1
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("PointLight2D:energy")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.2, 1.4, 1.5, 4),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [1.0, 1.0, 0.7, 1.0, 1.0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("PointLight2D2:energy")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.39999998, 4),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [1.0, 0.7, 1.0, 1.0]
-}
-
-[sub_resource type="AnimationLibrary" id="LightAnimations"]
-_data = {
-&"RESET": SubResource("LightReset"),
-&"light_flicker": SubResource("Animation_v0nyx")
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_attack_ui"]
 _data = {
 &"attack_ui": ExtResource("20_g3vpv")
@@ -465,38 +382,6 @@ tracks/0/keys = {
 _data = {
 &"muzzle_flash": SubResource("MuzzleFlash")
 }
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5myrf"]
-resource_local_to_scene = true
-shader = ExtResource("26_5myrf")
-shader_parameter/hovered = false
-shader_parameter/art_scale = 1.0
-shader_parameter/art_center = Vector2(0.5, 0.5)
-shader_parameter/outline_color = Color(0.85098, 0.68235, 0.37255, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_nkvni"]
-resource_local_to_scene = true
-shader = ExtResource("26_5myrf")
-shader_parameter/hovered = false
-shader_parameter/art_scale = 1.0
-shader_parameter/art_center = Vector2(0.5, 0.5)
-shader_parameter/outline_color = Color(0.85098, 0.68235, 0.37255, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_4rnr0"]
-resource_local_to_scene = true
-shader = ExtResource("26_5myrf")
-shader_parameter/hovered = false
-shader_parameter/art_scale = 1.0
-shader_parameter/art_center = Vector2(0.5, 0.5)
-shader_parameter/outline_color = Color(0.85098, 0.68235, 0.37255, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_g3vpv"]
-resource_local_to_scene = true
-shader = ExtResource("26_5myrf")
-shader_parameter/hovered = false
-shader_parameter/art_scale = 1.0
-shader_parameter/art_center = Vector2(0.5, 0.5)
-shader_parameter/outline_color = Color(0.85098, 0.68235, 0.37255, 1)
 
 [node name="CombatScreen" type="Control" unique_id=619070587]
 layout_mode = 3
@@ -530,14 +415,6 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("11_y7foh")
 stretch_mode = 5
-
-[node name="PointLight2D" type="PointLight2D" parent="." unique_id=139807656]
-position = Vector2(42, 80)
-texture = SubResource("GradientTexture2D_612qp")
-
-[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=628416130]
-position = Vector2(426, 97)
-texture = SubResource("GradientTexture2D_vtyai")
 
 [node name="Vignette" type="TextureRect" parent="." unique_id=140713563]
 layout_mode = 1
@@ -794,7 +671,6 @@ vertical_alignment = 1
 libraries/ = SubResource("CombatAnimations")
 libraries/atmosphere = SubResource("Atmosphere")
 libraries/feedback = ExtResource("combat_effects")
-libraries/lighting = SubResource("LightAnimations")
 libraries/tricks = ExtResource("trick_animations")
 libraries/ui = SubResource("AnimationLibrary_attack_ui")
 libraries/weapon = SubResource("WeaponFlash")
@@ -1277,28 +1153,24 @@ theme_override_constants/h_separation = -4
 
 [node name="Reserve1" parent="MarginContainer/LeftPanel/ReservePanelContainer/MarginContainer/ReservePanel/ReserveSlots" unique_id=1296715486 instance=ExtResource("reserve")]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_5myrf")
 layout_mode = 2
 ignore_texture_size = true
 stretch_mode = 3
 
 [node name="Reserve2" parent="MarginContainer/LeftPanel/ReservePanelContainer/MarginContainer/ReservePanel/ReserveSlots" unique_id=251822444 instance=ExtResource("reserve")]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_nkvni")
 layout_mode = 2
 ignore_texture_size = true
 stretch_mode = 3
 
 [node name="Reserve3" parent="MarginContainer/LeftPanel/ReservePanelContainer/MarginContainer/ReservePanel/ReserveSlots" unique_id=1696969573 instance=ExtResource("reserve")]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_4rnr0")
 layout_mode = 2
 ignore_texture_size = true
 stretch_mode = 3
 
 [node name="Reserve4" parent="MarginContainer/LeftPanel/ReservePanelContainer/MarginContainer/ReservePanel/ReserveSlots" unique_id=1386414279 instance=ExtResource("reserve")]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_g3vpv")
 layout_mode = 2
 ignore_texture_size = true
 stretch_mode = 3

@@ -4,10 +4,12 @@ extends RefCounted
 const KEYWORD_COLORS := {
 	"Attack": "#D94C49",
 	"Guard": "#6CA6CF",
+	"BLOCK": "#6CA6CF",
 	"Poison": "#9DBE53",
 	"Burn": "#ED8A42",
 	"Focus": "#E1BB62",
-	"Heal": "#58BBA7",
+	"Recovery": "#58BBA7",
+	"HP": "#58BBA7",
 	"TP": "#E1BB62"
 }
 

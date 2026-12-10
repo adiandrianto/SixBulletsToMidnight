@@ -45,18 +45,21 @@ func refresh_display() -> void:
 	icon = CATEGORY_ART.get(bullet.category) if bullet else null
 	texture_normal = icon
 	var category := BulletPresentation.category(bullet) if bullet else ""
-	tooltip_text = "%s - %s\n%s" % [bullet.title, category, bullet.description] if bullet else "Empty reserve"
+	tooltip_text = TooltipHelper.colorize("%s - %s\n%s" % [bullet.title, category, bullet.description]) if bullet else "Empty reserve"
 	%BulletName.text = bullet.title.trim_suffix(" Round") if bullet else "Empty"
 	%Summary.text = ("%s %s" % [category, BulletPresentation.primary_value(bullet)]).strip_edges() if bullet else ""
 	if bullet:
 		%Summary.modulate = get_theme_color(category.to_lower(), &"Bullet")
 	target_frame.visible = selected or not disabled or has_focus()
-	self_modulate = Color("85d7bc") if selected else Color.WHITE
+	#self_modulate = Color("85d7bc") if selected else Color.WHITE
 	if not selected and duel and duel.ammo and slot_index >= 0 and slot_index < duel.ammo.hand.size():
 		var round := duel.ammo.hand[slot_index]
 		if round and round.wild_card:
 			self_modulate = BulletPresentation.WILD_TINT
 
+func _make_custom_tooltip(for_text: String) -> Object:
+	return TooltipHelper.make_tooltip(for_text)
+	
 func bind_slot(combat: Duel, index: int) -> void:
 	duel = combat
 	slot_index = index
