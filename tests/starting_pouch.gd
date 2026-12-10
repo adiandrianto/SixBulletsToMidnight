@@ -36,10 +36,10 @@ func exercise() -> void:
 		var basic_swaps := [[0, "4"], [1, "4"], [2, "5"], [5, "1"]]
 		for swap in basic_swaps.slice(0, rank.pouch_replacements):
 			ids[swap[0]] = swap[1]
-		var selection := StartingPouch.new(ids, unlocked, rank)
+		var selection := StartingPouch.new(ids, unlocked.profile, rank)
 		check(selection.problem.is_empty() and selection.cost == 0 and selection.replacements == rank.pouch_replacements, "Basic replacements use slots at zero cost")
 		ids[rank.pouch_replacements] = "3"
-		check(not StartingPouch.new(ids, unlocked, rank).problem.is_empty(), "Count cap")
+		check(not StartingPouch.new(ids, unlocked.profile, rank).problem.is_empty(), "Count cap")
 	# Copy limits: rarity defaults, never below the default pouch count.
 	var legend := manager.ranks.back() as HunterRankData
 	check(StartingPouch.copy_limit(DuelCatalog.bullet_by_id("1")) == 5 and StartingPouch.copy_limit(DuelCatalog.bullet_by_id("3")) == 3, "Default pouch counts are always allowed")
@@ -48,35 +48,35 @@ func exercise() -> void:
 	check(StartingPouch.copy_limit(DuelCatalog.bullet_by_id("8")) == 2 and DuelCatalog.bullet_by_id("8").replacement_cost() == 1, "Wild: max 2, cost 1")
 	var wilds := defaults.duplicate()
 	wilds[0] = "8"
-	check(StartingPouch.new(wilds, unlocked, legend).problem.is_empty(), "Second Wild allowed")
+	check(StartingPouch.new(wilds, unlocked.profile, legend).problem.is_empty(), "Second Wild allowed")
 	wilds[1] = "8"
-	check(StartingPouch.new(wilds, unlocked, legend).problem.begins_with("Copy limit"), "Third Wild rejected")
+	check(StartingPouch.new(wilds, unlocked.profile, legend).problem.begins_with("Copy limit"), "Third Wild rejected")
 	var extra_guard := defaults.duplicate()
 	extra_guard[0] = "3"
-	check(StartingPouch.new(extra_guard, unlocked, legend).problem.begins_with("Copy limit"), "A fourth Guard Round is rejected")
+	check(StartingPouch.new(extra_guard, unlocked.profile, legend).problem.begins_with("Copy limit"), "A fourth Guard Round is rejected")
 	var heavy := defaults.duplicate()
 	for slot in 3:
 		heavy[slot] = "2"
-	check(StartingPouch.new(heavy, unlocked, legend).problem.is_empty(), "Three Heavy Rounds fit the Common limit")
+	check(StartingPouch.new(heavy, unlocked.profile, legend).problem.is_empty(), "Three Heavy Rounds fit the Common limit")
 	heavy[3] = "2"
-	check(StartingPouch.new(heavy, unlocked, legend).problem.begins_with("Copy limit"), "A fourth Heavy Round is rejected")
+	check(StartingPouch.new(heavy, unlocked.profile, legend).problem.begins_with("Copy limit"), "A fourth Heavy Round is rejected")
 	var saved_career := CampaignData.new()
 	saved_career.unlocked_ammunition_ids = DuelCatalog.ammunition_ids_for_xp(3000)
 	saved_career.starting_loadout["pouch"] = heavy
-	var repaired := StartingLoadout.new(saved_career, legend)
+	var repaired := StartingLoadout.new(saved_career.profile, legend, saved_career.campaign.starting_loadout)
 	check(repaired.problem.is_empty() and not repaired.notice.is_empty() and repaired.pouch == DuelCatalog.starting_pouch(), "Saved over-limit pouch falls back to the default pouch")
 	var rare := defaults.duplicate()
 	rare[0] = "17"
 	rare[1] = "17"
-	check(StartingPouch.new(rare, unlocked, legend).problem.begins_with("Copy limit"), "Rare rounds are limited to one copy")
+	check(StartingPouch.new(rare, unlocked.profile, legend).problem.begins_with("Copy limit"), "Rare rounds are limited to one copy")
 	check(DuelCatalog.bullet_by_id("2").replacement_cost() == 1 and DuelCatalog.bullet_by_id("9").replacement_cost() == 2 and DuelCatalog.bullet_by_id("17").replacement_cost() == 3, "Rarity costs")
 	var over := defaults.duplicate()
 	over[0] = "17"
-	check(not StartingPouch.new(over, unlocked, manager.ranks[1]).problem.is_empty(), "Budget cap even when rare ammunition unlocked")
+	check(not StartingPouch.new(over, unlocked.profile, manager.ranks[1]).problem.is_empty(), "Budget cap even when rare ammunition unlocked")
 	check(not manager.validate_pouch(over).problem.is_empty(), "Locked ammunition rejected")
 	over[0] = "15"
 	unlocked.unlocked_ammunition_ids.append("15")
-	check(not StartingPouch.new(over, unlocked, manager.ranks.back()).problem.is_empty(), "Ineligible Insurance rejected even when owned")
+	check(not StartingPouch.new(over, unlocked.profile, manager.ranks.back()).problem.is_empty(), "Ineligible Insurance rejected even when owned")
 	over = defaults.duplicate()
 	over.append("1")
 	check(not manager.save_pouch(over).is_empty(), "Thirteenth slot rejected")
@@ -116,7 +116,7 @@ func exercise() -> void:
 	runs.campaign.data.starting_loadout["pouch"] = over
 	runs.start_run()
 	check(runs.data != before and runs.data.pouch == DuelCatalog.starting_pouch(), "Start rechecks saved pouch and falls back to the default")
-	check(not StartingLoadout.new(runs.campaign.data, runs.campaign.current_rank()).notice.is_empty(), "Fallback is reported to the Hideout")
+	check(not StartingLoadout.new(runs.campaign.data.profile, runs.campaign.current_rank(), runs.campaign.data.campaign.starting_loadout).notice.is_empty(), "Fallback is reported to the Hideout")
 	game.free()
 	await process_frame
 	fixture.clean()

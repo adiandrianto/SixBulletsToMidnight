@@ -1,6 +1,8 @@
 class_name RewardProfile
 extends Resource
 
+## Set to -1 to use the economy default for the encounter.
+@export_range(-1, 10000, 1, "or_greater") var money := -1
 @export var lieutenant_ammunition := true
 @export var lieutenant_trinket := false
 @export var title := "Balanced"

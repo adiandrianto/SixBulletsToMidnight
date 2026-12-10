@@ -20,10 +20,10 @@ func exercise() -> void:
 	lost.total_hunt_stages = 6
 	lost.completed_ids.assign([&"first", &"second"])
 	lost.elapsed_seconds = 3661.9
-	lost.favors_earned = 8
+
 	lost.money_earned = 40
-	lost.money_deposited = 0
-	lost.cash_returned = 12
+
+
 	lost.final_opponent = "The Undertaker"
 	defeat.display(lost)
 	check((defeat.get_node("%Subtitle") as Label).text == "- DEFEAT -", "defeat conclusion")
@@ -48,8 +48,8 @@ func exercise() -> void:
 	won.status = RunData.Status.VICTORY
 	won.total_hunt_stages = 6
 	won.money_earned = 70
-	won.money_deposited = 50
-	won.cash_returned = 20
+
+
 	var combo := preload("uid://dqqokh0ilws3j") as ComboDefinition  # res://data/combos/AA.tres
 	won.combo_activations[combo.id] = 3
 	victory.display(won)
@@ -76,10 +76,10 @@ func check_run_flow() -> void:
 	var runs := game.get_node("RunManager") as RunManager
 	var campaign := game.get_node("CampaignManager") as CampaignManager
 	var final_chapter := campaign.chapters.back() as ChapterData
-	campaign.data.unlocked_chapter_ids.append(final_chapter.id)
+	campaign.data.profile.unlocked_chapter_ids.append(final_chapter.id)
 	runs.start_chapter(final_chapter)
 	var first := runs.data
-	check(first.elapsed_seconds == 0.0 and first.combo_activations.is_empty() and first.favors_earned == 0, "fresh statistics")
+	check(first.elapsed_seconds == 0.0 and first.combo_activations.is_empty() and first.money_earned == 0, "fresh statistics")
 	runs._process(2.0)
 	check(first.elapsed_seconds >= 2.0, "run clock advances")
 	get_tree().paused = true
@@ -100,19 +100,18 @@ func check_run_flow() -> void:
 	combat.combat_finished.emit(true, 7, combat.duel.pouch)
 	await get_tree().process_frame
 	check(runs.current is RunResult and first.status == RunData.Status.VICTORY, "final boss result")
-	check(campaign.data.total_victories == 1, "victory committed before result")
+	check(campaign.data.profile.total_victories == 1, "victory committed before result")
 	var music := get_node("/root/Music") as AudioStreamPlayer
 	check(music.playing and not (runs.current.get_node("%Jingle") as AudioStreamPlayer).playing, "combat music fades before jingle")
-	var money_after_victory := campaign.data.money
-	runs.settle_run()
+	var earned := first.money_earned
 	runs.run_finished.emit(first)
-	check(campaign.data.money == money_after_victory, "no duplicate payout")
+	check(first.money == 0 and first.money_earned == earned, "no duplicate payout")
 	await get_tree().create_timer(0.45).timeout
 	check(not music.playing, "combat music stopped after fade")
 	check((runs.current.get_node("%Jingle") as AudioStreamPlayer).playing, "jingle after combat fade")
 	(runs.current.get_node("%Retry") as Button).pressed.emit()
 	check(runs.data != first and runs.data.elapsed_seconds == 0.0 and runs.data.combo_activations.is_empty(), "retry resets statistics")
-	check(campaign.data.total_victories == 1, "retry preserves permanent progression")
+	check(campaign.data.profile.total_victories == 1, "retry preserves permanent progression")
 	town = runs.current as TownHub
 	runs.select_contract(runs.offered[0], town)
 	combat = runs.current as CombatScreen

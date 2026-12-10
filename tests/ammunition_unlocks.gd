@@ -33,7 +33,7 @@ func exercise() -> void:
 	root.add_child(game)
 	var runs: RunManager = game.get_node("RunManager")
 	var disk := SaveManager.new(fixture.path)
-	check(disk.load_campaign().unlocked_ammunition_ids.size() == 9 and notices.is_empty(), "Old save backfilled silently and existing unlock retained")
+	check(disk.load_campaign().profile.unlocked_ammunition_ids.size() == 9 and notices.is_empty(), "Old save backfilled silently and existing unlock retained")
 	var home := runs.current as HuntersHideout
 	home.navigation.item_selected.emit(4)
 	var cards: VBoxContainer = home.module.get_node("%Contents")
@@ -52,7 +52,7 @@ func exercise() -> void:
 	screen.combat_finished.emit(true, 10, screen.duel.pouch)
 	await process_frame
 	check(notices.size() == 1 and notices[0].size() == 6 and runs.data.new_ammunition_ids == notices[0], "Two rank increases unlock six rounds once")
-	check(disk.load_campaign().unlocked_ammunition_ids.size() == 15 and runs.data.eligible_ammunition_ids == initial_ids, "Permanent save and immutable run eligibility")
+	check(disk.load_campaign().profile.unlocked_ammunition_ids.size() == 15 and runs.data.eligible_ammunition_ids == initial_ids, "Permanent save and immutable run eligibility")
 	var reward_cards: VBoxContainer = runs.current.get_node("%Cards")
 	check(reward_cards.get_child_count() == 3, "Three eligible reward offers")
 	for card: BulletRewardCard in reward_cards.get_children():
@@ -76,7 +76,7 @@ func exercise() -> void:
 	career = game.get_node("CampaignManager")
 	career.ammunition_unlocked.connect(func(ids: PackedStringArray) -> void: notices.append(ids))
 	root.add_child(game)
-	check(notices.size() == 1 and career.data.unlocked_ammunition_ids.size() == 15, "Reload does not repeat notifications")
+	check(notices.size() == 1 and career.data.profile.unlocked_ammunition_ids.size() == 15, "Reload does not repeat notifications")
 	var rng := RandomNumberGenerator.new()
 	var profile := RewardProfile.new()
 	profile.rarity_weights = [0.0, 0.0, 1.0]
@@ -87,7 +87,7 @@ func exercise() -> void:
 	check(empty.is_empty(), "Empty eligible pool")
 	var reward := preload("uid://fupkhf4gspp3").instantiate() as RewardScreen  # res://run/rewards/reward_screen.tscn
 	root.add_child(reward)
-	reward.display(bounty, 0, empty, Vector2i.ZERO, null)
+	reward.display(bounty, 0, empty, 0, null)
 	check(reward.get_node("%Skip").has_focus() and AmmunitionRewards.apply_choice(AmmunitionRewards.SKIP, empty, small), "Empty reward can be skipped")
 	reward.free()
 	game.free()

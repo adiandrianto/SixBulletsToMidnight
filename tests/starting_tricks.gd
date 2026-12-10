@@ -28,8 +28,8 @@ func exercise() -> void:
 	var game := fixture.game()
 	var disk := SaveManager.new(fixture.path)
 	var legacy := CampaignData.new()
-	legacy.hunter_xp = 190
-	legacy.starting_loadout["tricks"] = PackedStringArray(["eject"])
+	legacy.profile.hunter_xp = 190
+	legacy.campaign.starting_loadout["tricks"] = PackedStringArray(["eject"])
 	disk.save_campaign(legacy)
 	root.add_child(game)
 	var runs: RunManager = game.get_node("RunManager")
@@ -39,7 +39,7 @@ func exercise() -> void:
 	custom[0] = "speed_loader"
 	var starter_unlocks := defaults.duplicate()
 	starter_unlocks.append("grease")
-	check(career.data.unlocked_trick_ids == starter_unlocks and not disk.load_campaign().starting_loadout.has("tricks"), "Grease is available at the start and legacy loadouts are repaired")
+	check(career.data.profile.unlocked_trick_ids == starter_unlocks and not disk.load_campaign().campaign.starting_loadout.has("tricks"), "Grease is available at the start and legacy loadouts are repaired")
 	check(not career.save_tricks(custom).is_empty(), "Locked Speed Loader rejected")
 	career.tricks_unlocked.connect(func(ids: PackedStringArray) -> void: notices.append(ids))
 	runs.start_run()
@@ -55,7 +55,7 @@ func exercise() -> void:
 	for trick in DuelCatalog.UNLOCKABLE_TRICKS:
 		if trick.minimum_hunter_rank == DuelCatalog.SPEED_LOADER.minimum_hunter_rank:
 			promoted.append(trick.get_id())
-	check(notices.size() == 1 and notices[0] == promoted and "speed_loader" in disk.load_campaign().unlocked_trick_ids, "Persist one promotion unlock")
+	check(notices.size() == 1 and notices[0] == promoted and "speed_loader" in disk.load_campaign().profile.unlocked_trick_ids, "Persist one promotion unlock")
 	check(not career.save_tricks(custom).is_empty() and runs.data.starting_tricks == DuelCatalog.STARTING_TRICKS, "Active hunt cannot edit starting Tricks")
 	runs.current.choice_requested.emit(AmmunitionRewards.SKIP)
 	runs.current.contract_selected.emit(runs.offered[0])
@@ -77,10 +77,10 @@ func exercise() -> void:
 	editor.choices[DuelCatalog.all_tricks().find(DuelCatalog.SPEED_LOADER)].pressed.emit()
 	check(editor.draft == custom, "Replace selected slot")
 	editor.get_node("%Save").pressed.emit()
-	check(disk.load_campaign().starting_loadout["tricks"] == custom, "Save exact order")
+	check(disk.load_campaign().campaign.starting_loadout["tricks"] == custom, "Save exact order")
 	editor.get_node("%Restore").pressed.emit()
 	editor.get_node("%Save").pressed.emit()
-	check(disk.load_campaign().starting_loadout["tricks"] == defaults, "Restore defaults")
+	check(disk.load_campaign().campaign.starting_loadout["tricks"] == defaults, "Restore defaults")
 	editor.choices[DuelCatalog.all_tricks().find(DuelCatalog.SPEED_LOADER)].pressed.emit()
 	editor.get_node("%Save").pressed.emit()
 	game.free()
@@ -113,7 +113,7 @@ func exercise() -> void:
 	d.use_skill(DuelCatalog.SPEED_LOADER)
 	check(owned(d.ammo) == before and temporary not in d.ammo.hand + d.ammo.draw_pile + d.ammo.discard, "Temporary round discarded permanently")
 	check(not d.can_use(DuelCatalog.SPEED_LOADER), "No TP prevents Speed Loader")
-	runs.campaign.data.starting_loadout["tricks"] = invalid
+	runs.campaign.data.campaign.starting_loadout["tricks"] = invalid
 	runs.start_run()
 	check(runs.data.starting_tricks == DuelCatalog.STARTING_TRICKS, "Invalid selection falls back at run start")
 	game.free()

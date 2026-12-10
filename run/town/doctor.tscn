@@ -2,8 +2,6 @@
 
 [ext_resource type="Script" uid="uid://byx51kasqwy77" path="res://run/town/doctor/doctor.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://co4g25d6r10hx" path="res://ui/enemy.png" id="2"]
-[ext_resource type="PackedScene" uid="uid://b2fhcwljvdoj" path="res://run/town/payment_selector.tscn" id="3"]
-[ext_resource type="Texture2D" uid="uid://cifp85bdchbhb" path="res://ui/icons/favor.png" id="3_fchqp"]
 [ext_resource type="Texture2D" uid="uid://etffxnpynwom" path="res://ui/icons/money.png" id="4_ylmw6"]
 
 [node name="Doctor" type="PanelContainer" unique_id=563950229]
@@ -39,25 +37,12 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.76, 0.43, 1)
 theme_override_font_sizes/font_size = 15
 
-[node name="Favor" type="TextureRect" parent="Layout/Column/HBoxContainer" unique_id=182164327]
-layout_mode = 2
-texture = ExtResource("3_fchqp")
-stretch_mode = 3
-
-[node name="FavorLabel" type="Label" parent="Layout/Column/HBoxContainer" unique_id=1353330192]
-unique_name_in_owner = true
-layout_mode = 2
-
 [node name="Money" type="TextureRect" parent="Layout/Column/HBoxContainer" unique_id=610876848]
 layout_mode = 2
 texture = ExtResource("4_ylmw6")
 stretch_mode = 3
 
 [node name="MoneyLabel" type="Label" parent="Layout/Column/HBoxContainer" unique_id=1158694058]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="Payment" parent="Layout/Column" unique_id=1016418532 instance=ExtResource("3")]
 unique_name_in_owner = true
 layout_mode = 2
 

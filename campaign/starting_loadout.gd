@@ -8,8 +8,7 @@ var problem := ""
 ## Set when a saved pouch failed validation and the default pouch was used instead.
 var notice := ""
 
-func _init(career: CampaignData, rank: HunterRankData) -> void:
-	var slots := career.starting_loadout
+func _init(career: HunterProfile, rank: HunterRankData, slots: Dictionary = {}) -> void:
 	var ids: PackedStringArray = slots.get("revolver", PackedStringArray())
 	if ids.size() == 1 and ids[0] in career.unlocked_revolver_ids:
 		revolver = DuelCatalog.revolver_for_id(ids[0])
@@ -28,7 +27,7 @@ func _init(career: CampaignData, rank: HunterRankData) -> void:
 	if tricks.is_empty():
 		tricks = DuelCatalog.STARTING_TRICKS.duplicate()
 
-static func resolve_tricks(ids: PackedStringArray, career: CampaignData) -> Array[TrickDefinition]:
+static func resolve_tricks(ids: PackedStringArray, career: HunterProfile) -> Array[TrickDefinition]:
 	var equipped: Array[TrickDefinition] = []
 	if ids.size() != DuelCatalog.STARTING_TRICKS.size() or ids[DuelCatalog.RELOAD_SLOT] != DuelCatalog.STARTING_TRICKS[DuelCatalog.RELOAD_SLOT].get_id():
 		return []

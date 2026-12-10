@@ -21,14 +21,7 @@ func display(data: RunData, offers: Array[BountyData], boss: BountyData) -> void
 	_boss = boss
 	_data = data
 	var payout := data.contract_reward(boss)
-	var prizes := PackedStringArray()
-	if payout.x > 0:
-		prizes.append("Favor")
-	if payout.y > 0:
-		prizes.append("Money")
-	%Leader.text = "%s - Boss" % boss.display_name
-	if not prizes.is_empty():
-		%Leader.text += " - " + " + ".join(prizes)
+	%Leader.text = "%s - Boss $%d" % [boss.display_name, payout]
 	leader_button.icon = boss.enemy.portrait
 	leader_button.add_theme_constant_override("icon_max_width", 18)
 	leader_button.disabled = not data.can_hunt(boss)
@@ -51,13 +44,13 @@ func display(data: RunData, offers: Array[BountyData], boss: BountyData) -> void
 		if target.id in data.defeated_lieutenant_ids:
 			state = "DEFEATED"
 		elif button.disabled:
-			state = "Complete bounties (%d/%d)" % [data.regular_bounty_wins, target.enemy.required_bounty_wins]
-		var categories := PackedStringArray()
+			state = "Bounties %d/%d" % [data.regular_bounty_wins, target.enemy.required_bounty_wins]
+		var categories := PackedStringArray(["$%d" % data.contract_reward(target)])
 		if target.awards_ammunition():
 			categories.append("Ammo")
 		if target.awards_trinket():
 			categories.append("Trinket")
-		button.text = "Elite %s\n%s\n%s" % [target.display_name, " + ".join(categories), state]
+		button.text = "Elite %s\n%s\n%s" % [target.display_name, " / ".join(categories), state]
 		button.tooltip_text = "Elite: %s" % data.encounter_enemy(target).title
 		button.pressed.connect(contract_selected.emit.bind(target))
 	%Available.text = "Regular Bounties: %d/%d" % [data.regular_bounty_wins, data.chapter.regular_limit]

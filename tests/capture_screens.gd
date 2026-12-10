@@ -14,8 +14,7 @@ func run() -> void:
 	root.size = Vector2i(480, 270)
 	var fixture := CampaignFixture.new()
 	var career := CampaignData.new()
-	career.hunter_xp = 260
-	career.money = 185
+	career.profile.hunter_xp = 260
 	DirAccess.make_dir_recursive_absolute(fixture.directory)
 	SaveManager.new(fixture.path).save_campaign(career)
 	var game := fixture.game()
@@ -23,7 +22,7 @@ func run() -> void:
 	var runs: RunManager = game.get_node("RunManager")
 	await snap("hideout")
 	(runs.current.get_node("%StartHunt") as Button).pressed.emit()
-	runs.data.favors = 9
+	runs.data.money = 9
 	runs.data.hp = 31
 	runs.data.hunt_stage = 3
 	runs.data.defeated_lieutenant_ids.clear()

@@ -11,8 +11,7 @@ extends Resource
 @export var title_prefix := "Veteran"
 ## Extra maximum HP, as a percentage of the lieutenant's base maximum HP.
 @export_range(0, 500, 1, "suffix:%") var max_hp_bonus_percent := 25
-## x = Favors, y = permanent money. Replaces the standard lieutenant payout.
-@export var reward := Vector2i(8, 50)
+@export_range(0, 10000, 1, "or_greater") var money := 8
 ## Replaces CampaignManager.lieutenant_xp for the Veteran hunt.
 @export_range(0, 1000, 1, "or_greater") var xp := 75
 ## Difficulty labels in ascending order; the Veteran shows its base label

@@ -104,27 +104,25 @@ func exercise() -> void:
 				check(tracker.status == ObjectiveProgress.Status.ACTIVE, "Restart clears progress")
 				duel.turn = 5
 				duel.begin_turn()
-		var favors_before := data.favors
-		var money_before := data.expedition_cash
+		var money_before := data.money
 		screen.combat_finished.emit(true, duel.hp, duel.pouch)
 		screen.combat_finished.emit(true, duel.hp, duel.pouch)
 		await process_frame
 		var earned := definition.metric != BountyObjectiveData.Metric.HP_LOSS
 		check((tracker.status == success) == earned, definition.title + " outcome")
 		var prize := runs.economy.reward_for(offer, data.chapter)
-		check(data.favors == favors_before + prize.x and data.expedition_cash == money_before + prize.y + (definition.bonus_money if earned else 0), "Exactly one payout: Favors to the run, bounty and objective money to expedition cash")
+		check(data.money == money_before + prize + (definition.bonus_money if earned else 0), "Exactly one payout: bounty and objective Money")
 		check(runs.current is RewardScreen and runs.current.get_node("%Summary").text.contains(definition.title), "Objective result displayed")
 		runs.current.choice_requested.emit(-1)
 		check(runs.current is TownHub and data.active_objective == null, "Objective cleared after encounter")
 	runs.start_run()
-	var money_after := runs.campaign.data.money
 	var contract := runs.offered[0]
 	runs.data.offer_objectives[contract.id] = preload("uid://d3kjr8jelxerc")  # res://objectives/turns.tres
 	runs.current.contract_selected.emit(contract)
 	var combat := runs.current as CombatScreen
 	combat.combat_finished.emit(false, 0, combat.duel.pouch)
 	await process_frame
-	check(runs.current is RunResult and runs.data.favors == 0 and runs.campaign.data.money == money_after, "Defeat pays nothing")
+	check(runs.current is RunResult and runs.data.money == 0, "Defeat pays nothing")
 	game.free()
 	fixture.clean()
 	await process_frame

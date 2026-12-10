@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dmpkkthebngyg" path="res://run/rewards/reward_screen.gd" id="1"]
 [ext_resource type="Theme" uid="uid://ctdwby4cs3rwd" path="res://ui/styles/frontier_theme.tres" id="1_jsyyd"]
-[ext_resource type="Texture2D" uid="uid://cifp85bdchbhb" path="res://ui/icons/favor.png" id="2_l1exu"]
 [ext_resource type="Texture2D" uid="uid://etffxnpynwom" path="res://ui/icons/money.png" id="3_jsyyd"]
 [ext_resource type="AudioStream" uid="uid://dhiyswmvwc1w6" path="res://sounds/music/results/victory.ogg" id="5_oqrkl"]
 
@@ -31,15 +30,6 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 20
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Margin/Rows" unique_id=1163962507]
-layout_mode = 2
-
-[node name="Favor" type="TextureRect" parent="Margin/Rows/HBoxContainer" unique_id=2125768955]
-layout_mode = 2
-texture = ExtResource("2_l1exu")
-stretch_mode = 3
-
-[node name="FavorLabel" type="Label" parent="Margin/Rows/HBoxContainer" unique_id=1872022385]
-unique_name_in_owner = true
 layout_mode = 2
 
 [node name="Money" type="TextureRect" parent="Margin/Rows/HBoxContainer" unique_id=1746024788]

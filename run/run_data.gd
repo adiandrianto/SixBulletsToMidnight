@@ -37,7 +37,7 @@ var hours_passed: int:
 var hours_left: int:
 	get: return total_hunt_stages - hours_passed
 var midnight_clock: bool:
-	get: return chapter != null and chapter.has_midnight_clock()
+	get: return chapter != null and chapter.has_method("has_midnight_clock") and chapter.has_midnight_clock()
 
 ## Boss modifiers the Gang Leader brings to the showdown at this hour.
 func midnight_modifiers() -> Array[BossModifierData]:
@@ -86,12 +86,13 @@ func encounter_enemy(contract: BountyData) -> EnemyDefinition:
 func encounter_difficulty(contract: BountyData) -> String:
 	return chapter.veteran_variant.difficulty_for(contract) if is_veteran(contract) else contract.difficulty
 
-# Favors (x) and money (y) for winning this contract as a standalone hunt.
-func contract_reward(contract: BountyData) -> Vector2i:
-	if contract in lieutenants or not economy:
-		return Vector2i.ZERO
-	var reward := economy.reward_for(contract, chapter)
-	return reward if contract == chapter.gang_leader else Vector2i(reward.x, 0)
+## Profile overrides apply equally to regular, elite, Veteran and boss hunts.
+func contract_reward(contract: BountyData) -> int:
+	if contract.reward_profile and contract.reward_profile.money >= 0:
+		return contract.reward_profile.money
+	if is_veteran(contract):
+		return chapter.veteran_variant.money
+	return economy.reward_for(contract, chapter)
 
 var owned_trinkets: Array[StringName] = []
 var equipped_trinkets: Array[StringName] = []
@@ -111,20 +112,8 @@ var eligible_ammunition_ids := PackedStringArray()
 var new_trick_ids := PackedStringArray()
 var new_ammunition_ids := PackedStringArray()
 var shop_stock: Array[AmmunitionOffer] = []
-# Temporary run currency. A new RunData starts at zero, so Favors reset each run.
-var favors := 0
-var favors_earned := 0
-# Money earned during this run (expedition cash plus any showdown deposit), for summaries.
+var money := 0
 var money_earned := 0
-var money_deposited := 0
-# Expedition cash: allocated from savings at the start, spent in town, topped
-# up by regular and lieutenant bounties, returned to savings when the run ends.
-var expedition_cash := 0
-var expedition_budget := 0
-# Ledger id in CampaignData; 0 once settled.
-var expedition_id := 0
-# Cash handed back to savings at settlement, for the result screen.
-var cash_returned := 0
 var economy: EconomyData
 var xp_encounters := 0
 var xp_breakdown: Dictionary[String, int] = {}

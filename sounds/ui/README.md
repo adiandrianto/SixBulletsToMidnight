@@ -12,7 +12,6 @@ pitch spread and repeat cooldown for each cue are set in that scene too.
 | ui_tab.wav | A Town tab is clicked |
 | ui_select.wav | A Hideout menu or list entry is clicked |
 | ui_denied.wav | A disabled button is clicked, or a purchase is refused |
-| payment_toggle.wav | Switching "Pay with" between Favors and Money |
 | purchase.wav | Ammunition bought |
 | trinket_purchase.wav | Trinket bought |
 | round_removed.wav | A round removed from the pouch at the Gunsmith |

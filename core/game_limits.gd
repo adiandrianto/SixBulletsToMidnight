@@ -2,7 +2,7 @@ class_name GameLimits
 extends RefCounted
 
 ## Largest integer that survives a JSON round trip unchanged (2^53 - 1).
-## Every saved or run-scoped counter (money, Favors, XP) is capped here so a
+## Every saved or run-scoped counter (Money, XP) is capped here so a
 ## value can never be written that the save file cannot read back exactly.
 const MAX_SAFE_INT := 9007199254740991
 

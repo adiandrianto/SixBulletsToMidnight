@@ -67,7 +67,7 @@ func exercise() -> void:
 	check(invalid.roster_problem().contains("Multiple bosses") and invalid.roster_problem().contains("1 to 3 Elites"), "Invalid roster diagnosed")
 	var chapter := manager.campaign.chapters[3]
 	selection_and_order(chapter)
-	manager.campaign.data.unlocked_chapter_ids.append(chapter.id)
+	manager.campaign.data.profile.unlocked_chapter_ids.append(chapter.id)
 	manager.start_chapter(chapter)
 	var run := manager.data
 	await get_tree().process_frame
@@ -87,10 +87,10 @@ func exercise() -> void:
 	var fight := manager.current as CombatScreen
 	fight.combat_finished.emit(true, 20, fight.duel.pouch)
 	await get_tree().process_frame
-	var xp := manager.campaign.data.hunter_xp
+	var xp := manager.campaign.data.profile.hunter_xp
 	var count := run.pouch.size()
 	# Simulate a pre-tier save where the defeated second elite was Snakebite.
-	var saved := manager.campaign.data.checkpoint
+	var saved := manager.campaign.data.campaign.checkpoint
 	saved.erase("assigned_elites")
 	saved.lieutenants = ["undertaker", "snakebite"]
 	saved.defeated_lieutenant_ids = ["snakebite"]
@@ -104,7 +104,7 @@ func exercise() -> void:
 	check(manager.current.get_node("%StartHunt").text == "Resume %s" % chapter.display_name, "Hideout offers the saved chapter")
 	(manager.current.get_node("%StartHunt") as Button).pressed.emit()
 	run = manager.data
-	check(manager.current is RewardScreen and manager.campaign.data.hunter_xp == xp, "Reward resumes without paying XP twice")
+	check(manager.current is RewardScreen and manager.campaign.data.profile.hunter_xp == xp, "Reward resumes without paying XP twice")
 	(manager.current as RewardScreen).choice_requested.emit(0)
 	check(run.pouch.size() == count + 1, "Restored reward can be claimed")
 	check(not run.can_hunt(second) and not run.can_hunt(chapter.gang_leader), "Reverse order, boss stays locked")

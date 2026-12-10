@@ -9,5 +9,4 @@ func display(definition: TreatmentData) -> void:
 	set_meta(&"sfx", &"")
 	var effect := "Restore full HP" if treatment.full_recovery else "Restore %d HP" % treatment.healing
 	%HealthDisplay.text = " %s · %s" % [treatment.title, effect]
-	%FavorLabel.text = str(treatment.price[0])
-	%MoneyLabel.text = str(treatment.price[1])
+	%MoneyLabel.text = str(treatment.price)

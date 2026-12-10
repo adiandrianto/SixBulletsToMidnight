@@ -22,9 +22,9 @@ func open_game() -> RunManager:
 func exercise() -> void:
 	var runs := open_game()
 	var career := runs.campaign
-	check(career.data.unlocked_revolver_ids == PackedStringArray(["peacemaker"]), "Fresh collection")
+	check(career.data.profile.unlocked_revolver_ids == PackedStringArray(["peacemaker"]), "Fresh collection")
 	check(not career.equip_revolver(QUICK.id).is_empty(), "Locked revolver rejected")
-	career.data.hunter_xp = QUICK.minimum_rank.xp_threshold - 1
+	career.data.profile.hunter_xp = QUICK.minimum_rank.xp_threshold - 1
 	career.data.emit_changed()
 	runs.start_run()
 	var first := runs.data
@@ -32,7 +32,7 @@ func exercise() -> void:
 	var opponent := runs.offered[0]
 	first.completed_ids.append(opponent.id)
 	career.reward_encounter(first, opponent, false)
-	check(QUICK.id in career.data.unlocked_revolver_ids and LONG.id not in career.data.unlocked_revolver_ids, "Rank unlock during a run")
+	check(QUICK.id in career.data.profile.unlocked_revolver_ids and LONG.id not in career.data.profile.unlocked_revolver_ids, "Rank unlock during a run")
 	check(not career.equip_revolver(QUICK.id).is_empty() and first.revolver.id == &"peacemaker", "Run locks equipment")
 	first.hunt_stage = first.total_hunt_stages + 1
 	first.defeated_lieutenant_ids.assign(first.lieutenants.map(func(l: BountyData) -> StringName: return l.id))
@@ -40,14 +40,14 @@ func exercise() -> void:
 	var screen := runs.current as CombatScreen
 	screen.combat_finished.emit(true, 10, screen.duel.pouch)
 	await process_frame
-	check(LONG.id in career.data.unlocked_revolver_ids, "Chapter I boss victory unlocks the Longshot")
+	check(LONG.id in career.data.profile.unlocked_revolver_ids, "Chapter I boss victory unlocks the Longshot")
 	runs.current.hideout_requested.emit()
 	var home := runs.current as HuntersHideout
 	home.open_module(1)
 	var picker: OptionButton = home.module.get_node("%Picker")
 	picker.item_selected.emit(DuelCatalog.REVOLVERS.find(LONG))
 	home.module.get_node("%Equip").pressed.emit()
-	check(SaveManager.new(fixture.path).load_campaign().starting_loadout["revolver"] == PackedStringArray(["longshot"]), "Armory equip persisted")
+	check(SaveManager.new(fixture.path).load_campaign().campaign.starting_loadout["revolver"] == PackedStringArray(["longshot"]), "Armory equip persisted")
 	runs.get_parent().free()
 	runs = open_game()
 	runs.start_run()
@@ -74,12 +74,12 @@ func exercise() -> void:
 	# Simulate an existing campaign predating revolvers, with rank and chapter history.
 	var disk := SaveManager.new(fixture.path)
 	var legacy := disk.load_campaign()
-	legacy.unlocked_revolver_ids.clear()
-	legacy.starting_loadout["revolver"] = PackedStringArray(["standard"])
+	legacy.profile.unlocked_revolver_ids.clear()
+	legacy.campaign.starting_loadout["revolver"] = PackedStringArray(["standard"])
 	disk.save_campaign(legacy)
 	runs = open_game()
 	career = runs.campaign
-	check(career.data.unlocked_revolver_ids.size() == 3 and career.data.starting_loadout["revolver"][0] == "peacemaker", "Restore collection from historical progression")
+	check(career.data.profile.unlocked_revolver_ids.size() == 3 and career.data.campaign.starting_loadout["revolver"][0] == "peacemaker", "Restore collection from historical progression")
 	check(career.equip_revolver(QUICK.id).is_empty(), "Equip Quickdraw")
 	runs.start_run()
 	runs.current.contract_selected.emit(runs.offered[0])

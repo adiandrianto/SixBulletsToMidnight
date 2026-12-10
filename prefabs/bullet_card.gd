@@ -64,8 +64,12 @@ func _ready() -> void:
 	hit_area.mouse_entered.connect(func() -> void: hit_area.tooltip_text = tooltip_text)
 	%ActionLabel.get_parent().resized.connect(_fit_action_bar)
 	# grab_focus() on the card focuses the clickable layer.
-	focus_entered.connect(func() -> void: hit_area.grab_focus.call_deferred())
+	focus_entered.connect(focus_hit_area, CONNECT_DEFERRED)
 	refresh_card()
+
+func focus_hit_area() -> void:
+	if is_inside_tree() and has_focus():
+		hit_area.grab_focus()
 
 ## Shows a bullet; null clears the card.
 func setup(definition: BulletDefinition) -> void:
@@ -85,7 +89,7 @@ func set_context(detail: String, is_locked := false) -> void:
 		action_detail = detail
 	refresh_card()
 
-## Text on the action bar, e.g. set_action("BUY", "4 Favors"). An empty
+## Text on the action bar, e.g. set_action("BUY", "$4"). An empty
 ## action hides the bar.
 func set_action(action: String, detail := "") -> void:
 	action_text = action

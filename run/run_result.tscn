@@ -204,7 +204,7 @@ theme_override_font_sizes/font_size = 16
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_5kc4g")
 theme_override_font_sizes/font_size = 16
-text = "- REWARDS -"
+text = "- EARNINGS -"
 
 [node name="EarnedMoneyRow" type="HBoxContainer" parent="Margin/Rows/Details/Breakdown" unique_id=1519683580]
 layout_mode = 2

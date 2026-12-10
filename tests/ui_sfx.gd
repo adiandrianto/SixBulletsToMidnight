@@ -13,7 +13,7 @@ func _initialize() -> void:
 func exercise() -> void:
 	await process_frame
 	var sfx: Node = root.get_node("UiSfx")
-	var expected := [&"ui_hover", &"ui_click", &"ui_tab", &"ui_select", &"ui_denied", &"payment_toggle", &"purchase",
+	var expected := [&"ui_hover", &"ui_click", &"ui_tab", &"ui_select", &"ui_denied", &"purchase",
 		&"trinket_purchase", &"round_removed", &"heal", &"contract_accepted", &"showdown_prompt", &"showdown_started",
 		&"ride_out", &"reward_collected"]
 	var shared_streams := {
@@ -37,17 +37,13 @@ func exercise() -> void:
 	town.navigation.current_tab = TownHub.Service.DOCTOR
 	await process_frame
 	var doctor := town.services.get_child(0) as Doctor
-	var toggle: Button = doctor.payment.money_button
-	sfx.last_played.clear()
-	toggle.pressed.emit()
-	check(sfx.last_played.has(&"payment_toggle") and not sfx.last_played.has(&"ui_click"), "Buttons use their own cue")
 	sfx.last_played.clear()
 	manager.data.hp = 10
-	manager.earn_money(30)
+	manager.earn_money(3)
 	(doctor.get_node("%TreatmentList").get_child(0) as Button).pressed.emit()
 	check(sfx.last_played.has(&"heal") and not sfx.last_played.has(&"ui_click"), "Treatment plays heal, not a generic click")
 	sfx.last_played.clear()
-	manager.try_buy_treatment(Doctor.TREATMENTS[2], EconomyData.Currency.MONEY, town)
+	manager.try_buy_treatment(Doctor.TREATMENTS[2], town)
 	check(sfx.last_played.has(&"ui_denied"), "Refused purchase plays ui_denied")
 	town.navigation.current_tab = TownHub.Service.BOARD
 	await process_frame

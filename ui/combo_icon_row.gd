@@ -22,10 +22,11 @@ func set_pattern(pattern: Array) -> void:
 		child.queue_free()
 	visible = not pattern.is_empty()
 	for slot in pattern:
-		if get_child_count() > 0:
-			var arrow := Label.new()
-			arrow.text = "→"
-			add_child(arrow)
+		## panah combo
+		#if get_child_count() > 0:
+			#var arrow := Label.new()
+			#arrow.text = "→"
+			#add_child(arrow)
 		var category := int(slot)
 		if not Bullet.CATEGORY_ART.has(category):
 			var empty := Label.new()

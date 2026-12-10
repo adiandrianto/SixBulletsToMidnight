@@ -33,7 +33,7 @@ func run_checks() -> void:
 	add_child(game)
 	await get_tree().process_frame
 	var campaign := game.get_node("CampaignManager") as CampaignManager
-	check(campaign.data.save_version == CampaignData.VERSION and campaign.data.discovered_combo_ids.is_empty(), "Version 4 save did not load with an empty collection")
+	check(campaign.data.save_version == CampaignData.VERSION and campaign.data.profile.discovered_combo_ids.is_empty(), "Version 4 save did not load with an empty collection")
 	var target := EnemyDefinition.new()
 	target.title = "Discovery Target"
 	target.max_hp = 100
@@ -80,7 +80,7 @@ func run_checks() -> void:
 	screen.fire.pressed.emit()
 	check(await wait_for(func() -> bool: return screen.duel.state == Duel.State.DEFEAT), "Discovery duel did not end in defeat")
 	check(screen.duel.enemy_hp == 79, "First discoveries did not apply both combo effects")
-	check(campaign.data.discovered_combo_ids == PackedStringArray(["AA", "AAA"]), "Losing duel did not retain both discovered combos")
+	check(campaign.data.profile.discovered_combo_ids == PackedStringArray(["AA", "AAA"]), "Losing duel did not retain both discovered combos")
 	check(screen.combo_list_button.text == "Combos 2/13", "Collection button did not update during combat")
 	var combo_button := screen.combo_list_button
 	var combo_font := combo_button.get_theme_font("font")
@@ -90,11 +90,11 @@ func run_checks() -> void:
 	check(combo_button.size.x >= combo_text_width + hover_style.content_margin_left + hover_style.content_margin_right, "Collection count can clip when the button is hovered")
 	check(screen.visible_combo_title(ComboResolver.ACTIVE_COMBOS.combos[0]) == "Double Tap", "Discovered combo name remains hidden")
 	var saved := SaveManager.new(fixture.path).load_campaign()
-	check(saved.discovered_combo_ids == PackedStringArray(["AA", "AAA"]), "Loss discoveries were not saved immediately")
+	check(saved.profile.discovered_combo_ids == PackedStringArray(["AA", "AAA"]), "Loss discoveries were not saved immediately")
 	campaign.record_combo(ComboResolver.ACTIVE_COMBOS.combos[0])
 	var inactive := load("uid://c8kpbgdmseh6r") as ComboDefinition  # res://data/combos/SSS.tres
 	campaign.record_combo(inactive)
-	check(campaign.data.discovered_combo_ids.size() == 2, "Duplicate or inactive combo changed the collection")
+	check(campaign.data.profile.discovered_combo_ids.size() == 2, "Duplicate or inactive combo changed the collection")
 	screen.queue_free()
 	game.queue_free()
 	await get_tree().process_frame

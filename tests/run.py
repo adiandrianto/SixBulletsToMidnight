@@ -12,7 +12,6 @@ SUITES = {
     "round_feedback": "Round feedback failures: 0",
     "enemy_sprites": "Enemy sprite failures: 0",
     "combat_polish": "Combat polish failures: 0",
-    "expedition_budget": "Expedition budget failures: 0",
     "enemy_roster": "Enemy roster failures: 0",
     "enemy_intents": "checks, 0 failures",
     "trinkets": "Trinket failures: 0",
@@ -22,8 +21,6 @@ SUITES = {
     "hunter_xp": "Hunter XP failures: 0",
     "hideout": "Hideout failures: 0",
     "campaign": "Campaign failures: 0",
-    "gunsmith": "Gunsmith failures: 0",
-    "doctor": "Doctor failures: 0",
     "block_feedback": "Block feedback failures: 0",
     "bullet_prefab": "Bullet prefab: 0 failures",
     "trick_prefab": "Trick prefab failures: 0",
@@ -43,7 +40,6 @@ SUITES = {
     "full_run": "Full run invariants:",
     "rule_changes": "checks, 0 failures",
     "multi_enemy": "checks, 0 failures",
-    "economy": "Economy failures: 0",
     "midnight_clock": "Midnight clock:",
 }
 PROJECT = Path(__file__).resolve().parents[1]
@@ -77,6 +73,10 @@ def main() -> None:
     run("import", ["--import"])
     run("enemy_actions", ["res://tests/enemy_actions.tscn"], "Enemy action failures: 0")
     run('shot_delay', ['res://tests/shot_delay.tscn', '--fixed-fps', '60'], 'Per-bullet shot delay: PASS')
+    for phase in ("prepare", "restart"):
+        run(f"mode_saves_{phase}", ["res://tests/mode_saves.tscn", "--", phase, str(logs / "modes.json")], "Mode save failures: 0")
+    for suite in ("economy", "doctor", "gunsmith"):
+        run(suite, [f"res://tests/{suite}.tscn", "--fixed-fps", "60", "--quit-after", "1500"], f"{suite.capitalize()} failures: 0")
     run("bounty_board", ["res://tests/bounty_board.tscn"], "Bounty board failures: 0")
     run("lieutenants", ["res://tests/lieutenants.tscn"], "Lieutenant failures: 0")
     for suite, marker in SUITES.items():

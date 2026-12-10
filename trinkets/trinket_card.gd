@@ -3,13 +3,12 @@ extends Button
 
 @onready var detail: Label = $Detail
 
-func display(item: TrinketData, caption: String, price := Vector2i(-1, -1)) -> void:
+func display(item: TrinketData, caption: String, price := -1) -> void:
 	text = caption
-	$ActionRow.visible = price.x >= 0 and price.y >= 0
+	$ActionRow.visible = price >= 0
 	alignment = HORIZONTAL_ALIGNMENT_LEFT if $ActionRow.visible else HORIZONTAL_ALIGNMENT_CENTER
 	if $ActionRow.visible:
-		%FavorLabel.text = str(price.x)
-		%MoneyLabel.text = str(price.y)
+		%MoneyLabel.text = str(price)
 	icon = item.icon if item else null
 	tooltip_text = "%s · %s\n%s" % [item.title, BulletDefinition.Rarity.keys()[item.rarity].capitalize(), item.description] if item else "Empty Trinket slot"
 	if is_node_ready():

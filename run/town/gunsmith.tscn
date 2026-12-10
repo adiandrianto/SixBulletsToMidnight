@@ -1,16 +1,11 @@
 [gd_scene format=3 uid="uid://du1ksdu2708e2"]
 
 [ext_resource type="Script" uid="uid://comipetctkpjw" path="res://run/town/gunsmith/gunsmith.gd" id="1"]
-[ext_resource type="PackedScene" uid="uid://b2fhcwljvdoj" path="res://run/town/payment_selector.tscn" id="2"]
-
 [node name="Gunsmith" type="PanelContainer"]
 script = ExtResource("1")
 
 [node name="Column" type="VBoxContainer" parent="."]
 theme_override_constants/separation = 2
-
-[node name="Payment" parent="Column" instance=ExtResource("2")]
-unique_name_in_owner = true
 
 [node name="Tabs" type="TabContainer" parent="Column"]
 unique_name_in_owner = true

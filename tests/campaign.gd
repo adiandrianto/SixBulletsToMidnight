@@ -30,9 +30,9 @@ func exercise() -> void:
 	var runs: RunManager = game.get_node("RunManager")
 	var campaign := runs.campaign
 	var initial := runs.data
-	check(initial.chapter == first and campaign.data.unlocked_chapter_ids == PackedStringArray([first.id]), "first chapter unlocked")
+	check(initial.chapter == first and campaign.data.profile.unlocked_chapter_ids == PackedStringArray([first.id]), "first chapter unlocked")
 	runs.start_run(second.id)
-	check(runs.data == initial and campaign.data.total_attempts == 1, "locked chapter rejected")
+	check(runs.data == initial and campaign.data.profile.total_attempts == 1, "locked chapter rejected")
 	check(runs.offered.size() == 3 and runs.current.leader == first.gang_leader, "chapter supplies the board")
 	initial.hunt_stage = initial.total_hunt_stages + 1
 	# Completed preparation: both lieutenants fell at hunts 3 and 6.
@@ -43,45 +43,45 @@ func exercise() -> void:
 	await process_frame
 	runs.run_finished.emit(initial)
 	var loaded := SaveManager.new(fixture.path).load_campaign()
-	check(loaded.total_attempts == 1 and loaded.total_victories == 1, "single persisted victory")
-	check(loaded.completed_chapter_ids == PackedStringArray([first.id]) and second.id in loaded.unlocked_chapter_ids, "successor unlocked")
+	check(loaded.profile.total_attempts == 1 and loaded.profile.total_victories == 1, "single persisted victory")
+	check(loaded.profile.completed_chapter_ids == PackedStringArray([first.id]) and second.id in loaded.profile.unlocked_chapter_ids, "successor unlocked")
 	(runs.current.get_node("%Retry") as Button).pressed.emit()
 	var successor := runs.data
 	check(successor != initial and successor.chapter == second and runs.offered.is_empty(), "configured next chapter starts at its boss with zero hunts")
 	runs.run_finished.emit(initial)
-	check(campaign.data.total_victories == 1, "stale result ignored during new attempt")
+	check(campaign.data.profile.total_victories == 1, "stale result ignored during new attempt")
 	runs.current.contract_selected.emit(second.gang_leader)
 	combat = runs.current as CombatScreen
 	combat.combat_finished.emit(false, 0, combat.duel.pouch)
 	await process_frame
 	check(runs.current is RunResult and runs.data.status == RunData.Status.DEFEAT, "defeat result")
 	loaded = SaveManager.new(fixture.path).load_campaign()
-	check(loaded.total_attempts == 2 and loaded.total_victories == 1 and second.id not in loaded.completed_chapter_ids, "defeat retains progression")
+	check(loaded.profile.total_attempts == 2 and loaded.profile.total_victories == 1 and second.id not in loaded.profile.completed_chapter_ids, "defeat retains progression")
 	(runs.current.get_node("%Retry") as Button).pressed.emit()
 	check(runs.data != successor and runs.data.chapter == second and runs.data.hp == runs.data.max_hp, "retry is fresh in same chapter")
-	runs.data.favors = 999
+	runs.data.money = 999
 	runs.data.pouch.clear()
 	runs.data.shop_stock[0].sold = true
-	campaign.data.unlocked_ammunition_ids.append("1")
-	campaign.data.unlocked_trinket_ids.append("flask")
+	campaign.data.profile.unlocked_ammunition_ids.append("1")
+	campaign.data.profile.unlocked_trinket_ids.append("flask")
 	var saved_pouch := PackedStringArray()
 	for bullet in DuelCatalog.starting_pouch():
 		saved_pouch.append(str(bullet.id))
-	campaign.data.starting_loadout["pouch"] = saved_pouch
-	campaign.data.mastery_progress["flask"] = 3
-	campaign.data.unlocked_revolver_ids.append("fixture")
-	campaign.data.unlocked_trick_ids.append("eject")
-	campaign.data.completed_onboarding_milestones.append("fixture")
+	campaign.data.campaign.starting_loadout["pouch"] = saved_pouch
+	campaign.data.profile.mastery_progress["flask"] = 3
+	campaign.data.profile.unlocked_revolver_ids.append("fixture")
+	campaign.data.profile.unlocked_trick_ids.append("eject")
+	campaign.data.profile.completed_onboarding_milestones.append("fixture")
 	campaign.data.emit_changed()
 	game.free()
 	game = launch()
 	runs = game.get_node("RunManager")
 	loaded = runs.campaign.data
-	check(loaded.total_attempts == 4 and loaded.total_victories == 1, "attempts survive restart including abandoned attempt")
-	check(loaded.hunter_xp == 150 and loaded.hunter_rank == 1 and loaded.save_version == CampaignData.VERSION, "initialized progression")
-	check(loaded.unlocked_ammunition_ids.has("1") and loaded.unlocked_revolver_ids.has("fixture") and loaded.unlocked_trick_ids.has("eject") and loaded.completed_onboarding_milestones.has("fixture"), "permanent ID fields round-trip")
-	check(runs.data.chapter == second and runs.data.favors == 0 and runs.data.completed_ids.is_empty() and runs.data.pouch == DuelCatalog.starting_pouch() and not runs.data.shop_stock[0].sold, "only campaign data survives restart")
-	check(loaded.unlocked_trinket_ids.has("flask") and loaded.mastery_progress.get("flask") == 3 and loaded.starting_loadout.get("pouch") == saved_pouch, "reserved progression fields round-trip")
+	check(loaded.profile.total_attempts == 4 and loaded.profile.total_victories == 1, "attempts survive restart including abandoned attempt")
+	check(loaded.profile.hunter_xp == 150 and loaded.profile.hunter_rank == 1 and loaded.save_version == CampaignData.VERSION, "initialized progression")
+	check(loaded.profile.unlocked_ammunition_ids.has("1") and loaded.profile.unlocked_revolver_ids.has("fixture") and loaded.profile.unlocked_trick_ids.has("eject") and loaded.profile.completed_onboarding_milestones.has("fixture"), "permanent ID fields round-trip")
+	check(runs.data.chapter == second and runs.data.money == 0 and runs.data.completed_ids.is_empty() and runs.data.pouch == DuelCatalog.starting_pouch() and not runs.data.shop_stock[0].sold, "only campaign data survives restart")
+	check(loaded.profile.unlocked_trinket_ids.has("flask") and loaded.profile.mastery_progress.get("flask") == 3 and loaded.campaign.starting_loadout.get("pouch") == saved_pouch, "reserved progression fields round-trip")
 	runs.start_chapter(first)
 	check(runs.data.chapter == first and runs.data != initial and runs.data.hunt_stage == 1 and runs.data.owned_trinkets.is_empty(), "completed chapter can be replayed with a fresh run")
 	game.free()
@@ -98,32 +98,29 @@ func write_payload(payload: String) -> void:
 func check_bad_saves() -> void:
 	var storage := SaveManager.new(fixture.path)
 	var snapshot := CampaignData.new()
-	snapshot.total_attempts = 41
+	snapshot.profile.total_attempts = 41
 	check(storage.save_campaign(snapshot) == OK, "write backup source")
-	snapshot.total_attempts += 1
+	snapshot.profile.total_attempts += 1
 	check(storage.save_campaign(snapshot) == OK, "rotate previous save")
 	write_payload("{truncated")
-	check(storage.load_campaign().total_attempts == 41, "corrupt primary recovers previous save")
-	check(storage.load_campaign().total_attempts == 41, "missing primary recovers previous save")
+	check(storage.load_campaign().profile.total_attempts == 41, "corrupt primary recovers previous save")
+	check(storage.load_campaign().profile.total_attempts == 41, "missing primary recovers previous save")
 	for payload: String in ['{"save_version":1}', '{broken', '{"save_version":1,"total_attempts":"bad"}', '{"save_version":1,"unlocked_chapter_ids":[false]}']:
 		fixture.clean()
 		DirAccess.make_dir_recursive_absolute(fixture.directory)
 		write_payload(payload)
 		var game := launch()
 		var campaign: CampaignManager = game.get_node("CampaignManager")
-		check(campaign.data.total_attempts == 1 and campaign.data.total_victories == 0 and campaign.data.unlocked_chapter_ids.has(first.id), "safe defaults for missing or damaged fields")
+		check(campaign.data.profile.total_attempts == 1 and campaign.data.profile.total_victories == 0 and campaign.data.profile.unlocked_chapter_ids.has(first.id), "safe defaults for missing or damaged fields")
 		game.free()
 	write_payload('{"save_version":1,"total_attempts":9,"unlocked_chapter_ids":["legacy"]}')
 	var migrated := storage.load_campaign()
-	check(migrated.save_version == CampaignData.VERSION and migrated.total_attempts == 9 and "legacy" in migrated.unlocked_chapter_ids and migrated.starting_loadout.is_empty(), "version 1 progress retained")
+	check(migrated.save_version == CampaignData.VERSION and migrated.profile.total_attempts == 9 and "legacy" in migrated.profile.unlocked_chapter_ids and migrated.campaign.starting_loadout.is_empty(), "version 1 progress retained")
 	write_payload('{"save_version":2,"hunter_xp":250,"unlocked_chapter_ids":["chapter_01"],"unlocked_ammunition_ids":["1","3"],"unlocked_trick_ids":["quick_load"]}')
 	var v2 := storage.load_campaign()
-	check(v2 != null and v2.money == 0 and v2.hunter_xp == 250 and "3" in v2.unlocked_ammunition_ids and "quick_load" in v2.unlocked_trick_ids, "version 2 save migrates with money 0 and unlocks kept")
-	v2.money = 345
-	storage.save_campaign(v2)
-	check(storage.load_campaign().money == 345, "version 3 money round-trips")
-	write_payload('{"save_version":3,"money":-5}')
-	check(storage.load_campaign().total_attempts == 0, "negative money rejected as damaged")
+	check(v2.campaign.checkpoint.is_empty() and v2.profile.hunter_xp == 250 and "3" in v2.profile.unlocked_ammunition_ids and "quick_load" in v2.profile.unlocked_trick_ids, "version 2 unlocks kept")
+	write_payload('{"save_version":3,"money":345}')
+	check(storage.load_campaign().campaign.checkpoint.is_empty(), "Legacy savings cannot fund an attempt")
 	var newer := '{"save_version":%d,"future_field":true}' % (CampaignData.VERSION + 1)
 	write_payload(newer)
 	var game := launch()

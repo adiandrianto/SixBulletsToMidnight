@@ -6,7 +6,7 @@
 script = ExtResource("1")
 title_prefix = "Veteran"
 max_hp_bonus_percent = 25
-reward = Vector2i(8, 50)
+money = 8
 xp = 75
 difficulty_tiers = PackedStringArray("Easy", "Medium", "Hard")
 difficulty_step = 1

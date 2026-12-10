@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dmx6b0yjo1ck"]
 
 [ext_resource type="Script" uid="uid://c5ypuseb2rpwe" path="res://run/town/doctor/treatment_card.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://cifp85bdchbhb" path="res://ui/icons/favor.png" id="2_3njv6"]
 [ext_resource type="Texture2D" uid="uid://etffxnpynwom" path="res://ui/icons/money.png" id="3_8mbyv"]
 
 [node name="TreatmentCard" type="Button" unique_id=1422020204]
@@ -25,16 +24,6 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.76, 0.43, 1)
 theme_override_font_sizes/font_size = 15
-
-[node name="Favor" type="TextureRect" parent="HBoxContainer2" unique_id=1207975002]
-layout_mode = 2
-size_flags_horizontal = 10
-texture = ExtResource("2_3njv6")
-stretch_mode = 3
-
-[node name="FavorLabel" type="Label" parent="HBoxContainer2" unique_id=898667476]
-unique_name_in_owner = true
-layout_mode = 2
 
 [node name="Money" type="TextureRect" parent="HBoxContainer2" unique_id=495822797]
 layout_mode = 2

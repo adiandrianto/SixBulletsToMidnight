@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dug4xkch5iukb"]
 
 [ext_resource type="Script" uid="uid://b3opfocfxumbt" path="res://run/town/run_hud.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://cifp85bdchbhb" path="res://ui/icons/favor.png" id="2_nm4y2"]
 [ext_resource type="Texture2D" uid="uid://etffxnpynwom" path="res://ui/icons/money.png" id="3_msajk"]
 
 [node name="RunHUD" type="PanelContainer" unique_id=1490937229]
@@ -54,31 +53,9 @@ layout_mode = 2
 theme_type_variation = &"FigureLabel"
 text = "40/40"
 
-[node name="Favors" type="PanelContainer" parent="Rows/Row" unique_id=205448845]
-layout_mode = 2
-tooltip_text = "Favors: owed to you in this town. Spend them before the showdown; they expire when the run ends."
-theme_type_variation = &"Chip"
-
-[node name="Row" type="HBoxContainer" parent="Rows/Row/Favors" unique_id=1533794235]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 3
-
-[node name="Caption" type="TextureRect" parent="Rows/Row/Favors/Row" unique_id=1744719954]
-layout_mode = 2
-theme_type_variation = &"MutedLabel"
-texture = ExtResource("2_nm4y2")
-
-[node name="FavorLabel" type="Label" parent="Rows/Row/Favors/Row" unique_id=1917722436]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"FigureLabel"
-theme_override_colors/font_color = Color(0.663, 0.788, 0.831, 1)
-text = "0"
-
 [node name="Money" type="PanelContainer" parent="Rows/Row" unique_id=1654296147]
 layout_mode = 2
-tooltip_text = "Money: yours to keep after every run, win or lose."
+tooltip_text = "Spend Money in town. Your balance carries between chapters and expires when the run ends."
 theme_type_variation = &"Chip"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Rows/Row/Money" unique_id=41630090]

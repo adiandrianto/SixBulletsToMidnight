@@ -6,18 +6,15 @@ signal choice_requested(index: int)
 const CARD := preload("uid://c0yipxck6fuwt")  # res://run/rewards/bullet_reward_card.tscn
 
 @onready var summary: Label = %Summary
-@onready var favor_label: Label = %FavorLabel
 @onready var money_label: Label = %MoneyLabel
 @onready var title: Label = %Title
 @onready var instruction: Label = %Instruction
 @onready var card_container: GridContainer = %Cards
 @onready var skip_button: Button = %Skip
 
-## payout: x = Favors, y = permanent money (both already credited).
-func display(contract: BountyData, recovered: int, options: Array[BulletDefinition], payout: Vector2i, item: TrinketData, progress: ObjectiveProgress = null) -> void:
+func display(contract: BountyData, recovered: int, options: Array[BulletDefinition], payout: int, item: TrinketData, progress: ObjectiveProgress = null) -> void:
 	title.text = "%s · Bounty collected" % contract.display_name
-	favor_label.text = "+%d" % [payout.x]
-	money_label.text = "+%d" % [payout.y] + (" +%d HP" % recovered if recovered > 0 else "")
+	money_label.text = "+%d" % [payout] + (" +%d HP" % recovered if recovered > 0 else "")
 	if item: 
 		summary.text += "\nAcquired " + item.title
 		summary.tooltip_text = item.description

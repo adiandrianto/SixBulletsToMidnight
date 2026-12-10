@@ -17,8 +17,8 @@ func display(campaign: CampaignManager, _loadout: StartingLoadout) -> void:
 		if bullet.requires_redesign:
 			availability = "Pending redesign"
 		elif bullet.minimum_hunter_rank:
-			var unlocked := str(bullet.id) in campaign.data.unlocked_ammunition_ids
+			var unlocked := str(bullet.id) in campaign.data.profile.unlocked_ammunition_ids
 			var status := "Unlocked" if unlocked else "Locked"
 			availability = "%s  /  %s" % [status, bullet.minimum_hunter_rank.display_name]
-		card.set_context(availability, str(bullet.id) not in campaign.data.unlocked_ammunition_ids)
+		card.set_context(availability, str(bullet.id) not in campaign.data.profile.unlocked_ammunition_ids)
 		card.set_action("", availability)

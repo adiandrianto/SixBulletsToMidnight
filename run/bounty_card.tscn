@@ -5,7 +5,6 @@
 [ext_resource type="FontFile" uid="uid://dxlrvwa6h0asf" path="res://ui/font/Smokum-Regular.ttf" id="3_j3ade"]
 [ext_resource type="FontFile" uid="uid://cdyr6g7djcnum" path="res://ui/font/static/Bitter-Black.ttf" id="4_wnq2t"]
 [ext_resource type="FontFile" uid="uid://dh2ecxp0pmrrd" path="res://ui/font/static/Bitter-Bold.ttf" id="5_181jx"]
-[ext_resource type="Texture2D" uid="uid://cifp85bdchbhb" path="res://ui/icons/favor.png" id="5_uxqdl"]
 [ext_resource type="Texture2D" uid="uid://etffxnpynwom" path="res://ui/icons/money.png" id="6_wnq2t"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gnmpg"]
@@ -145,19 +144,6 @@ offset_transform_position = Vector2(4, 0)
 theme_override_colors/font_color = Color(0.69803923, 0.62352943, 0.49803922, 1)
 theme_override_fonts/font = ExtResource("5_181jx")
 text = "Ammo Pack"
-
-[node name="Favor" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1957762525]
-layout_mode = 2
-texture = ExtResource("5_uxqdl")
-
-[node name="RewardFavorLabel" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=2071799151]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 8
-offset_transform_position = Vector2(-4, 0)
-theme_override_colors/font_color = Color(0.9137255, 0.76862746, 0.41568628, 1)
-theme_override_fonts/font = ExtResource("5_181jx")
-text = "3"
 
 [node name="Money" type="TextureRect" parent="MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1070953702]
 layout_mode = 2

@@ -24,7 +24,7 @@ renamed, so every asset is re-imported on first open. Then run the test scenes.
 - `Duel` rules take the enemy they act on (`hurt_enemy`, `resolve_enemy_intent`,
   `tick_enemy_status`, `apply_burn`, `apply_poison`). The focus accessors
   (`enemy`, `enemy_hp`, `foe_status`…) remain for UI and tests only.
-- `RunWallet` handles Favors and expedition cash; `ScreenRouter` swaps screens.
+- `RunWallet` handles run Money; `ScreenRouter` swaps screens.
   `RunManager` decides what comes next.
 - `CombatScreen` delegates to `ui/combat/`: `CombatEnemySprites`,
   `CombatHitFeedback`, `CombatVolleyPresenter`, `CombatDialogs`.

@@ -120,7 +120,7 @@ func play(seed_value: int) -> Array:
 		if runs.current is RewardScreen:
 			check(won and contract != data.chapter.gang_leader, "Rewards follow regular victories only")
 			(runs.current as RewardScreen).choice_requested.emit(0)
-			transcript.append([data.favors, runs.campaign.data.money, data.hp, data.hunt_stage, data.pouch.size()])
+			transcript.append([data.money, data.hp, data.hunt_stage, data.pouch.size()])
 		elif runs.current is RunResult:
 			check(data.status != RunData.Status.ACTIVE, "The hunt ends on defeat or the boss")
 			break

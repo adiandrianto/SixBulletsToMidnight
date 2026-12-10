@@ -192,7 +192,7 @@ def run_tables(directory: Path) -> list[str]:
                      "avg stage": f"{g['stage_reached'].mean():.2f}", "HP entering fights": f"{g['hp_entering_mean'].mean():.1f}",
                      "lowest HP entering": f"{g['hp_entering_min'].mean():.1f}", "heals": f"{g['heals_bought'].mean():.2f}",
                      "HP bought": f"{g['hp_bought'].mean():.1f}", "rounds bought": f"{g['ammo_bought'].mean():.2f}",
-                     "favors earned": f"{g['favors_earned'].mean():.1f}"})
+                     "money earned": f"{g['money_earned'].mean():.1f}"})
     order = {s: i for i, s in enumerate(SKILLS)}
     frame = pd.DataFrame(rows)
     frame["_o"] = frame["skill"].map(order)

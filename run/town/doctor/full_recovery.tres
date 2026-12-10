@@ -5,6 +5,5 @@
 [resource]
 script = ExtResource("1")
 title = "Full Recovery"
-cost = 120
-favor_cost = 12
+price = 12
 full_recovery = true

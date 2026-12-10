@@ -10,8 +10,7 @@ func display(item: AmmunitionOffer) -> void:
 	setup(item.bullet)
 
 func refresh(available: bool) -> void:
-	%FavorLabel.text = str(offer.price[0])
-	%MoneyLabel.text = str(offer.price[1])
+	%MoneyLabel.text = str(offer.price)
 	set_context("· Sold" if offer.sold else "")
-	set_action("SOLD" if offer.sold else "BUY", "" if offer.sold else EconomyData.describe(offer.price))
+	set_action("SOLD" if offer.sold else "BUY", "" if offer.sold else "$%d" % offer.price)
 	disabled = not available

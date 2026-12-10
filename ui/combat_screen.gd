@@ -717,7 +717,7 @@ func show_trick_rounds(kind: TrickDefinition.Kind, first: int, destination: int,
 
 
 func combo_discovered(combo: ComboDefinition) -> bool:
-	return is_instance_valid(campaign) and campaign.data != null and String(combo.id) in campaign.data.discovered_combo_ids
+	return is_instance_valid(campaign) and campaign.data != null and String(combo.id) in campaign.data.profile.discovered_combo_ids
 
 
 func visible_combo_title(combo: ComboDefinition) -> String:

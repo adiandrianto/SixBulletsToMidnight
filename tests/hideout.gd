@@ -27,7 +27,7 @@ func exercise() -> void:
 	var runs := launch()
 	var home := runs.current as HuntersHideout
 	var career := runs.campaign
-	check(home != null and runs.data == null and career.data.total_attempts == 0, "Startup opens Hideout without an attempt")
+	check(home != null and runs.data == null and career.data.profile.total_attempts == 0, "Startup opens Hideout without an attempt")
 	var chapters: ItemList = home.module.get_node("%Chapters")
 	check(chapters.is_item_disabled(2) and "Locked" in chapters.get_item_text(2) and first.gang_leader.display_name in chapters.get_item_text(1), "Campaign shows locked chapter and gang leader")
 	chapters.item_selected.emit(2)
@@ -47,18 +47,18 @@ func exercise() -> void:
 			check("Victories    0" in home.module.get_node("%Contents").text, "Journal shows career totals")
 	await process_frame
 	check(home.get_global_rect().encloses(home.get_node("%StartHunt").get_global_rect()), "Footer fits viewport")
-	career.data.starting_loadout["pouch"] = PackedStringArray(["unknown"])
+	career.data.campaign.starting_loadout["pouch"] = PackedStringArray(["unknown"])
 	career.data.emit_changed()
 	check(not home.get_node("%StartHunt").disabled and "reset to the default" in home.get_node("%Status").text, "Invalid saved pouch falls back to the default and is reported")
-	check(StartingLoadout.new(career.data, career.current_rank()).pouch == DuelCatalog.starting_pouch(), "Invalid saved pouch never reaches a run")
+	check(StartingLoadout.new(career.data.profile, career.current_rank(), career.data.campaign.starting_loadout).pouch == DuelCatalog.starting_pouch(), "Invalid saved pouch never reaches a run")
 	var rounds := StartingPouch.default_ids()
-	career.data.starting_loadout["pouch"] = rounds
-	career.data.starting_loadout["tricks"] = PackedStringArray(["eject"])
-	career.data.unlocked_chapter_ids.append(second.id)
+	career.data.campaign.starting_loadout["pouch"] = rounds
+	career.data.campaign.starting_loadout["tricks"] = PackedStringArray(["eject"])
+	career.data.profile.unlocked_chapter_ids.append(second.id)
 	career.data.emit_changed()
 	home.navigation.item_selected.emit(0)
 	home.module.get_node("%Chapters").item_selected.emit(2)
-	check(SaveManager.new(fixture.path).load_campaign().selected_chapter_id == second.id, "Chapter selection saves immediately")
+	check(SaveManager.new(fixture.path).load_campaign().campaign.selected_chapter_id == second.id, "Chapter selection saves immediately")
 	runs.get_parent().free()
 	runs = launch()
 	home = runs.current
@@ -68,11 +68,11 @@ func exercise() -> void:
 		home.get_node("%StartHunt").pressed.emit()
 		var run := runs.data
 		check(runs.current is TownHub and run.chapter == second and run.pouch.size() == rounds.size(), "Hunt starts in selected town with saved pouch")
-		check(run.favors == 0 and run.hp == run.max_hp and run.owned_trinkets.is_empty() and run.equipped_trinkets.is_empty(), "Fresh vitals, economy and Trinkets")
+		check(run.money == 0 and run.hp == run.max_hp and run.owned_trinkets.is_empty() and run.equipped_trinkets.is_empty(), "Fresh vitals, economy and Trinkets")
 		runs.current.contract_selected.emit(second.gang_leader)
 		var combat := runs.current as CombatScreen
 		check(combat.duel.tricks == DuelCatalog.STARTING_TRICKS and combat.trinket_slots.size() == 3, "Combat receives Tricks and three Trinket slots")
-		run.favors = 90
+		run.money = 90
 		run.owned_trinkets.append(&"flask")
 		combat.duel.pouch.append(DuelCatalog.BULLETS[1])
 		combat.combat_finished.emit(won, 1 if won else 0, combat.duel.pouch)
@@ -84,7 +84,7 @@ func exercise() -> void:
 		check(home != null and runs.data == null and career.active_attempt == null, "Return discards finished attempt")
 		if won:
 			check("Completed" in home.module.get_node("%Chapters").get_item_text(2), "Completed chapter still selectable")
-	check(career.data.total_attempts == 2 and career.data.total_victories == 1, "Return and stale retry leave counters intact")
+	check(career.data.profile.total_attempts == 2 and career.data.profile.total_victories == 1, "Return and stale retry leave counters intact")
 	runs.get_parent().free()
 	fixture.clean()
 	print("Hideout failures: ", failures)

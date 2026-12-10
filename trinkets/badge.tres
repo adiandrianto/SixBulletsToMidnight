@@ -4,6 +4,6 @@
 script = ExtResource("1")
 id = &"badge"
 title = "Lawman's Badge"
-description = "+1 Favor on victory."
+description = "+$1 on victory."
 rarity = 1
 amount = 1

@@ -58,8 +58,8 @@ func run() -> void:
 	else:
 		manager.prompt.get_ok_button().pressed.emit()
 		check(launches == 0, "Just Quit should skip the browser")
-	check(manager.quitting and run_data.status == RunData.Status.DEFEAT, "Confirmed quit should settle the active run")
-	check(SaveManager.new(fixture.path).load_campaign().expedition_id == 0, "Confirmed quit should persist settlement")
+	check(manager.quitting and run_data.status == RunData.Status.ACTIVE, "Confirmed quit should preserve the active run")
+	check(SaveManager.new(fixture.path).load_campaign().campaign.checkpoint.get("money") == run_data.money, "Confirmed quit should persist run money")
 	fixture.clean()
 	print("Feedback checks ", mode, " failures=", failures)
 	get_tree().quit(int(failures > 0))

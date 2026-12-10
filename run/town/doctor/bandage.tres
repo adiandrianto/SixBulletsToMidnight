@@ -5,6 +5,5 @@
 [resource]
 script = ExtResource("1")
 title = "Bandage"
-cost = 30
-favor_cost = 3
+price = 3
 healing = 5

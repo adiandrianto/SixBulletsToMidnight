@@ -165,7 +165,6 @@ class RunRecord:
 	var defeat_by := ""
 	var death_cause := ""
 	var hp_entering := PackedInt32Array()
-	var favors_earned := 0
 	var money_earned := 0
 	var pouch_end := 0
 	var trinkets := 0
@@ -179,7 +178,7 @@ func run_runs() -> void:
 	var count := int(option("runs", "100"))
 	var players := profiles(PlaytestProfile.run_matrix())
 	var file := FileAccess.open(directory.path_join("run_runs.csv"), FileAccess.WRITE)
-	file.store_line("profile,skill,personality,tricks,shop,seed,result,stage_reached,duels,reached_showdown,defeat_by,death_cause,hp_entering_mean,hp_entering_min,favors_earned,money_earned,heals_bought,hp_bought,favors_on_healing,money_on_healing,ammo_bought,favors_on_ammo,money_on_ammo,pouch_end,trinkets")
+	file.store_line("profile,skill,personality,tricks,shop,seed,result,stage_reached,duels,reached_showdown,defeat_by,death_cause,hp_entering_mean,hp_entering_min,money_earned,heals_bought,hp_bought,money_on_healing,ammo_bought,money_on_ammo,pouch_end,trinkets")
 	var started := Time.get_ticks_msec()
 	print("Simulating %d runs (%d profiles × %d) → %s" % [players.size() * count, players.size(), count, directory])
 	for profile in players:
@@ -197,8 +196,8 @@ func run_runs() -> void:
 				str(profile.use_tricks), profile.shop_name(), str(record.seed_value), record.result, str(record.stage), str(record.duels),
 				str(int(record.reached_showdown)), record.defeat_by, record.death_cause.replace(",", ";"),
 				"%.2f" % (float(hp_sum) / maxi(1, record.hp_entering.size())), str(hp_min if hp_min < 999 else 0),
-				str(record.favors_earned), str(record.money_earned), str(l.heals_bought), str(l.hp_bought), str(l.favors_on_healing),
-				str(l.money_on_healing), str(l.ammo_bought.size()), str(l.favors_on_ammo), str(l.money_on_ammo),
+				str(record.money_earned), str(l.heals_bought), str(l.hp_bought),
+				str(l.money_on_healing), str(l.ammo_bought.size()), str(l.money_on_ammo),
 				str(record.pouch_end), str(record.trinkets)])))
 		print("  %s · %d/%d runs won · %.0fs" % [profile.label(), wins, count, (Time.get_ticks_msec() - started) / 1000.0])
 	file.close()
@@ -233,7 +232,6 @@ func simulate_run(profile: PlaytestProfile, seed_value: int) -> RunRecord:
 		var data := runs.data
 		var contract := PlaytestShopper.choose_contract(runs)
 		record.hp_entering.append(data.hp)
-		var favors_before := data.favors
 		var money_before := data.money_earned
 		town.contract_selected.emit(contract)
 		var screen := runs.current as CombatScreen
@@ -267,11 +265,9 @@ func simulate_run(profile: PlaytestProfile, seed_value: int) -> RunRecord:
 			record.death_cause = battle.death_cause
 		var reward := runs.current as RewardScreen
 		if reward:
-			record.favors_earned += data.favors - favors_before
 			reward.choice_requested.emit(PlaytestShopper.pick_reward(reward, profile))
 			await get_tree().process_frame
 		elif runs.current is RunResult:
-			record.favors_earned += maxi(0, data.favors - favors_before)
 			break
 		record.money_earned += data.money_earned - money_before
 	var final := runs.data

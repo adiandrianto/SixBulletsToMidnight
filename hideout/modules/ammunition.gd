@@ -36,7 +36,7 @@ func display(manager: CampaignManager, _loadout: StartingLoadout) -> void:
 	refresh()
 
 func saved_ids() -> PackedStringArray:
-	return campaign.data.starting_loadout.get("pouch", defaults)
+	return campaign.data.campaign.starting_loadout.get("pouch", defaults)
 
 func select_slot(index: int) -> void:
 	selected = index
@@ -81,7 +81,7 @@ func refresh() -> void:
 	for bullet in cards:
 		var id := str(bullet.id)
 		var card := cards[bullet]
-		card.visible = id == defaults[selected] or (bullet.starting_loadout_eligible and not bullet.requires_redesign and id in campaign.data.unlocked_ammunition_ids)
+		card.visible = id == defaults[selected] or (bullet.starting_loadout_eligible and not bullet.requires_redesign and id in campaign.data.profile.unlocked_ammunition_ids)
 		if card.visible:
 			var reason := campaign.validate_pouch(candidate(bullet)).problem
 			var equipped := id == draft[selected]

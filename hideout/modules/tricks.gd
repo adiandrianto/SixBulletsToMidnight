@@ -48,7 +48,7 @@ func equip(trick: TrickDefinition) -> void:
 	if other >= 0:
 		ids[other] = ids[selected]
 	ids[selected] = String(trick.get_id())
-	if not StartingLoadout.resolve_tricks(ids, campaign.data).is_empty():
+	if not StartingLoadout.resolve_tricks(ids, campaign.data.profile).is_empty():
 		draft = ids
 		refresh()
 
@@ -66,7 +66,7 @@ func refresh() -> void:
 		var trick := catalogue[i]
 		var id := trick.get_id()
 		var slot_index := draft.find(id)
-		var status := "Available" if id in campaign.data.unlocked_trick_ids else "Locked"
+		var status := "Available" if id in campaign.data.profile.unlocked_trick_ids else "Locked"
 		if slot_index >= 0:
 			var slot: Button = %Slots.get_child(slot_index)
 			slot.icon = choices[i].icon
@@ -78,7 +78,7 @@ func refresh() -> void:
 		var rank := trick.minimum_hunter_rank
 		choices[i].text = "%s   /   %d TP\n%s\n%s   /   %s" % [
 			trick.title, trick.cost, trick.description, status, rank.display_name if rank else "Unranked"]
-		choices[i].disabled = slot_index == selected or slot_index == DuelCatalog.RELOAD_SLOT or id not in campaign.data.unlocked_trick_ids
+		choices[i].disabled = slot_index == selected or slot_index == DuelCatalog.RELOAD_SLOT or id not in campaign.data.profile.unlocked_trick_ids
 		choices[i].tooltip_text = choices[i].text
-	%Save.disabled = draft == campaign.data.starting_loadout.get("tricks", DuelCatalog.default_trick_ids())
+	%Save.disabled = draft == campaign.data.campaign.starting_loadout.get("tricks", DuelCatalog.default_trick_ids())
 	%Restore.disabled = draft == DuelCatalog.default_trick_ids()

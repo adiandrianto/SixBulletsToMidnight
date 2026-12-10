@@ -31,7 +31,7 @@ static func default_ids() -> PackedStringArray:
 		ids.append(str(bullet.id))
 	return ids
 
-func _init(ids: PackedStringArray, career: CampaignData, rank: HunterRankData) -> void:
+func _init(ids: PackedStringArray, career: HunterProfile, rank: HunterRankData) -> void:
 	var defaults := DuelCatalog.starting_pouch()
 	if ids.size() != defaults.size():
 		problem = "The starting pouch must contain %d rounds." % defaults.size()

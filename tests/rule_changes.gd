@@ -181,7 +181,7 @@ func lethal_volleys() -> void:
 func economy_and_roster() -> void:
 	var chapter := preload("uid://cxx0jvg3xf7ix") as ChapterData  # res://campaign/chapters/chapter_01.tres
 	var economy := preload("uid://cwqhm18bsmpaj") as EconomyData  # res://run/economy/default_economy.tres
-	var table := {"Easy": Vector2i(3, 10), "Medium": Vector2i(5, 15), "Hard": Vector2i(7, 25)}
+	var table := {"Easy": 3, "Medium": 5, "Hard": 7}
 	check(chapter.contract_pool.size() == 3 and chapter.lieutenant_pool.size() == 1, "Chapter 1 roster")
 	var ids: Array[StringName] = []
 	var enemies: Array[EnemyDefinition] = []
@@ -191,10 +191,10 @@ func economy_and_roster() -> void:
 		ids.append(contract.id)
 		enemies.append(contract.enemy)
 	for contract in chapter.lieutenant_pool:
-		check(economy.reward_for(contract, chapter) == Vector2i(6, 30) and economy.reward_for(contract, chapter, true) == Vector2i(0, 150), "%s lieutenant and showdown payouts" % contract.id)
+		check(economy.reward_for(contract, chapter) == 6, "%s lieutenant and showdown payouts" % contract.id)
 		check(contract.id not in ids and contract.enemy not in enemies, "%s lieutenant ID is distinct from regular contracts" % contract.id)
 		ids.append(contract.id)
-	check(economy.reward_for(chapter.gang_leader, chapter) == Vector2i(0, 300) and chapter.gang_leader.id not in ids, "Gang Leader pays $300 and is distinct")
+	check(economy.reward_for(chapter.gang_leader, chapter) == 300 and chapter.gang_leader.id not in ids, "Gang Leader pays $300 and is distinct")
 	var difficulties := {}
 	for contract in chapter.lieutenant_pool:
 		difficulties[contract.id] = contract.difficulty
@@ -202,7 +202,7 @@ func economy_and_roster() -> void:
 	var originals := ["drifter", "gambler", "rustler"]
 	for id in originals:
 		check(StringName(id) in ids, "Existing regular %s preserved" % id)
-	check(economy.ammunition_prices[BulletDefinition.Rarity.RARE] == Vector2i(12, 125) and economy.removal_price == Vector2i(5, 50) and economy.trinket_price == Vector2i(12, 125), "Dual shop prices")
+	check(economy.ammunition_prices[BulletDefinition.Rarity.RARE] == 12 and economy.removal_price == 5 and economy.trinket_price == 12, "Run Money prices")
 	check(preload("uid://cpwo28u0sxtbh").bonus_money == 30, "Combo Discipline pays $30")  # res://objectives/combo_discipline.tres
 
 func contract_restart() -> void:

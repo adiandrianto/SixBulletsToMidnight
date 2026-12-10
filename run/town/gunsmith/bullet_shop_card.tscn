@@ -3,7 +3,6 @@
 [ext_resource type="Theme" uid="uid://d4kuy1n0ww4b2" path="res://prefabs/bullet_theme.tres" id="1_wj32d"]
 [ext_resource type="Texture2D" uid="uid://dhdin0sn4oykf" path="res://assets/reserve_bullet_icon.png" id="3_t2ce7"]
 [ext_resource type="FontFile" uid="uid://dh2ecxp0pmrrd" path="res://ui/font/static/Bitter-Bold.ttf" id="4_8q58r"]
-[ext_resource type="Texture2D" uid="uid://cifp85bdchbhb" path="res://ui/icons/favor.png" id="6_vpiuh"]
 [ext_resource type="Texture2D" uid="uid://etffxnpynwom" path="res://ui/icons/money.png" id="7_lkwfb"]
 [ext_resource type="Script" uid="uid://dbslqmvb4ncok" path="res://run/town/gunsmith/bullet_shop_card.gd" id="script"]
 
@@ -179,23 +178,6 @@ theme_override_colors/font_color = Color(0.08627451, 0.0627451, 0.050980393, 1)
 theme_override_fonts/font = ExtResource("4_8q58r")
 theme_override_font_sizes/font_size = 12
 text = "BUY"
-vertical_alignment = 1
-
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/ActionBar/MarginContainer/ActionRow" unique_id=717169328]
-layout_mode = 2
-size_flags_horizontal = 10
-texture = ExtResource("6_vpiuh")
-stretch_mode = 3
-
-[node name="FavorLabel" type="Label" parent="MarginContainer/VBoxContainer/ActionBar/MarginContainer/ActionRow" unique_id=1983717038]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 8
-theme_override_colors/font_color = Color(0.08627451, 0.0627451, 0.050980393, 1)
-theme_override_fonts/font = ExtResource("4_8q58r")
-theme_override_font_sizes/font_size = 12
-text = "5"
-horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="TextureRect2" type="TextureRect" parent="MarginContainer/VBoxContainer/ActionBar/MarginContainer/ActionRow" unique_id=822947322]

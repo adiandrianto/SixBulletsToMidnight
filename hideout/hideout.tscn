@@ -58,19 +58,6 @@ vertical_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="MoneyChip" type="PanelContainer" parent="Layout/Header" unique_id=186289667]
-layout_mode = 2
-size_flags_vertical = 4
-tooltip_text = "Money: yours to keep after every run, win or lose."
-theme_type_variation = &"Chip"
-
-[node name="Money" type="Label" parent="Layout/Header/MoneyChip" unique_id=1632998345]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"FigureLabel"
-theme_override_colors/font_color = Color(0.949, 0.761, 0.431, 1)
-text = "$0"
-
 [node name="Body" type="HBoxContainer" parent="Layout" unique_id=2142435891]
 layout_mode = 2
 size_flags_vertical = 3
@@ -99,34 +86,6 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_right = 5
-
-[node name="Budget" type="HBoxContainer" parent="Layout" unique_id=762338008]
-unique_name_in_owner = true
-layout_mode = 2
-tooltip_text = "Savings taken on this expedition. Shops in town only accept this cash or Favors; whatever is left comes back to your savings when the run ends."
-theme_override_constants/separation = 6
-
-[node name="BudgetTitle" type="Label" parent="Layout/Budget" unique_id=748743311]
-layout_mode = 2
-text = "Budget"
-vertical_alignment = 1
-
-[node name="BudgetSpin" type="SpinBox" parent="Layout/Budget" unique_id=2000451198]
-unique_name_in_owner = true
-layout_mode = 2
-step = 10.0
-rounded = true
-prefix = "$"
-select_all_on_focus = true
-
-[node name="BudgetSummary" type="Label" parent="Layout/Budget" unique_id=1433550806]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 1
-theme_type_variation = &"MutedLabel"
-vertical_alignment = 1
-text_overrun_behavior = 3
 
 [node name="Footer" type="HBoxContainer" parent="Layout" unique_id=90682282]
 layout_mode = 2

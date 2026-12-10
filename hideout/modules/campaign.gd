@@ -11,9 +11,9 @@ func display(campaign: CampaignManager, _loadout: StartingLoadout) -> void:
 	var selected := manager.preferred_chapter()
 	list.clear()
 	for chapter in manager.chapters:
-		var unlocked := chapter.id in manager.data.unlocked_chapter_ids
+		var unlocked := chapter.id in manager.data.profile.unlocked_chapter_ids
 		var status := "Available" if unlocked else "Locked"
-		if chapter.id in manager.data.completed_chapter_ids:
+		if chapter.id in manager.data.profile.completed_chapter_ids:
 			status = "Completed"
 		var index := list.add_item("%s   /   %s" % [chapter.display_name, status])
 		list.set_item_metadata(index, chapter)

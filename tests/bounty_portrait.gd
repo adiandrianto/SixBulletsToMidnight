@@ -22,7 +22,7 @@ func run_checks() -> void:
 	check(card.portrait.texture == CONTRACT.enemy.portrait, "Bounty card ignores its enemy portrait")
 	var variant := CONTRACT.enemy.duplicate() as EnemyDefinition
 	variant.portrait = preload("uid://co4g25d6r10hx")  # res://ui/enemy.png
-	card.display(CONTRACT, 0, true, Vector2i.ZERO, variant)
+	card.display(CONTRACT, 0, true, 0, variant)
 	check(card.portrait.texture == variant.portrait, "Bounty card ignores the encounter variant portrait")
 	var enemy_files := DirAccess.get_files_at("res://data/enemies")
 	var enemy_count := 0

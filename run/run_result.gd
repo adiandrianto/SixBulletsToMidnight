@@ -30,7 +30,8 @@ func display(data: RunData) -> void:
 	%Progress.text = "%d / %d" % [stage, data.total_hunt_stages + 1]
 	%Bounties.text = "%d" % data.contracts_completed
 	%Duration.text = "%s" % format_duration(data.elapsed_seconds)
-	%EarnedMoney.text = "+$%d Money earned" % data.money_earned
+	%EarnedMoney.text = "$%d earned this run" % data.money_earned
+	%EarnedMoney.tooltip_text = "Unspent Money expires at the end of the run."
 	if data.early_bonus_paid != Vector2i.ZERO:
 		%EarnedMoney.text += "  ·  before midnight +$%d, +%d XP" % [data.early_bonus_paid.x, data.early_bonus_paid.y]
 	%DefeatedBy.visible = not won

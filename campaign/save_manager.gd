@@ -2,16 +2,14 @@ class_name SaveManager
 extends RefCounted
 
 const DEFAULT_PATH := "user://campaign.json"
-# Missing counters keep their CampaignData default, so older saves load money as 0.
-# Expedition fields (version 4) and combo discoveries (version 5) use defaults for older saves.
-const COUNTERS := [&"total_attempts", &"total_victories", &"hunter_xp", &"hunter_rank", &"money",
-	&"expedition_cash", &"expedition_id", &"expedition_serial"]
+const COUNTERS := [&"total_attempts", &"total_victories", &"hunter_xp", &"hunter_rank", &"highest_completed_chapter", &"last_stand_personal_best"]
 const ID_LISTS := [&"unlocked_chapter_ids", &"completed_chapter_ids", &"unlocked_ammunition_ids",
 	&"unlocked_trinket_ids", &"unlocked_revolver_ids", &"unlocked_trick_ids", &"completed_onboarding_milestones",
-	&"discovered_combo_ids"]
+	&"discovered_combo_ids", &"unlock_flags"]
 
 var path: String
 var writable := true
+var migrated := false
 
 func _init(save_path := DEFAULT_PATH) -> void:
 	path = save_path
@@ -51,29 +49,136 @@ func read_campaign(source: String) -> CampaignData:
 		writable = false
 		push_warning("Newer campaign save version %s; keeping the file intact." % version)
 		return null
-	# Versions 2-5 add optional fields (3: permanent money, 4: expedition
-	# ledger, 5: combo discoveries). Version 1 uses the same IDs and counters.
 	if not (version >= 1 and version <= CampaignData.VERSION and floor(version) == version):
 		return null
-	return decode(fields)
-
-func decode(fields: Dictionary) -> CampaignData:
 	var result := CampaignData.new()
-	if not fields.get("checkpoint", {}) is Dictionary:
+	var profile: Variant = fields
+	var campaign: Variant = fields
+	if version == CampaignData.VERSION:
+		profile = fields.get("profile")
+		campaign = fields.get("campaign")
+		if not profile is Dictionary or not campaign is Dictionary or not fields.has("last_stand"):
+			return null
+		if fields.last_stand != null:
+			result.last_stand = decode_last_stand(fields.last_stand)
+			if not result.last_stand:
+				return null
+	result.profile = decode_profile(profile)
+	if not result.profile or not campaign.get("checkpoint", {}) is Dictionary:
 		return null
-	result.checkpoint = fields.get("checkpoint", {})
-	var selected: Variant = fields.get("selected_chapter_id", "")
-	if selected is String:
-		result.selected_chapter_id = StringName(selected)
+	if not decode_starting_loadout(campaign.get("starting_loadout", {}), result.campaign):
+		return null
+	var selected: Variant = campaign.get("selected_chapter_id", "")
+	if not selected is String:
+		return null
+	result.campaign.selected_chapter_id = StringName(selected)
+	result.campaign.checkpoint = campaign.get("checkpoint", {})
+	if version < 7:
+		if not migrate_wallet(result.campaign.checkpoint, fields):
+			return null
+	migrated = version < CampaignData.VERSION
+	if not valid_campaign_checkpoint(result.campaign.checkpoint):
+		return null
+	# Old saves only have the latest recoverable checkpoint in the chapter.
+	var entry: Variant = campaign.get("chapter_checkpoint", result.campaign.checkpoint)
+	if not entry is Dictionary or not valid_campaign_checkpoint(entry):
+		return null
+	result.campaign.chapter_checkpoint = entry.duplicate(true)
+	return result
+
+func valid_campaign_checkpoint(state: Dictionary) -> bool:
+	if state.is_empty():
+		return true
+	for field in ["chapter", "seed", "rng", "shop_item"]:
+		if not state.get(field) is String:
+			return false
+	for field in ["hp", "hunt_stage", "regular_bounty_wins", "money", "money_earned", "xp_encounters"]:
+		if not valid_count(state.get(field)):
+			return false
+	if not valid_count(state.get("max_hp", 25)) or not state.get("encounter", "") is String:
+		return false
+	for field in ["pouch", "lieutenants", "new_tricks", "new_ammo", "ranks", "eligible", "offers",
+			"defeated_lieutenant_ids", "defeated_enemies", "completed_ids", "owned_trinkets", "equipped_trinkets"]:
+		if not valid_strings(state.get(field)):
+			return false
+	if state.has("revolver") and (not state.revolver is String or not valid_strings(state.get("tricks"))):
+		return false
+	if not state.get("pending") is Dictionary or not state.get("objectives") is Dictionary:
+		return false
+	for field in ["combos", "xp"]:
+		if not state.get(field) is Dictionary:
+			return false
+		for count: Variant in state[field].values():
+			if not valid_count(count):
+				return false
+	if not state.get("stock") is Array or not state.get("sold") is bool or typeof(state.get("elapsed")) not in [TYPE_INT, TYPE_FLOAT]:
+		return false
+	for row: Variant in state.stock:
+		if not row is Array or row.size() != 2 or not row[0] is String or not row[1] is bool:
+			return false
+	var pending: Dictionary = state.pending
+	if not pending.is_empty():
+		for field in ["contract", "objective", "item"]:
+			if not pending.get(field) is String:
+				return false
+		for field in ["objective_status", "recovered", "money"]:
+			if not valid_count(pending.get(field)):
+				return false
+		if not valid_strings(pending.get("options")):
+			return false
+	return true
+
+func valid_strings(values: Variant) -> bool:
+	if typeof(values) not in [TYPE_ARRAY, TYPE_PACKED_STRING_ARRAY]:
+		return false
+	for entry: Variant in values:
+		if not entry is String or entry.is_empty():
+			return false
+	return true
+
+## Only balances assigned to this checkpoint are spendable. Old savings stay retired.
+func migrate_wallet(state: Dictionary, fields: Dictionary) -> bool:
+	var expedition: Variant = fields.get("expedition_id", 0)
+	var cash: Variant = fields.get("expedition_cash", 0)
+	var serial: Variant = fields.get("expedition_serial", 0)
+	if not valid_count(expedition) or not valid_count(cash) or not valid_count(serial):
+		return false
+	if expedition > serial or (expedition == 0 and cash > 0):
+		return false
+	if state.is_empty() or expedition == 0 or state.get("expedition_id") != expedition:
+		state.clear()
+		return true
+	var favors: Variant = state.get("favors", 0)
+	var earned: Variant = state.get("money_earned", 0)
+	var favor_earned: Variant = state.get("favors_earned", 0)
+	if not valid_count(favors) or not valid_count(earned) or not valid_count(favor_earned):
+		return false
+	if not GameLimits.can_add(int(cash), int(favors)) or not GameLimits.can_add(int(earned), int(favor_earned)):
+		return false
+	state.money = int(cash) + int(favors)
+	state.money_earned = int(earned) + int(favor_earned)
+	for field in ["favors", "favors_earned", "expedition_id", "expedition_budget", "money_deposited"]:
+		state.erase(field)
+	var pending: Variant = state.get("pending", {})
+	if not pending is Dictionary:
+		return false
+	if not pending.is_empty():
+		if not valid_count(pending.get("money", 0)) or not valid_count(pending.get("favor", 0)):
+			return false
+		if not GameLimits.can_add(int(pending.get("money", 0)), int(pending.get("favor", 0))):
+			return false
+		pending.money = int(pending.get("money", 0)) + int(pending.get("favor", 0))
+		pending.erase("favor")
+	return true
+
+func decode_profile(fields: Dictionary) -> HunterProfile:
+	var result := HunterProfile.new()
 	for key: StringName in COUNTERS:
 		var value: Variant = fields.get(key, result.get(key))
 		if not valid_count(value):
 			return null
 		result.set(key, int(value))
 	if result.total_victories > result.total_attempts:
-		return null
-	# An open expedition always has an id at or below the serial; cash needs an id.
-	if result.expedition_id > result.expedition_serial or (result.expedition_cash > 0 and result.expedition_id == 0):
 		return null
 	for key: StringName in ID_LISTS:
 		var entries: Variant = fields.get(key, [])
@@ -86,30 +191,83 @@ func decode(fields: Dictionary) -> CampaignData:
 			if entry not in ids:
 				ids.append(entry)
 		result.set(key, ids)
-	var loadout: Variant = fields.get("starting_loadout", {})
 	var mastery: Variant = fields.get("mastery_progress", {})
-	if not loadout is Dictionary or not mastery is Dictionary:
+	if not mastery is Dictionary:
 		return null
+	for id: String in mastery:
+		if id.is_empty() or not valid_count(mastery[id]):
+			return null
+		result.mastery_progress[id] = int(mastery[id])
+	return result
+
+func decode_starting_loadout(loadout: Variant, result: CampaignState) -> bool:
+	if not loadout is Dictionary:
+		return false
 	for slot: String in loadout:
 		if slot in ["pouch", "tricks", "revolver"] and not loadout[slot] is Array:
 			result.starting_loadout[slot] = PackedStringArray()
 			continue
 		if slot.is_empty() or not loadout[slot] is Array:
-			return null
+			return false
 		var items := PackedStringArray()
 		for id: Variant in loadout[slot]:
 			if not id is String or id.is_empty():
 				if slot in ["pouch", "tricks", "revolver"]:
 					items.clear()
 					break
-				return null
+				return false
 			items.append(id)
 		result.starting_loadout[slot] = items
-	for id: String in mastery:
-		if id.is_empty() or not valid_count(mastery[id]):
+	return true
+
+const STAND_COUNTS := ["encounters_completed", "difficulty", "money", "max_hp", "hp"]
+const STAND_LISTS := ["pouch", "owned_trinkets", "equipped_trinkets", "tricks"]
+const STAND_FIELDS := STAND_COUNTS + STAND_LISTS + ["revolver", "current_encounter", "statistics"]
+
+func decode_last_stand(raw: Variant) -> LastStandState:
+	if not raw is Dictionary:
+		return null
+	var result := LastStandState.new()
+	for key: String in STAND_COUNTS:
+		if not valid_count(raw.get(key)):
 			return null
-		result.mastery_progress[id] = int(mastery[id])
+		result.set(key, int(raw[key]))
+	if result.hp > result.max_hp or result.max_hp == 0 or result.difficulty == 0:
+		return null
+	for key: String in STAND_LISTS:
+		if not valid_strings(raw.get(key)):
+			return null
+		result.set(key, PackedStringArray(raw[key]))
+	if not raw.get("revolver") is String:
+		return null
+	result.revolver = raw.revolver
+	for key: String in ["current_encounter", "statistics"]:
+		if not raw.get(key) is Dictionary or not valid_json_value(raw[key]):
+			return null
+		result.set(key, raw[key].duplicate(true))
 	return result
+
+func valid_json_value(value: Variant, depth := 0) -> bool:
+	if depth > 32:
+		return false
+	match typeof(value):
+		TYPE_DICTIONARY:
+			for key: Variant in value:
+				if not key is String or not valid_json_value(value[key], depth + 1):
+					return false
+		TYPE_ARRAY:
+			for entry: Variant in value:
+				if not valid_json_value(entry, depth + 1):
+					return false
+		TYPE_FLOAT:
+			return is_finite(value) and absf(value) <= GameLimits.MAX_SAFE_INT
+		TYPE_INT:
+			return value >= -GameLimits.MAX_SAFE_INT and value <= GameLimits.MAX_SAFE_INT
+		TYPE_NIL, TYPE_BOOL, TYPE_STRING:
+			return true
+		_:
+			return false
+	return true
 
 func valid_count(value: Variant) -> bool:
 	return typeof(value) in [TYPE_INT, TYPE_FLOAT] and value >= 0 and value <= GameLimits.MAX_SAFE_INT and floor(value) == value
@@ -117,9 +275,20 @@ func valid_count(value: Variant) -> bool:
 func save_campaign(data: CampaignData) -> Error:
 	if not writable:
 		return ERR_UNAVAILABLE
-	var fields := {"checkpoint": data.checkpoint, "save_version": data.save_version, "selected_chapter_id": data.selected_chapter_id, "starting_loadout": data.starting_loadout, "mastery_progress": data.mastery_progress}
+	var profile := {"mastery_progress": data.profile.mastery_progress}
 	for key: StringName in COUNTERS + ID_LISTS:
-		fields[key] = data.get(key)
+		profile[key] = data.profile.get(key)
+	var fields := {"save_version": CampaignData.VERSION, "profile": profile,
+		"campaign": {"starting_loadout": data.campaign.starting_loadout, "chapter_checkpoint": data.campaign.chapter_checkpoint,
+			"selected_chapter_id": data.campaign.selected_chapter_id, "checkpoint": data.campaign.checkpoint},
+		"last_stand": null}
+	if data.last_stand:
+		var stand := {}
+		for key: String in STAND_FIELDS:
+			stand[key] = data.last_stand.get(key)
+		if not decode_last_stand(stand):
+			return ERR_INVALID_DATA
+		fields.last_stand = stand
 	var temporary := "%s.%d.tmp" % [path, OS.get_process_id()]
 	var file := FileAccess.open(temporary, FileAccess.WRITE)
 	if not file:

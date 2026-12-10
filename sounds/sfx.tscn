@@ -47,7 +47,6 @@
 [ext_resource type="AudioStream" uid="uid://b6pqf6l1mdfrh" path="res://sounds/ui/grunt_04.ogg" id="grunt_04"]
 [ext_resource type="AudioStream" uid="uid://dnie7a3m6h6wr" path="res://sounds/ui/grunt_05.ogg" id="grunt_05"]
 [ext_resource type="AudioStream" uid="uid://oyyqugkc26e6" path="res://sounds/ui/heal.wav" id="heal_wav"]
-[ext_resource type="AudioStream" uid="uid://yfo5o0pem7wy" path="res://sounds/ui/payment_toggle.wav" id="payment_toggle_wav"]
 [ext_resource type="AudioStream" uid="uid://bjheo0lrc4bcq" path="res://sounds/ui/purchase.wav" id="purchase_wav"]
 [ext_resource type="AudioStream" uid="uid://bfn1bqthe3t5c" path="res://sounds/ui/reward_collected.wav" id="reward_collected_wav"]
 [ext_resource type="AudioStream" uid="uid://di2y8kxeics3j" path="res://sounds/ui/ride_out.wav" id="ride_out_wav"]
@@ -70,13 +69,6 @@ script = ExtResource("cue")
 stream = ExtResource("heal_wav")
 volume_db = -3.0
 cooldown = 0.05
-
-[sub_resource type="Resource" id="payment_toggle"]
-script = ExtResource("cue")
-stream = ExtResource("payment_toggle_wav")
-volume_db = -6.0
-pitch_variance = 0.03
-cooldown = 0.04
 
 [sub_resource type="Resource" id="purchase"]
 script = ExtResource("cue")
@@ -294,7 +286,6 @@ script = ExtResource("script")
 cues = Dictionary[StringName, ExtResource("cue")]({
 &"contract_accepted": SubResource("contract_accepted"),
 &"heal": SubResource("heal"),
-&"payment_toggle": SubResource("payment_toggle"),
 &"purchase": SubResource("purchase"),
 &"reward_collected": SubResource("reward_collected"),
 &"ride_out": SubResource("ride_out"),

@@ -158,15 +158,15 @@ func run() -> void:
 	# --- Old saves: Mulligan becomes Speed Loader ---
 	var fixture := CampaignFixture.new()
 	var save := CampaignData.new()
-	save.unlocked_trick_ids = PackedStringArray(["switcheroo", "eject", "quick_load", "chamber_reroll", "mulligan"])
-	save.starting_loadout["tricks"] = PackedStringArray(["mulligan", "eject", "quick_load", "chamber_reroll"])
+	save.profile.unlocked_trick_ids = PackedStringArray(["switcheroo", "eject", "quick_load", "chamber_reroll", "mulligan"])
+	save.campaign.starting_loadout["tricks"] = PackedStringArray(["mulligan", "eject", "quick_load", "chamber_reroll"])
 	DirAccess.make_dir_recursive_absolute(fixture.directory)
 	SaveManager.new(fixture.path).save_campaign(save)
 	var game := fixture.game()
 	add_child(game)
 	await get_tree().process_frame
 	var data := (game.get_node("RunManager") as RunManager).campaign.data
-	check("speed_loader" in data.unlocked_trick_ids and "mulligan" not in data.unlocked_trick_ids and PackedStringArray(data.starting_loadout["tricks"])[0] == "speed_loader", "Old saves: Mulligan unlock and loadout become Speed Loader")
+	check("speed_loader" in data.profile.unlocked_trick_ids and "mulligan" not in data.profile.unlocked_trick_ids and PackedStringArray(data.campaign.starting_loadout["tricks"])[0] == "speed_loader", "Old saves: Mulligan unlock and loadout become Speed Loader")
 	game.queue_free()
 	await get_tree().process_frame
 	fixture.clean()

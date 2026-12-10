@@ -63,13 +63,13 @@ func run() -> void:
 	for rarity in [0, 1, 2]:
 		var offer := AmmunitionOffer.new()
 		offer.bullet = bullet_of(rarity)
-		offer.price = Vector2i(4, 40)
+		offer.price = 4
 		var shop_card := preload("uid://d4jpbds5eufwn").instantiate() as BulletShopCard  # res://run/town/gunsmith/bullet_shop_card.tscn
 		add_child(shop_card)
 		shop_card.display(offer)
 		shop_card.refresh(true)
-		check(shop_card.get_node("%FavorLabel").text == "4" and shop_card.get_node("%MoneyLabel").text == "40",
-			"Shop card shows both currency amounts")
+		check(shop_card.get_node("%MoneyLabel").text == "4",
+			"Shop card shows the Money price")
 		var shop_color := shop_card.get_theme_color(BulletDefinition.Rarity.keys()[rarity].to_lower(), &"Bullet")
 		var shop_frame := shop_card.get_theme_stylebox(&"panel") as StyleBoxFlat
 		var shop_badge := (shop_card.get_node("%RarityBadge") as PanelContainer).get_theme_stylebox(&"panel") as StyleBoxFlat

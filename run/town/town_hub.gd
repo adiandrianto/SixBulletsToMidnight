@@ -2,7 +2,7 @@ class_name TownHub
 extends Control
 
 signal contract_selected(contract: BountyData)
-signal treatment_requested(treatment: TreatmentData, currency: EconomyData.Currency)
+signal treatment_requested(treatment: TreatmentData)
 signal gunsmith_opened(shop: Gunsmith)
 
 enum Service { BOARD, DOCTOR, GUNSMITH, POUCH, TRINKETS }
@@ -22,15 +22,13 @@ var data: RunData
 var offers: Array[BountyData]
 var leader: BountyData
 var can_purchase: Callable
-var balance: Callable
 
-func display(run_data: RunData, available: Array[BountyData], boss: BountyData, treatment_check: Callable, balance_of: Callable) -> void:
+func display(run_data: RunData, available: Array[BountyData], boss: BountyData, treatment_check: Callable) -> void:
 	data = run_data
 	offers = available
 	leader = boss
 	can_purchase = treatment_check
-	balance = balance_of
-	hud.display(data, balance.call(EconomyData.Currency.MONEY))
+	hud.display(data)
 	open_service(Service.BOARD)
 	navigation.tab_changed.connect(open_service)
 
@@ -61,12 +59,12 @@ func open_service(index: int) -> void:
 	elif service is Doctor:
 		var doctor := service as Doctor
 		doctor.treatment_requested.connect(treatment_requested.emit)
-		doctor.refresh(data, can_purchase, balance)
+		doctor.refresh(data, can_purchase)
 
 func refresh_stats() -> void:
-	hud.display(data, balance.call(EconomyData.Currency.MONEY))
+	hud.display(data)
 	var service := services.get_child(0)
 	if service is Doctor:
-		(service as Doctor).refresh(data, can_purchase, balance)
+		(service as Doctor).refresh(data, can_purchase)
 	elif service is Gunsmith:
 		(service as Gunsmith).refresh()
