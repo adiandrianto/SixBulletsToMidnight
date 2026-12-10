@@ -9,7 +9,7 @@
 script = ExtResource("1")
 kind = 4
 title = "Speed Loader"
-description = "Discard your reserve and draw a new hand. Your next Quick Load this turn costs 0 TP."
+description = "Discard your reserve and draw a new hand. Your next Quick Load this turn costs 0."
 cost = 2
 minimum_hunter_rank = ExtResource("2")
 icon = ExtResource("1_d24xb")

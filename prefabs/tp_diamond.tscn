@@ -47,27 +47,25 @@ offset_right = 13.0
 offset_bottom = 13.0
 mouse_filter = 2
 script = ExtResource("1")
-filled_color = Color(0.8509804, 0.68235296, 0.37254903, 1)
+filled_color = Color(0.88235295, 0.73333335, 0.38431373, 1)
 
 [node name="Visual" type="Node2D" parent="." unique_id=803625555]
 position = Vector2(6, 6)
 
 [node name="Outline" type="Polygon2D" parent="Visual" unique_id=610527467]
 position = Vector2(2.5, 2.5)
-color = Color(0.8509804, 0.68235296, 0.37254903, 1)
-polygon = PackedVector2Array(-2.5, -6.5, 1.5, -2.5, -2.5, 1.5, -6.5, -2.5)
+color = Color(0.9372549, 0.88235295, 0.78039217, 1)
+polygon = PackedVector2Array(-2.5, -6.5, -0.5, -5.96, 0.96, -4.5, 1.5, -2.5, 0.96, -0.5, -0.5, 0.96, -2.5, 1.5, -4.5, 0.96, -5.96, -0.5, -6.5, -2.5, -5.96, -4.5, -4.5, -5.96)
 
 [node name="Edge" type="Polygon2D" parent="Visual" unique_id=1592842394]
-visible = false
 position = Vector2(2.5, 2.5)
-color = Color(0.2901961, 0.20392157, 0.23921569, 1)
-polygon = PackedVector2Array(-2.5, -5.5, 0.5, -2.5, -2.5, 0.5, -5.5, -2.5)
+color = Color(0.0627451, 0.0627451, 0.0627451, 1)
+polygon = PackedVector2Array(-2.5, -5.5, -1, -5.1, 0.1, -4, 0.5, -2.5, 0.1, -1, -1, 0.1, -2.5, 0.5, -4, 0.1, -5.1, -1, -5.5, -2.5, -5.1, -4, -4, -5.1)
 
 [node name="Fill" type="Polygon2D" parent="Visual" unique_id=1054272103]
-visible = false
 position = Vector2(2.5, 2.5)
-color = Color(0.8509804, 0.68235296, 0.37254903, 1)
-polygon = PackedVector2Array(-2.5, -5.5, 0.5, -2.5, -2.5, 0.5, -5.5, -2.5)
+color = Color(0.88235295, 0.73333335, 0.38431373, 1)
+polygon = PackedVector2Array(-2.5, -5.5, -1, -5.1, 0.1, -4, 0.5, -2.5, 0.1, -1, -1, 0.1, -2.5, 0.5, -4, 0.1, -5.1, -1, -5.5, -2.5, -5.1, -4, -4, -5.1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=758710003]
 libraries/ = SubResource("animations")

@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://ctdwby4cs3rwd"]
 
-[ext_resource type="FontFile" uid="uid://b8apseqdivb1i" path="res://assets/fonts/PressStart2P-Regular.ttf" id="press"]
+[ext_resource type="FontFile" uid="uid://c2hdnieoudys3" path="res://ui/font/IMFellEnglishSC-Regular.ttf" id="1_ysydt"]
 [ext_resource type="FontFile" uid="uid://dxlrvwa6h0asf" path="res://ui/font/Smokum-Regular.ttf" id="smokum"]
 
 [sub_resource type="StyleBoxEmpty" id="bare"]
@@ -373,7 +373,7 @@ Chip/base_type = &"PanelContainer"
 Chip/styles/panel = SubResource("chip")
 FigureLabel/base_type = &"Label"
 FigureLabel/font_sizes/font_size = 8
-FigureLabel/fonts/font = ExtResource("press")
+FigureLabel/fonts/font = ExtResource("1_ysydt")
 HeaderLabel/base_type = &"Label"
 HeaderLabel/colors/font_color = Color(0.949, 0.761, 0.431, 1)
 HeaderLabel/font_sizes/font_size = 16

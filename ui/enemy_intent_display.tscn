@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://1vjhlmkltv5e"]
 
 [ext_resource type="Script" uid="uid://bep5jgfxlbhjp" path="res://ui/enemy_intent_display.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://cprthihay58e2" path="res://ui/action_icons/attack_action.png" id="2_5xofb"]
-[ext_resource type="FontFile" uid="uid://b8apseqdivb1i" path="res://assets/fonts/PressStart2P-Regular.ttf" id="3_vqxwq"]
+[ext_resource type="Texture2D" uid="uid://cprthihay58e2" path="res://assets/action_icons/attack_action.png" id="2_5xofb"]
+[ext_resource type="FontFile" uid="uid://dh2ecxp0pmrrd" path="res://ui/font/static/Bitter-Bold.ttf" id="3_10re1"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2sh3c"]
 
@@ -41,10 +41,12 @@ theme_override_colors/font_color = Color(0.92941177, 0.74509805, 0.4509804, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
-theme_override_fonts/font = ExtResource("3_vqxwq")
+theme_override_fonts/font = ExtResource("3_10re1")
 theme_override_font_sizes/font_size = 12
 
 [node name="FocusTooltip" type="PopupPanel" parent="." unique_id=1387669427]
+oversampling_override = 1.0
+size = Vector2i(220, 100)
 unfocusable = true
 popup_window = false
 

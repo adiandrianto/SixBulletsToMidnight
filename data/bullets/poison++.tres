@@ -10,5 +10,5 @@ category = 7
 effect = 7
 rarity = 2
 amount = 5
-description = "Apply 5 Poison. Poison deals HP damage through Block and loses 1 stack each turn."
+description = "Apply 5 Poison. Deals HP damage through Block and loses 1 stack each turn."
 metadata/_custom_type_script = "uid://ci2rjaljlffhf"

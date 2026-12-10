@@ -10,5 +10,5 @@ title = "Venom Round"
 category = 7
 effect = 7
 amount = 3
-description = "Apply 3 Poison. Poison deals HP damage through Block and loses 1 stack each turn."
+description = "Apply 3 Poison. Deals HP damage through Block and loses 1 stack each turn."
 minimum_hunter_rank = ExtResource("1_v3dh5")

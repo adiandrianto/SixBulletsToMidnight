@@ -4,8 +4,8 @@ extends Control
 ## Screen-space blood when the hunter takes damage: splats land toward the
 ## screen edges, hold briefly, then slowly fade. Presentation only.
 
-@export var color := Color(0.55, 0.02, 0.05, 0.82)
-@export var dark := Color(0.28, 0.0, 0.03, 0.85)
+@export var color := Color("d94c49c8")
+@export var dark := Color("8f2929c8")
 var fades: Array[Tween] = []
 ## Splats per hit: 1 plus one per this much damage, up to max_splats.
 @export_range(1, 50) var damage_per_splat := 5

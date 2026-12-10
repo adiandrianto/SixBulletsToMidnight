@@ -23,6 +23,8 @@ const CATEGORY_ART := {
 		if is_node_ready():
 			refresh()
 
+@export var limit_hover_to_parent := false
+
 @onready var amount_label: Label = %AmountLabel
 
 func _ready() -> void:
@@ -56,7 +58,20 @@ func refresh() -> void:
 	]
 
 	amount_label.text = str(def.amount) if amount_label.visible else ""
-	tooltip_text = describe(def) if def != null else ""
+	tooltip_text = TooltipHelper.colorize(describe(def)) if def != null else ""
+
+func _has_point(point: Vector2) -> bool:
+	if not Rect2(Vector2.ZERO, size).has_point(point):
+		return false
+	if limit_hover_to_parent:
+		var parent_control := get_parent_control()
+		if parent_control:
+			var parent_point := parent_control.get_global_transform().affine_inverse() * (get_global_transform() * point)
+			return Rect2(Vector2.ZERO, parent_control.size).has_point(parent_point)
+	return true
+
+func _make_custom_tooltip(for_text: String) -> Object:
+	return TooltipHelper.make_tooltip(for_text)
 
 static func describe(bullet: BulletDefinition) -> String:
 	return "%s · %s\n%s" % [bullet.title, BulletPresentation.category(bullet), bullet.description]

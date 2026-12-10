@@ -1,6 +1,6 @@
 extends Control
 
-const FONT := preload("uid://b8apseqdivb1i")  # res://assets/fonts/PressStart2P-Regular.ttf
+const FONT := preload("res://ui/font/static/Bitter-Black.ttf")
 const BLUE := Color("62bfff")
 
 var shield := Node2D.new()

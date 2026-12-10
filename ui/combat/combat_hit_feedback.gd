@@ -5,8 +5,8 @@ extends Node
 ## shot captions, Block shields, blood and hit-stop. Player hits queue one at a
 ## time; enemy hits always belong to the shot that just fired.
 
-const BLOCK_FEEDBACK := preload("uid://cdkriaescuxv7")  # res://ui/block_feedback.gd
-const DAMAGE_FONT := preload("uid://b8apseqdivb1i")  # res://assets/fonts/PressStart2P-Regular.ttf
+const BLOCK_FEEDBACK := preload("uid://cdkriaescuxv7")
+const DAMAGE_FONT := preload("res://ui/font/static/Bitter-Black.ttf")
 const JAMMED_ICON := preload("uid://cdbxovovfdcep")  # res://ui/bullets_topdown/jammed_topdown.png
 const DAMAGE_FONT_SIZES := [8, 11, 15]
 const DAMAGE_COLORS := [Color.WHITE, Color("ffdc55"), Color("ff514d")]

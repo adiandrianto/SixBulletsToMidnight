@@ -27,8 +27,8 @@ var duel: Duel
 var reloading := false
 
 func _ready() -> void:
-	texture_normal = def.icon
-	texture_hover = def.hovered_icon
+	texture_normal = def.icon if def != null else DEFAULT_ICON
+	texture_hover = def.hovered_icon if def != null else DEFAULT_ICON
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
 	tp_cost_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -55,12 +55,23 @@ func _activate() -> void:
 func refresh() -> void:
 	if def != null:
 		tp_cost = trick_cost(duel, def) if duel != null else def.cost
+		var cost_text := ("[color=#9DBE53]Free[/color]" if tp_cost == 0 else "[color=#E1BB62]%d TP[/color]" % tp_cost)
+		tooltip_text = "%s - %s\n%s" % [
+			def.title,
+			cost_text,
+			TooltipHelper.colorize(def.description)
+		]
+	else:
+		tooltip_text = ""
 	if tp_cost_label != null:
 		tp_cost_label.text = str(tp_cost)
-	tooltip_text = "%s - %s\n%s" % [def.title, "Free" if tp_cost == 0 else "%d TP" % tp_cost, def.description] if def != null else ""
+	#tooltip_text = TooltipHelper.colorize("%s - %s\n%s" % [def.title, "Free" if tp_cost == 0 else "%d TP" % tp_cost, def.description]) if def != null else ""
 	disabled = reloading or duel == null or not can_use(duel, def)
 	self_modulate = Color(1.0, 1.0, 1.0, 0.4 if disabled else 1.0)
 
+func _make_custom_tooltip(for_text: String) -> Object:
+	return TooltipHelper.make_tooltip(for_text)
+	
 static func limit_loadout(selection: Array[TrickDefinition], limit: int) -> Array[TrickDefinition]:
 	var result: Array[TrickDefinition] = []
 	var kinds: Array[int] = []

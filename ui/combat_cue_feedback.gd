@@ -8,7 +8,7 @@ extends Control
 ## A combatant gained a status. side is &"player" or the enemy index.
 signal status_gained(side: Variant, field: StringName, amount: int)
 
-const FONT := preload("uid://b8apseqdivb1i")  # res://assets/fonts/PressStart2P-Regular.ttf
+const FONT := preload("res://ui/font/static/Bitter-Black.ttf")
 const VOICES := 4
 const Sfx := preload("uid://mbu8saa7k4j3")  # res://sounds/ui_sfx.gd
 

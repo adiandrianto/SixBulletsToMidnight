@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://bae75p6owu3gy"]
 
-[ext_resource type="Script" uid="uid://b0uon62v3ppxm" path="res://ui/status_effects_label.gd" id="effects_label"]
-[ext_resource type="Texture2D" uid="uid://bdcqa483pg46r" path="res://ui/bullets_topdown/poison_topdown_2.png" id="poison_icon"]
-[ext_resource type="Texture2D" uid="uid://cx404epm5065b" path="res://ui/bullets_topdown/burn_topdown_2.png" id="burn_icon"]
 [ext_resource type="Script" uid="uid://cxaa3rtli2n74" path="res://ui/enemy_view.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://6ljnxn0ia11v" path="res://ui/enemy_intent_row.tscn" id="2"]
 [ext_resource type="Theme" uid="uid://c783ixggjldag" path="res://ui/styles/combat_ui.tres" id="2_3g0i0"]
-[ext_resource type="FontFile" uid="uid://b8apseqdivb1i" path="res://assets/fonts/PressStart2P-Regular.ttf" id="3_sk4is"]
-[ext_resource type="Texture2D" uid="uid://bgmk2r7sc31jg" path="res://ui/shield_icon.png" id="4_p4dkp"]
+[ext_resource type="Texture2D" uid="uid://bgmk2r7sc31jg" path="res://assets/shield_icon.png" id="4_p4dkp"]
+[ext_resource type="FontFile" uid="uid://cvpaaufifed8s" path="res://ui/font/static/Bitter-Medium.ttf" id="6_oniiy"]
+[ext_resource type="Texture2D" uid="uid://cx404epm5065b" path="res://assets/bullets_topdown/burn_topdown_2.png" id="burn_icon"]
+[ext_resource type="Script" uid="uid://b0uon62v3ppxm" path="res://ui/status_effects_label.gd" id="effects_label"]
+[ext_resource type="Texture2D" uid="uid://bdcqa483pg46r" path="res://assets/bullets_topdown/poison_topdown_2.png" id="poison_icon"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gnmpg"]
 
@@ -57,7 +57,7 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 8
 text_overrun_behavior = 3
 
-[node name="BurnIcon" type="TextureRect" parent="VBoxContainer/PanelContainer/MarginContainer/Rows/Header"]
+[node name="BurnIcon" type="TextureRect" parent="VBoxContainer/PanelContainer/MarginContainer/Rows/Header" unique_id=1565250989]
 visible = false
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 2
@@ -66,17 +66,17 @@ texture = ExtResource("burn_icon")
 expand_mode = 2
 stretch_mode = 5
 
-[node name="BurnCount" type="Label" parent="VBoxContainer/PanelContainer/MarginContainer/Rows/Header"]
+[node name="BurnCount" type="Label" parent="VBoxContainer/PanelContainer/MarginContainer/Rows/Header" unique_id=710604124]
 visible = false
 layout_mode = 2
 mouse_filter = 1
 theme_override_colors/font_color = Color(0.92941, 0.7451, 0.45098, 1)
 theme_override_font_sizes/font_size = 8
 
-[node name="PoisonIcon" type="TextureRect" parent="VBoxContainer/PanelContainer/MarginContainer/Rows/Header"]
+[node name="PoisonIcon" type="TextureRect" parent="VBoxContainer/PanelContainer/MarginContainer/Rows/Header" unique_id=1318392801]
 visible = false
-layout_mode = 2
 custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("poison_icon")
 expand_mode = 2
@@ -129,7 +129,7 @@ theme_override_colors/font_shadow_color = Color(0.019607844, 0.019607844, 0.0196
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
 theme_override_constants/shadow_outline_size = 1
-theme_override_fonts/font = ExtResource("3_sk4is")
+theme_override_fonts/font = ExtResource("6_oniiy")
 theme_override_font_sizes/font_size = 8
 text = "54/54"
 horizontal_alignment = 1

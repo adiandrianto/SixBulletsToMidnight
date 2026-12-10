@@ -14,13 +14,13 @@ extends Control
 				animation_player.stop()
 				animation_player.play(&"change")
 
-@export var filled_color := Color("ed3684"):
+@export var filled_color := Color("efe1c7"):
 	set(value):
 		filled_color = value
 		if is_node_ready():
 			apply_visuals()
 
-@export var empty_color := Color("20282e"):
+@export var empty_color := Color("101010"):
 	set(value):
 		empty_color = value
 		if is_node_ready():

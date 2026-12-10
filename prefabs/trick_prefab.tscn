@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d5ffd3mc7w3c"]
 
-[ext_resource type="Texture2D" uid="uid://ou0vx5fagcdl" path="res://ui/trick_icons/switcheroo.png" id="1_w1vxo"]
+[ext_resource type="Texture2D" uid="uid://lio0pa2aggcx" path="res://assets/trick_icons/quick_load.png" id="1_rva0b"]
 [ext_resource type="Script" uid="uid://d3era646u220r" path="res://prefabs/trick_prefab.gd" id="2_0rb4b"]
 
 [sub_resource type="Animation" id="Animation_67py8"]
@@ -47,7 +47,7 @@ custom_minimum_size = Vector2(16, 16)
 offset_right = 16.0
 offset_bottom = 16.0
 offset_transform_enabled = true
-texture_normal = ExtResource("1_w1vxo")
+texture_normal = ExtResource("1_rva0b")
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("2_0rb4b")

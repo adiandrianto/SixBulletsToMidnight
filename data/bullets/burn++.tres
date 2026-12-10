@@ -10,5 +10,5 @@ category = 8
 effect = 6
 rarity = 2
 amount = 10
-description = "Apply 10 Burn. Burn consumes Block first, then halves its stacks, rounded down."
+description = "Apply 10 Burn. Consumes Block first, then halves its stacks, rounded down."
 metadata/_custom_type_script = "uid://ci2rjaljlffhf"

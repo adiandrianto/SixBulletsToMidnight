@@ -10,5 +10,5 @@ title = "Fire Round"
 category = 8
 effect = 6
 amount = 5
-description = "Apply 5 Burn. Burn consumes Block first, then halves its stacks, rounded down."
+description = "Apply 5 Burn. Consumes Block first, then halves its stacks, rounded down."
 minimum_hunter_rank = ExtResource("1_asm8p")

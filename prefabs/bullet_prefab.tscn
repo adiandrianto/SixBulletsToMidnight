@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://behqemxiy7867" path="res://prefabs/bullet_sprite.tscn" id="2_bullet"]
 [ext_resource type="Resource" uid="uid://kyqb458xljy1" path="res://data/bullets/burn.tres" id="3_3qsjt"]
-[ext_resource type="Texture2D" uid="uid://cdbxovovfdcep" path="res://ui/bullets_topdown/jammed_topdown.png" id="3_jam"]
+[ext_resource type="Texture2D" uid="uid://cdbxovovfdcep" path="res://assets/bullets_topdown/jammed_topdown.png" id="3_jam"]
 [ext_resource type="Shader" uid="uid://dhpd4s1dru4wa" path="res://prefabs/reserve_hover_outline.gdshader" id="4_outline"]
 
 [sub_resource type="Gradient" id="Gradient_a2on0"]
@@ -48,7 +48,7 @@ corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
 corner_detail = 12
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_lhj1x"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3qsjt"]
 resource_local_to_scene = true
 shader = ExtResource("4_outline")
 shader_parameter/hovered = false
@@ -102,7 +102,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_nan86")
 
 [node name="BulletArt" parent="." unique_id=29428173 instance=ExtResource("2_bullet")]
 texture_filter = 1
-material = SubResource("ShaderMaterial_lhj1x")
+material = SubResource("ShaderMaterial_3qsjt")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -115,7 +115,9 @@ offset_right = 16.0
 offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 def = ExtResource("3_3qsjt")
+limit_hover_to_parent = true
 
 [node name="JamOverlay" type="TextureRect" parent="." unique_id=1251651297]
 visible = false

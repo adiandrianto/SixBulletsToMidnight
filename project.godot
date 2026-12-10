@@ -35,7 +35,10 @@ window/stretch/aspect.web="expand"
 
 [gui]
 
-theme/custom_font="res://assets/fonts/Pikzel-Regular.ttf"
+timers/tooltip_delay_sec=0.25
+timers/tooltip_delay_sec.editor_hint=0.25
+theme/custom="uid://c783ixggjldag"
+theme/custom_font="uid://c2hdnieoudys3"
 
 [input]
 

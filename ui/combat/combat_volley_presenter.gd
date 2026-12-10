@@ -51,7 +51,6 @@ func setup() -> void:
 	revolver_idle_texture = screen.revolver_panel.texture
 	revolver_rest_position = screen.revolver_panel.position
 
-
 ## Cancels everything queued for the current turn and returns to rest.
 func reset_for_launch() -> void:
 	set_attack_presentation(false, true)

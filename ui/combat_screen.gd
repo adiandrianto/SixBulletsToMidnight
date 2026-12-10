@@ -105,6 +105,7 @@ var dialogs := CombatDialogs.new(self)
 @onready var enemy_art: TextureRect = $Enemy
 @onready var duel: Duel = $Duel
 @onready var wheel: Control = %Wheel
+@onready var cylinder_art: Sprite2D = %CylinderArt
 @onready var first_shot_marker: AnimatedSprite2D = %FirstShotMarker
 @onready var revolver_panel: TextureRect = $RevolverPanel/Visual
 @onready var hud: Label = %Hud
@@ -549,14 +550,12 @@ func refresh() -> void:
 	]
 	preview.tooltip_text = chamber_odds.tooltip_text
 	fire.text = "SPIN & FIRE ×%d" % duel.shots_this_turn()
-	refresh_hint(reloading)
 	refresh_result()
 	for b in toolbar:
 		b.disabled = reloading or duel.state not in PLAYER_ACTION_STATES
 	combo_list_button.disabled = reloading or duel.state not in PLAYER_ACTION_STATES
 	if practice_gate.is_valid():
 		practice_gate.call()
-
 
 func refresh_vitals() -> void:
 	hud.text = str(duel.hp)
@@ -600,8 +599,9 @@ func refresh_chambers(ammo_busy: bool) -> Dictionary:
 			bullet_art.texture = null
 		var tint := WILD_TINT if slot.bullet and slot.bullet.wild_card else Color.WHITE
 		bullet_art.modulate = Color(tint, bullet_art.modulate.a)
+		var hovered := get_viewport().gui_get_hovered_control()
 		set_chamber_bullet_outline(i, slot.bullet != null and duel.state == Duel.State.SELECT_SKILL_TARGET
-			and valid and get_viewport().gui_get_hovered_control() == b)
+			and valid and (hovered == b or hovered == bullet_art))
 		jam_overlay.visible = slot.jammed
 		if slot.bullet and not slot.jammed:
 			caption.text = slot.bullet.definition.title.trim_suffix(" Round")
@@ -610,7 +610,7 @@ func refresh_chambers(ammo_busy: bool) -> Dictionary:
 		qualifying += sequence.any_combo_chance
 		for combo in sequence.combo_chances:
 			wins[combo] = wins.get(combo, 0.0) + sequence.combo_chances[combo]
-		b.tooltip_text = chamber_tooltip(slot, i, sequence)
+
 	var odds := PackedStringArray()
 	var details := PackedStringArray()
 	var chance_per_chamber := 100.0 / chambers.size()
@@ -622,38 +622,6 @@ func refresh_chambers(ammo_busy: bool) -> Dictionary:
 	chamber_odds.text = " · ".join(odds) if not odds.is_empty() else "No combos available"
 	chamber_odds.tooltip_text = "\n\n".join(details)
 	return {"qualifying": qualifying, "misfires": misfires}
-
-
-func chamber_tooltip(slot: Chamber, index: int, sequence: Duel.SequencePreview) -> String:
-	var text := "Empty chamber · dry fire that counts as E in combos"
-	if slot.bullet:
-		var definition := slot.bullet.definition
-		text = "%s · %s\n%s" % [definition.title, BulletDefinition.Category.keys()[definition.category].capitalize(), definition.description]
-	if slot.jammed:
-		text += "\nJammed chamber · firing clears the jam but wastes the shot. The round stays. Grease clears one jam for 1 TP."
-	if slot.bullet and slot.bullet.wild_card:
-		text += "\nWild Card · counts as Wild for combos until fired."
-	if duel.steady_start == index:
-		text += "\nSteady Hand · the next volley starts here."
-	return text + "\n" + describe_sequence(sequence) + "\n" + describe_outcomes(sequence)
-
-
-func refresh_hint(reloading: bool) -> void:
-	if reloading:
-		hint.text = "Reloading…"
-	elif duel.steady_start >= 0:
-		hint.text = "Fire %d clockwise from chamber #%d (Steady Hand)." % [duel.shots_this_turn(), duel.steady_start + 1]
-	elif practice_mode and duel.turn <= 2:
-		hint.text = "Practice starts at #1. Odds above describe a normal random spin."
-	else:
-		hint.text = "Spin once. Fire %d clockwise from a random chamber." % duel.shots_this_turn()
-	if duel.active_skill:
-		hint.text = Trick.targeting_hint(duel)
-	elif duel.awaiting_target:
-		hint.text = "Target down. Click a living enemy to continue."
-	elif duel.enemies.size() > 1 and duel.target_alive():
-		hint.text = "Target %s · click an enemy to switch. %s" % [duel.targeted_enemy().definition.title, hint.text]
-
 
 ## Reveals the outcome once the result delay has passed, then either reports
 ## it to the run (bounty fights) or opens the workbench result dialogs.
