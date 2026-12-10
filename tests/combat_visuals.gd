@@ -172,7 +172,7 @@ func run() -> void:
 	get_tree().quit(int(failures > 0))
 
 func check_enemy_particles(screen: CombatScreen, index: int, burn: bool, poison: bool, message: String) -> void:
-	var particles := screen.enemy_status_particles[index]
+	var particles: CombatEnemySprites.EnemyStatusParticles = screen.enemy_status_particles[index]
 	check(particles.get_parent() == screen.enemy_arts[index]
 		and particles.burn.local_coords and particles.poison.local_coords
 		and particles.burn.emitting == burn and particles.burn.visible == burn
