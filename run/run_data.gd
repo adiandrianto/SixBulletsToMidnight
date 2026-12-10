@@ -4,6 +4,8 @@ extends Resource
 enum Status { ACTIVE, VICTORY, DEFEAT }
 
 var revolver: RevolverData
+## Set when this run is a Last Stand; null in the Campaign.
+var stand: LastStandRun
 var chapter: ChapterData
 # Assigned chapter elites, ordered by their individual unlock thresholds.
 var lieutenants: Array[BountyData] = []
@@ -52,10 +54,18 @@ func early_showdown_bonus() -> Vector2i:
 		return Vector2i.ZERO
 	return chapter.midnight_clock.early_bonus_per_hour() * hours_left
 
+## Hunt XP for beating the Gang Leader early: per_hour for every hour left.
+func early_showdown_xp(per_hour: int) -> int:
+	return maxi(0, per_hour) * hours_left if midnight_clock else 0
+
+## Set when this run completed the last chapter: the Campaign is won.
+var campaign_complete := false
 var regular_bounty_wins := 0
 var boss_completed := false
 
 func can_hunt(contract: BountyData) -> bool:
+	if stand:
+		return stand.can_hunt(self, contract)
 	if not contract or status != Status.ACTIVE or boss_completed:
 		return false
 	if contract == chapter.gang_leader:
@@ -88,6 +98,9 @@ func encounter_difficulty(contract: BountyData) -> String:
 
 ## Profile overrides apply equally to regular, elite, Veteran and boss hunts.
 func contract_reward(contract: BountyData) -> int:
+	if stand:
+		var base := contract.reward_profile.money if contract.reward_profile and contract.reward_profile.money >= 0 else economy.reward_for(contract, chapter)
+		return roundi(base * stand.money_multiplier())
 	if contract.reward_profile and contract.reward_profile.money >= 0:
 		return contract.reward_profile.money
 	if is_veteran(contract):
@@ -108,9 +121,15 @@ var max_hp := 25
 var hp := max_hp
 var pouch: Array[BulletDefinition] = DuelCatalog.starting_pouch()
 var starting_tricks: Array[TrickDefinition] = []
+## Reward eligibility snapshot: permanent unlocks when the run started. Items
+## unlocked later join this run only through Campaign Discovery offers.
 var eligible_ammunition_ids := PackedStringArray()
+var eligible_trinket_ids := PackedStringArray()
+## Permanent unlocks gained during this run (summary only; never added to the run).
 var new_trick_ids := PackedStringArray()
 var new_ammunition_ids := PackedStringArray()
+var new_trinket_ids := PackedStringArray()
+var new_revolver_ids := PackedStringArray()
 var shop_stock: Array[AmmunitionOffer] = []
 var money := 0
 var money_earned := 0

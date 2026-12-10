@@ -4,6 +4,8 @@ extends Control
 signal contract_selected(contract: BountyData)
 signal treatment_requested(treatment: TreatmentData)
 signal gunsmith_opened(shop: Gunsmith)
+## Save the town and go back to the Hideout; Continue Campaign resumes here.
+signal menu_requested
 
 enum Service { BOARD, DOCTOR, GUNSMITH, POUCH, TRINKETS }
 const SERVICES: Array[PackedScene] = [
@@ -29,8 +31,30 @@ func display(run_data: RunData, available: Array[BountyData], boss: BountyData, 
 	leader = boss
 	can_purchase = treatment_check
 	hud.display(data)
+	if not has_node("%MenuButton"):
+		add_menu_button()
 	open_service(Service.BOARD)
 	navigation.tab_changed.connect(open_service)
+
+## "Hideout" at the end of the service tabs, on the same row so the layout
+## keeps its height.
+func add_menu_button() -> void:
+	var row := HBoxContainer.new()
+	row.name = "NavigationRow"
+	navigation.add_sibling(row)
+	row.owner = self
+	navigation.reparent(row, false)
+	navigation.owner = self
+	navigation.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var menu := Button.new()
+	menu.name = "MenuButton"
+	menu.text = "Hideout"
+	menu.tooltip_text = "Save and return to the Hideout. Continue Campaign resumes here."
+	menu.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(menu)
+	menu.owner = self
+	menu.unique_name_in_owner = true
+	menu.pressed.connect(menu_requested.emit)
 
 func open_service(index: int) -> void:
 	if services.get_child_count():

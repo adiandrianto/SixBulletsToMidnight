@@ -4,7 +4,8 @@
 
 [resource]
 script = ExtResource("1")
-id = &"greenhorn"
-display_name = "Greenhorn"
+id = &"drifter"
+display_name = "Drifter"
 xp_threshold = 0
-description = "A new hunter on the bounty trail."
+description = "A stranger passing through, with no name on the board yet."
+legacy_ids = PackedStringArray("greenhorn")

@@ -1,9 +1,20 @@
 [gd_resource type="Resource" script_class="TrinketData" format=3 uid="uid://bjmvt2by7aq1u"]
+
 [ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bgmk2r7sc31jg" path="res://assets/shield_icon.png" id="1_vui31"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="3_tbrdo"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="4_sia7b"]
+
+[sub_resource type="Resource" id="Resource_drfjr"]
+script = ExtResource("3_tbrdo")
+
+[sub_resource type="Resource" id="Resource_2fu7l"]
+script = ExtResource("4_sia7b")
+conditions = Array[ExtResource("3_tbrdo")]([SubResource("Resource_drfjr")])
+
 [resource]
 script = ExtResource("1")
 id = &"badge"
 title = "Lawman's Badge"
 description = "+$1 on victory."
-rarity = 1
-amount = 1
+unlock = SubResource("Resource_2fu7l")

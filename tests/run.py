@@ -18,7 +18,6 @@ SUITES = {
     "starting_tricks": "Starting Trick failures: 0",
     "starting_pouch": "Starting pouch failures: 0",
     "ammunition_unlocks": "Ammunition unlock failures: 0",
-    "hunter_xp": "Hunter XP failures: 0",
     "hideout": "Hideout failures: 0",
     "campaign": "Campaign failures: 0",
     "block_feedback": "Block feedback failures: 0",
@@ -40,7 +39,6 @@ SUITES = {
     "full_run": "Full run invariants:",
     "rule_changes": "checks, 0 failures",
     "multi_enemy": "checks, 0 failures",
-    "midnight_clock": "Midnight clock:",
 }
 PROJECT = Path(__file__).resolve().parents[1]
 
@@ -79,11 +77,30 @@ def main() -> None:
         run(suite, [f"res://tests/{suite}.tscn", "--fixed-fps", "60", "--quit-after", "1500"], f"{suite.capitalize()} failures: 0")
     run("bounty_board", ["res://tests/bounty_board.tscn"], "Bounty board failures: 0")
     run("lieutenants", ["res://tests/lieutenants.tscn"], "Lieutenant failures: 0")
+    run("collection_unlocks", ["res://tests/collection_unlocks.tscn"], "Collection unlocks:")
+    if "checks, 0 failures" not in (logs / "collection_unlocks.log").read_text(errors="replace"):
+        raise SystemExit("collection_unlocks reported failures")
+    run("end_to_end", ["res://tests/end_to_end.tscn"], "End to end:")
+    if "checks, 0 failures" not in (logs / "end_to_end.log").read_text(errors="replace"):
+        raise SystemExit("end_to_end reported failures")
+    run("menu_ui", ["res://tests/menu_ui.tscn"], "Menu UI:")
+    if "checks, 0 failures" not in (logs / "menu_ui.log").read_text(errors="replace"):
+        raise SystemExit("menu_ui reported failures")
+    run("last_stand", ["res://tests/last_stand.tscn"], "Last Stand:")
+    if "checks, 0 failures" not in (logs / "last_stand.log").read_text(errors="replace"):
+        raise SystemExit("last_stand reported failures")
+    run("story_campaign", ["res://tests/story_campaign.tscn"], "Story campaign:")
+    if "checks, 0 failures" not in (logs / "story_campaign.log").read_text(errors="replace"):
+        raise SystemExit("story_campaign reported failures")
+    run("hunter_xp", ["res://tests/hunter_xp.tscn"], "Hunter XP:")
+    if "checks, 0 failures" not in (logs / "hunter_xp.log").read_text(errors="replace"):
+        raise SystemExit("hunter_xp reported failures")
     for suite, marker in SUITES.items():
         frames = {"turn_pacing": "2400", "combat_polish": "1500", "full_run": "1800"}.get(suite, "600")
         # Turn pacing measures wall time; accelerated fixed steps invalidate it.
         timing = "--max-fps" if suite in ("turn_pacing", "combat_polish") else "--fixed-fps"
-        run(suite, ["--script", f"res://tests/{suite}.gd", timing, "60", "--quit-after", frames], marker)
+        # Hosted in a scene: Godot 4.7 has no autoloads under --script.
+        run(suite, ["res://tests/script_host.tscn", timing, "60", "--quit-after", frames, "--", f"res://tests/{suite}.gd"], marker)
     # Scene-launched suites: autoloads (UiSfx, Music) exist only when a scene runs.
     run("group_targeting", ["res://tests/group_targeting.tscn"], "Group targeting:")
     if "checks, 0 failures" not in (logs / "group_targeting.log").read_text(errors="replace"):
@@ -113,7 +130,7 @@ def main() -> None:
     run("bullet_card", ["res://tests/bullet_card.tscn"], "Bullet card:")
     if "checks, 0 failures" not in (logs / "bullet_card.log").read_text(errors="replace"):
         raise SystemExit("bullet_card reported failures")
-    run("launch", ["--script", "res://tests/launch.gd", "--fixed-fps", "60", "--quit-after", "180"])
+    run("launch", ["res://tests/script_host.tscn", "--fixed-fps", "60", "--quit-after", "180", "--", "res://tests/launch.gd"])
 
 
 if __name__ == "__main__":

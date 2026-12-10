@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://be6vbjdfpj18c" path="res://run/contracts/sheriff.tres" id="6"]
 [ext_resource type="Resource" uid="uid://c4rqxg7mkc6s7" path="res://run/contracts/quickdraw.tres" id="7"]
 [ext_resource type="Resource" uid="uid://bloty4clcrkvy" path="res://run/contracts/duelist.tres" id="10"]
+[ext_resource type="Resource" uid="uid://bcc53eoe7ysgf" path="res://campaign/reward_pools/chapter_04_rewards.tres" id="10_64ueb"]
 [ext_resource type="Resource" uid="uid://d0sq7bsi35vfi" path="res://run/contracts/berserker.tres" id="11"]
 [ext_resource type="Resource" uid="uid://b8ncgy32wemaq" path="res://run/contracts/dynamiter.tres" id="r_dynamiter"]
 [ext_resource type="Resource" uid="uid://bb4ojv3teye5r" path="res://run/contracts/posse_rider.tres" id="r_posse_rider"]
@@ -21,3 +22,9 @@ enemy_folder = "res://data/enemies/chapter 4"
 assigned_contracts = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("10"), ExtResource("11"), ExtResource("r_posse_rider"), ExtResource("r_dynamiter"), ExtResource("7"), ExtResource("6")])
 veteran_variant = ExtResource("veteran")
 next_chapter_id = &"chapter_05"
+reward_pool = ExtResource("10_64ueb")
+progression_focus = "Rare ammunition, and enemies that Jam your chambers."
+volley_length = 3
+max_ammunition_rarity = 2
+restricted_ammunition_categories = PackedInt32Array()
+rarity_weight_multipliers = PackedFloat32Array(1, 1, 1)

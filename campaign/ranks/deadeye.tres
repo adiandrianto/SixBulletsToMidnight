@@ -4,9 +4,10 @@
 
 [resource]
 script = ExtResource("1")
-id = &"veteran"
-display_name = "Veteran"
-xp_threshold = 1000
-description = "An experienced hand on a dangerous hunt."
+id = &"deadeye"
+display_name = "Deadeye"
+xp_threshold = 800
+description = "Every chamber finds its mark."
+legacy_ids = PackedStringArray("veteran")
 pouch_replacements = 3
 pouch_budget = 4

@@ -103,7 +103,8 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="Margin/Rows/Details/Breakdown/HBoxContainer/StagePanel/VBoxContainer" unique_id=1959192638]
+[node name="StageCaption" type="Label" parent="Margin/Rows/Details/Breakdown/HBoxContainer/StagePanel/VBoxContainer" unique_id=1959192638]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_5kc4g")
 theme_override_font_sizes/font_size = 16
@@ -141,7 +142,8 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label2" type="Label" parent="Margin/Rows/Details/Breakdown/HBoxContainer/BountiesPanel/VBoxContainer" unique_id=905380561]
+[node name="BountiesCaption" type="Label" parent="Margin/Rows/Details/Breakdown/HBoxContainer/BountiesPanel/VBoxContainer" unique_id=905380561]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_5kc4g")
 theme_override_font_sizes/font_size = 16
@@ -180,7 +182,8 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="Label3" type="Label" parent="Margin/Rows/Details/Breakdown/HBoxContainer/DurationPanel/VBoxContainer" unique_id=1667180381]
+[node name="DurationCaption" type="Label" parent="Margin/Rows/Details/Breakdown/HBoxContainer/DurationPanel/VBoxContainer" unique_id=1667180381]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_5kc4g")
 theme_override_font_sizes/font_size = 16
@@ -201,6 +204,7 @@ theme_override_fonts/font = ExtResource("3_5kc4g")
 theme_override_font_sizes/font_size = 16
 
 [node name="RewardsHeading" type="Label" parent="Margin/Rows/Details/Breakdown" unique_id=1770789299]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_5kc4g")
 theme_override_font_sizes/font_size = 16
@@ -223,6 +227,7 @@ theme_override_fonts/font = ExtResource("3_5kc4g")
 theme_override_font_sizes/font_size = 16
 
 [node name="SignatureHeading" type="Label" parent="Margin/Rows/Details/Breakdown" unique_id=585565666]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_5kc4g")
 theme_override_font_sizes/font_size = 16
@@ -267,14 +272,14 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_5kc4g")
 theme_override_styles/normal = SubResource("StyleBoxFlat_6p6bc")
-text = "Retry Run"
+text = "Hunt Again"
 
 [node name="Return" type="Button" parent="Margin/Rows/Actions" unique_id=794480659]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_5kc4g")
 theme_override_styles/normal = SubResource("StyleBoxFlat_f2752")
-text = "Return to Hideout"
+text = "Return to Menu"
 
 [node name="GiveFeedback" type="Button" parent="Margin/Rows/Actions" unique_id=942152258]
 unique_name_in_owner = true

@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://en6brihssus8" path="res://run/contracts/undertaker.tres" id="9"]
 [ext_resource type="Resource" uid="uid://bloty4clcrkvy" path="res://run/contracts/duelist.tres" id="10"]
 [ext_resource type="Resource" uid="uid://d0sq7bsi35vfi" path="res://run/contracts/berserker.tres" id="11"]
+[ext_resource type="Resource" uid="uid://2gfjt2gxb5lo" path="res://campaign/reward_pools/chapter_05_rewards.tres" id="11_mchlh"]
 [ext_resource type="Resource" uid="uid://cdvjicgvh86t8" path="res://run/contracts/bootlegger.tres" id="r_bootlegger"]
 [ext_resource type="Resource" uid="uid://br21hypff4rwn" path="res://run/contracts/cardsharp.tres" id="r_cardsharp"]
 [ext_resource type="Resource" uid="uid://258nnh0w4q6g" path="res://run/contracts/rustler.tres" id="r_rustler"]
@@ -22,3 +23,9 @@ enemy_folder = "res://data/enemies/chapter 5"
 assigned_contracts = Array[ExtResource("2")]([ExtResource("3"), ExtResource("5"), ExtResource("10"), ExtResource("11"), ExtResource("r_rustler"), ExtResource("r_bootlegger"), ExtResource("r_cardsharp"), ExtResource("9"), ExtResource("8")])
 veteran_variant = ExtResource("veteran")
 next_chapter_id = &"chapter_06"
+reward_pool = ExtResource("11_mchlh")
+progression_focus = "Advanced combinations of everything learned so far."
+volley_length = 3
+max_ammunition_rarity = 2
+restricted_ammunition_categories = PackedInt32Array()
+rarity_weight_multipliers = PackedFloat32Array(1, 1, 1)

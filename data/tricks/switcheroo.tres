@@ -1,13 +1,23 @@
 [gd_resource type="Resource" script_class="TrickDefinition" format=3 uid="uid://dca6hn2e6ba88"]
 
 [ext_resource type="Script" uid="uid://76m27cdu5o00" path="res://data/trick_definition.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://0f2fngsvs4on" path="res://ui/trick_icons/switcheroo_hovered.png" id="1_51crg"]
-[ext_resource type="Texture2D" uid="uid://ou0vx5fagcdl" path="res://ui/trick_icons/switcheroo.png" id="1_bb0s3"]
-[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/greenhorn.tres" id="3_dmgt7"]
+[ext_resource type="Texture2D" uid="uid://0f2fngsvs4on" path="res://assets/trick_icons/switcheroo_hovered.png" id="1_51crg"]
+[ext_resource type="Texture2D" uid="uid://ou0vx5fagcdl" path="res://assets/trick_icons/switcheroo.png" id="1_bb0s3"]
+[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/drifter.tres" id="3_dmgt7"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="5_5olfr"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="6_htyhj"]
+
+[sub_resource type="Resource" id="Resource_hr4aj"]
+script = ExtResource("5_5olfr")
+
+[sub_resource type="Resource" id="Resource_f1nak"]
+script = ExtResource("6_htyhj")
+conditions = Array[ExtResource("5_5olfr")]([SubResource("Resource_hr4aj")])
 
 [resource]
 script = ExtResource("1")
 title = "Switcheroo"
 description = "Swap the contents of two adjacent chambers."
+unlock = SubResource("Resource_f1nak")
 icon = ExtResource("1_bb0s3")
 hovered_icon = ExtResource("1_51crg")

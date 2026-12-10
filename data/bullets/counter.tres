@@ -1,7 +1,16 @@
 [gd_resource type="Resource" script_class="BulletDefinition" format=3 uid="uid://c0nnchhreo87d"]
 
-[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/greenhorn.tres" id="1_tbwix"]
+[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/drifter.tres" id="1_tbwix"]
 [ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="2_weli4"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="3_ty2od"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="4_8abau"]
+
+[sub_resource type="Resource" id="Resource_4k88o"]
+script = ExtResource("3_ty2od")
+
+[sub_resource type="Resource" id="Resource_ah8c8"]
+script = ExtResource("4_8abau")
+conditions = Array[ExtResource("3_ty2od")]([SubResource("Resource_4k88o")])
 
 [resource]
 script = ExtResource("2_weli4")
@@ -14,3 +23,4 @@ amount = 3
 secondary = 4
 description = "Gain 3 block. Retaliate for 4 when attacked."
 minimum_hunter_rank = ExtResource("1_tbwix")
+unlock = SubResource("Resource_ah8c8")

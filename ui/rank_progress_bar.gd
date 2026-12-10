@@ -9,7 +9,7 @@ func display(xp: int, current: HunterRankData, upcoming: HunterRankData) -> void
 	if upcoming:
 		var floor_xp := current.xp_threshold if current else 0
 		bar.max_value = upcoming.xp_threshold - floor_xp
-		bar.value = xp - floor_xp
+		bar.value = clampi(xp - floor_xp, 0, int(bar.max_value))
 		%ProgressText.text = "%d / %d XP   >   %s" % [xp, upcoming.xp_threshold, upcoming.display_name]
 	else:
 		bar.max_value = 1

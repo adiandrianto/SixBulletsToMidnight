@@ -1,9 +1,28 @@
 [gd_resource type="Resource" script_class="TrinketData" format=3 uid="uid://2optas2s0xwo"]
+
 [ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bgmk2r7sc31jg" path="res://assets/shield_icon.png" id="1_7sq2s"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="3_7mxnn"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="4_y1odu"]
+
+[sub_resource type="Resource" id="Resource_0taqr"]
+script = ExtResource("3_7mxnn")
+kind = 2
+
+[sub_resource type="Resource" id="Resource_63efg"]
+script = ExtResource("3_7mxnn")
+kind = 1
+chapter_id = &"chapter_04"
+
+[sub_resource type="Resource" id="Resource_7ocf5"]
+script = ExtResource("4_y1odu")
+conditions = Array[ExtResource("3_7mxnn")]([SubResource("Resource_0taqr"), SubResource("Resource_63efg")])
+minimum_chapter_id = &"chapter_02"
+group = &"sustain"
+
 [resource]
 script = ExtResource("1")
 id = &"medal"
 title = "Doctor's Medal"
 description = "Excess healing is converted into block."
-rarity = 1
-amount = 1
+unlock = SubResource("Resource_7ocf5")

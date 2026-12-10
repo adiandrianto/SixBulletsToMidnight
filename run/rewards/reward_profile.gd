@@ -12,3 +12,6 @@ extends Resource
 func weight(bullet: BulletDefinition) -> float:
 	var rarity := rarity_weights[bullet.rarity] if bullet.rarity < rarity_weights.size() else 0.0
 	return maxf(0, rarity) * maxf(0, category_weights.get(bullet.category, 1.0))
+
+func rarity_weight(rarity: int) -> float:
+	return maxf(0, rarity_weights[rarity]) if rarity >= 0 and rarity < rarity_weights.size() else 0.0

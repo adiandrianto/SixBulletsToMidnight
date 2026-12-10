@@ -1,10 +1,29 @@
 [gd_resource type="Resource" script_class="TrinketData" format=3 uid="uid://b6eknrvh403yv"]
+
 [ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bgmk2r7sc31jg" path="res://assets/shield_icon.png" id="1_gnabs"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="3_wu852"]
+[ext_resource type="Resource" uid="uid://c8yxjfrw7cehw" path="res://campaign/ranks/bounty_hunter.tres" id="4_e84xt"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="5_3b45i"]
+
+[sub_resource type="Resource" id="Resource_rg5c0"]
+script = ExtResource("3_wu852")
+kind = 2
+
+[sub_resource type="Resource" id="Resource_oltvt"]
+script = ExtResource("3_wu852")
+kind = 3
+rank = ExtResource("4_e84xt")
+
+[sub_resource type="Resource" id="Resource_37awk"]
+script = ExtResource("5_3b45i")
+conditions = Array[ExtResource("3_wu852")]([SubResource("Resource_rg5c0"), SubResource("Resource_oltvt")])
+minimum_chapter_id = &"chapter_01"
+
 [resource]
 script = ExtResource("1")
 id = &"blood_money"
 title = "Blood Money"
 description = "+$20 on victory."
-rarity = 1
 amount = 20
-limit = 0
+unlock = SubResource("Resource_37awk")

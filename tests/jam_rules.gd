@@ -167,7 +167,7 @@ func run() -> void:
 	check(duel.can_use(EJECT), "Eject can remove rounds from jammed chambers")
 	fresh([STANDARD, STANDARD, STANDARD])
 	equip_grease()
-	check(GREASE in DuelCatalog.all_tricks() and GREASE.minimum_hunter_rank == preload("uid://dtpkpr0mb1w3v"), "Grease is available to equip at the starting rank")  # res://campaign/ranks/greenhorn.tres
+	check(GREASE in DuelCatalog.all_tricks() and GREASE.minimum_hunter_rank == preload("uid://dtpkpr0mb1w3v"), "Grease is available to equip at the starting rank")  # res://campaign/ranks/drifter.tres
 	jam(0)
 	jam(1)
 	var tp_before := duel.tp

@@ -101,7 +101,7 @@ func exercise() -> void:
 	get_tree().root.add_child(game)
 	manager = game.get_node("RunManager")
 	check(manager.current is HuntersHideout and manager.data == null, "Reload opens the Hideout")
-	check(manager.current.get_node("%StartHunt").text == "Resume %s" % chapter.display_name, "Hideout offers the saved chapter")
+	check(manager.current.get_node("%StartHunt").text == "Continue Campaign", "Hideout offers the saved chapter")
 	(manager.current.get_node("%StartHunt") as Button).pressed.emit()
 	run = manager.data
 	check(manager.current is RewardScreen and manager.campaign.data.profile.hunter_xp == xp, "Reward resumes without paying XP twice")
@@ -113,7 +113,7 @@ func exercise() -> void:
 	get_tree().root.add_child(game)
 	manager = game.get_node("RunManager")
 	check(manager.current is HuntersHideout and manager.data == null, "Reload opens the Hideout")
-	check(manager.current.get_node("%StartHunt").text == "Resume %s" % chapter.display_name, "Hideout offers the saved chapter")
+	check(manager.current.get_node("%StartHunt").text == "Continue Campaign", "Hideout offers the saved chapter")
 	(manager.current.get_node("%StartHunt") as Button).pressed.emit()
 	run = manager.data
 	check(run.regular_bounty_wins == 4 and not run.can_hunt(second) and run.can_hunt(first), "Checkpoint restores board")

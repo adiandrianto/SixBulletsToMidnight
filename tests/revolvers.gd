@@ -24,6 +24,8 @@ func exercise() -> void:
 	var career := runs.campaign
 	check(career.data.profile.unlocked_revolver_ids == PackedStringArray(["peacemaker"]), "Fresh collection")
 	check(not career.equip_revolver(QUICK.id).is_empty(), "Locked revolver rejected")
+	# Quickdraw's Hunt Rank unlock waits for its minimum chapter (Chapter 2).
+	career.data.profile.unlocked_chapter_ids.append("chapter_02")
 	career.data.profile.hunter_xp = QUICK.minimum_rank.xp_threshold - 1
 	career.data.emit_changed()
 	runs.start_run()

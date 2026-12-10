@@ -1,14 +1,29 @@
 [gd_resource type="Resource" script_class="RevolverData" format=3 uid="uid://bpvvbht4j22lg"]
 
 [ext_resource type="Script" uid="uid://dinlfj723nuyy" path="res://data/revolver_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bfwyudgbnwiyw" path="res://assets/revolver_shoot.png" id="2_l58xy"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="5_4vrfm"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="6_l3ktm"]
 [ext_resource type="Resource" uid="uid://d36dmnxh8htx2" path="res://campaign/ranks/gunslinger.tres" id="rank"]
 [ext_resource type="Resource" uid="uid://c8f0xa0an3xxw" path="res://data/tricks/quick_load.tres" id="trick"]
+
+[sub_resource type="Resource" id="Resource_ehtuq"]
+script = ExtResource("5_4vrfm")
+kind = 3
+rank = ExtResource("rank")
+
+[sub_resource type="Resource" id="Resource_nyjfj"]
+script = ExtResource("6_l3ktm")
+conditions = Array[ExtResource("5_4vrfm")]([SubResource("Resource_ehtuq")])
+minimum_chapter_id = &"chapter_02"
 
 [resource]
 script = ExtResource("1")
 id = &"quickdraw"
 display_name = "Quickdraw"
 description = "A fast reload at the cost of Trick Point capacity."
+golden_indices = PackedInt32Array(0)
 max_tp = 4
-minimum_rank = ExtResource("rank")
 free_trick_each_turn = ExtResource("trick")
+minimum_rank = ExtResource("rank")
+unlock = SubResource("Resource_nyjfj")

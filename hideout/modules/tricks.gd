@@ -75,9 +75,9 @@ func refresh() -> void:
 			status = "Fixed" if slot.disabled else "Equipped"
 			if slot_index == selected:
 				%Contents.text = "Slot %d   /   %s" % [selected + 1, trick.title]
-		var rank := trick.minimum_hunter_rank
-		choices[i].text = "%s   /   %d TP\n%s\n%s   /   %s" % [
-			trick.title, trick.cost, trick.description, status, rank.display_name if rank else "Unranked"]
+		var requirement := campaign.collection.requirement_text(Collection.Kind.TRICK, String(id))
+		choices[i].text = "%s   /   %d TP\n%s\n%s" % [
+			trick.title, trick.cost, trick.description, status if requirement == "Unlocked" else "%s   /   %s" % [status, requirement]]
 		choices[i].disabled = slot_index == selected or slot_index == DuelCatalog.RELOAD_SLOT or id not in campaign.data.profile.unlocked_trick_ids
 		choices[i].tooltip_text = choices[i].text
 	%Save.disabled = draft == campaign.data.campaign.starting_loadout.get("tricks", DuelCatalog.default_trick_ids())

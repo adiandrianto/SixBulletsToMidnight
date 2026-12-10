@@ -1,7 +1,16 @@
 [gd_resource type="Resource" script_class="BulletDefinition" format=3 uid="uid://bh35ygbwee872"]
 
-[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/greenhorn.tres" id="1_6g3mo"]
+[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/drifter.tres" id="1_6g3mo"]
 [ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="2_j8vtn"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="3_bwr4b"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="4_gitss"]
+
+[sub_resource type="Resource" id="Resource_h011b"]
+script = ExtResource("3_bwr4b")
+
+[sub_resource type="Resource" id="Resource_k6c5r"]
+script = ExtResource("4_gitss")
+conditions = Array[ExtResource("3_bwr4b")]([SubResource("Resource_h011b")])
 
 [resource]
 script = ExtResource("2_j8vtn")
@@ -13,3 +22,4 @@ amount = 3
 secondary = 7
 description = "Deal 3–7 damage."
 minimum_hunter_rank = ExtResource("1_6g3mo")
+unlock = SubResource("Resource_k6c5r")

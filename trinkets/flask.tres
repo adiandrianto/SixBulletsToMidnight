@@ -1,12 +1,22 @@
 [gd_resource type="Resource" script_class="TrinketData" format=3 uid="uid://xi087vxjd67"]
+
 [ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://ywpvqqvccuuk" path="res://ui/trinkets/medicine_flask.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://ywpvqqvccuuk" path="res://assets/trinkets/medicine_flask.png" id="2"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="3_33y4f"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="4_rm4ec"]
+
+[sub_resource type="Resource" id="Resource_5gsfh"]
+script = ExtResource("3_33y4f")
+
+[sub_resource type="Resource" id="Resource_o5aad"]
+script = ExtResource("4_rm4ec")
+conditions = Array[ExtResource("3_33y4f")]([SubResource("Resource_5gsfh")])
+
 [resource]
 script = ExtResource("1")
 id = &"flask"
 title = "Medicine Flask"
 description = "+3 HP recovery after non-boss victory."
 icon = ExtResource("2")
-rarity = 1
 amount = 3
-limit = 0
+unlock = SubResource("Resource_o5aad")

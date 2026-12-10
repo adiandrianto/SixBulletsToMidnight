@@ -2,6 +2,28 @@
 
 [ext_resource type="Resource" uid="uid://d36dmnxh8htx2" path="res://campaign/ranks/gunslinger.tres" id="1_vxk2h"]
 [ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="2_rrhvl"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="3_tjqnu"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="4_yc8i8"]
+
+[sub_resource type="Resource" id="Resource_phqjw"]
+script = ExtResource("3_tjqnu")
+kind = 2
+
+[sub_resource type="Resource" id="Resource_vas75"]
+script = ExtResource("3_tjqnu")
+kind = 1
+chapter_id = &"chapter_04"
+
+[sub_resource type="Resource" id="Resource_56awc"]
+script = ExtResource("3_tjqnu")
+kind = 3
+rank = ExtResource("1_vxk2h")
+
+[sub_resource type="Resource" id="Resource_6x00r"]
+script = ExtResource("4_yc8i8")
+conditions = Array[ExtResource("3_tjqnu")]([SubResource("Resource_phqjw"), SubResource("Resource_vas75"), SubResource("Resource_56awc")])
+minimum_chapter_id = &"chapter_03"
+group = &"sustain"
 
 [resource]
 script = ExtResource("2_rrhvl")
@@ -13,3 +35,4 @@ rarity = 1
 amount = 3
 description = "Restore 3 HP and clear one negative status type."
 minimum_hunter_rank = ExtResource("1_vxk2h")
+unlock = SubResource("Resource_6x00r")

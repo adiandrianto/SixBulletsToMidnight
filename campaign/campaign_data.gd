@@ -2,7 +2,8 @@ class_name CampaignData
 extends Resource
 
 ## All three sections commit together so a checkpoint and its XP cannot diverge.
-const VERSION := 8
+## 9: first-clear Hunt XP bonuses and Last Stand XP claims.
+const VERSION := 9
 var save_version: int:
 	get: return VERSION
 

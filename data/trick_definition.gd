@@ -10,7 +10,9 @@ enum Kind { SWITCHEROO, QUICK_LOAD, EJECT, CHAMBER_REROLL, SPEED_LOADER, FAN_THE
 @export_range(0, 10) var cost: int = 1
 
 
-@export var minimum_hunter_rank: HunterRankData = preload("uid://dtpkpr0mb1w3v")  # res://campaign/ranks/greenhorn.tres
+@export var minimum_hunter_rank: HunterRankData = preload("uid://dtpkpr0mb1w3v")  # res://campaign/ranks/drifter.tres
+## Permanent unlock rule. Empty: legacy rule from the starting Tricks and minimum_hunter_rank.
+@export var unlock: UnlockRule
 @export var icon: CompressedTexture2D
 @export var hovered_icon: CompressedTexture2D
 @export_enum("Two chambers", "Reserve then chamber", "One chamber", "Immediate") var targeting_mode: int

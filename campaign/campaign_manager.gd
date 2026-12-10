@@ -2,24 +2,26 @@ class_name CampaignManager
 extends Node
 
 signal campaign_changed(data: CampaignData)
+## The last chapter was completed. Emitted once per Campaign victory.
+signal campaign_completed(run: RunData)
 
+## Permanent collectible unlocks recorded on the profile, one signal per kind.
+## kind is a Collection.Kind; ids are stable item IDs. Never adds to a run's inventory.
+signal collectibles_unlocked(kind: int, ids: PackedStringArray)
+## Kind-specific forms of collectibles_unlocked, kept for existing listeners.
 signal ammunition_unlocked(ids: PackedStringArray)
 signal tricks_unlocked(ids: PackedStringArray)
-signal rank_changed(previous: HunterRankData, current: HunterRankData)
+## Hunt XP changed: total after the change, the amount added and what paid it.
+signal hunt_xp_changed(total: int, gained: int, source: String)
+## Emitted once per rank reached, in order, after the XP that reached it is applied.
+## previous is null only below the first rank.
+signal hunt_rank_increased(previous: HunterRankData, current: HunterRankData)
 
-@export var ranks: Array[HunterRankData] = [
-	preload("uid://dtpkpr0mb1w3v"),  # res://campaign/ranks/greenhorn.tres
-	preload("uid://c8yxjfrw7cehw"),  # res://campaign/ranks/deputy.tres
-	preload("uid://d36dmnxh8htx2"),  # res://campaign/ranks/gunslinger.tres
-	preload("uid://c4jyoj4ek51jh"),  # res://campaign/ranks/veteran.tres
-	preload("uid://bijdru72uo62j"),  # res://campaign/ranks/marshal.tres
-	preload("uid://bfht1lusskhx7"),  # res://campaign/ranks/legend.tres
-]
-@export var bounty_xp: Dictionary[String, int] = {"Easy": 20, "Medium": 30, "Hard": 40}
-@export_range(0, 1000, 1, "or_greater") var lieutenant_xp := 50
-@export_range(0, 1000, 1, "or_greater") var gang_leader_xp := 150
-@export_range(0, 1000, 1, "or_greater") var showdown_lieutenant_xp := 50
-@export_range(0, 1000, 1, "or_greater") var objective_xp := 10
+## Hunt XP rewards and Hunt Rank thresholds shared by Campaign and Last Stand.
+@export var progression: HuntProgressionData = preload("uid://6ims2vr4ohwg")  # res://campaign/hunt_progression.tres
+## Ranks in threshold order, read from progression.
+var ranks: Array[HunterRankData]:
+	get: return progression.sorted_ranks() if progression else ([] as Array[HunterRankData])
 @export var chapters: Array[ChapterData] = []
 var save_path := SaveManager.DEFAULT_PATH
 var data: CampaignData
@@ -36,10 +38,11 @@ func _ready() -> void:
 	data = storage.load_campaign()
 	var renamed := migrate_trick_ids()
 	data.changed.connect(persist)
-	ranks.sort_custom(func(a: HunterRankData, b: HunterRankData) -> bool: return a.xp_threshold < b.xp_threshold)
-	var derived_rank := rank_number(data.profile.hunter_xp)
-	var needs_save := data.profile.hunter_rank != derived_rank or renamed or storage.migrated
-	data.profile.hunter_rank = derived_rank
+	if not progression.problem().is_empty():
+		push_error("Hunt progression: %s" % progression.problem())
+	var settled_rank := settled_rank_number(data.profile)
+	var needs_save := data.profile.hunter_rank != settled_rank or renamed or storage.migrated
+	data.profile.hunter_rank = settled_rank
 	if not chapters.is_empty() and chapters[0].id not in data.profile.unlocked_chapter_ids:
 		data.profile.unlocked_chapter_ids.append(chapters[0].id)
 		needs_save = true
@@ -49,14 +52,15 @@ func _ready() -> void:
 			needs_save = true
 	if sync_chapter_milestones():
 		needs_save = true
-	if grant_revolvers():
+	# Load-time catch-up is silent: no unlock notices for an old save.
+	if not sync_unlocks().is_empty():
 		needs_save = true
+	for problem in collection.problems():
+		push_warning("Collection: %s" % problem)
 	var selected := StartingLoadout.new(data.profile, current_rank(), data.campaign.starting_loadout).revolver
 	var slot := PackedStringArray([selected.id])
 	if not data.campaign.starting_loadout.has("revolver") or data.campaign.starting_loadout["revolver"] != slot:
 		data.campaign.starting_loadout["revolver"] = slot
-		needs_save = true
-	if not grant_ammunition().is_empty():
 		needs_save = true
 	if data.campaign.starting_loadout.has("pouch"):
 		var saved_problem := validate_pouch(data.campaign.starting_loadout["pouch"]).problem
@@ -65,8 +69,6 @@ func _ready() -> void:
 			loadout_notice = "Saved starting pouch was invalid (%s) and has been reset to the default." % saved_problem.trim_suffix(".")
 			push_warning(loadout_notice)
 			needs_save = true
-	if not grant_tricks().is_empty():
-		needs_save = true
 	if data.campaign.starting_loadout.has("tricks") and StartingLoadout.resolve_tricks(data.campaign.starting_loadout["tricks"], data.profile).is_empty():
 		data.campaign.starting_loadout.erase("tricks")
 		needs_save = true
@@ -110,25 +112,6 @@ func equip_revolver(id: StringName) -> String:
 		return "This revolver is locked."
 	return _save_loadout_slot("revolver", PackedStringArray([id]))
 
-func grant_revolvers(defeated: EnemyDefinition = null) -> bool:
-	var added := false
-	for revolver in DuelCatalog.REVOLVERS:
-		if revolver.id in data.profile.unlocked_revolver_ids:
-			continue
-		if revolver.minimum_rank and data.profile.hunter_xp < revolver.minimum_rank.xp_threshold:
-			continue
-		if revolver.required_defeat and revolver.required_defeat != defeated:
-			var cleared := false
-			for chapter in chapters:
-				if chapter.id in data.profile.completed_chapter_ids and chapter.gang_leader and chapter.gang_leader.enemy == revolver.required_defeat:
-					cleared = true
-					break
-			if not cleared:
-				continue
-		data.profile.unlocked_revolver_ids.append(revolver.id)
-		added = true
-	return added
-
 ## Saves from before Speed Loader replaced Mulligan keep their unlock and loadout.
 func migrate_trick_ids() -> bool:
 	const RENAMED := {"mulligan": "speed_loader"}
@@ -147,24 +130,63 @@ func migrate_trick_ids() -> bool:
 				changed = true
 	return changed
 
-func grant_tricks() -> PackedStringArray:
+# --- Collectible unlocks ----------------------------------------------------------------
+
+## Queries over unlock status, requirements and reward eligibility for this profile.
+var collection: Collection:
+	get: return Collection.new(data.profile, chapters, ranks)
+
+## Records permanent unlocks. Idempotent: IDs already unlocked, unknown or
+## retired are ignored. Returns only the IDs newly unlocked. Caller persists.
+func unlock(kind: Collection.Kind, ids: PackedStringArray) -> PackedStringArray:
+	var list_name: StringName = Collection.PROFILE_LISTS[kind]
+	var owned: PackedStringArray = data.profile.get(list_name)
 	var added := PackedStringArray()
-	for trick in DuelCatalog.all_tricks():
-		var id := trick.get_id()
-		if id in data.profile.unlocked_trick_ids:
+	for id in ids:
+		if id in owned or id in added or Collection.retired(Collection.find(kind, id)):
 			continue
-		if trick in DuelCatalog.STARTING_TRICKS or (trick.minimum_hunter_rank and data.profile.hunter_xp >= trick.minimum_hunter_rank.xp_threshold):
-			data.profile.unlocked_trick_ids.append(id)
-			added.append(id)
+		added.append(id)
+	if not added.is_empty():
+		owned.append_array(added)
+		data.profile.set(list_name, owned)
 	return added
 
-func grant_ammunition() -> PackedStringArray:
-	var added := PackedStringArray()
-	for id in DuelCatalog.ammunition_ids_for_xp(data.profile.hunter_xp):
-		if id not in data.profile.unlocked_ammunition_ids:
-			data.profile.unlocked_ammunition_ids.append(id)
-			added.append(id)
-	return added
+## Applies every automatic unlock that is now due (default, milestone and Hunt
+## Rank within its chapter gate). Several can unlock at once. Returns
+## {Collection.Kind: new IDs} and lists them on the run's summary when given.
+func sync_unlocks(run: RunData = null) -> Dictionary:
+	var unlocked := {}
+	var query := collection
+	for kind in Collection.KINDS:
+		var added := unlock(kind, query.pending_unlocks(kind))
+		if not added.is_empty():
+			unlocked[kind] = added
+			_note_run_unlocks(run, kind, added)
+	return unlocked
+
+func _note_run_unlocks(run: RunData, kind: Collection.Kind, ids: PackedStringArray) -> void:
+	if not run:
+		return
+	match kind:
+		Collection.Kind.AMMUNITION: run.new_ammunition_ids.append_array(ids)
+		Collection.Kind.TRICK: run.new_trick_ids.append_array(ids)
+		Collection.Kind.TRINKET: run.new_trinket_ids.append_array(ids)
+		Collection.Kind.REVOLVER: run.new_revolver_ids.append_array(ids)
+
+## First-time Campaign reward acquisition. Unlocks the item permanently when it
+## was offered through Discovery; acquiring an already unlocked item changes
+## nothing. The acquired copy stays in the run. Returns true when newly unlocked.
+func acquire_campaign_reward(kind: Collection.Kind, id: String, run: RunData = null) -> bool:
+	var item := Collection.find(kind, id)
+	if not item or not Collection.rule_for(item).is_discoverable():
+		return false
+	var added := unlock(kind, PackedStringArray([id]))
+	if added.is_empty():
+		return false
+	_note_run_unlocks(run, kind, added)
+	data.emit_changed()
+	announce_unlocks({kind: added})
+	return true
 
 ## First activation reveals a combo immediately, even if the encounter is lost.
 func record_combo(combo: ComboDefinition) -> void:
@@ -177,70 +199,193 @@ func record_combo(combo: ComboDefinition) -> void:
 			return
 
 func rank_number(xp: int) -> int:
-	var number := 0
-	for rank in ranks:
-		if xp < rank.xp_threshold:
-			break
-		number += 1
-	return number
+	return progression.rank_number(xp)
+
+## Rank from total XP, never below a rank already reached. A rebalance that
+## raises thresholds therefore keeps every hunter at their attained rank.
+func settled_rank_number(profile: HunterProfile) -> int:
+	var derived := rank_number(profile.hunter_xp)
+	return clampi(maxi(derived, profile.hunter_rank), mini(1, derived), ranks.size())
 
 func current_rank() -> HunterRankData:
-	return ranks[data.profile.hunter_rank - 1] if data.profile.hunter_rank > 0 else null
+	var ordered := ranks
+	var number := mini(data.profile.hunter_rank, ordered.size())
+	return ordered[number - 1] if number > 0 else null
 
 func next_rank() -> HunterRankData:
-	return ranks[data.profile.hunter_rank] if data.profile.hunter_rank < ranks.size() else null
+	var ordered := ranks
+	return ordered[data.profile.hunter_rank] if data.profile.hunter_rank < ordered.size() else null
 
-func reward_encounter(run: RunData, contract: BountyData, objective_complete: bool, showdown := false) -> void:
+func find_rank(id: StringName) -> HunterRankData:
+	for rank in ranks:
+		if rank.matches_id(id):
+			return rank
+	return null
+
+## Adds Hunt XP to the profile and returns every rank reached by it, in order.
+## The caller marks the data changed, then calls announce_hunt_xp() so listeners
+## read the updated profile.
+## Amounts never go negative and the total saturates at GameLimits.MAX_SAFE_INT.
+func apply_hunt_xp(amount: int) -> Array[HunterRankData]:
+	var reached: Array[HunterRankData] = []
+	if amount <= 0:
+		return reached
+	var profile := data.profile
+	var previous := profile.hunter_rank
+	profile.hunter_xp = mini(GameLimits.MAX_SAFE_INT, profile.hunter_xp + mini(amount, GameLimits.MAX_SAFE_INT))
+	profile.hunter_rank = settled_rank_number(profile)
+	var ordered := ranks
+	for number in range(previous + 1, profile.hunter_rank + 1):
+		reached.append(ordered[number - 1])
+	return reached
+
+func announce_hunt_xp(gained: int, source: String, reached: Array[HunterRankData]) -> void:
+	if gained <= 0:
+		return
+	hunt_xp_changed.emit(data.profile.hunter_xp, gained, source)
+	var ordered := ranks
+	for rank in reached:
+		var index := ordered.find(rank)
+		hunt_rank_increased.emit(ordered[index - 1] if index > 0 else null, rank)
+
+func announce_unlocks(unlocks: Dictionary) -> void:
+	for kind: int in unlocks:
+		var ids: PackedStringArray = unlocks[kind]
+		if ids.is_empty():
+			continue
+		collectibles_unlocked.emit(kind, ids)
+		if kind == Collection.Kind.TRICK:
+			tricks_unlocked.emit(ids)
+		elif kind == Collection.Kind.AMMUNITION:
+			ammunition_unlocked.emit(ids)
+
+## Records XP from one source in a run's itemized summary.
+func _itemize(run: RunData, source: String, amount: int) -> void:
+	if run and amount > 0:
+		run.xp_breakdown[source] = mini(GameLimits.MAX_SAFE_INT, run.xp_breakdown.get(source, 0) + amount)
+
+static func victory_source(tier: EnemyDefinition.Tier) -> String:
+	match tier:
+		EnemyDefinition.Tier.ELITE: return "Elite victory"
+		EnemyDefinition.Tier.BOSS: return "Boss victory"
+		_: return "Regular victory"
+
+## XP tier of a Campaign encounter. The Gang Leader showdown always pays as a boss.
+func encounter_tier(run: RunData, contract: BountyData) -> EnemyDefinition.Tier:
+	if contract == run.chapter.gang_leader or contract.contract_type == BountyData.ContractType.BOSS:
+		return EnemyDefinition.Tier.BOSS
+	if run.is_veteran(contract) or contract in run.chapter.lieutenant_pool or contract.contract_type == BountyData.ContractType.LIEUTENANT:
+		return EnemyDefinition.Tier.ELITE
+	return EnemyDefinition.Tier.NORMAL
+
+## Pays Hunt XP for one resolved Campaign victory, exactly once.
+## The caller appends contract.id to run.completed_ids first; that completion
+## ordinal is claimed here, and both are checkpointed together, so replaying a
+## reward screen or reloading a save can never pay the same victory twice.
+## Replaying a completed chapter still pays encounter XP.
+func reward_encounter(run: RunData, contract: BountyData, objective_complete: bool, _showdown := false) -> void:
 	if run != active_attempt or not run or run.status != RunData.Status.ACTIVE:
 		return
 	# Contract IDs can repeat on later stages. Claim the completion ordinal before emitting signals.
 	if run.contracts_completed != run.xp_encounters + 1 or run.completed_ids.back() != contract.id:
 		return
 	run.xp_encounters += 1
-	var source := contract.difficulty + " bounty"
-	# Midnight clock: a Gang Leader beaten early pays XP for every hour left.
-	var early_xp := 0
-	var amount := maxi(0, bounty_xp.get(contract.difficulty, 0))
-	if showdown:
-		source = "Showdown lieutenant"
-		amount = showdown_lieutenant_xp
-	elif contract == run.chapter.gang_leader or contract.contract_type == BountyData.ContractType.BOSS:
-		source = "Gang leader"
-		amount = gang_leader_xp
-		early_xp = maxi(0, run.early_showdown_bonus().y)
-	elif run.is_veteran(contract):
-		source = "Veteran lieutenant"
-		amount = run.chapter.veteran_variant.xp
-	elif contract in run.chapter.lieutenant_pool or contract.contract_type == BountyData.ContractType.LIEUTENANT:
-		source = "Lieutenant"
-		amount = lieutenant_xp
-	run.xp_breakdown[source] = run.xp_breakdown.get(source, 0) + amount
-	if early_xp > 0:
-		run.xp_breakdown["Before midnight"] = run.xp_breakdown.get("Before midnight", 0) + early_xp
-		amount += early_xp
+	# Retrying a chapter from its checkpoint replays the same encounter slots.
+	var key := encounter_key(run)
+	if key in data.campaign.xp_claimed_encounters:
+		return
+	data.campaign.xp_claimed_encounters.append(key)
+	var tier := encounter_tier(run, contract)
+	var source := victory_source(tier)
+	var amount := progression.victory_xp(tier)
+	_itemize(run, source, amount)
+	if tier == EnemyDefinition.Tier.BOSS:
+		var early := run.early_showdown_xp(progression.midnight_hour_xp)
+		_itemize(run, "Before midnight", early)
+		amount += early
 	if objective_complete:
-		run.xp_breakdown["Optional objectives"] = run.xp_breakdown.get("Optional objectives", 0) + objective_xp
-		amount += objective_xp
-	var previous := data.profile.hunter_rank
-	data.profile.hunter_xp += amount
-	data.profile.hunter_rank = rank_number(data.profile.hunter_xp)
-	grant_revolvers(contract.enemy)
-	var attained := ranks.slice(previous, data.profile.hunter_rank)
-	run.ranks_gained.append_array(attained)
-	var added := PackedStringArray()
-	var new_tricks := PackedStringArray()
-	if not attained.is_empty():
-		new_tricks = grant_tricks()
-		run.new_trick_ids.append_array(new_tricks)
-		added = grant_ammunition()
-		run.new_ammunition_ids.append_array(added)
+		_itemize(run, "Optional objectives", progression.objective_bonus_xp)
+		amount += progression.objective_bonus_xp
+	var reached := apply_hunt_xp(amount)
+	run.ranks_gained.append_array(reached)
+	var unlocks := sync_unlocks(run)
 	data.emit_changed()
-	if not new_tricks.is_empty():
-		tricks_unlocked.emit(new_tricks)
-	if not added.is_empty():
-		ammunition_unlocked.emit(added)
-	for i in range(previous, previous + attained.size()):
-		rank_changed.emit(ranks[i - 1] if i > 0 else null, ranks[i])
+	announce_unlocks(unlocks)
+	announce_hunt_xp(amount, source, reached)
+
+## Identifies a Campaign encounter slot: chapter and Campaign-wide victory ordinal.
+static func encounter_key(run: RunData) -> String:
+	return "%s:%d" % [run.chapter.id, run.contracts_completed]
+
+## A fresh Campaign: no checkpoints, and every encounter can pay XP again.
+## Profile unlocks, Hunt XP and Hunt Rank are untouched.
+func begin_new_campaign() -> void:
+	data.campaign.checkpoint.clear()
+	data.campaign.chapter_checkpoint.clear()
+	data.campaign.xp_claimed_encounters.clear()
+
+## The chapter of the unfinished Campaign (live or chapter checkpoint), or null.
+func unfinished_chapter() -> ChapterData:
+	for state: Dictionary in [data.campaign.checkpoint, data.campaign.chapter_checkpoint]:
+		if not state.is_empty():
+			var chapter := find_chapter(state.get("chapter", ""))
+			if chapter:
+				return chapter
+	return null
+
+func is_final_chapter(chapter: ChapterData) -> bool:
+	return chapter != null and find_chapter(chapter.next_chapter_id) == null
+
+## Counts a retry from the chapter checkpoint as a new attempt.
+func count_attempt() -> void:
+	data.profile.total_attempts = mini(GameLimits.MAX_SAFE_INT, data.profile.total_attempts + 1)
+
+## Pays the first-clear bonus for this chapter once per profile. Returns the XP paid.
+## Called from complete_chapter, which commits with the run's checkpoint.
+func reward_first_clear(chapter: ChapterData, run: RunData = null) -> int:
+	if chapter.id in data.profile.first_clear_bonus_chapter_ids:
+		return 0
+	data.profile.first_clear_bonus_chapter_ids.append(chapter.id)
+	var amount := progression.chapter_first_clear_xp
+	var source := "First clear: %s" % chapter.display_name
+	_itemize(run, source, amount)
+	var reached := apply_hunt_xp(amount)
+	if run:
+		run.ranks_gained.append_array(reached)
+	var unlocks := sync_unlocks(run)
+	data.emit_changed()
+	announce_unlocks(unlocks)
+	announce_hunt_xp(amount, source, reached)
+	return amount
+
+## Pays one Last Stand victory, scaled by the run's difficulty, exactly once.
+## Record the win first (state.encounters_completed += 1); that ordinal is
+## claimed against state.xp_encounters, and the state and profile are written
+## in one save. Returns the XP paid, or -1 when the victory was already paid
+## or was never recorded.
+func reward_last_stand_encounter(state: LastStandState, tier: EnemyDefinition.Tier) -> int:
+	return pay_last_stand_xp(state, tier, true)
+
+## As reward_last_stand_encounter; with save false the caller writes the state
+## and profile together (the Last Stand run saves at its next checkpoint).
+## The multiplier comes from state.difficulty, which is the Last Stand cycle.
+func pay_last_stand_xp(state: LastStandState, tier: EnemyDefinition.Tier, save := true, run: RunData = null) -> int:
+	if not state or state.encounters_completed != state.xp_encounters + 1:
+		return -1
+	state.xp_encounters += 1
+	var amount := progression.last_stand_victory_xp(tier, state.difficulty)
+	state.hunt_xp_earned = mini(GameLimits.MAX_SAFE_INT, state.hunt_xp_earned + amount)
+	var reached := apply_hunt_xp(amount)
+	if run:
+		run.ranks_gained.append_array(reached)
+	var unlocks := sync_unlocks(run)
+	if save:
+		var error := store_last_stand(state)
+		if error != OK:
+			push_warning("Last Stand XP save failed: %s" % error_string(error))
+	announce_unlocks(unlocks)
+	announce_hunt_xp(amount, "Last Stand " + victory_source(tier).to_lower(), reached)
+	return amount
 
 func persist() -> void:
 	if not resolving_encounter:
@@ -260,6 +405,27 @@ func store_last_stand(state: LastStandState, previous_best := 0) -> Error:
 	if error == OK:
 		data.last_stand = snapshot.last_stand
 		data.profile.last_stand_personal_best = snapshot.profile.last_stand_personal_best
+		campaign_changed.emit(data)
+	return error
+
+## Ends a Last Stand for good: records its statistics and personal bests, and
+## empties the slot, discarding the run's Money and inventory. Hunt XP and
+## unlocks were already applied as they were earned.
+func finish_last_stand(state: LastStandState, summary: Dictionary) -> Error:
+	var snapshot := data.duplicate(true) as CampaignData
+	snapshot.last_stand = null
+	var profile := snapshot.profile
+	profile.last_stand_runs = mini(GameLimits.MAX_SAFE_INT, profile.last_stand_runs + 1)
+	profile.last_stand_personal_best = maxi(profile.last_stand_personal_best, state.encounters_completed)
+	profile.last_stand_best_cycle = maxi(profile.last_stand_best_cycle, int(summary.get("cycle", 0)))
+	profile.last_stand_last_run = summary.duplicate(true)
+	var error := storage.save_campaign(snapshot)
+	if error == OK or not storage.writable:
+		data.last_stand = null
+		data.profile.last_stand_runs = profile.last_stand_runs
+		data.profile.last_stand_personal_best = profile.last_stand_personal_best
+		data.profile.last_stand_best_cycle = profile.last_stand_best_cycle
+		data.profile.last_stand_last_run = profile.last_stand_last_run
 		campaign_changed.emit(data)
 	return error
 
@@ -312,10 +478,29 @@ func finish_attempt(run: RunData) -> void:
 	active_attempt = null
 	if run.status == RunData.Status.VICTORY:
 		data.profile.total_victories += 1
-		complete_chapter(run.chapter)
+		complete_chapter(run.chapter, run)
+		if is_final_chapter(run.chapter):
+			run.campaign_complete = true
+			data.profile.campaign_victories = mini(GameLimits.MAX_SAFE_INT, data.profile.campaign_victories + 1)
+			data.campaign.xp_claimed_encounters.clear()
+			data.emit_changed()
+			campaign_completed.emit(run)
+			return
+	elif progression.defeat_xp > 0:
+		_itemize(run, "Defeat", progression.defeat_xp)
+		var reached := apply_hunt_xp(progression.defeat_xp)
+		run.ranks_gained.append_array(reached)
+		var unlocks := sync_unlocks(run)
+		data.emit_changed()
+		announce_unlocks(unlocks)
+		announce_hunt_xp(progression.defeat_xp, "Defeat", reached)
+		return
 	data.emit_changed()
 
-func complete_chapter(chapter: ChapterData) -> void:
+## Hunt Rank plays no part here: chapters unlock by completion alone.
+## Milestone unlocks, and Hunt Rank unlocks waiting on the newly reached
+## chapter, apply here.
+func complete_chapter(chapter: ChapterData, run: RunData = null) -> void:
 	if chapter.id not in data.profile.completed_chapter_ids:
 		data.profile.completed_chapter_ids.append(chapter.id)
 		if chapter.id == &"chapter_01":
@@ -324,6 +509,11 @@ func complete_chapter(chapter: ChapterData) -> void:
 	if next and next.id not in data.profile.unlocked_chapter_ids:
 		data.profile.unlocked_chapter_ids.append(next.id)
 	sync_chapter_milestones()
+	reward_first_clear(chapter, run)
+	var unlocks := sync_unlocks(run)
+	if not unlocks.is_empty():
+		data.emit_changed()
+		announce_unlocks(unlocks)
 
 func sync_chapter_milestones() -> bool:
 	var previous := data.profile.highest_completed_chapter

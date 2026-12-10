@@ -29,8 +29,12 @@ var lieutenant_pool: Array[BountyData]:
 	get:
 		build_roster()
 		return _elites
+## Set on runtime chapters (Last Stand cycles) whose regular count is fixed.
+var runtime_regular_limit := -1
 var regular_limit: int:
 	get:
+		if runtime_regular_limit >= 0:
+			return runtime_regular_limit
 		var limit := 0
 		for elite in lieutenant_pool:
 			limit = maxi(limit, elite.enemy.required_bounty_wins)
@@ -39,6 +43,29 @@ var regular_limit: int:
 ## Leave empty to field every lieutenant at base stats.
 @export var veteran_variant: VeteranVariantData
 @export var next_chapter_id: StringName
+## Curated Campaign rewards. Empty: every unlocked item can be offered.
+@export var reward_pool: ChapterRewardPool
+
+@export_group("Story progression")
+## What this chapter teaches, shown in the Hideout's Campaign list.
+@export_multiline var progression_focus := ""
+## Shots per volley in this chapter's fights (overrides DuelConfig.shots_per_turn).
+@export_range(1, 3) var volley_length := 3
+## Highest ammunition rarity offered by rewards and the Gunsmith here, even when
+## rarer rounds are permanently unlocked.
+@export var max_ammunition_rarity := BulletDefinition.Rarity.RARE
+## BulletDefinition.Category values never offered here (for example Poison, Burn).
+@export var restricted_ammunition_categories := PackedInt32Array()
+## Multiplies reward rarity weights (Common, Uncommon, Rare) in this chapter.
+@export var rarity_weight_multipliers := PackedFloat32Array([1.0, 1.0, 1.0])
+@export_group("")
+
+## Rewards and the Gunsmith may offer this round in this chapter.
+func allows_ammunition(bullet: BulletDefinition) -> bool:
+	return bullet != null and bullet.rarity <= max_ammunition_rarity and int(bullet.category) not in restricted_ammunition_categories
+
+func rarity_multiplier(rarity: int) -> float:
+	return maxf(0.0, rarity_weight_multipliers[rarity]) if rarity >= 0 and rarity < rarity_weight_multipliers.size() else 1.0
 var total_hunt_stages: int:
 	get: return regular_limit + lieutenant_pool.size()
 # Early, middle and late stage difficulty weights. Zero excludes a difficulty.
@@ -47,6 +74,17 @@ var total_hunt_stages: int:
 	{"Easy": 1.0, "Medium": 1.0, "Hard": 1.0},
 	{"Easy": 1.0, "Medium": 4.0, "Hard": 5.0},
 ]
+
+## A chapter assembled at runtime (Last Stand cycles) from ready-made contracts.
+func set_runtime_roster(regulars: Array[BountyData], elites: Array[BountyData], boss: BountyData, regular_count: int) -> void:
+	_built = true
+	_normals = regulars
+	_elites = elites
+	_boss = boss
+	_errors.clear()
+	if not boss:
+		_errors.append("No boss")
+	runtime_regular_limit = regular_count
 
 func roster_problem() -> String:
 	build_roster()

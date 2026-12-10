@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LastStandConfig" format=3 uid="uid://bmhvwntlttpm1"]
+
+[ext_resource type="Script" uid="uid://bqwyubqtt43nk" path="res://run/last_stand/last_stand_config.gd" id="1"]
+[ext_resource type="Script" uid="uid://bvdjif7lm7ews" path="res://campaign/chapter_data.gd" id="chapter"]
+[ext_resource type="Resource" uid="uid://cxx0jvg3xf7ix" path="res://campaign/chapters/chapter_01.tres" id="c1"]
+[ext_resource type="Resource" uid="uid://dycr6mtknr4ga" path="res://campaign/chapters/chapter_02.tres" id="c2"]
+[ext_resource type="Resource" uid="uid://cr0klpv7t82bt" path="res://campaign/chapters/chapter_03.tres" id="c3"]
+[ext_resource type="Resource" uid="uid://eo2ofhkwtr3r" path="res://campaign/chapters/chapter_04.tres" id="c4"]
+[ext_resource type="Resource" uid="uid://b2814q3dhk6j4" path="res://campaign/chapters/chapter_05.tres" id="c5"]
+[ext_resource type="Resource" uid="uid://dkacs251o5so6" path="res://campaign/chapters/chapter_06.tres" id="c6"]
+
+[resource]
+script = ExtResource("1")
+chapters = Array[ExtResource("chapter")]([ExtResource("c1"), ExtResource("c2"), ExtResource("c3"), ExtResource("c4"), ExtResource("c5"), ExtResource("c6")])

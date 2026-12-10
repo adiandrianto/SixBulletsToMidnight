@@ -18,6 +18,8 @@ enum Rarity { COMMON, UNCOMMON, RARE }
 
 @export var minimum_hunter_rank: HunterRankData
 @export var requires_redesign := false
+## Permanent unlock rule. Empty: legacy rule from minimum_hunter_rank and the starting pouch.
+@export var unlock: UnlockRule
 
 @export_group("Presentation")
 ## Seconds to hold after firing this round before moving to the next chamber.

@@ -1,7 +1,16 @@
 [gd_resource type="Resource" script_class="BulletDefinition" format=3 uid="uid://dmkn6jutc5r02"]
 
 [ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="1"]
-[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/greenhorn.tres" id="rank"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="3_5pmls"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="4_d1x7p"]
+[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/drifter.tres" id="rank"]
+
+[sub_resource type="Resource" id="Resource_54ffj"]
+script = ExtResource("3_5pmls")
+
+[sub_resource type="Resource" id="Resource_lyv4h"]
+script = ExtResource("4_d1x7p")
+conditions = Array[ExtResource("3_5pmls")]([SubResource("Resource_54ffj")])
 
 [resource]
 script = ExtResource("1")
@@ -12,4 +21,5 @@ effect = 2
 amount = 3
 description = "Restore 3 HP."
 minimum_hunter_rank = ExtResource("rank")
+unlock = SubResource("Resource_lyv4h")
 loadout_cost = 0

@@ -1,15 +1,25 @@
 [gd_resource type="Resource" script_class="TrickDefinition" format=3 uid="uid://c8f0xa0an3xxw"]
 
 [ext_resource type="Script" uid="uid://76m27cdu5o00" path="res://data/trick_definition.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://btsptily7t10t" path="res://ui/trick_icons/quick_load_hovered.png" id="1_f8ub4"]
-[ext_resource type="Texture2D" uid="uid://lio0pa2aggcx" path="res://ui/trick_icons/quick_load.png" id="1_u1a6y"]
-[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/greenhorn.tres" id="2_f8ub4"]
+[ext_resource type="Texture2D" uid="uid://btsptily7t10t" path="res://assets/trick_icons/quick_load_hovered.png" id="1_f8ub4"]
+[ext_resource type="Texture2D" uid="uid://lio0pa2aggcx" path="res://assets/trick_icons/quick_load.png" id="1_u1a6y"]
+[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/drifter.tres" id="2_f8ub4"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="5_a2ved"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="6_abgy6"]
+
+[sub_resource type="Resource" id="Resource_ys6hp"]
+script = ExtResource("5_a2ved")
+
+[sub_resource type="Resource" id="Resource_3gbnd"]
+script = ExtResource("6_abgy6")
+conditions = Array[ExtResource("5_a2ved")]([SubResource("Resource_ys6hp")])
 
 [resource]
 script = ExtResource("1")
 kind = 1
 title = "Quick Load"
 description = "Exchange a reserve and chamber bullet."
+unlock = SubResource("Resource_3gbnd")
 icon = ExtResource("1_u1a6y")
 hovered_icon = ExtResource("1_f8ub4")
 targeting_mode = 1

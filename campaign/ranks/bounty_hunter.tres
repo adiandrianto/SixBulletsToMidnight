@@ -4,9 +4,10 @@
 
 [resource]
 script = ExtResource("1")
-id = &"deputy"
-display_name = "Deputy"
-xp_threshold = 200
-description = "A hunter the town can call on."
+id = &"bounty_hunter"
+display_name = "Bounty Hunter"
+xp_threshold = 150
+description = "Paid by the head and starting to collect."
+legacy_ids = PackedStringArray("deputy")
 pouch_replacements = 1
 pouch_budget = 2

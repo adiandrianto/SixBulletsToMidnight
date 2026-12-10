@@ -6,7 +6,7 @@
 script = ExtResource("1")
 id = &"gunslinger"
 display_name = "Gunslinger"
-xp_threshold = 500
+xp_threshold = 400
 description = "A familiar name on the bounty board."
 pouch_replacements = 2
 pouch_budget = 3

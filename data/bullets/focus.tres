@@ -1,7 +1,16 @@
 [gd_resource type="Resource" script_class="BulletDefinition" format=3 uid="uid://c2yhi5ia40w3f"]
 
 [ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="1"]
-[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/greenhorn.tres" id="rank"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="3_nbyos"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="4_2nxse"]
+[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/drifter.tres" id="rank"]
+
+[sub_resource type="Resource" id="Resource_v0r4j"]
+script = ExtResource("3_nbyos")
+
+[sub_resource type="Resource" id="Resource_5crsv"]
+script = ExtResource("4_2nxse")
+conditions = Array[ExtResource("3_nbyos")]([SubResource("Resource_v0r4j")])
 
 [resource]
 script = ExtResource("1")
@@ -12,4 +21,5 @@ effect = 3
 amount = 1
 description = "Restore 1 TP."
 minimum_hunter_rank = ExtResource("rank")
+unlock = SubResource("Resource_5crsv")
 loadout_cost = 0

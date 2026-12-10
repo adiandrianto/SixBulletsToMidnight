@@ -35,6 +35,8 @@ const OBJECTIVE_TRACKER := preload("uid://c7qlxnqk6hvie")  # res://objectives/ob
 @export var economy: EconomyData = preload("uid://cwqhm18bsmpaj")  # res://run/economy/default_economy.tres
 ## Combat rules shared with every Duel (slots, volley length).
 @export var duel_config: DuelConfig = DuelConfig.default_config()
+## Last Stand cycles, enemy pools, scaling and rewards.
+@export var last_stand_config: LastStandConfig = preload("uid://bmhvwntlttpm1")  # res://run/last_stand/last_stand_config.tres
 
 const GameMode := CampaignData.GameMode
 var active_mode: GameMode = GameMode.CAMPAIGN
@@ -89,11 +91,13 @@ func show_hideout() -> void:
 
 func setup_hideout(hideout: HuntersHideout) -> void:
 	hideout.campaign = campaign
-	hideout.resume_chapter = campaign.find_chapter(campaign.data.campaign.checkpoint.get("chapter", ""))
+	hideout.resume_chapter = campaign.unfinished_chapter()
 
 
 func bind_hideout(hideout: HuntersHideout) -> void:
 	hideout.hunt_requested.connect(start_from_hideout.bind(hideout))
+	hideout.new_campaign_requested.connect(new_campaign_from_hideout.bind(hideout))
+	hideout.last_stand_requested.connect(last_stand_from_hideout.bind(hideout))
 	hideout.practice_requested.connect(start_practice.bind(hideout))
 
 
@@ -113,12 +117,29 @@ func return_from_practice(practice: TutorialScreen) -> void:
 		show_hideout()
 
 
+## The Hideout's main button: Continue an unfinished Campaign, otherwise start
+## (or replay) one from Chapter 1.
 func start_from_hideout(screen: HuntersHideout) -> void:
 	if router.is_current(screen):
-		if not campaign.data.campaign.checkpoint.is_empty():
-			load_mode(GameMode.CAMPAIGN)
+		if has_unfinished_campaign():
+			continue_campaign()
 		else:
-			start_chapter(campaign.preferred_chapter())
+			new_campaign()
+
+
+## Continue the suspended Last Stand, or start one.
+func last_stand_from_hideout(screen: HuntersHideout) -> void:
+	if router.is_current(screen):
+		if campaign.data.last_stand:
+			continue_last_stand()
+		else:
+			start_last_stand()
+
+
+## The player confirmed replacing the unfinished Campaign in the Hideout.
+func new_campaign_from_hideout(screen: HuntersHideout) -> void:
+	if router.is_current(screen):
+		new_campaign(true)
 
 
 func show_town() -> void:
@@ -131,6 +152,7 @@ func show_town() -> void:
 
 func bind_town(town: TownHub) -> void:
 	town.display(data, offered, data.chapter.gang_leader, can_buy_treatment)
+	town.menu_requested.connect(return_to_menu.bind(town))
 	town.contract_selected.connect(select_contract.bind(town))
 	town.treatment_requested.connect(try_buy_treatment.bind(town))
 	town.gunsmith_opened.connect(open_gunsmith)
@@ -145,12 +167,30 @@ func refresh_town() -> void:
 
 
 func show_reward(contract: BountyData, recovered: int, payout: int, progress: ObjectiveProgress) -> void:
-	var item := TrinketManager.random_unowned(data, rng) if contract.awards_trinket() else null
+	var query := campaign.collection
+	var item: TrinketData = null
+	if data.stand:
+		# Last Stand: permanently unlocked items only; nothing is discovered here.
+		if data.stand.awards_trinket(contract, rng):
+			item = TrinketManager.draw(rng, query.last_stand_trinkets(), data.owned_trinkets, contract.reward_profile)
+			if item:
+				data.owned_trinkets.append(item.id)
+		var stand_options := AmmunitionRewards.draw(rng, contract.reward_profile, query.last_stand_ammunition()) if data.stand.awards_ammunition(contract) else ([] as Array[BulletDefinition])
+		finish_reward(contract, recovered, stand_options, payout, item, progress)
+		return
+	if contract.awards_trinket():
+		item = TrinketManager.random_unowned(data, rng, query.campaign_trinkets(data.chapter, data.eligible_trinket_ids))
 	if item:
 		data.owned_trinkets.append(item.id)
-	var options := AmmunitionRewards.draw(rng, contract.reward_profile, DuelCatalog.ammunition_for_ids(data.eligible_ammunition_ids))
+		# Saved with the reward checkpoint below.
+		campaign.acquire_campaign_reward(Collection.Kind.TRINKET, String(item.id), data)
+	var options := AmmunitionRewards.draw(rng, contract.reward_profile, query.campaign_ammunition(data.chapter, data.eligible_ammunition_ids), 3, data.chapter)
 	if not contract.awards_ammunition():
 		options.clear()
+	finish_reward(contract, recovered, options, payout, item, progress)
+
+
+func finish_reward(contract: BountyData, recovered: int, options: Array[BulletDefinition], payout: int, item: TrinketData, progress: ObjectiveProgress) -> void:
 	refresh_shop_stock()
 	var pending := {"contract": contract.id, "options": options.map(func(b: BulletDefinition): return str(b.id)),
 		"objective": progress.objective.id if progress else "",
@@ -169,21 +209,34 @@ func claim_reward(index: int, screen: RewardScreen, options: Array[BulletDefinit
 	if not router.is_current(screen):
 		return
 	if AmmunitionRewards.apply_choice(index, options, data.pouch):
+		if index != AmmunitionRewards.SKIP:
+			# First-time acquisition of a Discovery round unlocks it; saved by show_town().
+			campaign.acquire_campaign_reward(Collection.Kind.AMMUNITION, str(options[index].id), data)
 		UiSfxPlayer.cue(self, &"reward_collected" if index != AmmunitionRewards.SKIP else &"ui_click")
+		if data.stand and data.boss_completed:
+			advance_stand_cycle()
 		show_town()
 
 
-func show_result(won: bool) -> void:
-	var next_id := data.chapter.next_chapter_id if won and campaign.find_chapter(data.chapter.next_chapter_id) else data.chapter.id
+func show_result(_won: bool) -> void:
 	var result := router.open(RESULT) as RunResult
+	result.chapter_count = campaign.chapters.size()
 	result.display(data)
-	result.retry_requested.connect(retry_from_result.bind(result, next_id))
+	if data.stand:
+		result.retry_requested.connect(func() -> void: if router.is_current(result): start_last_stand(), CONNECT_ONE_SHOT)
+	else:
+		result.retry_requested.connect(retry_from_result.bind(result, data.campaign_complete))
 	result.hideout_requested.connect(return_from_result.bind(result))
 
 
-func retry_from_result(result: RunResult, chapter_id: StringName) -> void:
-	if router.is_current(result):
-		start_run(chapter_id)
+## Defeat: retry the chapter from its checkpoint. Campaign victory: replay from Chapter 1.
+func retry_from_result(result: RunResult, replay: bool) -> void:
+	if not router.is_current(result):
+		return
+	if replay:
+		new_campaign(true)
+	elif retry_chapter() != OK:
+		new_campaign(true)
 
 
 func return_from_result(result: RunResult) -> void:
@@ -194,84 +247,360 @@ func return_from_result(result: RunResult) -> void:
 # --- Run lifecycle -------------------------------------------------------------------
 
 ## Start fresh or resume explicitly. Last Stand currently has persistence only.
-func start_mode(mode: GameMode) -> Error:
+## A new Campaign over an unfinished one needs confirmed (else ERR_ALREADY_EXISTS).
+func start_mode(mode: GameMode, confirmed := false) -> Error:
 	match mode:
 		GameMode.CAMPAIGN:
-			if campaign.chapters.is_empty():
-				return ERR_UNAVAILABLE
-			return OK if start_chapter(campaign.chapters[0]) else FAILED
+			return new_campaign(confirmed)
 		GameMode.LAST_STAND:
-			if "last_stand" not in campaign.data.profile.unlock_flags:
-				return ERR_UNAUTHORIZED
-			var loadout := StartingLoadout.new(campaign.data.profile, campaign.current_rank())
-			if not loadout.problem.is_empty():
-				return ERR_INVALID_DATA
-			var fresh := LastStandState.new()
-			fresh.revolver = str(loadout.revolver.id)
-			for bullet in loadout.pouch:
-				fresh.pouch.append(str(bullet.id))
-			for trick in loadout.tricks:
-				fresh.tricks.append(str(trick.get_id()))
-			return enter_last_stand(fresh, true)
+			return start_last_stand()
 	return ERR_INVALID_PARAMETER
 
 
 func load_mode(mode: GameMode) -> Error:
 	match mode:
 		GameMode.CAMPAIGN:
-			if active_mode == mode and is_active():
-				return OK
-			if campaign.data.campaign.checkpoint.is_empty():
-				return ERR_DOES_NOT_EXIST
-			if not activate_campaign():
-				return FAILED
-			resume_campaign()
-			return OK if is_active() else FAILED
+			return continue_campaign()
 		GameMode.LAST_STAND:
-			if active_mode == mode:
-				return OK
-			if not campaign.data.last_stand:
-				return ERR_DOES_NOT_EXIST
-			return enter_last_stand(campaign.data.last_stand.duplicate(true), false)
+			return continue_last_stand()
 	return ERR_INVALID_PARAMETER
 
 
-func enter_last_stand(state: LastStandState, fresh: bool) -> Error:
+# --- Last Stand -----------------------------------------------------------------------
+
+## Leaves the current run without ending it: the Campaign keeps its checkpoint,
+## a Last Stand keeps its slot. Continue resumes either.
+func suspend_active_run() -> Error:
 	if campaign.resolving_encounter:
 		return ERR_BUSY
-	if current is TownHub:
-		checkpoint()
-		if campaign.last_save_error != OK:
-			return campaign.last_save_error
-	if fresh:
-		var previous_best := last_stand.encounters_completed if last_stand else 0
-		var error := campaign.store_last_stand(state, previous_best)
-		if error != OK:
-			return error
+	if is_active():
+		if current is TownHub:
+			checkpoint()
+			if campaign.last_save_error != OK:
+				return campaign.last_save_error
+		elif data.stand and last_stand:
+			var error := campaign.store_last_stand(last_stand)
+			if error != OK:
+				return error
 	data = null
 	wallet = null
 	campaign.active_attempt = null
+	return OK
+
+
+## A fresh Last Stand: 0 Money, full HP, the Hideout starting loadout and three-shot
+## volleys. Nothing carries over from the Campaign. A suspended Last Stand is ended
+## first and its statistics recorded.
+func start_last_stand() -> Error:
+	if "last_stand" not in campaign.data.profile.unlock_flags:
+		return ERR_UNAUTHORIZED
+	var loadout := StartingLoadout.new(campaign.data.profile, campaign.current_rank(), campaign.data.campaign.starting_loadout)
+	if not loadout.problem.is_empty():
+		return ERR_INVALID_DATA
+	var error := suspend_active_run()
+	if error != OK:
+		return error
+	var previous := campaign.data.last_stand
+	if previous and previous.encounters_completed > 0:
+		var ended := LastStandRun.new(last_stand_config, previous)
+		ended.from_dict(previous.current_encounter.get("stand", {}))
+		ended.cycle = maxi(ended.cycle, previous.difficulty)
+		campaign.finish_last_stand(previous, ended.summary())
+	var state := LastStandState.new()
+	state.revolver = str(loadout.revolver.id)
+	# The personal best is saved as the run goes; remember the record to beat.
+	state.statistics["best_before"] = campaign.data.profile.last_stand_personal_best
 	active_mode = GameMode.LAST_STAND
 	last_stand = state
-	show_hideout()
+	data = RunData.new()
+	bind_wallet()
+	data.stand = LastStandRun.new(last_stand_config, state)
+	data.max_trinket = duel_config.max_trinket
+	data.economy = economy
+	data.revolver = loadout.revolver.duplicate(true) as RevolverData
+	data.pouch = loadout.pouch
+	data.starting_tricks = loadout.tricks
+	rng.randomize()
+	data.run_seed = rng.seed
+	data.stand.plan_cycle(rng)
+	setup_stand_cycle()
+	UiSfxPlayer.cue(self, &"ride_out")
+	show_town()
 	return OK
+
+
+## Resumes the suspended Last Stand exactly where it was saved (town, fight or
+## pending reward). There is no retry: a defeat ends the run.
+func continue_last_stand() -> Error:
+	if active_mode == GameMode.LAST_STAND and is_active():
+		return OK
+	if not campaign.data.last_stand:
+		return ERR_DOES_NOT_EXIST
+	var error := suspend_active_run()
+	if error != OK:
+		return error
+	var state := campaign.data.last_stand.duplicate(true) as LastStandState
+	active_mode = GameMode.LAST_STAND
+	last_stand = state
+	var stand := LastStandRun.new(last_stand_config, state)
+	var saved := state.current_encounter
+	if campaign.storage.valid_campaign_checkpoint(saved) and stand.from_dict(saved.get("stand")):
+		var chapter := stand.build_chapter()
+		if chapter.roster_problem().is_empty():
+			restore_run(saved, chapter, stand)
+			if is_active():
+				return OK
+	rebuild_stand(state)
+	return OK if is_active() else FAILED
+
+
+## A Last Stand saved without a usable run snapshot: rebuild it from the slot's
+## fields at the start of its cycle.
+func rebuild_stand(state: LastStandState) -> void:
+	data = RunData.new()
+	bind_wallet()
+	data.stand = LastStandRun.new(last_stand_config, state)
+	data.stand.cycle = maxi(1, state.difficulty)
+	data.max_trinket = duel_config.max_trinket
+	data.economy = economy
+	var revolver := DuelCatalog.revolver_for_id(state.revolver)
+	data.revolver = (revolver if revolver else DuelCatalog.DEFAULT_REVOLVER).duplicate(true)
+	data.pouch.clear()
+	for id in state.pouch:
+		var bullet := DuelCatalog.bullet_by_id(id)
+		if bullet:
+			data.pouch.append(bullet)
+	if data.pouch.is_empty():
+		data.pouch = DuelCatalog.starting_pouch()
+	data.starting_tricks = StartingLoadout.resolve_tricks(state.tricks, campaign.data.profile)
+	if data.starting_tricks.is_empty():
+		data.starting_tricks = DuelCatalog.STARTING_TRICKS.duplicate()
+	for id in state.owned_trinkets:
+		if TrinketManager.ITEMS.has(StringName(id)):
+			data.owned_trinkets.append(StringName(id))
+	for id in state.equipped_trinkets:
+		if StringName(id) in data.owned_trinkets:
+			data.equipped_trinkets.append(StringName(id))
+	data.max_hp = maxi(1, state.max_hp)
+	data.hp = clampi(state.hp, 1, data.max_hp)
+	data.money = state.money
+	rng.randomize()
+	data.run_seed = rng.seed
+	data.stand.plan_cycle(rng)
+	setup_stand_cycle()
+	show_town()
+
+
+## Points the run at the stand's current cycle and resets per-cycle progress.
+func setup_stand_cycle() -> void:
+	var stand := data.stand
+	var chapter := stand.build_chapter()
+	data.chapter = chapter
+	data.lieutenants = chapter.lieutenant_pool.duplicate()
+	data.total_hunt_stages = chapter.total_hunt_stages
+	data.hunt_stage = 1
+	data.regular_bounty_wins = 0
+	data.boss_completed = false
+	data.defeated_lieutenant_ids.clear()
+	data.defeated_enemies.clear()
+	data.showdown_roster_ids.clear()
+	data.current_offers.clear()
+	data.offer_objectives.clear()
+	data.offers_generated = false
+	stand.state.difficulty = stand.cycle
+	# Rank unlocks earned so far join the next cycle's Gunsmith and pools.
+	snapshot_eligibility()
+	refresh_shop_stock()
+
+
+## After the Boss's reward: the next cycle, harder and with a new plan.
+func advance_stand_cycle() -> void:
+	data.stand.cycle += 1
+	data.stand.plan_cycle(rng)
+	setup_stand_cycle()
+
+
+## One Last Stand victory: Hunt XP (cycle multiplier), statistics, Money, then
+## the usual reward screen. Saved together at the reward checkpoint.
+func finish_stand_victory(contract: BountyData, health: int, progress: ObjectiveProgress, duel: Duel, objective_complete: bool) -> void:
+	var stand := data.stand
+	data.completed_ids.append(contract.id)
+	last_stand.encounters_completed = mini(GameLimits.MAX_SAFE_INT, last_stand.encounters_completed + 1)
+	campaign.pay_last_stand_xp(last_stand, contract.enemy.tier, false, data)
+	stand.add_stat("encounters_cleared")
+	stand.remember(contract.enemy)
+	var payout := data.contract_reward(contract)
+	payout += duel.trinkets.trigger(&"blood_money", duel.turn)
+	payout += duel.trinkets.trigger(&"badge", duel.turn)
+	if objective_complete:
+		payout += progress.objective.bonus_money
+	if not earn_money(payout):
+		payout = 0
+	stand.add_stat("money_earned", payout)
+	if contract == data.chapter.gang_leader:
+		stand.add_stat("bosses_defeated")
+		stand.add_stat("cycles_completed")
+		data.boss_completed = true
+	elif contract in data.lieutenants:
+		stand.add_stat("elites_defeated")
+	complete_hunt(contract, health, payout, progress, duel)
+
+
+## Defeat ends a Last Stand for good: statistics and personal bests are saved,
+## the run's Money and inventory are discarded, Hunt XP and unlocks stay.
+func end_last_stand(screen: CombatScreen) -> void:
+	var summary := data.stand.summary()
+	var previous_best := int(last_stand.statistics.get("best_before", campaign.data.profile.last_stand_personal_best))
+	summary["previous_best"] = previous_best
+	summary["personal_best"] = maxi(previous_best, last_stand.encounters_completed)
+	summary["defeated_by"] = data.final_opponent
+	summary["elapsed"] = floori(data.elapsed_seconds)
+	data.status = RunData.Status.DEFEAT
+	campaign.finish_last_stand(last_stand, summary)
+	data.stand.final_summary = summary
+	data.money = 0
+	money_changed.emit(0)
+	last_stand = null
+	campaign.resolving_encounter = false
+	run_finished.emit(data)
+	screen.handoff_music_to_result = true
+	show_result(false)
+
+
+## Writes the Last Stand slot: the run snapshot plus its summary fields, with
+## the profile, in one save.
+func save_stand_state(state: Dictionary) -> void:
+	var slot := last_stand
+	slot.current_encounter = JSON.parse_string(JSON.stringify(state))
+	slot.money = data.money
+	slot.hp = data.hp
+	slot.max_hp = data.max_hp
+	slot.difficulty = data.stand.cycle
+	slot.revolver = str(data.revolver.id)
+	slot.pouch = PackedStringArray(data.pouch.map(func(b: BulletDefinition) -> String: return str(b.id)))
+	slot.tricks = PackedStringArray(data.starting_tricks.map(func(t: TrickDefinition) -> String: return String(t.get_id())))
+	slot.owned_trinkets = PackedStringArray(data.owned_trinkets.map(func(id: StringName) -> String: return String(id)))
+	slot.equipped_trinkets = PackedStringArray(data.equipped_trinkets.map(func(id: StringName) -> String: return String(id)))
+	campaign.resolving_encounter = false
+	campaign.last_save_error = campaign.store_last_stand(slot)
 
 
 func save_last_stand() -> Error:
 	if active_mode != GameMode.LAST_STAND or not last_stand:
 		return ERR_UNAVAILABLE
+	if data and data.stand and current is TownHub:
+		checkpoint()
+		return campaign.last_save_error
 	return campaign.store_last_stand(last_stand)
+
+
+## Records one Last Stand victory and pays its Hunt XP (scaled by difficulty)
+## in the same save. Returns the XP paid, or -1 outside an active Last Stand.
+func win_last_stand_encounter(tier: EnemyDefinition.Tier) -> int:
+	if active_mode != GameMode.LAST_STAND or not last_stand:
+		return -1
+	if last_stand.encounters_completed >= GameLimits.MAX_SAFE_INT:
+		return -1
+	last_stand.encounters_completed += 1
+	return campaign.reward_last_stand_encounter(last_stand, tier)
+
+
+## Last Stand reward offers: permanently unlocked rounds only, drawn with the
+## profile's rarity weights. Empty when nothing is eligible. Nothing is added
+## to the Last Stand pouch until the player picks one.
+func last_stand_ammunition_offers(profile: RewardProfile = null, count := 3) -> Array[BulletDefinition]:
+	return AmmunitionRewards.draw(rng, profile, campaign.collection.last_stand_ammunition(), count)
+
+
+## A permanently unlocked trinket the Last Stand does not own yet, or null.
+func last_stand_trinket_offer(profile: RewardProfile = null) -> TrinketData:
+	var owned: Array = Array(last_stand.owned_trinkets) if last_stand else []
+	if data and data.stand:
+		owned.append_array(data.owned_trinkets.map(func(id: StringName) -> String: return String(id)))
+	return TrinketManager.draw(rng, campaign.collection.last_stand_trinkets(), owned, profile)
 
 
 func activate_campaign() -> bool:
 	if active_mode == GameMode.LAST_STAND:
-		if save_last_stand() != OK:
+		if last_stand and save_last_stand() != OK:
 			return false
 		last_stand = null
+		if data and data.stand:
+			data = null
+			wallet = null
 	active_mode = GameMode.CAMPAIGN
 	return true
 
 
+# --- Story Campaign -------------------------------------------------------------------
+
+## A Campaign is unfinished while it is running or either checkpoint is saved.
+func has_unfinished_campaign() -> bool:
+	return (active_mode == GameMode.CAMPAIGN and is_active()) or campaign.unfinished_chapter() != null
+
+
+## New or Replay Campaign: Chapter 1, 0 Money, the Hideout starting loadout.
+## Unlocks, Hunt XP and Hunt Rank are kept. Replacing an unfinished Campaign
+## needs confirmed; otherwise returns ERR_ALREADY_EXISTS and changes nothing.
+func new_campaign(confirmed := false) -> Error:
+	if campaign.chapters.is_empty():
+		return ERR_UNAVAILABLE
+	if has_unfinished_campaign() and not confirmed:
+		return ERR_ALREADY_EXISTS
+	if campaign.resolving_encounter:
+		return ERR_BUSY
+	return OK if start_chapter(campaign.chapters[0]) else FAILED
+
+
+## Continue Campaign: the live checkpoint (town, fight or pending reward), or
+## after a defeat the current chapter's checkpoint.
+func continue_campaign() -> Error:
+	if active_mode == GameMode.CAMPAIGN and is_active():
+		return OK
+	if not campaign.data.campaign.checkpoint.is_empty():
+		if not activate_campaign():
+			return FAILED
+		resume_campaign()
+		return OK if is_active() else FAILED
+	return retry_chapter()
+
+
+## Restores the chapter checkpoint: that moment's Money, HP, inventory and
+## progress. Hunt XP, Hunt Rank and unlocks stay as they are now, and encounters
+## already paid in this Campaign pay no XP again.
+func retry_chapter() -> Error:
+	var entry := campaign.data.campaign.chapter_checkpoint
+	if entry.is_empty() or not campaign.find_chapter(entry.get("chapter", "")):
+		return ERR_DOES_NOT_EXIST
+	if is_active() or campaign.resolving_encounter:
+		return ERR_BUSY
+	if not activate_campaign():
+		return FAILED
+	campaign.data.campaign.checkpoint = entry.duplicate(true)
+	campaign.count_attempt()
+	resume_campaign()
+	return OK if is_active() else FAILED
+
+
+## Back to the Hideout without losing anything: the town is checkpointed and
+## Continue Campaign resumes it. Only offered from the town.
+func return_to_menu(town: TownHub = null) -> Error:
+	if not is_active() or not (current is TownHub):
+		return ERR_UNAVAILABLE
+	if town and not router.is_current(town):
+		return ERR_UNAVAILABLE
+	checkpoint()
+	if campaign.last_save_error != OK:
+		return campaign.last_save_error
+	data = null
+	wallet = null
+	campaign.active_attempt = null
+	show_hideout()
+	return OK
+
+
+## Starts a fresh Campaign at this chapter. The story starts at Chapter 1
+## (new_campaign); later chapters are for tests and debugging.
 func start_run(chapter_id: StringName = &"") -> void:
 	var chapter := campaign.find_chapter(chapter_id) if chapter_id else campaign.preferred_chapter()
 	start_chapter(chapter)
@@ -288,14 +617,12 @@ func start_chapter(chapter: ChapterData) -> bool:
 		return false
 	if is_active():
 		abandon_run(false)
-	campaign.data.campaign.checkpoint.clear()
-	campaign.data.campaign.chapter_checkpoint.clear()
+	campaign.begin_new_campaign()
 	var previous := data
 	data = RunData.new()
 	bind_wallet()
 	data.max_trinket = duel_config.max_trinket
-	for bullet in DuelCatalog.ammunition_for_ids(campaign.data.profile.unlocked_ammunition_ids):
-		data.eligible_ammunition_ids.append(str(bullet.id))
+	snapshot_eligibility()
 	data.revolver = loadout.revolver.duplicate(true) as RevolverData
 	data.chapter = chapter
 	data.economy = economy
@@ -314,10 +641,12 @@ func start_chapter(chapter: ChapterData) -> bool:
 	return true
 
 
-func close_run() -> void:
+## Ends the live run. A defeat keeps the chapter checkpoint for Retry / Continue.
+func close_run(keep_chapter_checkpoint := false) -> void:
 	data.money = 0
 	campaign.data.campaign.checkpoint.clear()
-	campaign.data.campaign.chapter_checkpoint.clear()
+	if not keep_chapter_checkpoint:
+		campaign.data.campaign.chapter_checkpoint.clear()
 	money_changed.emit(0)
 
 
@@ -328,7 +657,7 @@ func abandon_run(to_hideout := true) -> void:
 	data.active_contract = null
 	data.active_objective = null
 	data.status = RunData.Status.DEFEAT
-	close_run()
+	close_run(true)
 	run_finished.emit(data)
 	if to_hideout:
 		show_hideout()
@@ -361,11 +690,23 @@ func sound(ok: bool, cue: StringName = &"") -> bool:
 
 # --- Town services -------------------------------------------------------------------
 
+## Combat rules for a chapter: the shared DuelConfig with the chapter's volley length.
+func chapter_config(chapter: ChapterData) -> DuelConfig:
+	if not chapter or chapter.volley_length == duel_config.shots_per_turn:
+		return duel_config
+	var config := duel_config.duplicate() as DuelConfig
+	config.shots_per_turn = chapter.volley_length
+	return config
+
+
 func refresh_shop_stock() -> void:
-	data.shop_trinket = TrinketManager.random_unowned(data, rng)
+	# The Gunsmith sells unlocked items only: buying never unlocks anything.
+	data.shop_trinket = TrinketManager.random_unowned(data, rng, TrinketManager.ITEMS.values().filter(
+		func(item: TrinketData) -> bool: return String(item.id) in data.eligible_trinket_ids))
 	data.shop_trinket_sold = false
 	data.shop_stock.clear()
-	var eligible := DuelCatalog.ammunition_for_ids(data.eligible_ammunition_ids)
+	# Chapter limits apply to the Gunsmith too, whatever is permanently unlocked.
+	var eligible := DuelCatalog.ammunition_for_ids(data.eligible_ammunition_ids).filter(data.chapter.allows_ammunition)
 	for rarity: BulletDefinition.Rarity in STOCK_COUNTS:
 		var pool: Array[BulletDefinition] = []
 		for bullet in eligible:
@@ -453,6 +794,9 @@ func generate_offers() -> void:
 	# Preparation ends after the configured hunts; only the showdown remains.
 	if data.regular_bounty_wins >= data.chapter.regular_limit:
 		return
+	# Last Stand Elites and Bosses are mandatory: no regular offers meanwhile.
+	if data.stand and data.stand.next_step(data) != LastStandConfig.Encounter.REGULAR:
+		return
 	var pool: Array[BountyData] = []
 	var enemies: Array[StringName] = [data.chapter.gang_leader.enemy.get_id()]
 	for chosen in data.lieutenants:
@@ -471,6 +815,8 @@ func generate_offers() -> void:
 		if enemy_id not in enemies:
 			pool.append(contract)
 			enemies.append(enemy_id)
+	if data.stand:
+		pool = data.stand.filter_offers(pool)
 	while offered.size() < 3 and not pool.is_empty():
 		var candidates: Array[BountyData] = []
 		for contract in pool:
@@ -543,7 +889,7 @@ func begin_encounter(contract: BountyData) -> void:
 ## Configures the encounter's Duel before the screen enters the tree.
 func bind_combat(screen: CombatScreen, contract: BountyData) -> void:
 	var duel: Duel = screen.get_node("Duel")
-	duel.config = duel_config
+	duel.config = chapter_config(data.chapter)
 	duel.revolver = data.revolver
 	duel.tricks = data.starting_tricks
 	duel.trick_loadout_locked = true
@@ -586,6 +932,13 @@ func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition],
 		objective_complete = progress.status == ObjectiveProgress.Status.COMPLETE
 	var health := clampi(remaining_hp, 0, data.max_hp)
 	data.pouch = pouch
+	if data.stand:
+		if won:
+			finish_stand_victory(contract, health, progress, duel, objective_complete)
+		else:
+			set_hp(health)
+			end_last_stand(screen)
+		return
 	if won:
 		var showdown := contract == data.chapter.gang_leader
 		data.completed_ids.append(contract.id)
@@ -596,7 +949,8 @@ func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition],
 		if objective_complete:
 			payout += progress.objective.bonus_money
 		if showdown:
-			data.early_bonus_paid = data.early_showdown_bonus()
+			# Money comes from the chapter's clock; Hunt XP from HuntProgressionData.
+			data.early_bonus_paid = Vector2i(data.early_showdown_bonus().x, data.early_showdown_xp(campaign.progression.midnight_hour_xp))
 			payout += data.early_bonus_paid.x
 		if not earn_money(payout):
 			payout = 0
@@ -604,7 +958,7 @@ func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition],
 			data.boss_completed = true
 			var next := campaign.find_chapter(data.chapter.next_chapter_id)
 			if next:
-				campaign.complete_chapter(data.chapter)
+				campaign.complete_chapter(data.chapter, data)
 				data.chapter = next
 				campaign.setup_chapter_spin_count(next)
 				campaign.data.campaign.selected_chapter_id = next.id
@@ -626,7 +980,7 @@ func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition],
 			return
 	set_hp(health)
 	data.status = RunData.Status.VICTORY if won else RunData.Status.DEFEAT
-	close_run()
+	close_run(not won)
 	campaign.resolving_encounter = false
 	run_finished.emit(data)
 	screen.handoff_music_to_result = true
@@ -638,7 +992,7 @@ func complete_hunt(contract: BountyData, health: int, payout: int, progress: Obj
 	data.defeated_enemies.append(contract.enemy.get_id())
 	if contract in data.lieutenants and contract.id not in data.defeated_lieutenant_ids:
 		data.defeated_lieutenant_ids.append(contract.id)
-	else:
+	elif contract != data.chapter.gang_leader:
 		data.regular_bounty_wins += 1
 	data.hunt_stage += 1
 	data.current_offers.clear()
@@ -649,6 +1003,17 @@ func complete_hunt(contract: BountyData, health: int, payout: int, progress: Obj
 	recovery += duel.trinkets.trigger(&"flask", duel.turn)
 	set_hp(mini(health + recovery, data.max_hp))
 	show_reward(contract, data.hp - health, payout, progress)
+
+
+## Reward eligibility for this run: permanent unlocks as they stand now.
+func snapshot_eligibility() -> void:
+	var query := campaign.collection
+	data.eligible_ammunition_ids.clear()
+	data.eligible_trinket_ids.clear()
+	for bullet: BulletDefinition in query.unlocked_items(Collection.Kind.AMMUNITION):
+		data.eligible_ammunition_ids.append(str(bullet.id))
+	for item: TrinketData in query.unlocked_items(Collection.Kind.TRINKET):
+		data.eligible_trinket_ids.append(String(item.id))
 
 
 func bind_wallet() -> void:
@@ -670,8 +1035,24 @@ const CHECKPOINT_LISTS := ["defeated_lieutenant_ids", "defeated_enemies", "compl
 	"owned_trinkets", "equipped_trinkets"]
 
 func checkpoint(pending := {}, encounter: StringName = &"") -> void:
-	if active_mode != GameMode.CAMPAIGN or not is_active():
+	if not is_active():
 		return
+	var state := run_snapshot(pending, encounter)
+	if data.stand:
+		if active_mode == GameMode.LAST_STAND and last_stand:
+			save_stand_state(state)
+		return
+	if active_mode != GameMode.CAMPAIGN:
+		return
+	campaign.data.campaign.checkpoint = state.duplicate(true)
+	if campaign.data.campaign.chapter_checkpoint.get("chapter", "") != data.chapter.id:
+		campaign.data.campaign.chapter_checkpoint = state.duplicate(true)
+	campaign.resolving_encounter = false
+	campaign.data.emit_changed()
+
+
+## Everything needed to rebuild the run at this moment (both modes).
+func run_snapshot(pending: Dictionary, encounter: StringName) -> Dictionary:
 	var state := {"chapter": data.chapter.id, "encounter": encounter, "max_hp": data.max_hp,
 		"seed": str(data.run_seed), "rng": str(rng.state), "pending": pending,
 		"pouch": data.pouch.map(func(b: BulletDefinition): return str(b.id)),
@@ -680,6 +1061,7 @@ func checkpoint(pending := {}, encounter: StringName = &"") -> void:
 		"ranks": data.ranks_gained.map(func(rank: HunterRankData): return rank.id),
 		"revolver": data.revolver.id, "tricks": data.starting_tricks.map(func(t: TrickDefinition): return t.get_id()),
 		"eligible": data.eligible_ammunition_ids, "xp": data.xp_breakdown,
+		"eligible_trinkets": data.eligible_trinket_ids, "new_trinkets": data.new_trinket_ids, "new_revolvers": data.new_revolver_ids,
 		"elapsed": data.elapsed_seconds, "stock": [], "offers": [], "objectives": {},
 		"shop_item": data.shop_trinket.id if data.shop_trinket else "", "sold": data.shop_trinket_sold}
 	for field in CHECKPOINT_COUNTS + CHECKPOINT_LISTS:
@@ -690,11 +1072,9 @@ func checkpoint(pending := {}, encounter: StringName = &"") -> void:
 		state.offers.append(contract.id)
 		if data.offer_objectives.has(contract.id):
 			state.objectives[contract.id] = data.offer_objectives[contract.id].id
-	campaign.data.campaign.checkpoint = state.duplicate(true)
-	if campaign.data.campaign.chapter_checkpoint.get("chapter", "") != data.chapter.id:
-		campaign.data.campaign.chapter_checkpoint = state.duplicate(true)
-	campaign.resolving_encounter = false
-	campaign.data.emit_changed()
+	if data.stand:
+		state["stand"] = data.stand.to_dict(data)
+	return state
 
 
 func open_campaign() -> void:
@@ -725,7 +1105,16 @@ func resume_campaign() -> void:
 	if not chapter:
 		show_hideout()
 		return
+	restore_run(state, chapter)
+
+
+## Rebuilds the run from a snapshot (run_snapshot) in the given chapter and
+## shows where it was: the town, the fight, or the pending reward.
+func restore_run(state: Dictionary, chapter: ChapterData, stand: LastStandRun = null) -> void:
 	data = RunData.new()
+	data.stand = stand
+	if stand:
+		data.boss_completed = bool(state.stand.get("boss_completed", false))
 	data.chapter = chapter
 	data.economy = economy
 	data.total_hunt_stages = chapter.total_hunt_stages
@@ -736,8 +1125,9 @@ func resume_campaign() -> void:
 		data.combo_activations[id] = int(state.combos[id])
 	data.new_ammunition_ids = PackedStringArray(state.new_ammo)
 	data.new_trick_ids = PackedStringArray(state.new_tricks)
-	for rank in campaign.ranks:
-		if rank.id in state.ranks:
+	for id: String in state.ranks:
+		var rank := campaign.find_rank(id)
+		if rank and rank not in data.ranks_gained:
 			data.ranks_gained.append(rank)
 	rng.state = int(state.rng)
 	data.max_trinket = duel_config.max_trinket
@@ -747,6 +1137,14 @@ func resume_campaign() -> void:
 	if data.starting_tricks.is_empty():
 		data.starting_tricks = DuelCatalog.STARTING_TRICKS.duplicate()
 	data.eligible_ammunition_ids = PackedStringArray(state.eligible)
+	# Checkpoints from before trinket unlocks: take the profile's unlocks now.
+	if state.has("eligible_trinkets"):
+		data.eligible_trinket_ids = PackedStringArray(state.eligible_trinkets)
+	else:
+		for item: TrinketData in campaign.collection.unlocked_items(Collection.Kind.TRINKET):
+			data.eligible_trinket_ids.append(String(item.id))
+	data.new_trinket_ids = PackedStringArray(state.get("new_trinkets", []))
+	data.new_revolver_ids = PackedStringArray(state.get("new_revolvers", []))
 	data.elapsed_seconds = state.elapsed
 	for source: String in state.xp:
 		data.xp_breakdown[source] = int(state.xp[source])
@@ -784,10 +1182,13 @@ func resume_campaign() -> void:
 	data.shop_trinket = TrinketManager.ITEMS.get(StringName(state.shop_item))
 	data.shop_trinket_sold = state.sold
 	bind_wallet()
-	campaign.active_attempt = data
-	campaign.setup_chapter_spin_count(chapter)
+	if not stand:
+		campaign.active_attempt = data
+		campaign.setup_chapter_spin_count(chapter)
 	var pending: Dictionary = state.pending
 	var reward_contracts := chapter.contract_pool + data.lieutenants
+	if stand and chapter.gang_leader:
+		reward_contracts.append(chapter.gang_leader)
 	# The pending choice can belong to a contract removed from this chapter.
 	if not pending.is_empty() and not reward_contracts.any(func(b: BountyData): return b.id == pending.contract):
 		for file in ResourceLoader.list_directory("res://run/contracts"):

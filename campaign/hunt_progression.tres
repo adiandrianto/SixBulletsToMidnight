@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="HuntProgressionData" format=3 uid="uid://6ims2vr4ohwg"]
+
+[ext_resource type="Script" uid="uid://dfj2pww4qxsif" path="res://campaign/hunt_progression_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://5aeedl8ugk1p" path="res://campaign/hunter_rank_data.gd" id="rank"]
+[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/drifter.tres" id="r1"]
+[ext_resource type="Resource" uid="uid://c8yxjfrw7cehw" path="res://campaign/ranks/bounty_hunter.tres" id="r2"]
+[ext_resource type="Resource" uid="uid://d36dmnxh8htx2" path="res://campaign/ranks/gunslinger.tres" id="r3"]
+[ext_resource type="Resource" uid="uid://c4jyoj4ek51jh" path="res://campaign/ranks/deadeye.tres" id="r4"]
+[ext_resource type="Resource" uid="uid://bijdru72uo62j" path="res://campaign/ranks/legend.tres" id="r5"]
+[ext_resource type="Resource" uid="uid://bfht1lusskhx7" path="res://campaign/ranks/deathless.tres" id="r6"]
+
+[resource]
+script = ExtResource("1")
+ranks = Array[ExtResource("rank")]([ExtResource("r1"), ExtResource("r2"), ExtResource("r3"), ExtResource("r4"), ExtResource("r5"), ExtResource("r6")])
+regular_victory_xp = 10
+elite_victory_xp = 25
+boss_victory_xp = 50
+defeat_xp = 0
+chapter_first_clear_xp = 50
+objective_bonus_xp = 0
+midnight_hour_xp = 0
+last_stand_difficulty_multipliers = PackedFloat32Array(1, 1.25, 1.5, 1.75, 2)

@@ -28,7 +28,7 @@ func exercise() -> void:
 	var game := fixture.game()
 	var disk := SaveManager.new(fixture.path)
 	var legacy := CampaignData.new()
-	legacy.profile.hunter_xp = 190
+	legacy.profile.hunter_xp = 140
 	legacy.campaign.starting_loadout["tricks"] = PackedStringArray(["eject"])
 	disk.save_campaign(legacy)
 	root.add_child(game)

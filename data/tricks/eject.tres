@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://76m27cdu5o00" path="res://data/trick_definition.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://l55c8qal0ech" path="res://ui/trick_icons/empty.png" id="1_4dqml"]
 [ext_resource type="Texture2D" uid="uid://b8q6fxfmcto2f" path="res://ui/trick_icons/empty_hovered.png" id="1_h2r2x"]
-[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/greenhorn.tres" id="2_h2r2x"]
+[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/drifter.tres" id="2_h2r2x"]
 
 [resource]
 script = ExtResource("1")

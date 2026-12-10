@@ -13,6 +13,8 @@ extends Resource
 @export var free_trick_each_turn: TrickDefinition
 @export var minimum_rank: HunterRankData
 @export var required_defeat: EnemyDefinition
+## Permanent unlock rule. Empty: legacy rule from minimum_rank and required_defeat.
+@export var unlock: UnlockRule
 
 func requirement_text() -> String:
 	var requirements := PackedStringArray()

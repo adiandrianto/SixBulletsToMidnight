@@ -1,10 +1,22 @@
 [gd_resource type="Resource" script_class="TrinketData" format=3 uid="uid://dsf2loqfvxfik"]
+
 [ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bgmk2r7sc31jg" path="res://assets/shield_icon.png" id="1_hagqd"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="3_qlacl"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="4_3r50d"]
+
+[sub_resource type="Resource" id="Resource_s3is6"]
+script = ExtResource("3_qlacl")
+
+[sub_resource type="Resource" id="Resource_ck3y5"]
+script = ExtResource("4_3r50d")
+conditions = Array[ExtResource("3_qlacl")]([SubResource("Resource_s3is6")])
+
 [resource]
 script = ExtResource("1")
 id = &"casing"
 title = "Copper Casing"
 description = "Your first Quick Load each turn costs 0 TP."
 rarity = 0
-amount = 1
 limit = 2
+unlock = SubResource("Resource_ck3y5")

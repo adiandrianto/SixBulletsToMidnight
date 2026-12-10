@@ -1,7 +1,23 @@
 [gd_resource type="Resource" script_class="BulletDefinition" format=3 uid="uid://cupxc3i8k8bfl"]
 
 [ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="1"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="3_gsp4q"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="4_blxb8"]
 [ext_resource type="Resource" uid="uid://d36dmnxh8htx2" path="res://campaign/ranks/gunslinger.tres" id="rank"]
+
+[sub_resource type="Resource" id="Resource_xm0fr"]
+script = ExtResource("3_gsp4q")
+kind = 2
+
+[sub_resource type="Resource" id="Resource_tevvi"]
+script = ExtResource("3_gsp4q")
+kind = 3
+rank = ExtResource("rank")
+
+[sub_resource type="Resource" id="Resource_h1i35"]
+script = ExtResource("4_blxb8")
+conditions = Array[ExtResource("3_gsp4q")]([SubResource("Resource_xm0fr"), SubResource("Resource_tevvi")])
+minimum_chapter_id = &"chapter_03"
 
 [resource]
 script = ExtResource("1")
@@ -14,3 +30,4 @@ amount = 1
 secondary = 3
 description = "Restore 1–3 TP."
 minimum_hunter_rank = ExtResource("rank")
+unlock = SubResource("Resource_h1i35")

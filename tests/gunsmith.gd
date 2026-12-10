@@ -25,9 +25,14 @@ func exercise_shop() -> void:
 	var game := fixture.hunt()
 	var career := CampaignData.new()
 	career.profile.hunter_xp = 1000
+	# Rank-gated rounds also need their minimum chapter (Deadeye Round: Chapter 4).
+	career.profile.unlocked_chapter_ids = PackedStringArray(["chapter_01", "chapter_02", "chapter_03", "chapter_04"])
 	SaveManager.new(fixture.path).save_campaign(career)
 	add_child(game)
 	var manager: RunManager = game.get_node("RunManager")
+	# Chapter 1 sells Common rounds only; Chapter 4 allows every rarity.
+	check(manager.data.shop_stock.all(func(o: AmmunitionOffer) -> bool: return o.bullet.rarity == BulletDefinition.Rarity.COMMON), "Chapter 1 Gunsmith sells Common rounds only")
+	manager.start_chapter(manager.campaign.find_chapter(&"chapter_04"))
 	var data := manager.data
 	var town := manager.current as TownHub
 	var stock: Array[AmmunitionOffer] = data.shop_stock.duplicate()

@@ -26,6 +26,8 @@ func display(data: RunData, offers: Array[BountyData], boss: BountyData) -> void
 	leader_button.add_theme_constant_override("icon_max_width", 18)
 	leader_button.disabled = not data.can_hunt(boss)
 	leader_button.text = "Defeat all elites (%d/%d)" % [data.defeated_lieutenant_ids.size(), data.lieutenants.size()] if leader_button.disabled else "Hunt Target"
+	if data.stand and leader_button.disabled:
+		leader_button.text = "Encounter %d" % data.stand.config.cycle.size()
 	for child in %Lieutenants.get_children():
 		%Lieutenants.remove_child(child)
 		child.queue_free()
@@ -43,6 +45,8 @@ func display(data: RunData, offers: Array[BountyData], boss: BountyData) -> void
 		var state := "Hunt Target"
 		if target.id in data.defeated_lieutenant_ids:
 			state = "DEFEATED"
+		elif button.disabled and data.stand:
+			state = "Encounter %d" % (data.stand.elite_position(i) + 1)
 		elif button.disabled:
 			state = "Bounties %d/%d" % [data.regular_bounty_wins, target.enemy.required_bounty_wins]
 		var categories := PackedStringArray(["$%d" % data.contract_reward(target)])
@@ -54,7 +58,9 @@ func display(data: RunData, offers: Array[BountyData], boss: BountyData) -> void
 		button.tooltip_text = "Elite: %s" % data.encounter_enemy(target).title
 		button.pressed.connect(contract_selected.emit.bind(target))
 	%Available.text = "Regular Bounties: %d/%d" % [data.regular_bounty_wins, data.chapter.regular_limit]
-	if offers.is_empty():
+	if data.stand:
+		%Available.text = "Cycle %d  -  %s" % [data.stand.cycle, data.stand.milestone_text(data)]
+	elif offers.is_empty():
 		%Available.text += " - All leads collected"
 	for contract in offers:
 		var card := add_card(%Cards, contract, 0)

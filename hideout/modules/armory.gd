@@ -46,7 +46,7 @@ func show_details(equipped: RevolverData) -> void:
 		stat("%sx" % r.golden_multiplier, r.golden_multiplier - base.golden_multiplier),
 		stat("%d max TP" % r.max_tp, r.max_tp - base.max_tp),
 		stat("%d reserve" % r.reserve_capacity, r.reserve_capacity - base.reserve_capacity),
-		passive, r.requirement_text()]
+		passive, campaign.collection.requirement_text(Collection.Kind.REVOLVER, String(r.id))]
 	var unlocked := r.id in campaign.data.profile.unlocked_revolver_ids
 	equip.disabled = r == equipped or not unlocked
 	equip.text = "Equipped" if r == equipped else ("Equip" if unlocked else "Locked")

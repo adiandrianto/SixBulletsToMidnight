@@ -1,8 +1,20 @@
 [gd_resource type="Resource" script_class="TrickDefinition" format=3 uid="uid://h6jqwcdvykur"]
 
 [ext_resource type="Script" uid="uid://76m27cdu5o00" path="res://data/trick_definition.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://ibe6c51kyg0w" path="res://ui/trick_icons/safety_lock.png" id="2"]
-[ext_resource type="Resource" uid="uid://c4jyoj4ek51jh" path="res://campaign/ranks/veteran.tres" id="3"]
+[ext_resource type="Texture2D" uid="uid://ibe6c51kyg0w" path="res://assets/trick_icons/safety_lock.png" id="2"]
+[ext_resource type="Resource" uid="uid://c4jyoj4ek51jh" path="res://campaign/ranks/deadeye.tres" id="3"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="4_tht2e"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="5_gwk1j"]
+
+[sub_resource type="Resource" id="Resource_7kwuv"]
+script = ExtResource("4_tht2e")
+kind = 3
+rank = ExtResource("3")
+
+[sub_resource type="Resource" id="Resource_jfacn"]
+script = ExtResource("5_gwk1j")
+conditions = Array[ExtResource("4_tht2e")]([SubResource("Resource_7kwuv")])
+minimum_chapter_id = &"chapter_03"
 
 [resource]
 script = ExtResource("1")
@@ -11,5 +23,6 @@ title = "Steady Hand"
 description = "Choose the chamber your next volley starts from. Once per fight."
 cost = 4
 minimum_hunter_rank = ExtResource("3")
+unlock = SubResource("Resource_jfacn")
 icon = ExtResource("2")
 targeting_mode = 2

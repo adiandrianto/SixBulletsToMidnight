@@ -78,7 +78,7 @@ func exercise() -> void:
 	runs = game.get_node("RunManager")
 	loaded = runs.campaign.data
 	check(loaded.profile.total_attempts == 4 and loaded.profile.total_victories == 1, "attempts survive restart including abandoned attempt")
-	check(loaded.profile.hunter_xp == 150 and loaded.profile.hunter_rank == 1 and loaded.save_version == CampaignData.VERSION, "initialized progression")
+	check(loaded.profile.hunter_xp == 100 and loaded.profile.hunter_rank == 1 and loaded.save_version == CampaignData.VERSION, "initialized progression")
 	check(loaded.profile.unlocked_ammunition_ids.has("1") and loaded.profile.unlocked_revolver_ids.has("fixture") and loaded.profile.unlocked_trick_ids.has("eject") and loaded.profile.completed_onboarding_milestones.has("fixture"), "permanent ID fields round-trip")
 	check(runs.data.chapter == second and runs.data.money == 0 and runs.data.completed_ids.is_empty() and runs.data.pouch == DuelCatalog.starting_pouch() and not runs.data.shop_stock[0].sold, "only campaign data survives restart")
 	check(loaded.profile.unlocked_trinket_ids.has("flask") and loaded.profile.mastery_progress.get("flask") == 3 and loaded.campaign.starting_loadout.get("pouch") == saved_pouch, "reserved progression fields round-trip")

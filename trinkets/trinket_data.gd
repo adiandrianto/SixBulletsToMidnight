@@ -12,3 +12,5 @@ enum Limit { UNLIMITED, COMBAT, TURN }
 @export var limit := Limit.UNLIMITED
 
 @export var requires_redesign := false
+## Permanent unlock rule. Empty: unlocked by default.
+@export var unlock: UnlockRule

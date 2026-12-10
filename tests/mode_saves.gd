@@ -84,19 +84,21 @@ func prepare() -> void:
 	check(runs.start_mode(Mode.LAST_STAND) == OK, "Switch out of a live Campaign encounter")
 	var stand := runs.last_stand
 	check(stand.money == 0 and not stand.pouch.is_empty() and stand.hp == stand.max_hp, "Fresh Last Stand uses an independent loadout")
-	stand.money = 43
-	stand.hp = 7
+	# The slot mirrors the live run; change the run itself.
+	var live := runs.data
+	live.money = 43
+	live.hp = 7
 	stand.encounters_completed = 9
-	stand.difficulty = 4
-	stand.pouch = PackedStringArray(["2", "2", "1"])
-	stand.owned_trinkets.append("badge")
-	stand.equipped_trinkets.append("badge")
-	stand.current_encounter = {"id": "gambler", "turn": 2}
+	stand.xp_encounters = 9
+	live.stand.cycle = 4
+	live.pouch.assign([DuelCatalog.bullet_by_id("2"), DuelCatalog.bullet_by_id("2"), DuelCatalog.bullet_by_id("1")])
+	live.owned_trinkets.append(&"badge")
+	live.equipped_trinkets.append(&"badge")
 	stand.statistics = {"shots": 23}
-	check(runs.save_last_stand() == OK and disk().campaign == campaign_before, "Saving Last Stand preserves Campaign exactly")
-	stand.money = -1
+	check(runs.save_last_stand() == OK and disk().campaign == campaign_before and disk().last_stand.money == 43, "Saving Last Stand preserves Campaign exactly")
+	live.money = -1
 	check(runs.save_last_stand() == ERR_INVALID_DATA and disk().last_stand.money == 43, "Rejected update keeps last valid snapshot")
-	stand.money = 43
+	live.money = 43
 	check(runs.load_mode(Mode.CAMPAIGN) == OK and runs.current is CombatScreen, "Campaign restores the interrupted encounter")
 	check(runs.data.active_contract.id == first.id and runs.data.hp == 12 and runs.data.money == 19, "Campaign combat resumes with the same resources")
 	check(runs.save_last_stand() == ERR_UNAVAILABLE, "Inactive Last Stand session cannot write")
@@ -111,15 +113,16 @@ func restart() -> void:
 	check(runs.load_mode(Mode.LAST_STAND) == OK, "Restore Last Stand after application restart")
 	var stand := runs.last_stand
 	check(stand.hp == 7 and stand.money == 43 and stand.encounters_completed == 9 and stand.difficulty == 4, "Restored Last Stand progression and vitals")
-	check(stand.current_encounter.turn == 2 and stand.statistics.shots == 24 and stand.pouch == PackedStringArray(["2", "2", "1"]) and "badge" in stand.equipped_trinkets, "Restored encounter, statistics and inventory")
+	check(runs.current is TownHub and runs.data.stand.cycle == 4 and stand.statistics.shots == 24 and stand.pouch == PackedStringArray(["2", "2", "1"]) and "badge" in stand.equipped_trinkets, "Restored town, statistics and inventory")
 	check(runs.load_mode(Mode.CAMPAIGN) == OK and runs.data.money == 19 and "flask" in runs.data.owned_trinkets, "Both saves survive restart")
-	check(runs.start_mode(Mode.LAST_STAND) == OK and runs.last_stand.money == 0 and runs.last_stand.current_encounter.is_empty(), "New Last Stand clears its slot")
-	check(disk().campaign == original.campaign and disk().profile == original.profile, "Resetting Last Stand preserves Campaign and profile")
+	check(runs.start_mode(Mode.LAST_STAND) == OK and runs.last_stand.money == 0 and runs.data.stand.cycle == 1 and runs.last_stand.encounters_completed == 0, "New Last Stand clears its slot")
+	check(disk().campaign == original.campaign and disk().profile.last_stand_runs == original.profile.last_stand_runs + 1 and disk().profile.hunter_xp == original.profile.hunter_xp, "Replacing a Last Stand records it and preserves the Campaign")
 	runs.last_stand.money = 5
 	runs.last_stand.encounters_completed = 1
 	check(runs.save_last_stand() == OK, "Save second Last Stand")
 	var expected_stand: Dictionary = disk().last_stand
-	check(runs.start_mode(Mode.CAMPAIGN) == OK and runs.data.money == 0 and runs.data.chapter.id == &"chapter_01", "New Campaign starts from Chapter 1")
+	check(runs.start_mode(Mode.CAMPAIGN) == ERR_ALREADY_EXISTS and runs.load_mode(Mode.CAMPAIGN) == OK and runs.data.money == 19, "A new Campaign over an unfinished one needs confirmation")
+	check(runs.start_mode(Mode.CAMPAIGN, true) == OK and runs.data.money == 0 and runs.data.chapter.id == &"chapter_01", "New Campaign starts from Chapter 1")
 	check(disk().last_stand == expected_stand and runs.data.owned_trinkets.is_empty(), "Resetting Campaign preserves Last Stand")
 	var profile := runs.campaign.data.profile
 	check(profile.last_stand_personal_best == 9 and profile.highest_completed_chapter == 3 and profile.hunter_xp == 580 and "AA" in profile.discovered_combo_ids, "Personal best and career survive both resets")

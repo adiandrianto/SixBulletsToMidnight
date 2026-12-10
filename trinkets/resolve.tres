@@ -1,5 +1,17 @@
 [gd_resource type="Resource" script_class="TrinketData" format=3 uid="uid://d32scb8gvbw5i"]
+
 [ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bgmk2r7sc31jg" path="res://assets/shield_icon.png" id="1_hrq3j"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="3_ssy12"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="4_ns1im"]
+
+[sub_resource type="Resource" id="Resource_bhwue"]
+script = ExtResource("3_ssy12")
+
+[sub_resource type="Resource" id="Resource_qxuh3"]
+script = ExtResource("4_ns1im")
+conditions = Array[ExtResource("3_ssy12")]([SubResource("Resource_bhwue")])
+
 [resource]
 script = ExtResource("1")
 id = &"resolve"
@@ -7,4 +19,4 @@ title = "Iron Resolve"
 description = "Iron Wall grants +2 block."
 rarity = 0
 amount = 2
-limit = 0
+unlock = SubResource("Resource_qxuh3")

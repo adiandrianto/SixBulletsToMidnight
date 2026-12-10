@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ChapterRewardPool" format=3 uid="uid://gmrdispv0veq"]
+
+[ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="1_tnbln"]
+[ext_resource type="Resource" uid="uid://cp2yt4niei8so" path="res://data/bullets/attack.tres" id="2_a1404"]
+[ext_resource type="Resource" uid="uid://cf0p3ycvcegco" path="res://data/bullets/attack+.tres" id="3_77qx0"]
+[ext_resource type="Resource" uid="uid://dgpjgsuru7s6h" path="res://data/bullets/guard.tres" id="4_se4qg"]
+[ext_resource type="Resource" uid="uid://c2yhi5ia40w3f" path="res://data/bullets/focus.tres" id="5_kk31l"]
+[ext_resource type="Resource" uid="uid://dmkn6jutc5r02" path="res://data/bullets/recovery.tres" id="6_u6aau"]
+[ext_resource type="Resource" uid="uid://7afod163w7m5" path="res://data/bullets/wild.tres" id="7_r5yvj"]
+[ext_resource type="Resource" uid="uid://bh35ygbwee872" path="res://data/bullets/lucky.tres" id="8_00c1p"]
+[ext_resource type="Resource" uid="uid://c0nnchhreo87d" path="res://data/bullets/counter.tres" id="9_364i3"]
+[ext_resource type="Resource" uid="uid://7sleu7nrb7tg" path="res://data/bullets/poison.tres" id="10_4pvw6"]
+[ext_resource type="Resource" uid="uid://kyqb458xljy1" path="res://data/bullets/burn.tres" id="11_komv4"]
+[ext_resource type="Resource" uid="uid://dffo8afxrr3nf" path="res://data/bullets/guard+.tres" id="12_he2xg"]
+[ext_resource type="Script" uid="uid://b2cthj1yrjlao" path="res://campaign/chapter_reward_pool.gd" id="13_4xvyp"]
+[ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="14_jslsp"]
+[ext_resource type="Resource" uid="uid://bvkv5w5npqe0x" path="res://trinkets/watch.tres" id="15_vvu26"]
+[ext_resource type="Resource" uid="uid://cbbbbhvwk6guf" path="res://trinkets/tooth.tres" id="16_3e0jj"]
+[ext_resource type="Resource" uid="uid://dsf2loqfvxfik" path="res://trinkets/casing.tres" id="17_66f6p"]
+[ext_resource type="Resource" uid="uid://d32scb8gvbw5i" path="res://trinkets/resolve.tres" id="18_h6gw2"]
+[ext_resource type="Resource" uid="uid://xi087vxjd67" path="res://trinkets/flask.tres" id="19_g8fp3"]
+[ext_resource type="Resource" uid="uid://bjmvt2by7aq1u" path="res://trinkets/badge.tres" id="20_ic5hj"]
+[ext_resource type="Resource" uid="uid://1jx158unv015" path="res://trinkets/spur.tres" id="21_rp1nj"]
+[ext_resource type="Resource" uid="uid://b6eknrvh403yv" path="res://trinkets/blood_money.tres" id="22_ua47u"]
+[ext_resource type="Resource" uid="uid://bi730bmsjiq1v" path="res://trinkets/fang.tres" id="23_4fprt"]
+[ext_resource type="Resource" uid="uid://2optas2s0xwo" path="res://trinkets/medal.tres" id="24_l786y"]
+
+[resource]
+script = ExtResource("13_4xvyp")
+ammunition = Array[ExtResource("1_tnbln")]([ExtResource("2_a1404"), ExtResource("3_77qx0"), ExtResource("4_se4qg"), ExtResource("5_kk31l"), ExtResource("6_u6aau"), ExtResource("7_r5yvj"), ExtResource("8_00c1p"), ExtResource("9_364i3"), ExtResource("10_4pvw6"), ExtResource("11_komv4"), ExtResource("12_he2xg")])
+trinkets = Array[ExtResource("14_jslsp")]([ExtResource("15_vvu26"), ExtResource("16_3e0jj"), ExtResource("17_66f6p"), ExtResource("18_h6gw2"), ExtResource("19_g8fp3"), ExtResource("20_ic5hj"), ExtResource("21_rp1nj"), ExtResource("22_ua47u"), ExtResource("23_4fprt"), ExtResource("24_l786y")])

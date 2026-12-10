@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://b6bg3e8xyl8fs" path="res://run/contracts/gambler.tres" id="5"]
 [ext_resource type="Resource" uid="uid://n61kw6jelcv" path="res://run/contracts/snakebite.tres" id="8"]
 [ext_resource type="Resource" uid="uid://en6brihssus8" path="res://run/contracts/undertaker.tres" id="9"]
+[ext_resource type="Resource" uid="uid://7xxxiqam4y74" path="res://campaign/reward_pools/chapter_03_rewards.tres" id="9_sn7xi"]
 [ext_resource type="Resource" uid="uid://d0sq7bsi35vfi" path="res://run/contracts/berserker.tres" id="11"]
 [ext_resource type="Resource" uid="uid://br21hypff4rwn" path="res://run/contracts/cardsharp.tres" id="r_cardsharp"]
 [ext_resource type="Resource" uid="uid://tyfsc4xa808h" path="res://run/contracts/snake_oil.tres" id="r_snake_oil"]
@@ -20,3 +21,9 @@ enemy_folder = "res://data/enemies/chapter 3"
 assigned_contracts = Array[ExtResource("2")]([ExtResource("3"), ExtResource("5"), ExtResource("11"), ExtResource("r_cardsharp"), ExtResource("r_snake_oil"), ExtResource("9"), ExtResource("8")])
 veteran_variant = ExtResource("veteran")
 next_chapter_id = &"chapter_04"
+reward_pool = ExtResource("9_sn7xi")
+progression_focus = "Poison and Burn ammunition, and specializing your build."
+volley_length = 3
+max_ammunition_rarity = 1
+restricted_ammunition_categories = PackedInt32Array()
+rarity_weight_multipliers = PackedFloat32Array(1, 2, 1)

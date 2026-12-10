@@ -1,6 +1,25 @@
 [gd_resource type="Resource" script_class="TrinketData" format=3 uid="uid://e4g0nexgcrpp"]
+
 [ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://dxm3ylnk6guun" path="res://ui/trinkets/golden_ace.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dxm3ylnk6guun" path="res://assets/trinkets/golden_ace.png" id="2"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="3_708ec"]
+[ext_resource type="Resource" uid="uid://d36dmnxh8htx2" path="res://campaign/ranks/gunslinger.tres" id="4_rio47"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="5_tinmg"]
+
+[sub_resource type="Resource" id="Resource_bre83"]
+script = ExtResource("3_708ec")
+kind = 2
+
+[sub_resource type="Resource" id="Resource_spide"]
+script = ExtResource("3_708ec")
+kind = 3
+rank = ExtResource("4_rio47")
+
+[sub_resource type="Resource" id="Resource_3a6fn"]
+script = ExtResource("5_tinmg")
+conditions = Array[ExtResource("3_708ec")]([SubResource("Resource_bre83"), SubResource("Resource_spide")])
+minimum_chapter_id = &"chapter_03"
+
 [resource]
 script = ExtResource("1")
 id = &"ace"
@@ -8,5 +27,5 @@ title = "Golden Ace"
 description = "Gain 1 TP the first time you successfully fire a round from a Golden chamber each turn."
 icon = ExtResource("2")
 rarity = 2
-amount = 1
 limit = 2
+unlock = SubResource("Resource_3a6fn")

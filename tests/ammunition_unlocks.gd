@@ -14,7 +14,7 @@ func check(ok: bool, label: String) -> void:
 
 func exercise() -> void:
 	var tiers := [[1,2,3,4,5,6,7,8], [9,10,12], [11,13,14], [16,17], [18,19], [20]]
-	var thresholds := [0,200,500,1000,1800,3000]
+	var thresholds := [0,150,400,800,1500,2500]
 	var expected := PackedStringArray()
 	for i in tiers.size():
 		for id: int in tiers[i]:
@@ -26,7 +26,7 @@ func exercise() -> void:
 
 	var game := fixture.game()
 	var file := FileAccess.open(fixture.path, FileAccess.WRITE)
-	file.store_string('{"save_version":1,"hunter_xp":190,"unlocked_ammunition_ids":["20","20"]}')
+	file.store_string('{"save_version":1,"hunter_xp":140,"unlocked_ammunition_ids":["20","20"]}')
 	file.close()
 	var career: CampaignManager = game.get_node("CampaignManager")
 	career.ammunition_unlocked.connect(func(ids: PackedStringArray) -> void: notices.append(ids))
@@ -37,12 +37,13 @@ func exercise() -> void:
 	var home := runs.current as HuntersHideout
 	home.navigation.item_selected.emit(4)
 	var cards: VBoxContainer = home.module.get_node("%Contents")
-	check(cards.get_child_count() == 20 and "Locked" in cards.get_child(8).text and "Deputy" in cards.get_child(8).text and "Pending redesign" in cards.get_child(14).text, "Collection requirements and Insurance")
+	check(cards.get_child_count() == 20 and "Locked" in cards.get_child(8).text and "Bounty Hunter" in cards.get_child(8).text and "Pending redesign" in cards.get_child(14).text, "Collection requirements and Insurance")
 	check(cards.get_child(0).icon != null and "Unlocked" in cards.get_child(0).text and "Common" in cards.get_child(0).text and DuelCatalog.BULLETS[0].description in cards.get_child(0).text, "Collection details")
 	runs.start_run()
 	var initial_ids := runs.data.eligible_ammunition_ids.duplicate()
 	check(runs.data.pouch == DuelCatalog.starting_pouch() and runs.data.shop_stock.size() == 4, "Starter pouch and limited rarity stock")
-	career.bounty_xp["Easy"] = 350
+	career.progression = career.progression.duplicate()
+	career.progression.regular_victory_xp = 300
 	var bounty := preload("uid://rpc313uuxtxd")  # res://run/contracts/drifter.tres
 	runs.data.current_offers.assign([bounty])
 	runs.data.offer_objectives.clear()

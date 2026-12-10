@@ -12,7 +12,7 @@ extends Resource
 ## Extra maximum HP, as a percentage of the lieutenant's base maximum HP.
 @export_range(0, 500, 1, "suffix:%") var max_hp_bonus_percent := 25
 @export_range(0, 10000, 1, "or_greater") var money := 8
-## Replaces CampaignManager.lieutenant_xp for the Veteran hunt.
+## Unused: Hunt XP pays every Veteran hunt as an Elite victory (HuntProgressionData).
 @export_range(0, 1000, 1, "or_greater") var xp := 75
 ## Difficulty labels in ascending order; the Veteran shows its base label
 ## raised by difficulty_step, capped at the last tier.

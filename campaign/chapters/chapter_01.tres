@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://rpc313uuxtxd" path="res://run/contracts/drifter.tres" id="4"]
 [ext_resource type="Resource" uid="uid://b6bg3e8xyl8fs" path="res://run/contracts/gambler.tres" id="5"]
 [ext_resource type="Resource" uid="uid://c4rqxg7mkc6s7" path="res://run/contracts/quickdraw.tres" id="7"]
+[ext_resource type="Resource" uid="uid://dq448oun5ve04" path="res://campaign/reward_pools/chapter_01_rewards.tres" id="7_8g7yl"]
 [ext_resource type="Resource" uid="uid://258nnh0w4q6g" path="res://run/contracts/rustler.tres" id="r_rustler"]
 [ext_resource type="Resource" uid="uid://di6rqjbcs87mw" path="res://run/lieutenants/veteran.tres" id="veteran"]
 
@@ -18,3 +19,9 @@ enemy_folder = "res://data/enemies/chapter 1"
 assigned_contracts = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("r_rustler"), ExtResource("7")])
 veteran_variant = ExtResource("veteran")
 next_chapter_id = &"chapter_02"
+reward_pool = ExtResource("7_8g7yl")
+progression_focus = "Two-shot volleys, basic combos and Common ammunition."
+volley_length = 2
+max_ammunition_rarity = 0
+restricted_ammunition_categories = PackedInt32Array(7, 8)
+rarity_weight_multipliers = PackedFloat32Array(1, 1, 1)

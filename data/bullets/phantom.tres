@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="1"]
 
-[ext_resource type="Resource" uid="uid://bijdru72uo62j" path="res://campaign/ranks/marshal.tres" id="rank"]
+[ext_resource type="Resource" uid="uid://bijdru72uo62j" path="res://campaign/ranks/legend.tres" id="rank"]
 
 [resource]
 script = ExtResource("1")
