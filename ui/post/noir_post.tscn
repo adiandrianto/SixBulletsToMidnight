@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://dpgxgfe7uhl5n"]
+
+[ext_resource type="Script" uid="uid://q48psx3evklg" path="res://ui/post/noir_post.gd" id="1_post"]
+[ext_resource type="Shader" uid="uid://driue8uop0skw" path="res://ui/post/noir_post.gdshader" id="2_post"]
+
+[sub_resource type="ShaderMaterial" id="NoirGrade"]
+shader = ExtResource("2_post")
+
+[node name="PostFX" type="CanvasLayer"]
+process_mode = 3
+layer = 100
+script = ExtResource("1_post")
+
+[node name="Grade" type="ColorRect" parent="."]
+material = SubResource("NoirGrade")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

@@ -193,3 +193,17 @@ Only Chapter I uses its boss today; II-VI are ready for their chapters.
   on the run like the Campaign.
 - No Favor or permanent Money UI remains; Favor only survives in save migration.
 - tests/capture_ui.tscn renders these screens for review (needs xvfb).
+
+## Post-process (noir grade and vitals)
+- `ui/post/noir_post.tscn` is autoloaded as `PostFX`: a CanvasLayer (layer 100)
+  whose ColorRect runs `noir_post.gdshader` over the whole screen.
+- Grade: brightness maps onto a five-step moonlit sepia ramp; blood red survives
+  in full, other saturated colour (gold UI, status icons) keeps `color_keep` of it.
+  Grain, flicker and a stepped vignette sit on the 480x270 art grid.
+- Vitals: `CombatScreen.refresh_vitals()` calls `PostFX.show_vitals()`. Burn licks up
+  from the bottom with embers, Poison drips from the top and breathes green at the
+  edges, HP at or below 25% beats a red heartbeat vignette and drains colour, and
+  each HP loss flashes the edges (orange for Burn ticks, green for Poison ticks).
+- Tune it on the Grade node's material in the editor, or set `PostFX.enabled = false`
+  to turn the whole effect off (e.g. for a settings toggle or clean screenshots).
+- Embedded dialogs (Window nodes) draw above every CanvasLayer, so they are not graded.

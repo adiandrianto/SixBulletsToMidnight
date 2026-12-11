@@ -289,6 +289,8 @@ func _ready() -> void:
 	duel.shot_selected.connect(volley.animate_spin)
 	duel.shot_resolved.connect(volley.show_shot)
 	duel.damage_resolved.connect(hit_feedback.show_damage)
+	duel.damage_resolved.connect(flash_post_fx)
+	duel.status_damage_resolved.connect(flash_post_fx_status)
 	duel.automatic_reload.connect(volley.show_automatic_reload)
 	duel.target_required.connect(volley.pause_for_target)
 	# A boss rising into its next phase takes that phase's look at once.
@@ -308,6 +310,8 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	trick_feedback.clear()
+	if post_fx:
+		post_fx.clear_vitals()
 	if not handoff_music_to_result:
 		Music.stop_combat(self)
 	volley.turn_sequence_id += 1
@@ -573,6 +577,24 @@ func refresh_vitals() -> void:
 	enemy_trail.show_status_damage(duel.foe_status)
 	player_effects.display(duel.player_status, player_trail.poison, duel.hp <= 0)
 	enemy_effects.display(duel.foe_status, enemy_trail.poison, duel.enemy_hp <= 0)
+	if post_fx:
+		post_fx.show_vitals(duel.hp, duel.max_hp, duel.player_status)
+
+
+## The noir grade autoload, when the game runs with it (tests may not).
+var post_fx: NoirPostProcess:
+	get: return get_node_or_null(^"/root/PostFX") as NoirPostProcess
+
+
+func flash_post_fx(player_target: bool, _absorbed: int, loss: int) -> void:
+	if player_target and post_fx:
+		post_fx.flash_hurt(loss, duel.max_hp)
+
+
+## Status ticks emit damage_resolved first; this recolours that flash.
+func flash_post_fx_status(player_target: bool, status: StringName, loss: int) -> void:
+	if player_target and post_fx:
+		post_fx.flash_hurt(loss, duel.max_hp, status)
 
 
 ## Updates every chamber button and the combo odds line. Returns the summed
