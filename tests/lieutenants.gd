@@ -22,7 +22,7 @@ func win_hunt(manager: RunManager, contract: BountyData) -> EnemyDefinition:
 
 func selection_and_order(chapter: ChapterData) -> void:
 	var variant := chapter.veteran_variant
-	check(chapter.lieutenant_pool[0].id == &"quickdraw" and chapter.lieutenant_pool[1].id == &"sheriff", "Chapter 4 elites are assigned by ID")
+	check(chapter.lieutenant_pool[0].id == &"sheriff" and chapter.lieutenant_pool[1].id == &"saboteur", "Chapter 4 elites are assigned by ID")
 	# The Veteran enhances only the configured action and never mutates the base resource.
 	for contract in chapter.lieutenant_pool:
 		var base_hp := contract.enemy.max_hp
@@ -48,7 +48,7 @@ func exercise() -> void:
 	get_tree().root.add_child(game)
 	var manager: RunManager = game.get_node("RunManager")
 	check(manager.current is HuntersHideout and manager.data == null, "Fresh launch opens the Hideout")
-	var fight_counts := [4, 5, 6, 7, 9, 5]
+	var fight_counts := [4, 6, 6, 7, 9, 5]
 	for i in fight_counts.size():
 		var configured := manager.campaign.chapters[i]
 		check(configured.roster_problem().is_empty(), "%s: %s" % [configured.id, configured.roster_problem()])
@@ -59,9 +59,10 @@ func exercise() -> void:
 			check(elite.enemy.tier == EnemyDefinition.Tier.ELITE, "Elite tier")
 		check(manager.campaign.chapters[i].total_hunt_stages + 1 == fight_counts[i], "Chapter fight count")
 	var fifth := manager.campaign.chapters[4]
-	check(fifth.lieutenant_pool.back().id == &"saboteur" and fifth.regular_limit == 5, "Folder-only elite has its own unlock")
+	check(fifth.lieutenant_pool.back().id == &"bounty_killer" and fifth.regular_limit == 5, "Folder-only elite has its own unlock")
 	var second_chapter := manager.campaign.chapters[1]
-	check(second_chapter.gang_leader == preload("res://run/contracts/hangman.tres"), "Folder enemy uses its assigned contract")
+	check(second_chapter.gang_leader == preload("res://data/bosses/sister_mercy/sister_mercy_contract.tres"), "Chapter 2 boss uses its assigned contract")
+	check(preload("res://run/contracts/hangman.tres") in second_chapter.lieutenant_pool, "Folder enemy uses its assigned contract")
 	var invalid := ChapterData.new()
 	invalid.assigned_contracts.assign([fifth.gang_leader, second_chapter.gang_leader])
 	check(invalid.roster_problem().contains("Multiple bosses") and invalid.roster_problem().contains("1 to 3 Elites"), "Invalid roster diagnosed")

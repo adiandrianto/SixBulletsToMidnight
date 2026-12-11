@@ -6,7 +6,7 @@ extends Node
 const STANDARD := preload("uid://cp2yt4niei8so")  # res://data/bullets/attack.tres
 const GUARD := preload("uid://dgpjgsuru7s6h")  # res://data/bullets/guard.tres
 const RECOVERY := preload("uid://dmkn6jutc5r02")  # res://data/bullets/recovery.tres
-const DRIFTER := preload("uid://dyj3bjf1q5m24")  # res://data/enemies/drifter.tres
+const DRIFTER := preload("uid://dyj3bjf1q5m24")  # res://data/enemies/chapter 1/drifter.tres
 var checks := 0
 var failures := 0
 var duel: Duel

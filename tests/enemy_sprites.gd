@@ -41,9 +41,9 @@ func click(art: TextureRect, at: Vector2) -> void:
 	art.gui_input.emit(event)
 
 func run() -> void:
-	var hangman := preload("uid://hvtcumjavjmm") as EnemyDefinition  # res://data/enemies/hangman.tres
-	var quickdraw := preload("uid://b0mv2ca68f7m2") as EnemyDefinition  # res://data/enemies/quickdraw.tres
-	var snakebite := preload("uid://crgsg051fjr5m") as EnemyDefinition  # res://data/enemies/snakebite.tres
+	var hangman := preload("uid://hvtcumjavjmm") as EnemyDefinition  # res://data/enemies/chapter 2/hangman.tres
+	var quickdraw := preload("uid://b0mv2ca68f7m2") as EnemyDefinition  # res://data/enemies/chapter 1/quickdraw.tres
+	var snakebite := preload("uid://crgsg051fjr5m") as EnemyDefinition  # res://data/enemies/chapter 2/snakebite.tres
 	var screen := SCENE.instantiate() as CombatScreen
 	screen.turn_banner_seconds = 0.0
 	screen.configure_group([hangman, quickdraw, snakebite] as Array[EnemyDefinition], 40, 40, DuelCatalog.starting_pouch(), 3)

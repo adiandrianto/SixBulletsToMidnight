@@ -35,7 +35,7 @@ func combat_checks() -> void:
 	screen.turn_banner_seconds = 0.0
 	root.add_child(screen)
 	await process_frame
-	screen.launch(preload("uid://dyj3bjf1q5m24"), 40, 11)  # res://data/enemies/drifter.tres
+	screen.launch(preload("uid://dyj3bjf1q5m24"), 40, 11)  # res://data/enemies/chapter 1/drifter.tres
 	var d := screen.duel
 
 	# White trail: the red fill drops at once, the white holds, then follows.
@@ -68,7 +68,7 @@ func combat_checks() -> void:
 	check(screen.modulate == screen.screen_rest_modulate, "No red screen tint")
 
 	# Spin moves preparation controls aside without shifting the status panels.
-	screen.launch(preload("uid://hvtcumjavjmm"), 40, 12)  # res://data/enemies/hangman.tres
+	screen.launch(preload("uid://hvtcumjavjmm"), 40, 12)  # res://data/enemies/chapter 2/hangman.tres
 	d.prepare_turn()
 	d.shots_per_turn = 3
 	for i in 3:
@@ -125,7 +125,7 @@ func combat_checks() -> void:
 	check(screen.combo_list_button.get_global_rect().intersects(screen.get_viewport_rect()), "Combo List returns onscreen after firing")
 
 	# Group fights: each enemy panel has its own trail.
-	var group: Array[EnemyDefinition] = [preload("uid://hvtcumjavjmm"), preload("uid://b0mv2ca68f7m2")]  # res://data/enemies/hangman.tres, res://data/enemies/quickdraw.tres
+	var group: Array[EnemyDefinition] = [preload("uid://hvtcumjavjmm"), preload("uid://b0mv2ca68f7m2")]  # res://data/enemies/chapter 2/hangman.tres, res://data/enemies/chapter 1/quickdraw.tres
 	screen.launch_group(group, 40, 13)
 	var view := screen.enemy_views[1]
 	screen.set_attack_presentation(true)

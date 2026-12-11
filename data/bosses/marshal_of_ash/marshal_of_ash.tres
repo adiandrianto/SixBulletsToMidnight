@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://da00leqjoi3lo"]
 
-[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="1"]
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="1_ky730"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_8x2.tres" id="attack_8x2"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_10.tres" id="attack_10"]
-[ext_resource type="Resource" path="res://data/enemy_actions/block_10.tres" id="block_10"]
-[ext_resource type="Resource" path="res://data/enemy_actions/counter_7.tres" id="counter_7"]
 [ext_resource type="Resource" path="res://data/enemy_actions/jam_1.tres" id="jam_1"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_9.tres" id="attack_9"]
+[ext_resource type="Resource" path="res://data/enemy_actions/counter_6.tres" id="counter_6"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_8x2.tres" id="attack_8x2"]
+[ext_resource type="Resource" path="res://data/enemy_actions/block_10.tres" id="block_10"]
 [ext_resource type="Resource" path="res://data/enemy_actions/jam_2.tres" id="jam_2"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 
@@ -19,12 +19,12 @@ options = Array[ExtResource("action_script")]([ExtResource("jam_1")])
 [sub_resource type="Resource" id="Slot_2"]
 resource_name = "Slot 2"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("attack_10")])
+options = Array[ExtResource("action_script")]([ExtResource("attack_9")])
 
 [sub_resource type="Resource" id="Slot_3"]
 resource_name = "Slot 3"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("counter_7")])
+options = Array[ExtResource("action_script")]([ExtResource("counter_6")])
 
 [sub_resource type="Resource" id="Slot_4"]
 resource_name = "Slot 4"
@@ -42,10 +42,10 @@ script = ExtResource("slot_script")
 options = Array[ExtResource("action_script")]([ExtResource("jam_2")])
 
 [resource]
-script = ExtResource("1")
+script = ExtResource("def_script")
 tier = 2
 title = "Marshal of Ash"
-max_hp = 85
+max_hp = 74
 bounty = 90
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4"), SubResource("Slot_5"), SubResource("Slot_6")])
 low_health_attack_bonus = 3

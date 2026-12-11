@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BountyData" format=3 uid="uid://k28d69ep3gvy4"]
+
+[ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://cg36qhiupmbeu" path="res://data/enemies/chapter 1/sodbuster_sam.tres" id="2"]
+[ext_resource type="Resource" uid="uid://c0w6legynksv8" path="res://run/rewards/balanced.tres" id="reward"]
+
+[resource]
+script = ExtResource("1")
+id = &"sodbuster_sam"
+enemy = ExtResource("2")
+difficulty = "Medium"
+reward_profile = ExtResource("reward")
+fighting_style = "Digs in, then swings hard"

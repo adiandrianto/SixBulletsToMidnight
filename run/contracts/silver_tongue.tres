@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BountyData" format=3 uid="uid://xbzsz9utbw8sk"]
+
+[ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://oi5hj73maot5n" path="res://data/enemies/chapter 3/silver_tongue.tres" id="2"]
+[ext_resource type="Resource" uid="uid://c0w6legynksv8" path="res://run/rewards/balanced.tres" id="reward"]
+
+[resource]
+script = ExtResource("1")
+id = &"silver_tongue"
+enemy = ExtResource("2")
+difficulty = "Hard"
+reward_profile = ExtResource("reward")
+fighting_style = "Talks you into shooting his counter"
+threat_rating = 2
+veteran_amount_bonus = Array[int]([2, 0, 1, 0])

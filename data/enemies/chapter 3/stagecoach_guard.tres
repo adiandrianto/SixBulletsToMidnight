@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://03mlbij5rg5hu"]
+
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
+[ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
+[ext_resource type="Resource" path="res://data/enemy_actions/block_8.tres" id="block_8"]
+[ext_resource type="Resource" path="res://data/enemy_actions/counter_4.tres" id="counter_4"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_9.tres" id="attack_9"]
+[ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
+
+[sub_resource type="Resource" id="Slot_1"]
+resource_name = "Slot 1"
+script = ExtResource("slot_script")
+options = Array[ExtResource("action_script")]([ExtResource("block_8")])
+
+[sub_resource type="Resource" id="Slot_2"]
+resource_name = "Slot 2"
+script = ExtResource("slot_script")
+options = Array[ExtResource("action_script")]([ExtResource("counter_4")])
+
+[sub_resource type="Resource" id="Slot_3"]
+resource_name = "Slot 3"
+script = ExtResource("slot_script")
+options = Array[ExtResource("action_script")]([ExtResource("attack_9")])
+
+[resource]
+script = ExtResource("def_script")
+title = "Stagecoach Guard"
+max_hp = 58
+bounty = 60
+actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])
+counter_block = 4

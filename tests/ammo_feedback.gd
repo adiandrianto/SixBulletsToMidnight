@@ -5,7 +5,7 @@ extends Node
 ## Runs as a scene (tests/ammo_feedback.tscn) so autoloads exist.
 
 const SCENE := preload("uid://7vp1qae610lr")  # res://ui/combat_screen.tscn
-const DRIFTER := preload("uid://dyj3bjf1q5m24")  # res://data/enemies/drifter.tres
+const DRIFTER := preload("uid://dyj3bjf1q5m24")  # res://data/enemies/chapter 1/drifter.tres
 const FEEDBACK := preload("uid://bbc1pllf1tcpo")  # res://ui/combat_feedback/ammo_feedback.tres
 const LOADED := preload("uid://vmi5vd6p5si4")  # res://data/bullets/loaded.tres (was stale path 16.tres)
 const C := BulletDefinition.Category

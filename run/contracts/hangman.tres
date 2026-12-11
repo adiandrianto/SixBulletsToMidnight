@@ -2,11 +2,14 @@
 
 [ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
 [ext_resource type="Resource" uid="uid://hvtcumjavjmm" path="res://data/enemies/chapter 2/hangman.tres" id="2"]
+[ext_resource type="Resource" uid="uid://c0w6legynksv8" path="res://run/rewards/balanced.tres" id="reward"]
 
 [resource]
 script = ExtResource("1")
 id = &"hangman"
 enemy = ExtResource("2")
 difficulty = "Hard"
-contract_type = 3
+reward_profile = ExtResource("reward")
 fighting_style = "Attacks, guard and healing"
+threat_rating = 2
+veteran_amount_bonus = Array[int]([1, 0, 1, 0])

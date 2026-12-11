@@ -15,6 +15,12 @@ extends Node
 ##   --out DIR                 output directory (default: OS cache dir, never user://)
 ##   --max-logs N              transcripts to keep (default 300)
 ##   --start-hp N              hunter HP at the start of each duel (default 40 = full)
+##   --chapter ID              run mode: hunt this Campaign chapter (e.g. chapter_03),
+##                             unlocking it and every chapter before it in the throwaway save
+##   --max-duels N             run mode: duel cap per run; a won showdown carries on into
+##                             the next chapter (default 20)
+##   --retries N               run mode: retry the chapter from its checkpoint after a
+##                             defeat, up to N times per run (default 0)
 
 const DEFAULT_SEED := 20261201
 const SAVE_FILE := "user://campaign.json"
@@ -168,6 +174,8 @@ class RunRecord:
 	var money_earned := 0
 	var pouch_end := 0
 	var trinkets := 0
+	var chapter_reached := ""
+	var retries := 0
 	var ledger := PlaytestShopper.Ledger.new()
 
 func run_runs() -> void:
@@ -178,7 +186,7 @@ func run_runs() -> void:
 	var count := int(option("runs", "100"))
 	var players := profiles(PlaytestProfile.run_matrix())
 	var file := FileAccess.open(directory.path_join("run_runs.csv"), FileAccess.WRITE)
-	file.store_line("profile,skill,personality,tricks,shop,seed,result,stage_reached,duels,reached_showdown,defeat_by,death_cause,hp_entering_mean,hp_entering_min,money_earned,heals_bought,hp_bought,money_on_healing,ammo_bought,money_on_ammo,pouch_end,trinkets")
+	file.store_line("profile,skill,personality,tricks,shop,seed,result,stage_reached,duels,reached_showdown,defeat_by,death_cause,hp_entering_mean,hp_entering_min,money_earned,heals_bought,hp_bought,money_on_healing,ammo_bought,money_on_ammo,pouch_end,trinkets,chapter_reached,retries")
 	var started := Time.get_ticks_msec()
 	print("Simulating %d runs (%d profiles × %d) → %s" % [players.size() * count, players.size(), count, directory])
 	for profile in players:
@@ -198,7 +206,7 @@ func run_runs() -> void:
 				"%.2f" % (float(hp_sum) / maxi(1, record.hp_entering.size())), str(hp_min if hp_min < 999 else 0),
 				str(record.money_earned), str(l.heals_bought), str(l.hp_bought),
 				str(l.money_on_healing), str(l.ammo_bought.size()), str(l.money_on_ammo),
-				str(record.pouch_end), str(record.trinkets)])))
+				str(record.pouch_end), str(record.trinkets), record.chapter_reached, str(record.retries)])))
 		print("  %s · %d/%d runs won · %.0fs" % [profile.label(), wins, count, (Time.get_ticks_msec() - started) / 1000.0])
 	file.close()
 	finish_stats("run", directory, started)
@@ -214,7 +222,15 @@ func simulate_run(profile: PlaytestProfile, seed_value: int) -> RunRecord:
 	add_child(game)
 	await get_tree().process_frame
 	var runs: RunManager = game.get_node("RunManager")
-	runs.start_run()
+	var chapter_id := StringName(option("chapter", ""))
+	if chapter_id:
+		var unlocked := runs.campaign.data.profile.unlocked_chapter_ids
+		for chapter in runs.campaign.chapters:
+			if chapter.id not in unlocked:
+				unlocked.append(chapter.id)
+			if chapter.id == chapter_id:
+				break
+	runs.start_run(chapter_id)
 	runs.rng.seed = seed_value
 	runs.data.run_seed = seed_value
 	runs.data.lieutenants = runs.data.chapter.lieutenant_pool.duplicate()
@@ -222,7 +238,9 @@ func simulate_run(profile: PlaytestProfile, seed_value: int) -> RunRecord:
 	runs.refresh_shop_stock()
 	runs.show_town()
 	var guard := 0
-	while runs.data.status == RunData.Status.ACTIVE and guard < 20:
+	var max_duels := int(option("max-duels", "20"))
+	var retries_left := int(option("retries", "0"))
+	while runs.data.status == RunData.Status.ACTIVE and guard < max_duels:
 		guard += 1
 		var town := runs.current as TownHub
 		if town == null:
@@ -242,6 +260,8 @@ func simulate_run(profile: PlaytestProfile, seed_value: int) -> RunRecord:
 		record.reached_showdown = record.reached_showdown or contract == data.chapter.gang_leader
 		screen.turn_banner_seconds = 0.0
 		screen.spin_seconds = 0.0
+		screen.result_delay_seconds = 0.0
+		screen.wait_for_sounds = false
 		screen.turn_sequence_id += 1
 		var duel := screen.duel
 		var battle := PlaytestBattle.new()
@@ -263,6 +283,13 @@ func simulate_run(profile: PlaytestProfile, seed_value: int) -> RunRecord:
 		if not battle.won:
 			record.defeat_by = String(contract.id)
 			record.death_cause = battle.death_cause
+			record.chapter_reached = String(runs.data.chapter.id)
+			if retries_left <= 0 or runs.retry_chapter() != OK:
+				break
+			retries_left -= 1
+			record.retries += 1
+			await get_tree().process_frame
+			continue
 		var reward := runs.current as RewardScreen
 		if reward:
 			reward.choice_requested.emit(PlaytestShopper.pick_reward(reward, profile))
@@ -276,6 +303,8 @@ func simulate_run(profile: PlaytestProfile, seed_value: int) -> RunRecord:
 	record.money_earned = final.money_earned
 	record.pouch_end = final.pouch.size()
 	record.trinkets = final.owned_trinkets.size()
+	if final.chapter and record.chapter_reached.is_empty():
+		record.chapter_reached = String(final.chapter.id)
 	game.queue_free()
 	await get_tree().process_frame
 	fixture.clean()

@@ -1,19 +1,19 @@
 [gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://c877lr0bvxq6k"]
 
-[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="1"]
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Resource" uid="uid://dj48f25dgh8sv" path="res://data/bosses/final_undertaker/final_undertaker_phase_3.tres" id="2"]
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="2_v53sm"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
+[ext_resource type="Resource" path="res://data/enemy_actions/counter_7.tres" id="counter_7"]
+[ext_resource type="Resource" path="res://data/enemy_actions/poison_3.tres" id="poison_3"]
 [ext_resource type="Resource" path="res://data/enemy_actions/attack_8x2.tres" id="attack_8x2"]
 [ext_resource type="Resource" path="res://data/enemy_actions/counter_6.tres" id="counter_6"]
-[ext_resource type="Resource" path="res://data/enemy_actions/counter_8.tres" id="counter_8"]
-[ext_resource type="Resource" path="res://data/enemy_actions/poison_3.tres" id="poison_3"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 
 [sub_resource type="Resource" id="Slot_1"]
 resource_name = "Slot 1"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("counter_8")])
+options = Array[ExtResource("action_script")]([ExtResource("counter_7")])
 
 [sub_resource type="Resource" id="Slot_2"]
 resource_name = "Slot 2"
@@ -31,10 +31,10 @@ script = ExtResource("slot_script")
 options = Array[ExtResource("action_script")]([ExtResource("counter_6")])
 
 [resource]
-script = ExtResource("1")
+script = ExtResource("def_script")
 tier = 2
 title = "The Undertaker · Gravedigger"
-max_hp = 55
+max_hp = 48
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])
 counter_block = 4
 next_phase = ExtResource("2")

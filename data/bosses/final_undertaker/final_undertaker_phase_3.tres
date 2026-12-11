@@ -1,29 +1,28 @@
 [gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://dj48f25dgh8sv"]
 
-[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="1"]
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="1_vav62"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_9x2.tres" id="attack_9x2"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_14.tres" id="attack_14"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_18.tres" id="attack_18"]
 [ext_resource type="Resource" path="res://data/enemy_actions/jam_1.tres" id="jam_1"]
-[ext_resource type="Resource" path="res://data/enemy_actions/jam_2.tres" id="jam_2"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_13.tres" id="attack_13"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_8x2.tres" id="attack_8x2"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_15.tres" id="attack_15"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 
 [sub_resource type="Resource" id="Slot_1"]
 resource_name = "Slot 1"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("jam_2")])
+options = Array[ExtResource("action_script")]([ExtResource("jam_1")])
 
 [sub_resource type="Resource" id="Slot_2"]
 resource_name = "Slot 2"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("attack_14")])
+options = Array[ExtResource("action_script")]([ExtResource("attack_13")])
 
 [sub_resource type="Resource" id="Slot_3"]
 resource_name = "Slot 3"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("attack_9x2")])
+options = Array[ExtResource("action_script")]([ExtResource("attack_8x2")])
 
 [sub_resource type="Resource" id="Slot_4"]
 resource_name = "Slot 4"
@@ -33,13 +32,13 @@ options = Array[ExtResource("action_script")]([ExtResource("jam_1")])
 [sub_resource type="Resource" id="Slot_5"]
 resource_name = "Slot 5"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("attack_18")])
+options = Array[ExtResource("action_script")]([ExtResource("attack_15")])
 
 [resource]
-script = ExtResource("1")
+script = ExtResource("def_script")
 tier = 2
 title = "The Undertaker · Last Rites"
-max_hp = 50
+max_hp = 40
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4"), SubResource("Slot_5")])
 low_health_attack_bonus = 3
 phase_line = "Six bullets. Midnight. The Undertaker reads your last rites."

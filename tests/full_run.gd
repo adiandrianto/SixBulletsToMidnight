@@ -99,6 +99,8 @@ func play(seed_value: int) -> Array:
 		# Skip the opening banner: cancel its pending await and prepare at once.
 		screen.turn_banner_seconds = 0.0
 		screen.spin_seconds = 0.0
+		screen.result_delay_seconds = 0.0
+		screen.wait_for_sounds = false
 		screen.turn_sequence_id += 1
 		duel.prepare_turn()
 		var events := {"terminal": 0, "reported": 0}

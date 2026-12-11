@@ -54,7 +54,7 @@ func label_texts(feedback: CombatCueFeedback) -> PackedStringArray:
 	return texts
 
 func run() -> void:
-	var drifter := preload("uid://dyj3bjf1q5m24") as EnemyDefinition  # res://data/enemies/drifter.tres
+	var drifter := preload("uid://dyj3bjf1q5m24") as EnemyDefinition  # res://data/enemies/chapter 1/drifter.tres
 	# Same seed and chambers with and without feedback: identical combat.
 	var plain := make_screen(null)
 	var shown := make_screen(CUES)
@@ -104,13 +104,13 @@ func run() -> void:
 	check(feedback.events.size() == count, "Losing stacks gives no gain feedback")
 
 	# Status gains from enemy actions: Snakebite poisons the hunter.
-	shown.launch(preload("uid://crgsg051fjr5m"), 40, 5)  # res://data/enemies/snakebite.tres
+	shown.launch(preload("uid://crgsg051fjr5m"), 40, 5)  # res://data/enemies/chapter 2/snakebite.tres
 	feedback.events.clear()
 	await volley(shown, ["Guard Round", "Guard Round", "Guard Round"])
 	check(feedback.events.has("status player poison 3"), "Enemy poison on the hunter shown: %s" % str(feedback.events))
 
 	# Groups: feedback anchors on the targeted enemy's own view.
-	var group: Array[EnemyDefinition] = [drifter, preload("uid://crgsg051fjr5m")]  # res://data/enemies/snakebite.tres
+	var group: Array[EnemyDefinition] = [drifter, preload("uid://crgsg051fjr5m")]  # res://data/enemies/chapter 2/snakebite.tres
 	shown.launch_group(group, 40, 9)
 	feedback.events.clear()
 	shown.duel.prepare_turn()

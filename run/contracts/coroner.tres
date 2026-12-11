@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BountyData" format=3 uid="uid://d79ymfrwobmcf"]
+
+[ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://0o88kgaqj3j1r" path="res://data/enemies/chapter 6/coroner.tres" id="2"]
+[ext_resource type="Resource" uid="uid://c0w6legynksv8" path="res://run/rewards/balanced.tres" id="reward"]
+
+[resource]
+script = ExtResource("1")
+id = &"coroner"
+enemy = ExtResource("2")
+difficulty = "Hard"
+reward_profile = ExtResource("reward")
+fighting_style = "Poison, jams and a killing shot"
+threat_rating = 3
+veteran_amount_bonus = Array[int]([1, 0, 2, 1])

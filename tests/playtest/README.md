@@ -15,11 +15,14 @@ class) fails to compile and every Trick call errors out.
 godot --headless --path . res://tests/playtest/playtest_runner.tscn -- --mode duel --count 1000
 godot --headless --path . res://tests/playtest/playtest_runner.tscn -- --mode run --runs 150
 godot --headless --path . res://tests/playtest/playtest_runner.tscn -- --mode smoke
+# Whole Campaign from Chapter 1, retrying from checkpoints like a player:
+godot --headless --path . res://tests/playtest/playtest_runner.tscn -- --mode run --runs 20 --chapter chapter_01 --max-duels 90 --retries 4 --profiles expert/balanced/tricks/heal_and_ammo
 python tests/playtest/analysis/balance_tables.py --duel <out> --run <out> --out tables.md
 ```
 
 Options: `--count`, `--runs`, `--seed`, `--profiles matrix|label,label`,
-`--encounters all|id,id`, `--start-hp`, `--replay-seed`, `--out`, `--max-logs`.
+`--encounters all|id,id`, `--start-hp`, `--replay-seed`, `--out`, `--max-logs`,
+`--chapter`, `--max-duels`, `--retries` (run mode).
 Profile labels look like `expert/aggressive/tricks` or
 `beginner/balanced/no_tricks/heal_and_ammo`.
 

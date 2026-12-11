@@ -30,9 +30,9 @@
 [ext_resource type="Resource" uid="uid://qd5pcq2pxjr2" path="res://data/tricks/fan_the_hammer.tres" id="24_cat"]
 [ext_resource type="Resource" uid="uid://h6jqwcdvykur" path="res://data/tricks/steady_hand.tres" id="25_cat"]
 [ext_resource type="Resource" uid="uid://co5r5svqbccfm" path="res://data/tricks/jam_buster.tres" id="26_cat"]
-[ext_resource type="Resource" uid="uid://dyj3bjf1q5m24" path="res://data/enemies/drifter.tres" id="27_cat"]
+[ext_resource type="Resource" uid="uid://dyj3bjf1q5m24" path="res://data/enemies/chapter 1/drifter.tres" id="27_cat"]
 [ext_resource type="Resource" uid="uid://dxurqciptrnkk" path="res://data/enemies/chapter 4/sheriff.tres" id="28_cat"]
-[ext_resource type="Resource" uid="uid://bn81sslxqiner" path="res://data/enemies/gambler.tres" id="29_cat"]
+[ext_resource type="Resource" uid="uid://bn81sslxqiner" path="res://data/enemies/chapter 2/gambler.tres" id="29_cat"]
 [ext_resource type="Resource" uid="uid://hvtcumjavjmm" path="res://data/enemies/chapter 2/hangman.tres" id="30_cat"]
 [ext_resource type="Resource" uid="uid://dosow7d1qisyx" path="res://data/starting_pouch.tres" id="31_cat"]
 

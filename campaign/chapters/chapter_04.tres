@@ -2,16 +2,15 @@
 
 [ext_resource type="Script" uid="uid://bvdjif7lm7ews" path="res://campaign/chapter_data.gd" id="1"]
 [ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="2"]
-[ext_resource type="Resource" uid="uid://buiuilllvqv53" path="res://data/bosses/sister_mercy/sister_mercy_contract.tres" id="3"]
-[ext_resource type="Resource" uid="uid://rpc313uuxtxd" path="res://run/contracts/drifter.tres" id="4"]
-[ext_resource type="Resource" uid="uid://be6vbjdfpj18c" path="res://run/contracts/sheriff.tres" id="6"]
-[ext_resource type="Resource" uid="uid://c4rqxg7mkc6s7" path="res://run/contracts/quickdraw.tres" id="7"]
-[ext_resource type="Resource" uid="uid://bloty4clcrkvy" path="res://run/contracts/duelist.tres" id="10"]
 [ext_resource type="Resource" uid="uid://bcc53eoe7ysgf" path="res://campaign/reward_pools/chapter_04_rewards.tres" id="10_64ueb"]
-[ext_resource type="Resource" uid="uid://d0sq7bsi35vfi" path="res://run/contracts/berserker.tres" id="11"]
-[ext_resource type="Resource" uid="uid://b8ncgy32wemaq" path="res://run/contracts/dynamiter.tres" id="r_dynamiter"]
-[ext_resource type="Resource" uid="uid://bb4ojv3teye5r" path="res://run/contracts/posse_rider.tres" id="r_posse_rider"]
 [ext_resource type="Resource" uid="uid://di6rqjbcs87mw" path="res://run/lieutenants/veteran.tres" id="veteran"]
+[ext_resource type="Resource" uid="uid://d3ibhj7n7wtyx" path="res://data/bosses/marshal_of_ash/marshal_of_ash_contract.tres" id="boss"]
+[ext_resource type="Resource" uid="uid://ytvqemhh8uzer" path="res://run/contracts/claim_jumper.tres" id="c_claim_jumper"]
+[ext_resource type="Resource" uid="uid://b8ncgy32wemaq" path="res://run/contracts/dynamiter.tres" id="c_dynamiter"]
+[ext_resource type="Resource" uid="uid://jlr23eabs651g" path="res://run/contracts/bushwhacker.tres" id="c_bushwhacker"]
+[ext_resource type="Resource" uid="uid://5rrr258lq4dve" path="res://run/contracts/mule_skinner.tres" id="c_mule_skinner"]
+[ext_resource type="Resource" uid="uid://be6vbjdfpj18c" path="res://run/contracts/sheriff.tres" id="c_sheriff"]
+[ext_resource type="Resource" uid="uid://jqhup2tl3awai" path="res://run/contracts/saboteur.tres" id="c_saboteur"]
 
 [resource]
 script = ExtResource("1")
@@ -19,11 +18,11 @@ id = &"chapter_04"
 display_name = "Chapter 4"
 description = "Collect leads and defeat the elites to unlock the showdown."
 enemy_folder = "res://data/enemies/chapter 4"
-assigned_contracts = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("10"), ExtResource("11"), ExtResource("r_posse_rider"), ExtResource("r_dynamiter"), ExtResource("7"), ExtResource("6")])
+assigned_contracts = Array[ExtResource("2")]([ExtResource("boss"), ExtResource("c_claim_jumper"), ExtResource("c_dynamiter"), ExtResource("c_bushwhacker"), ExtResource("c_mule_skinner"), ExtResource("c_sheriff"), ExtResource("c_saboteur")])
 veteran_variant = ExtResource("veteran")
 next_chapter_id = &"chapter_05"
 reward_pool = ExtResource("10_64ueb")
-progression_focus = "Rare ammunition, and enemies that Jam your chambers."
+progression_focus = "Rare ammunition joins the rewards. Enemies Jam your chambers and combine Counter, Poison and heavy attacks."
 volley_length = 3
 max_ammunition_rarity = 2
 restricted_ammunition_categories = PackedInt32Array()

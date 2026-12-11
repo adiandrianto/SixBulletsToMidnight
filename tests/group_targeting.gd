@@ -59,7 +59,7 @@ func outline(screen: CombatScreen, index: int) -> float:
 
 func run() -> void:
 	get_window().size = Vector2i(480, 270)
-	var trio: Array[EnemyDefinition] = [load("uid://hvtcumjavjmm"), load("uid://dxurqciptrnkk"), load("uid://crgsg051fjr5m")]  # res://data/enemies/hangman.tres, res://data/enemies/sheriff.tres, res://data/enemies/snakebite.tres
+	var trio: Array[EnemyDefinition] = [load("uid://hvtcumjavjmm"), load("uid://dxurqciptrnkk"), load("uid://crgsg051fjr5m")]  # res://data/enemies/chapter 2/hangman.tres, res://data/enemies/chapter 4/sheriff.tres, res://data/enemies/chapter 2/snakebite.tres
 	var screen: CombatScreen = await screen_for(trio)
 	var duel := screen.duel
 
@@ -140,7 +140,7 @@ func run() -> void:
 	screen.free()
 
 	# One big hit through both thresholds voices only the 20% grunt.
-	var solo: Array[EnemyDefinition] = [load("uid://dyj3bjf1q5m24")]  # res://data/enemies/drifter.tres
+	var solo: Array[EnemyDefinition] = [load("uid://dyj3bjf1q5m24")]  # res://data/enemies/chapter 1/drifter.tres
 	screen = await screen_for(solo)
 	check(screen.intent.visible, "Shared intent row visible in a single-enemy fight")
 	check(outline(screen, 0) == 0.0, "No outline by default in a single-enemy fight")

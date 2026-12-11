@@ -1,12 +1,13 @@
 [gd_resource type="Resource" script_class="BountyData" format=3 uid="uid://rpc313uuxtxd"]
 
 [ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
-[ext_resource type="Resource" uid="uid://dyj3bjf1q5m24" path="res://data/enemies/drifter.tres" id="2"]
+[ext_resource type="Resource" uid="uid://dyj3bjf1q5m24" path="res://data/enemies/chapter 1/drifter.tres" id="2"]
+[ext_resource type="Resource" uid="uid://c0w6legynksv8" path="res://run/rewards/balanced.tres" id="reward"]
 
 [resource]
 script = ExtResource("1")
 id = &"drifter"
 enemy = ExtResource("2")
 difficulty = "Easy"
-contract_type = 0
+reward_profile = ExtResource("reward")
 fighting_style = "Attacks and guards"

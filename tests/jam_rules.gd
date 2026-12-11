@@ -11,8 +11,8 @@ const QUICK_LOAD := preload("uid://c8f0xa0an3xxw")  # res://data/tricks/quick_lo
 const REROLL := preload("uid://p841mij68rn2")  # res://data/tricks/chamber_reroll.tres
 const SWITCHEROO := preload("uid://dca6hn2e6ba88")  # res://data/tricks/switcheroo.tres
 const GREASE := preload("uid://co5r5svqbccfm")  # res://data/tricks/jam_buster.tres
-const DRIFTER := preload("uid://dyj3bjf1q5m24")  # res://data/enemies/drifter.tres
-const SABOTEUR := preload("uid://bcdsjwoysd7vo")  # res://data/enemies/saboteur.tres
+const DRIFTER := preload("uid://dyj3bjf1q5m24")  # res://data/enemies/chapter 1/drifter.tres
+const SABOTEUR := preload("uid://bcdsjwoysd7vo")  # res://data/enemies/chapter 4/saboteur.tres
 var checks := 0
 var failures := 0
 var duel: Duel

@@ -3,8 +3,12 @@ extends RefCounted
 ## Encounters available to duel simulations. Uses the enemy resources
 ## directly, because DuelCatalog.ENEMIES lists only four of them.
 
-const IDS := ["drifter", "rustler", "bootlegger", "quickdraw", "gambler", "undertaker", "snakebite", "snake_oil",
-	"posse_rider", "cardsharp", "sheriff", "duelist", "berserker", "dynamiter", "hangman", "saboteur"]
+const IDS := ["drifter", "rustler", "dusty_pete", "sodbuster_sam", "quickdraw",
+	"bootlegger", "gravedigger", "gambler", "snake_oil", "snakebite", "hangman",
+	"cardsharp", "stagecoach_guard", "posse_rider", "duelist", "undertaker", "silver_tongue",
+	"claim_jumper", "dynamiter", "bushwhacker", "mule_skinner", "sheriff", "saboteur",
+	"powder_monkey", "berserker", "hellfire_preacher", "scalp_hunter", "night_rider", "iron_widow", "hex_gunner", "bounty_killer",
+	"hollow_gunman", "revenant", "plague_rider", "gravekeeper", "coroner"]
 
 ## id -> enemies in roster order. "showdown" is the Gang Leader with the two
 ## highest-threat lieutenants, the hardest showdown a run can produce.

@@ -2,15 +2,14 @@
 
 [ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
 [ext_resource type="Resource" uid="uid://dxurqciptrnkk" path="res://data/enemies/chapter 4/sheriff.tres" id="2"]
-[ext_resource type="Resource" uid="uid://cggah4wdbcjsg" path="res://run/rewards/advanced.tres" id="3"]
+[ext_resource type="Resource" uid="uid://cggah4wdbcjsg" path="res://run/rewards/advanced.tres" id="reward"]
 
 [resource]
 script = ExtResource("1")
 id = &"sheriff"
 enemy = ExtResource("2")
 difficulty = "Hard"
-grants_trinket = true
-reward_profile = ExtResource("3")
-fighting_style = "Guard and multi-hit attacks"
-threat_rating = 3
-veteran_amount_bonus = Array[int]([3, 0, 0])
+reward_profile = ExtResource("reward")
+fighting_style = "Guard, counters and heavy shots"
+threat_rating = 2
+veteran_amount_bonus = Array[int]([3, 0, 0, 0])

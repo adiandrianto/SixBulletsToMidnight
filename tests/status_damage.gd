@@ -1,6 +1,6 @@
 extends Node
 
-const ENEMY := preload("uid://dyj3bjf1q5m24")  # res://data/enemies/drifter.tres
+const ENEMY := preload("uid://dyj3bjf1q5m24")  # res://data/enemies/chapter 1/drifter.tres
 const RECOVERY := preload("uid://dmkn6jutc5r02")  # res://data/bullets/recovery.tres
 const MEDIC := preload("uid://25h0pkf7th1d")  # res://data/bullets/recovery+.tres
 const INCENDIARY := preload("uid://kyqb458xljy1")  # res://data/bullets/burn.tres

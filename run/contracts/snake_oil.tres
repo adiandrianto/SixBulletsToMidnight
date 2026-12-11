@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="BountyData" format=3 uid="uid://tyfsc4xa808h"]
 
 [ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
-[ext_resource type="Resource" uid="uid://dy17scyf3kfx0" path="res://data/enemies/snake_oil.tres" id="2"]
+[ext_resource type="Resource" uid="uid://dy17scyf3kfx0" path="res://data/enemies/chapter 2/snake_oil.tres" id="2"]
+[ext_resource type="Resource" uid="uid://c0w6legynksv8" path="res://run/rewards/balanced.tres" id="reward"]
 
 [resource]
 script = ExtResource("1")
 id = &"snake_oil"
 enemy = ExtResource("2")
 difficulty = "Medium"
+reward_profile = ExtResource("reward")
 fighting_style = "Poison and self-healing"

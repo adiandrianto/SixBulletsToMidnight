@@ -130,7 +130,13 @@ static func pick_reward(screen: RewardScreen, profile: PlaytestProfile) -> int:
 ## over, otherwise the easiest offer on the board.
 static func choose_contract(runs: RunManager) -> BountyData:
 	var data := runs.data
-	if data.preparation_complete or runs.offered.is_empty():
+	if data.preparation_complete:
+		return data.chapter.gang_leader
+	if runs.offered.is_empty():
+		# Lieutenant hunts are not on the regular board: take the first one open.
+		for lieutenant in data.lieutenants:
+			if data.can_hunt(lieutenant):
+				return lieutenant
 		return data.chapter.gang_leader
 	var rank := {"Easy": 0, "Medium": 1, "Hard": 2}
 	var best: BountyData = runs.offered[0]

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BountyData" format=3 uid="uid://9l4ocxbgkiac1"]
+
+[ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://c4l6gnv9yupq2" path="res://data/enemies/chapter 5/night_rider.tres" id="2"]
+[ext_resource type="Resource" uid="uid://c0w6legynksv8" path="res://run/rewards/balanced.tres" id="reward"]
+
+[resource]
+script = ExtResource("1")
+id = &"night_rider"
+enemy = ExtResource("2")
+difficulty = "Hard"
+reward_profile = ExtResource("reward")
+fighting_style = "Guarded charge, then a heavy shot"

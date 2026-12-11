@@ -4,7 +4,7 @@ func _initialize() -> void:
 	var d := Duel.new()
 	for i in 12:
 		d.pouch.append(preload("uid://cp2yt4niei8so"))  # res://data/bullets/attack.tres
-	d.start(preload("uid://dyj3bjf1q5m24"), 40, 1)  # res://data/enemies/drifter.tres
+	d.start(preload("uid://dyj3bjf1q5m24"), 40, 1)  # res://data/enemies/chapter 1/drifter.tres
 	var a := d.ammo.chambers[0].bullet
 	d.use_skill(preload("uid://dca6hn2e6ba88"))  # res://data/tricks/switcheroo.tres
 	d.target(false, 0)

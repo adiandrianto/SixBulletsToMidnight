@@ -2,17 +2,17 @@
 
 [ext_resource type="Script" uid="uid://bvdjif7lm7ews" path="res://campaign/chapter_data.gd" id="1"]
 [ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="2"]
-[ext_resource type="Resource" uid="uid://d3ibhj7n7wtyx" path="res://data/bosses/marshal_of_ash/marshal_of_ash_contract.tres" id="3"]
-[ext_resource type="Resource" uid="uid://b6bg3e8xyl8fs" path="res://run/contracts/gambler.tres" id="5"]
-[ext_resource type="Resource" uid="uid://n61kw6jelcv" path="res://run/contracts/snakebite.tres" id="8"]
-[ext_resource type="Resource" uid="uid://en6brihssus8" path="res://run/contracts/undertaker.tres" id="9"]
-[ext_resource type="Resource" uid="uid://bloty4clcrkvy" path="res://run/contracts/duelist.tres" id="10"]
-[ext_resource type="Resource" uid="uid://d0sq7bsi35vfi" path="res://run/contracts/berserker.tres" id="11"]
 [ext_resource type="Resource" uid="uid://2gfjt2gxb5lo" path="res://campaign/reward_pools/chapter_05_rewards.tres" id="11_mchlh"]
-[ext_resource type="Resource" uid="uid://cdvjicgvh86t8" path="res://run/contracts/bootlegger.tres" id="r_bootlegger"]
-[ext_resource type="Resource" uid="uid://br21hypff4rwn" path="res://run/contracts/cardsharp.tres" id="r_cardsharp"]
-[ext_resource type="Resource" uid="uid://258nnh0w4q6g" path="res://run/contracts/rustler.tres" id="r_rustler"]
 [ext_resource type="Resource" uid="uid://di6rqjbcs87mw" path="res://run/lieutenants/veteran.tres" id="veteran"]
+[ext_resource type="Resource" uid="uid://j6iyreagv210" path="res://data/bosses/pale_deputy/pale_deputy_contract.tres" id="boss"]
+[ext_resource type="Resource" uid="uid://zf61eyg9elctn" path="res://run/contracts/powder_monkey.tres" id="c_powder_monkey"]
+[ext_resource type="Resource" uid="uid://d0sq7bsi35vfi" path="res://run/contracts/berserker.tres" id="c_berserker"]
+[ext_resource type="Resource" uid="uid://6ng9m3sd1mtta" path="res://run/contracts/hellfire_preacher.tres" id="c_hellfire_preacher"]
+[ext_resource type="Resource" uid="uid://2m1p7jfamlmed" path="res://run/contracts/scalp_hunter.tres" id="c_scalp_hunter"]
+[ext_resource type="Resource" uid="uid://9l4ocxbgkiac1" path="res://run/contracts/night_rider.tres" id="c_night_rider"]
+[ext_resource type="Resource" uid="uid://dwipu18poqkdt" path="res://run/contracts/iron_widow.tres" id="c_iron_widow"]
+[ext_resource type="Resource" uid="uid://vrlhk1v8vv5vw" path="res://run/contracts/hex_gunner.tres" id="c_hex_gunner"]
+[ext_resource type="Resource" uid="uid://jkwvlp3ae2ki6" path="res://run/contracts/bounty_killer.tres" id="c_bounty_killer"]
 
 [resource]
 script = ExtResource("1")
@@ -20,11 +20,11 @@ id = &"chapter_05"
 display_name = "Chapter 5"
 description = "Collect leads and defeat the elites to unlock the showdown."
 enemy_folder = "res://data/enemies/chapter 5"
-assigned_contracts = Array[ExtResource("2")]([ExtResource("3"), ExtResource("5"), ExtResource("10"), ExtResource("11"), ExtResource("r_rustler"), ExtResource("r_bootlegger"), ExtResource("r_cardsharp"), ExtResource("9"), ExtResource("8")])
+assigned_contracts = Array[ExtResource("2")]([ExtResource("boss"), ExtResource("c_powder_monkey"), ExtResource("c_berserker"), ExtResource("c_hellfire_preacher"), ExtResource("c_scalp_hunter"), ExtResource("c_night_rider"), ExtResource("c_iron_widow"), ExtResource("c_hex_gunner"), ExtResource("c_bounty_killer")])
 veteran_variant = ExtResource("veteran")
 next_chapter_id = &"chapter_06"
 reward_pool = ExtResource("11_mchlh")
-progression_focus = "Advanced combinations of everything learned so far."
+progression_focus = "Every mechanic at once and harder hits. Endurance through a longer hunt."
 volley_length = 3
 max_ammunition_rarity = 2
 restricted_ammunition_categories = PackedInt32Array()

@@ -2,9 +2,9 @@ extends SceneTree
 
 const CombatFixture := preload("uid://ooj15esij3i")  # res://tests/combat_fixture.gd
 
-const DRIFTER := preload("uid://dyj3bjf1q5m24")  # res://data/enemies/drifter.tres
-const GAMBLER := preload("uid://bn81sslxqiner")  # res://data/enemies/gambler.tres
-const RUSTLER := preload("uid://cy624p1n3s4u1")  # res://data/enemies/rustler.tres
+const DRIFTER := preload("uid://dyj3bjf1q5m24")  # res://data/enemies/chapter 1/drifter.tres
+const GAMBLER := preload("uid://bn81sslxqiner")  # res://data/enemies/chapter 2/gambler.tres
+const RUSTLER := preload("uid://cy624p1n3s4u1")  # res://data/enemies/chapter 1/rustler.tres
 var failures := 0
 var checks := 0
 var d: Duel
@@ -105,7 +105,7 @@ func engine_rules() -> void:
 	d.fire_next_shot()
 	check(not d.awaiting_target and d.target_index == 1, "Single survivor is retargeted automatically")
 	d.fire_next_shot()
-	check(d.enemies[1].hp < 35, "Volley continues on the survivor")
+	check(d.enemies[1].hp < GAMBLER.max_hp, "Volley continues on the survivor")
 	# Deterministic action order; dead enemies do not act.
 	fresh([DRIFTER, GAMBLER, RUSTLER])
 	var actors: Array[int] = []
@@ -148,7 +148,7 @@ func engine_rules() -> void:
 	fresh([DRIFTER, RUSTLER])
 	d.turn = 3
 	d.begin_turn()
-	check(d.enemies[0].block == 5 and d.enemies[1].block == 4, "Each enemy raises its own guard in preparation")
+	check(d.enemies[0].block == 4 and d.enemies[1].block == 3, "Each enemy raises its own guard in preparation")
 
 func screen_rules() -> void:
 	var screen := CombatFixture.create(root)

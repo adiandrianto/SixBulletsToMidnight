@@ -18,7 +18,7 @@ func fresh(ids: Array) -> Duel:
 	var d := Duel.new()
 	root.add_child(d)
 	d.pouch = DuelCatalog.starting_pouch()
-	d.start(preload("uid://dyj3bjf1q5m24"), 40, 1)  # res://data/enemies/drifter.tres
+	d.start(preload("uid://dyj3bjf1q5m24"), 40, 1)  # res://data/enemies/chapter 1/drifter.tres
 	d.enemy_hp = 100
 	d.enemy_block = 0
 	d.hp = 20
@@ -155,22 +155,22 @@ func fresh_against(enemy: EnemyDefinition, ids: Array, player_hp: int, enemy_hp:
 
 func lethal_volleys() -> void:
 	# Bug 1: Duelist counter drops the hunter to 0; later Recovery rounds must not revive.
-	var d := fresh_against(preload("uid://d3hr3v8hvhwww"), [1, 4, 4], 2, 45)  # res://data/enemies/duelist.tres
+	var d := fresh_against(preload("uid://d3hr3v8hvhwww"), [1, 4, 4], 2, 45)  # res://data/enemies/chapter 3/duelist.tres
 	d.resolve_spin()
 	check(d.state == Duel.State.DEFEAT and d.hp == 0 and d.combos.recent.size() == 1, "Hunter downed mid-volley stays down and the volley stops")
 	# Combo healing cannot revive either (Guard -> Recovery is Field Dressing).
-	d = fresh_against(preload("uid://d3hr3v8hvhwww"), [1, 3, 4], 2, 45)  # res://data/enemies/duelist.tres
+	d = fresh_against(preload("uid://d3hr3v8hvhwww"), [1, 3, 4], 2, 45)  # res://data/enemies/chapter 3/duelist.tres
 	d.resolve_spin()
 	check(d.state == Duel.State.DEFEAT and d.hp == 0, "No combo heal from 0 HP")
 	# Bug 3: no shots after a lethal hit, but the lethal shot's combo still resolves.
-	d = fresh_against(preload("uid://dyj3bjf1q5m24"), [1, 1, 1], 40, 1)  # res://data/enemies/drifter.tres
+	d = fresh_against(preload("uid://dyj3bjf1q5m24"), [1, 1, 1], 40, 1)  # res://data/enemies/chapter 1/drifter.tres
 	d.resolve_spin()
 	check(d.state == Duel.State.VICTORY and d.combos.recent.size() == 1, "Volley stops after the enemy falls")
-	d = fresh_against(preload("uid://dyj3bjf1q5m24"), [1, 1, 1], 40, 4)  # res://data/enemies/drifter.tres
+	d = fresh_against(preload("uid://dyj3bjf1q5m24"), [1, 1, 1], 40, 4)  # res://data/enemies/chapter 1/drifter.tres
 	d.resolve_spin()
 	check(d.state == Duel.State.VICTORY and d.combos.recent.size() == 2 and d.combos.recent[1].combo != null and d.combos.recent[1].combo.title == "Double Tap", "Lethal shot still resolves its own combo")
 	var golden := preload("uid://5dduu6y1lupf") as BountyObjectiveData  # res://objectives/golden.tres
-	d = fresh_against(preload("uid://dyj3bjf1q5m24"), [1, 1, 1], 40, 1)  # res://data/enemies/drifter.tres
+	d = fresh_against(preload("uid://dyj3bjf1q5m24"), [1, 1, 1], 40, 1)  # res://data/enemies/chapter 1/drifter.tres
 	for chamber in d.ammo.chambers:
 		chamber.modifier = Chamber.Modifier.GOLDEN
 	var progress := ObjectiveProgress.new()
@@ -199,7 +199,7 @@ func economy_and_roster() -> void:
 	for contract in chapter.lieutenant_pool:
 		difficulties[contract.id] = contract.difficulty
 	check(difficulties == {&"quickdraw": "Medium"}, "Lieutenant difficulty follows threat")
-	var originals := ["drifter", "gambler", "rustler"]
+	var originals := ["drifter", "rustler", "dusty_pete", "sodbuster_sam"]
 	for id in originals:
 		check(StringName(id) in ids, "Existing regular %s preserved" % id)
 	check(economy.ammunition_prices[BulletDefinition.Rarity.RARE] == 12 and economy.removal_price == 5 and economy.trinket_price == 12, "Run Money prices")
@@ -207,7 +207,7 @@ func economy_and_roster() -> void:
 
 func contract_restart() -> void:
 	var screen := preload("uid://7vp1qae610lr").instantiate() as CombatScreen  # res://ui/combat_screen.tscn
-	screen.configure_encounter(preload("uid://dyj3bjf1q5m24"), 30, 40, DuelCatalog.starting_pouch(), 7)  # res://data/enemies/drifter.tres
+	screen.configure_encounter(preload("uid://dyj3bjf1q5m24"), 30, 40, DuelCatalog.starting_pouch(), 7)  # res://data/enemies/chapter 1/drifter.tres
 	root.add_child(screen)
 	await process_frame
 	check(not screen.get_node("%Restart").visible, "Restart hidden during bounty contracts")

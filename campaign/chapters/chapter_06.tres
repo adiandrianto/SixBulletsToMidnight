@@ -2,15 +2,14 @@
 
 [ext_resource type="Script" uid="uid://bvdjif7lm7ews" path="res://campaign/chapter_data.gd" id="1"]
 [ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="2"]
-[ext_resource type="Resource" uid="uid://b5fnbvgugrtwp" path="res://data/bosses/final_undertaker/final_undertaker_contract.tres" id="3"]
-[ext_resource type="Resource" uid="uid://c4rqxg7mkc6s7" path="res://run/contracts/quickdraw.tres" id="7"]
-[ext_resource type="Resource" uid="uid://en6brihssus8" path="res://run/contracts/undertaker.tres" id="9"]
 [ext_resource type="Resource" uid="uid://cm0jtjorusmn0" path="res://campaign/reward_pools/chapter_06_rewards.tres" id="9_sl4k5"]
-[ext_resource type="Resource" uid="uid://bloty4clcrkvy" path="res://run/contracts/duelist.tres" id="10"]
-[ext_resource type="Resource" uid="uid://d0sq7bsi35vfi" path="res://run/contracts/berserker.tres" id="11"]
-[ext_resource type="Resource" uid="uid://b8ncgy32wemaq" path="res://run/contracts/dynamiter.tres" id="r_dynamiter"]
-[ext_resource type="Resource" uid="uid://tyfsc4xa808h" path="res://run/contracts/snake_oil.tres" id="r_snake_oil"]
 [ext_resource type="Resource" uid="uid://di6rqjbcs87mw" path="res://run/lieutenants/veteran.tres" id="veteran"]
+[ext_resource type="Resource" uid="uid://b5fnbvgugrtwp" path="res://data/bosses/final_undertaker/final_undertaker_contract.tres" id="boss"]
+[ext_resource type="Resource" uid="uid://qh0cri9s1tun3" path="res://run/contracts/hollow_gunman.tres" id="c_hollow_gunman"]
+[ext_resource type="Resource" uid="uid://vlxru1qjta4kn" path="res://run/contracts/revenant.tres" id="c_revenant"]
+[ext_resource type="Resource" uid="uid://n5jb1thwvyh3w" path="res://run/contracts/plague_rider.tres" id="c_plague_rider"]
+[ext_resource type="Resource" uid="uid://wr7w5siiecm3j" path="res://run/contracts/gravekeeper.tres" id="c_gravekeeper"]
+[ext_resource type="Resource" uid="uid://d79ymfrwobmcf" path="res://run/contracts/coroner.tres" id="c_coroner"]
 
 [resource]
 script = ExtResource("1")
@@ -18,10 +17,10 @@ id = &"chapter_06"
 display_name = "Chapter 6"
 description = "Collect leads and defeat the elites to unlock the showdown."
 enemy_folder = "res://data/enemies/chapter 6"
-assigned_contracts = Array[ExtResource("2")]([ExtResource("3"), ExtResource("10"), ExtResource("11"), ExtResource("r_dynamiter"), ExtResource("r_snake_oil"), ExtResource("9"), ExtResource("7")])
+assigned_contracts = Array[ExtResource("2")]([ExtResource("boss"), ExtResource("c_hollow_gunman"), ExtResource("c_revenant"), ExtResource("c_plague_rider"), ExtResource("c_gravekeeper"), ExtResource("c_coroner")])
 veteran_variant = ExtResource("veteran")
 reward_pool = ExtResource("9_sl4k5")
-progression_focus = "The final confrontation."
+progression_focus = "The final judgment: the hardest combinations of everything you have faced."
 volley_length = 3
 max_ammunition_rarity = 2
 restricted_ammunition_categories = PackedInt32Array()

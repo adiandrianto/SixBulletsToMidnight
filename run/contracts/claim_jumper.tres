@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BountyData" format=3 uid="uid://ytvqemhh8uzer"]
+
+[ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://gk5dgczyew56s" path="res://data/enemies/chapter 4/claim_jumper.tres" id="2"]
+[ext_resource type="Resource" uid="uid://c0w6legynksv8" path="res://run/rewards/balanced.tres" id="reward"]
+
+[resource]
+script = ExtResource("1")
+id = &"claim_jumper"
+enemy = ExtResource("2")
+difficulty = "Easy"
+reward_profile = ExtResource("reward")
+fighting_style = "Jams a chamber, then rushes"

@@ -1,39 +1,39 @@
 [gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://hvtcumjavjmm"]
 
-[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="1"]
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="2_ogci8"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_8.tres" id="attack_8"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_14.tres" id="attack_14"]
-[ext_resource type="Resource" path="res://data/enemy_actions/block_12.tres" id="block_12"]
-[ext_resource type="Resource" path="res://data/enemy_actions/heal_6.tres" id="heal_6"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_7.tres" id="attack_7"]
+[ext_resource type="Resource" path="res://data/enemy_actions/block_10.tres" id="block_10"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_12.tres" id="attack_12"]
+[ext_resource type="Resource" path="res://data/enemy_actions/heal_5.tres" id="heal_5"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 
 [sub_resource type="Resource" id="Slot_1"]
 resource_name = "Slot 1"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("attack_8")])
+options = Array[ExtResource("action_script")]([ExtResource("attack_7")])
 
 [sub_resource type="Resource" id="Slot_2"]
 resource_name = "Slot 2"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("block_12")])
+options = Array[ExtResource("action_script")]([ExtResource("block_10")])
 
 [sub_resource type="Resource" id="Slot_3"]
 resource_name = "Slot 3"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("attack_14")])
+options = Array[ExtResource("action_script")]([ExtResource("attack_12")])
 
 [sub_resource type="Resource" id="Slot_4"]
 resource_name = "Slot 4"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("heal_6")])
+options = Array[ExtResource("action_script")]([ExtResource("heal_5")])
 
 [resource]
-script = ExtResource("1")
-tier = 2
+script = ExtResource("def_script")
+tier = 1
+required_bounty_wins = 3
 title = "The Hangman"
-max_hp = 65
-bounty = 60
+max_hp = 62
+bounty = 70
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])
-low_health_attack_bonus = 2

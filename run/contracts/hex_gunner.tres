@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BountyData" format=3 uid="uid://vrlhk1v8vv5vw"]
+
+[ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
+[ext_resource type="Resource" uid="uid://q00jqhvf61j2x" path="res://data/enemies/chapter 5/hex_gunner.tres" id="2"]
+[ext_resource type="Resource" uid="uid://c0w6legynksv8" path="res://run/rewards/balanced.tres" id="reward"]
+
+[resource]
+script = ExtResource("1")
+id = &"hex_gunner"
+enemy = ExtResource("2")
+difficulty = "Hard"
+reward_profile = ExtResource("reward")
+fighting_style = "Hexed chambers and counters"
+threat_rating = 2
+veteran_amount_bonus = Array[int]([0, 2, 1])
