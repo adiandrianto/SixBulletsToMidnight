@@ -104,7 +104,10 @@ func claim(runs: RunManager, pick := 0) -> Array[BulletDefinition]:
 		for card in cards.get_children():
 			options.append(card.bullet)
 		offered_rounds += options.size()
-		screen.choice_requested.emit(pick if options.size() > pick else AmmunitionRewards.SKIP)
+		if runs.data.pouch_full and options.size() > pick:
+			screen.swap_requested.emit(pick, runs.data.pouch[0])
+		else:
+			screen.choice_requested.emit(pick if options.size() > pick else AmmunitionRewards.SKIP)
 	return options
 
 # --- Suites -----------------------------------------------------------------------------
@@ -244,11 +247,11 @@ func cycles_rewards_and_resume() -> void:
 				# Doctor and Gunsmith between encounters.
 				var town := runs.current as TownHub
 				for service in [TownHub.Service.DOCTOR, TownHub.Service.GUNSMITH]:
-					town.navigation.current_tab = service
+					town.select_service(service)
 					check(town.services.get_child_count() == 1, "Town service %d opens" % service)
 				for offer in run.shop_stock:
 					check(str(offer.bullet.id) in career.data.profile.unlocked_ammunition_ids, "Gunsmith sells unlocked rounds")
-				town.navigation.current_tab = TownHub.Service.BOARD
+				town.select_service(TownHub.Service.BOARD)
 		check(stand.cycle == cycle + 1 and runs.current is TownHub and run.chapter.town_name.ends_with("Cycle %d" % (cycle + 1)), "Boss reward leads to cycle %d" % (cycle + 1))
 	check(offered_rounds >= 30, "Rewards offered rounds (%d)" % offered_rounds)
 	for i in range(1, fought.size()):

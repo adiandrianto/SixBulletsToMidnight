@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://2byz91e4j7tgh"]
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://d4jsqovl50kvv"]
 
-[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
+[ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="6_x6cnt"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/poison_3.tres" id="poison_3"]
-[ext_resource type="Resource" path="res://data/enemy_actions/counter_5.tres" id="counter_5"]
 [ext_resource type="Resource" path="res://data/enemy_actions/attack_12.tres" id="attack_12"]
+[ext_resource type="Resource" path="res://data/enemy_actions/counter_5.tres" id="counter_5"]
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
+[ext_resource type="Resource" path="res://data/enemy_actions/poison_3.tres" id="poison_3"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 
 [sub_resource type="Resource" id="Slot_1"]
@@ -26,6 +27,6 @@ options = Array[ExtResource("action_script")]([ExtResource("attack_12")])
 script = ExtResource("def_script")
 title = "Bushwhacker"
 max_hp = 54
-bounty = 85
+bounty = 9
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])
 counter_block = 4

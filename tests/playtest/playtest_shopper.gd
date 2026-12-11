@@ -25,8 +25,8 @@ static func visit(runs: RunManager, town: TownHub, profile: PlaytestProfile, led
 		heal(runs, town, ledger)
 	if profile.shop_policy in [Policy.HEAL_AND_AMMO, Policy.AMMO_ONLY]:
 		buy_ammo(runs, town, profile, ledger)
-	if town.navigation.current_tab != TownHub.Service.BOARD:
-		town.navigation.current_tab = TownHub.Service.BOARD
+	if town.current_service != TownHub.Service.BOARD:
+		town.select_service(TownHub.Service.BOARD)
 
 ## Owned Trinkets are free to wear, so every policy equips up to the run limit.
 static func equip_trinkets(data: RunData) -> void:
@@ -35,7 +35,7 @@ static func equip_trinkets(data: RunData) -> void:
 			TrinketManager.equip(data, id, data.equipped_trinkets.size())
 
 static func heal(runs: RunManager, town: TownHub, ledger: Ledger) -> void:
-	town.navigation.current_tab = TownHub.Service.DOCTOR
+	town.select_service(TownHub.Service.DOCTOR)
 	for attempt in 4:
 		var data := runs.data
 		var missing := data.max_hp - data.hp
@@ -62,7 +62,7 @@ static func heal(runs: RunManager, town: TownHub, ledger: Ledger) -> void:
 		ledger.hp_bought += data.hp - before
 
 static func buy_ammo(runs: RunManager, town: TownHub, profile: PlaytestProfile, ledger: Ledger) -> void:
-	town.navigation.current_tab = TownHub.Service.GUNSMITH
+	town.select_service(TownHub.Service.GUNSMITH)
 	var shop := town.services.get_child(0) as Gunsmith
 	if shop == null:
 		return
@@ -113,6 +113,14 @@ static func bullet_score(bullet: BulletDefinition, profile: PlaytestProfile) -> 
 	return value
 
 ## The visible reward card worth the most, or SKIP.
+## Full pouch: the weakest carried round, which a better reward replaces.
+static func pick_discard(pouch: Array[BulletDefinition], profile: PlaytestProfile) -> BulletDefinition:
+	var worst: BulletDefinition
+	for bullet in pouch:
+		if not worst or bullet_score(bullet, profile) < bullet_score(worst, profile):
+			worst = bullet
+	return worst
+
 static func pick_reward(screen: RewardScreen, profile: PlaytestProfile) -> int:
 	var cards := screen.get_node("%Cards").get_children()
 	var best := AmmunitionRewards.SKIP

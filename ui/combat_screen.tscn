@@ -22,12 +22,13 @@
 [ext_resource type="Animation" uid="uid://cpy3gdvkt0b4b" path="res://assets/animations/attack_ui.res" id="20_g3vpv"]
 [ext_resource type="Texture2D" uid="uid://dv5fv8p22uf2c" path="res://assets/turn_banner_01.png" id="22_y7foh"]
 [ext_resource type="FontFile" uid="uid://cgumqgeqss84w" path="res://ui/font/Rye-Regular.ttf" id="23_iv5w3"]
-[ext_resource type="Texture2D" uid="uid://ddhe28jx6qhel" path="res://ui/icons/combo_list_icon.png" id="26_ffywg"]
-[ext_resource type="Texture2D" uid="uid://dxewa8vv7yvxk" path="res://ui/icons/spin_and_fire_icon.png" id="27_5lerr"]
+[ext_resource type="Texture2D" uid="uid://ddhe28jx6qhel" path="res://assets/icons/combo_list_icon.png" id="26_ffywg"]
+[ext_resource type="Texture2D" uid="uid://dxewa8vv7yvxk" path="res://assets/icons/spin_and_fire_icon.png" id="27_5lerr"]
 [ext_resource type="Texture2D" uid="uid://cvaatakk4rugx" path="res://assets/health_progress_bar/over.png" id="36_ey8bv"]
 [ext_resource type="Texture2D" uid="uid://dmd2uxpjxr48m" path="res://assets/health_progress_bar/progress.png" id="37_5ujqd"]
 [ext_resource type="Texture2D" uid="uid://c6lkjgtqnxp2t" path="res://assets/separation_line.png" id="39_iv5w3"]
 [ext_resource type="FontFile" uid="uid://cvpaaufifed8s" path="res://ui/font/static/Bitter-Medium.ttf" id="42_5myrf"]
+[ext_resource type="Shader" uid="uid://dhpd4s1dru4wa" path="res://prefabs/reserve_hover_outline.gdshader" id="46_5myrf"]
 [ext_resource type="Texture2D" uid="uid://cx404epm5065b" path="res://assets/bullets_topdown/burn_topdown_2.png" id="burn_icon"]
 [ext_resource type="PackedScene" uid="uid://bus88myma3o02" path="res://prefabs/bullet_prefab.tscn" id="chamber"]
 [ext_resource type="AnimationLibrary" uid="uid://dgueli8kcjlq2" path="res://ui/combat_feedback/combat_effects.tres" id="combat_effects"]
@@ -382,6 +383,40 @@ tracks/0/keys = {
 _data = {
 &"muzzle_flash": SubResource("MuzzleFlash")
 }
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ffywg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5myrf"]
+resource_local_to_scene = true
+shader = ExtResource("46_5myrf")
+shader_parameter/hovered = false
+shader_parameter/art_scale = 1.0
+shader_parameter/art_center = Vector2(0.5, 0.5)
+shader_parameter/outline_color = Color(0.9372549, 0.88235295, 0.78039217, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nkvni"]
+resource_local_to_scene = true
+shader = ExtResource("46_5myrf")
+shader_parameter/hovered = false
+shader_parameter/art_scale = 1.0
+shader_parameter/art_center = Vector2(0.5, 0.5)
+shader_parameter/outline_color = Color(0.9372549, 0.88235295, 0.78039217, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4rnr0"]
+resource_local_to_scene = true
+shader = ExtResource("46_5myrf")
+shader_parameter/hovered = false
+shader_parameter/art_scale = 1.0
+shader_parameter/art_center = Vector2(0.5, 0.5)
+shader_parameter/outline_color = Color(0.9372549, 0.88235295, 0.78039217, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g3vpv"]
+resource_local_to_scene = true
+shader = ExtResource("46_5myrf")
+shader_parameter/hovered = false
+shader_parameter/art_scale = 1.0
+shader_parameter/art_center = Vector2(0.5, 0.5)
+shader_parameter/outline_color = Color(0.9372549, 0.88235295, 0.78039217, 1)
 
 [node name="CombatScreen" type="Control" unique_id=619070587]
 layout_mode = 3
@@ -1010,7 +1045,7 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 0
 mouse_filter = 2
-theme_override_constants/separation = 2
+theme_override_constants/separation = 1
 alignment = 1
 
 [node name="TurnPanel" type="PanelContainer" parent="MarginContainer/LeftPanel" unique_id=1633921822]
@@ -1018,6 +1053,7 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 2
 offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ffywg")
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/LeftPanel/TurnPanel" unique_id=1681492045]
 layout_mode = 2
@@ -1041,8 +1077,9 @@ theme_override_font_sizes/font_size = 12
 [node name="TPHBoxContainer" type="HBoxContainer" parent="MarginContainer/LeftPanel" unique_id=830502373]
 layout_mode = 2
 offset_transform_enabled = true
+offset_transform_position = Vector2(0, 2)
 
-[node name="Title" type="Label" parent="MarginContainer/LeftPanel/TPHBoxContainer" unique_id=451079990]
+[node name="TricksTitle" type="Label" parent="MarginContainer/LeftPanel/TPHBoxContainer" unique_id=451079990]
 layout_mode = 2
 text = "TRICKS"
 horizontal_alignment = 2
@@ -1124,9 +1161,10 @@ theme_override_font_sizes/font_size = 8
 autowrap_mode = 3
 max_lines_visible = 2
 
-[node name="Title" type="Label" parent="MarginContainer/LeftPanel" unique_id=989359231]
+[node name="ReserveTitle" type="Label" parent="MarginContainer/LeftPanel" unique_id=989359231]
 layout_mode = 2
 offset_transform_enabled = true
+offset_transform_position = Vector2(0, 3)
 text = "RESERVE HAND"
 
 [node name="ReservePanelContainer" type="PanelContainer" parent="MarginContainer/LeftPanel" unique_id=1524610422]
@@ -1153,24 +1191,28 @@ theme_override_constants/h_separation = -4
 
 [node name="Reserve1" parent="MarginContainer/LeftPanel/ReservePanelContainer/MarginContainer/ReservePanel/ReserveSlots" unique_id=1296715486 instance=ExtResource("reserve")]
 unique_name_in_owner = true
+material = SubResource("ShaderMaterial_5myrf")
 layout_mode = 2
 ignore_texture_size = true
 stretch_mode = 3
 
 [node name="Reserve2" parent="MarginContainer/LeftPanel/ReservePanelContainer/MarginContainer/ReservePanel/ReserveSlots" unique_id=251822444 instance=ExtResource("reserve")]
 unique_name_in_owner = true
+material = SubResource("ShaderMaterial_nkvni")
 layout_mode = 2
 ignore_texture_size = true
 stretch_mode = 3
 
 [node name="Reserve3" parent="MarginContainer/LeftPanel/ReservePanelContainer/MarginContainer/ReservePanel/ReserveSlots" unique_id=1696969573 instance=ExtResource("reserve")]
 unique_name_in_owner = true
+material = SubResource("ShaderMaterial_4rnr0")
 layout_mode = 2
 ignore_texture_size = true
 stretch_mode = 3
 
 [node name="Reserve4" parent="MarginContainer/LeftPanel/ReservePanelContainer/MarginContainer/ReservePanel/ReserveSlots" unique_id=1386414279 instance=ExtResource("reserve")]
 unique_name_in_owner = true
+material = SubResource("ShaderMaterial_g3vpv")
 layout_mode = 2
 ignore_texture_size = true
 stretch_mode = 3

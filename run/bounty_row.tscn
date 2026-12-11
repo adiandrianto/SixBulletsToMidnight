@@ -1,13 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://x2eu3tpabisp"]
 
-[ext_resource type="Texture2D" path="res://assets/icons/money.png" id="money"]
+[ext_resource type="Texture2D" uid="uid://etffxnpynwom" path="res://assets/icons/money.png" id="money"]
 
-[node name="BountyRow" type="Button"]
+[node name="BountyRow" type="Button" unique_id=997557292]
+custom_minimum_size = Vector2(0, 28)
 toggle_mode = true
-custom_minimum_size = Vector2(0, 32)
 metadata/sfx = &"ui_select"
 
-[node name="Line" type="HBoxContainer" parent="."]
+[node name="Line" type="HBoxContainer" parent="." unique_id=236011369]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 4.0
@@ -15,43 +16,42 @@ offset_right = -4.0
 mouse_filter = 2
 theme_override_constants/separation = 4
 
-[node name="Portrait" type="TextureRect" parent="Line"]
-custom_minimum_size = Vector2(21, 21)
-size_flags_vertical = 4
-expand_mode = 1
-stretch_mode = 5
-mouse_filter = 2
-
-[node name="Summary" type="VBoxContainer" parent="Line"]
+[node name="Summary" type="VBoxContainer" parent="Line" unique_id=182353699]
+layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-theme_override_constants/separation = 0
 mouse_filter = 2
+theme_override_constants/separation = 0
 
-[node name="Name" type="Label" parent="Line/Summary"]
-text_overrun_behavior = 3
+[node name="Name" type="Label" parent="Line/Summary" unique_id=238578282]
+layout_mode = 2
 theme_override_font_sizes/font_size = 10
+text_overrun_behavior = 3
 
-[node name="Stats" type="HBoxContainer" parent="Line/Summary"]
+[node name="Stats" type="HBoxContainer" parent="Line/Summary" unique_id=1486117692]
+layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 2
 
-[node name="Money" type="TextureRect" parent="Line/Summary/Stats"]
+[node name="Money" type="TextureRect" parent="Line/Summary/Stats" unique_id=1169054831]
 custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
 size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("money")
 expand_mode = 1
 stretch_mode = 5
-texture = ExtResource("money")
-mouse_filter = 2
 
-[node name="Rewards" type="Label" parent="Line/Summary/Stats"]
+[node name="Rewards" type="Label" parent="Line/Summary/Stats" unique_id=275677659]
+layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 9
 text_overrun_behavior = 3
+
+[node name="Difficulty" type="Label" parent="Line/Summary/Stats" unique_id=1460646133]
+layout_mode = 2
 theme_override_font_sizes/font_size = 9
 
-[node name="Difficulty" type="Label" parent="Line/Summary/Stats"]
-theme_override_font_sizes/font_size = 9
-
-[node name="Progress" type="Label" parent="Line"]
-size_flags_vertical = 4
+[node name="Progress" type="Label" parent="Line" unique_id=2835088]
+layout_mode = 2
 theme_override_font_sizes/font_size = 9

@@ -113,7 +113,7 @@ func valid_campaign_checkpoint(state: Dictionary) -> bool:
 			return false
 	if state.has("revolver") and (not state.revolver is String or not valid_strings(state.get("tricks"))):
 		return false
-	for field in ["eligible_trinkets", "new_trinkets", "new_revolvers"]:
+	for field in ["eligible_trinkets", "new_trinkets", "new_revolvers", "reserved_ammo"]:
 		if state.has(field) and not valid_strings(state[field]):
 			return false
 	if not state.get("pending") is Dictionary or not state.get("objectives") is Dictionary:

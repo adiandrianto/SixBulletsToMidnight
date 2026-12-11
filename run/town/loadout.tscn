@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://di0cfjf3qva6u"]
+
+[ext_resource type="Script" uid="uid://dgdyjqscjvoej" path="res://run/town/loadout.gd" id="script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gnmpg"]
+bg_color = Color(0.0627451, 0.0627451, 0.0627451, 1)
+
+[node name="TownLoadout" type="PanelContainer" unique_id=44779799]
+custom_minimum_size = Vector2(480, 270)
+offset_right = 277.0
+offset_bottom = 54.0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_gnmpg")
+script = ExtResource("script")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1740462943]
+layout_mode = 2
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_bottom = 32
+
+[node name="Columns" type="HBoxContainer" parent="MarginContainer" unique_id=1445749248]
+layout_mode = 2
+
+[node name="Tabs" type="TabContainer" parent="MarginContainer/Columns" unique_id=475583593]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+current_tab = 0
+
+[node name="Bandolier" type="ScrollContainer" parent="MarginContainer/Columns/Tabs" unique_id=922316727]
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+metadata/_tab_index = 0
+
+[node name="BandolierRows" type="VBoxContainer" parent="MarginContainer/Columns/Tabs/Bandolier" unique_id=1065432781]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Trinket" type="ScrollContainer" parent="MarginContainer/Columns/Tabs" unique_id=1357436476]
+visible = false
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+metadata/_tab_index = 1
+
+[node name="TrinketRows" type="VBoxContainer" parent="MarginContainer/Columns/Tabs/Trinket" unique_id=855506418]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Columns" unique_id=526967490]
+layout_mode = 2
+theme_override_constants/margin_top = 24
+
+[node name="Dashboard" type="PanelContainer" parent="MarginContainer/Columns/MarginContainer" unique_id=202475682]
+custom_minimum_size = Vector2(112, 0)
+layout_mode = 2
+
+[node name="Summary" type="VBoxContainer" parent="MarginContainer/Columns/MarginContainer/Dashboard" unique_id=1147620847]
+layout_mode = 2
+
+[node name="Total" type="Label" parent="MarginContainer/Columns/MarginContainer/Dashboard/Summary" unique_id=827090151]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AmmoBar" type="ProgressBar" parent="MarginContainer/Columns/MarginContainer/Dashboard/Summary" unique_id=1682920355]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+show_percentage = false
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/Columns/MarginContainer/Dashboard/Summary" unique_id=200572770]
+layout_mode = 2
+
+[node name="Equipment" type="Label" parent="MarginContainer/Columns/MarginContainer/Dashboard/Summary" unique_id=120460282]
+layout_mode = 2
+text = "Equipped trinkets"
+
+[node name="Slots" type="VBoxContainer" parent="MarginContainer/Columns/MarginContainer/Dashboard/Summary" unique_id=75201778]
+unique_name_in_owner = true
+layout_mode = 2

@@ -55,7 +55,11 @@ func refresh() -> void:
 		rounds.set_item_metadata(index, bullet)
 		if bullet == previous and not rounds.is_anything_selected():
 			rounds.select(index)
-	%PouchSize.text = "Master pouch · %d rounds · Minimum %d" % [data.pouch.size(), BountyRun.MIN_POUCH]
+	%PouchSize.text = "Master pouch · %d/%d rounds · Minimum %d" % [data.pouch.size(), data.pouch_capacity, BountyRun.MIN_POUCH]
+	if data.pouch_full:
+		%PouchSize.text += " · Full: remove a round to buy"
+	%PouchSize.tooltip_text = "Up to %d copies of an Uncommon round and %d of a Rare." % [
+		RunData.COPY_LIMITS[BulletDefinition.Rarity.UNCOMMON], RunData.COPY_LIMITS[BulletDefinition.Rarity.RARE]]
 	%RemoveButton.text = "Remove one round · $%d" % data.economy.removal_price
 	update_remove_button()
 

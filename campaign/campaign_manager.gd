@@ -299,10 +299,6 @@ func reward_encounter(run: RunData, contract: BountyData, objective_complete: bo
 	var source := victory_source(tier)
 	var amount := progression.victory_xp(tier)
 	_itemize(run, source, amount)
-	if tier == EnemyDefinition.Tier.BOSS:
-		var early := run.early_showdown_xp(progression.midnight_hour_xp)
-		_itemize(run, "Before midnight", early)
-		amount += early
 	if objective_complete:
 		_itemize(run, "Optional objectives", progression.objective_bonus_xp)
 		amount += progression.objective_bonus_xp

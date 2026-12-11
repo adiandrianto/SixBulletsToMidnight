@@ -3,16 +3,18 @@ extends Control
 
 signal contract_selected(contract: BountyData)
 signal treatment_requested(treatment: TreatmentData)
+signal loadout_changed
 signal gunsmith_opened(shop: Gunsmith)
 var chosen_contract: BountyData
+
+const Loadout := preload("res://run/town/loadout.gd")
 
 enum Service { BOARD, DOCTOR, GUNSMITH, LOADOUT }
 const SERVICES: Array[PackedScene] = [
 	preload("uid://cykjsi76vneyp"),  # res://run/bounty_board.tscn
 	preload("uid://dstdqgcqq6v0p"),  # res://run/town/doctor.tscn
 	preload("uid://du1ksdu2708e2"),  # res://run/town/gunsmith.tscn
-	preload("uid://dqltfy7qxln1d"),  # res://run/town/ammunition_pouch.tscn
-	preload("uid://qwf38iva3ym7"),  # res://trinkets/trinket_inventory.tscn
+	preload("res://run/town/loadout.tscn"),
 ]
 
 @onready var start_hunt: Button = %StartHunt
@@ -23,6 +25,9 @@ const SERVICES: Array[PackedScene] = [
 @onready var animation: AnimationPlayer = $AnimationPlayer
 var services: Container
 var current_page: Control
+var current_service: int:
+	get: return current_page.get_index() if current_page else -1
+var _service_tabs: Array[int] = []
 var outgoing: Control
 var slide_direction := 1
 var slide_progress: float:
@@ -34,7 +39,10 @@ var slide_progress: float:
 			current_page.position.x = distance * (value - 1.0)
 
 func _ready() -> void:
-	navigation.tab_changed.connect(open_service)
+	for tab in navigation.tab_count:
+		if not navigation.is_tab_disabled(tab):
+			_service_tabs.append(tab)
+	navigation.tab_changed.connect(_on_navigation_tab_changed)
 	start_hunt.pressed.connect(_start_hunt)
 	animation.animation_finished.connect(func(_clip: StringName): finish_slide())
 
@@ -50,7 +58,21 @@ func display(run_data: RunData, available: Array[BountyData], boss: BountyData, 
 	can_purchase = treatment_check
 	_choose_contract(null)
 	hud.display(data)
-	open_service(Service.BOARD)
+	select_service(Service.BOARD)
+
+func select_service(service: int) -> void:
+	if service < 0 or service >= _service_tabs.size():
+		return
+	var tab := _service_tabs[service]
+	if navigation.current_tab == tab:
+		_on_navigation_tab_changed(tab)
+	else:
+		navigation.current_tab = tab
+
+func _on_navigation_tab_changed(tab: int) -> void:
+	var service := _service_tabs.find(tab)
+	if data and service >= 0 and service < pages.get_child_count() and service != current_service:
+		open_service(service)
 
 func finish_slide() -> void:
 	if outgoing:
@@ -70,8 +92,6 @@ func open_service(index: int) -> void:
 	services = current_page
 	current_page.show()
 	add_service(SERVICES[index])
-	if index == Service.LOADOUT:
-		add_service(SERVICES[4])
 	if outgoing:
 		outgoing.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
 		outgoing.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
@@ -94,12 +114,14 @@ func add_service(scene: PackedScene) -> void:
 		if chosen_contract:
 			board.preview(chosen_contract)
 			board.mark_chosen(chosen_contract)
-	elif service is AmmunitionPouch:
-		(service as AmmunitionPouch).display(data.pouch)
+		elif board.card.bounty:
+			# Opening the board picks the first huntable contract it shows.
+			board.select(board.card.bounty)
+	elif service is Loadout:
+		service.display(data)
+		service.changed.connect(_loadout_changed)
 	elif service is Gunsmith:
 		gunsmith_opened.emit(service as Gunsmith)
-	elif service is TrinketInventory:
-		(service as TrinketInventory).display(data)
 	elif service is Doctor:
 		var doctor := service as Doctor
 		doctor.treatment_requested.connect(treatment_requested.emit)
@@ -107,16 +129,26 @@ func add_service(scene: PackedScene) -> void:
 
 func _choose_contract(target: BountyData) -> void:
 	chosen_contract = target if target and data.can_hunt(target) else null
-	start_hunt.disabled = chosen_contract == null
+	var needs_ammo_change := not data.has_valid_ammo_count()
+	start_hunt.text = "Pack ammo" if needs_ammo_change else "Start Hunt"
+	start_hunt.disabled = chosen_contract == null or needs_ammo_change
+	if needs_ammo_change:
+		start_hunt.tooltip_text = "Pack %d to %d rounds in the Bandolier to start a hunt." % [BountyRun.MIN_POUCH, data.pouch_capacity]
+		return
 	start_hunt.tooltip_text = "Hunt %s" % data.encounter_enemy(chosen_contract).title if chosen_contract else "Take a contract at the bounty board first."
 
+func _loadout_changed() -> void:
+	_choose_contract(chosen_contract)
+	loadout_changed.emit()
+
 func _start_hunt() -> void:
-	if chosen_contract and data.can_hunt(chosen_contract):
+	if chosen_contract and data.can_hunt(chosen_contract) and data.has_valid_ammo_count():
 		contract_selected.emit(chosen_contract)
 	else:
 		_choose_contract(null)
 
 func refresh_stats() -> void:
+	_choose_contract(chosen_contract)
 	hud.display(data)
 	var service := services.get_child(0)
 	if service is Doctor:

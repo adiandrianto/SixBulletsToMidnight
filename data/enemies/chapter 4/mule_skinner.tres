@@ -1,9 +1,10 @@
 [gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://beieecjrfu6xt"]
 
-[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
+[ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="6_fqqti"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/block_8.tres" id="block_8"]
 [ext_resource type="Resource" path="res://data/enemy_actions/attack_13.tres" id="attack_13"]
+[ext_resource type="Resource" path="res://data/enemy_actions/block_8.tres" id="block_8"]
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Resource" path="res://data/enemy_actions/poison_2.tres" id="poison_2"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 
@@ -26,5 +27,5 @@ options = Array[ExtResource("action_script")]([ExtResource("poison_2")])
 script = ExtResource("def_script")
 title = "Mule Skinner"
 max_hp = 58
-bounty = 90
+bounty = 11
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])

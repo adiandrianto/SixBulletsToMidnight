@@ -25,8 +25,6 @@ extends Resource
 @export_range(0, 1000, 1, "or_greater") var chapter_first_clear_xp := 50
 ## Optional bounty objective completed. 0 keeps objectives money-only.
 @export_range(0, 1000, 1, "or_greater") var objective_bonus_xp := 0
-## Per hour left on the midnight clock when its Gang Leader falls. 0 = money only.
-@export_range(0, 1000, 1, "or_greater") var midnight_hour_xp := 0
 
 @export_group("Last Stand")
 ## Victory XP multiplier by Last Stand cycle (difficulty). Entry 0 is cycle 1;

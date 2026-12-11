@@ -143,6 +143,9 @@ func new_campaign_from_hideout(screen: HuntersHideout) -> void:
 
 
 func show_town() -> void:
+	# A starting or legacy pouch can own more rounds than this revolver can carry.
+	for bullet in data.loadout_rounds().slice(data.pouch_capacity):
+		data.set_packed_quantity(bullet, data.packed_quantity(bullet) - 1)
 	Music.stop_music()
 	if not data.offers_generated:
 		generate_offers()
@@ -155,6 +158,7 @@ func bind_town(town: TownHub) -> void:
 	town.contract_selected.connect(select_contract.bind(town))
 	town.treatment_requested.connect(try_buy_treatment.bind(town))
 	town.gunsmith_opened.connect(open_gunsmith)
+	town.loadout_changed.connect(checkpoint)
 	money_changed.connect(town.refresh_stats.unbind(1))
 	hp_changed.connect(town.refresh_stats.unbind(1))
 
@@ -174,7 +178,7 @@ func show_reward(contract: BountyData, recovered: int, payout: int, progress: Ob
 			item = TrinketManager.draw(rng, query.last_stand_trinkets(), data.owned_trinkets, contract.reward_profile)
 			if item:
 				data.owned_trinkets.append(item.id)
-		var stand_options := AmmunitionRewards.draw(rng, contract.reward_profile, query.last_stand_ammunition()) if data.stand.awards_ammunition(contract) else ([] as Array[BulletDefinition])
+		var stand_options := AmmunitionRewards.draw(rng, contract.reward_profile, data.addable(query.last_stand_ammunition())) if data.stand.awards_ammunition(contract) else ([] as Array[BulletDefinition])
 		finish_reward(contract, recovered, stand_options, payout, item, progress)
 		return
 	if contract.awards_trinket():
@@ -183,7 +187,7 @@ func show_reward(contract: BountyData, recovered: int, payout: int, progress: Ob
 		data.owned_trinkets.append(item.id)
 		# Saved with the reward checkpoint below.
 		campaign.acquire_campaign_reward(Collection.Kind.TRINKET, String(item.id), data)
-	var options := AmmunitionRewards.draw(rng, contract.reward_profile, query.campaign_ammunition(data.chapter, data.eligible_ammunition_ids), 3, data.chapter)
+	var options := AmmunitionRewards.draw(rng, contract.reward_profile, data.addable(query.campaign_ammunition(data.chapter, data.eligible_ammunition_ids)), 3, data.chapter)
 	if not contract.awards_ammunition():
 		options.clear()
 	finish_reward(contract, recovered, options, payout, item, progress)
@@ -201,12 +205,28 @@ func finish_reward(contract: BountyData, recovered: int, options: Array[BulletDe
 func open_reward(contract: BountyData, recovered: int, options: Array[BulletDefinition], payout: int, item: TrinketData, progress: ObjectiveProgress) -> void:
 	var screen := router.open(REWARD) as RewardScreen
 	screen.display(contract, recovered, options, payout, item, progress)
+	if data.pouch_full and not options.is_empty():
+		screen.require_swap(data.pouch, data.pouch_capacity)
 	screen.choice_requested.connect(claim_reward.bind(screen, options))
+	screen.swap_requested.connect(claim_swap.bind(screen, options))
+
+
+## A full pouch: the chosen reward replaces one carried round.
+func claim_swap(index: int, discard: BulletDefinition, screen: RewardScreen, options: Array[BulletDefinition]) -> void:
+	if not router.is_current(screen) or index < 0 or index >= options.size():
+		return
+	var slot := data.pouch.find_custom(func(carried: BulletDefinition) -> bool: return discard != null and carried.id == discard.id)
+	if slot < 0:
+		return
+	data.remove_owned_round(slot)
+	claim_reward(index, screen, options)
 
 
 func claim_reward(index: int, screen: RewardScreen, options: Array[BulletDefinition]) -> void:
 	if not router.is_current(screen):
 		return
+	if index != AmmunitionRewards.SKIP and data.pouch_full:
+		return  # A full pouch takes a reward only as a swap (claim_swap).
 	if AmmunitionRewards.apply_choice(index, options, data.pouch):
 		if index != AmmunitionRewards.SKIP:
 			# First-time acquisition of a Discovery round unlocks it; saved by show_town().
@@ -619,6 +639,8 @@ func start_chapter(chapter: ChapterData) -> bool:
 	campaign.begin_new_campaign()
 	var previous := data
 	data = RunData.new()
+	## test trinket
+	#data.owned_trinkets.assign(TrinketManager.ITEMS.keys())
 	bind_wallet()
 	data.max_trinket = duel_config.max_trinket
 	snapshot_eligibility()
@@ -746,7 +768,7 @@ func buy_trinket(shop: Gunsmith) -> bool:
 
 
 func can_buy_ammunition(offer: AmmunitionOffer) -> bool:
-	return offer in data.shop_stock and not offer.sold and can_pay(offer.price)
+	return offer in data.shop_stock and not offer.sold and not data.pouch_full and not data.copy_limit_reached(offer.bullet) and can_pay(offer.price)
 
 
 func try_buy_ammunition(offer: AmmunitionOffer, shop: Gunsmith) -> bool:
@@ -765,7 +787,7 @@ func can_remove_ammunition(bullet: BulletDefinition) -> bool:
 func try_remove_ammunition(bullet: BulletDefinition, shop: Gunsmith) -> bool:
 	if not active_shop(shop) or not can_remove_ammunition(bullet) or not pay(economy.removal_price):
 		return sound(false)
-	data.pouch.erase(bullet)
+	data.remove_owned_round(data.pouch.find(bullet))
 	refresh_town()
 	return sound(true, &"round_removed")
 
@@ -775,7 +797,7 @@ func can_buy_treatment(treatment: TreatmentData) -> bool:
 
 
 func try_buy_treatment(treatment: TreatmentData, town: TownHub) -> bool:
-	if not router.is_current(town) or town.navigation.current_tab != TownHub.Service.DOCTOR:
+	if not router.is_current(town) or town.current_service != TownHub.Service.DOCTOR:
 		return false
 	if not can_buy_treatment(treatment) or not pay(treatment.price):
 		return sound(false)
@@ -851,7 +873,7 @@ func select_contract(contract: BountyData, town: TownHub) -> void:
 		return
 	# Reject stale board signals before constructing an encounter.
 	var showdown := contract == data.chapter.gang_leader
-	if not data.can_hunt(contract):
+	if not data.can_hunt(contract) or not data.has_valid_ammo_count():
 		return
 	if showdown:
 		var next := campaign.find_chapter(data.chapter.next_chapter_id)
@@ -880,7 +902,7 @@ func begin_encounter(contract: BountyData) -> void:
 	var screen := COMBAT.instantiate() as CombatScreen
 	screen.campaign = campaign
 	screen.cylinder_spin_count = campaign.current_spin_count
-	screen.configure_group(group, data.hp, data.max_hp, data.pouch, seed_value)
+	screen.configure_group(group, data.hp, data.max_hp, data.loadout_rounds(), seed_value)
 	bind_combat(screen, contract)
 	router.show(screen)
 
@@ -899,9 +921,6 @@ func bind_combat(screen: CombatScreen, contract: BountyData) -> void:
 		var tracker := OBJECTIVE_TRACKER.instantiate()
 		screen.get_node("%ObjectiveSlot").add_child(tracker)
 		tracker.display(data.active_objective)
-	if contract == data.chapter.gang_leader:
-		# The midnight clock: every hunt so far has made the Gang Leader bolder.
-		duel.boss_modifiers.assign(data.midnight_modifiers())
 	duel.starting_trinkets.clear()
 	duel.trinkets.equipped.assign(data.equipped_trinkets)
 	screen.combat_finished.connect(finish_combat.bind(screen), CONNECT_DEFERRED | CONNECT_ONE_SHOT)
@@ -930,7 +949,9 @@ func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition],
 		progress.finish(won)
 		objective_complete = progress.status == ObjectiveProgress.Status.COMPLETE
 	var health := clampi(remaining_hp, 0, data.max_hp)
-	data.pouch = pouch
+	var reserved := data.loadout_rounds(true)
+	data.pouch = pouch.duplicate()
+	data.pouch.append_array(reserved)
 	if data.stand:
 		if won:
 			finish_stand_victory(contract, health, progress, duel, objective_complete)
@@ -947,10 +968,6 @@ func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition],
 		payout += duel.trinkets.trigger(&"badge", duel.turn)
 		if objective_complete:
 			payout += progress.objective.bonus_money
-		if showdown:
-			# Money comes from the chapter's clock; Hunt XP from HuntProgressionData.
-			data.early_bonus_paid = Vector2i(data.early_showdown_bonus().x, data.early_showdown_xp(campaign.progression.midnight_hour_xp))
-			payout += data.early_bonus_paid.x
 		if not earn_money(payout):
 			payout = 0
 		if showdown:
@@ -1055,6 +1072,7 @@ func run_snapshot(pending: Dictionary, encounter: StringName) -> Dictionary:
 	var state := {"chapter": data.chapter.id, "encounter": encounter, "max_hp": data.max_hp,
 		"seed": str(data.run_seed), "rng": str(rng.state), "pending": pending,
 		"pouch": data.pouch.map(func(b: BulletDefinition): return str(b.id)),
+		"reserved_ammo": data.loadout_rounds(true).map(func(b: BulletDefinition): return str(b.id)),
 		"assigned_elites": true, "lieutenants": data.lieutenants.map(func(target: BountyData): return target.id),
 		"combos": data.combo_activations, "new_tricks": data.new_trick_ids, "new_ammo": data.new_ammunition_ids,
 		"ranks": data.ranks_gained.map(func(rank: HunterRankData): return rank.id),
@@ -1170,6 +1188,10 @@ func restore_run(state: Dictionary, chapter: ChapterData, stand: LastStandRun = 
 			data.pouch.append(bullet)
 	if data.pouch.is_empty():
 		data.pouch = DuelCatalog.starting_pouch()
+	for id in state.get("reserved_ammo", []):
+		var bullet := DuelCatalog.bullet_by_id(str(id))
+		if bullet:
+			data.set_packed_quantity(bullet, data.packed_quantity(bullet) - 1)
 	for row: Array in state.stock:
 		var offer := AmmunitionOffer.new()
 		offer.bullet = DuelCatalog.bullet_by_id(row[0])

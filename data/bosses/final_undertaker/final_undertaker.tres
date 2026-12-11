@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://cpp3ntj04xlgn"]
 
-[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Resource" uid="uid://c877lr0bvxq6k" path="res://data/bosses/final_undertaker/final_undertaker_phase_2.tres" id="2"]
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="2_nqwvf"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/block_12.tres" id="block_12"]
 [ext_resource type="Resource" path="res://data/enemy_actions/attack_10.tres" id="attack_10"]
-[ext_resource type="Resource" path="res://data/enemy_actions/heal_8.tres" id="heal_8"]
 [ext_resource type="Resource" path="res://data/enemy_actions/attack_12.tres" id="attack_12"]
+[ext_resource type="Resource" path="res://data/enemy_actions/block_12.tres" id="block_12"]
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
+[ext_resource type="Resource" path="res://data/enemy_actions/heal_8.tres" id="heal_8"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 
 [sub_resource type="Resource" id="Slot_1"]
@@ -35,6 +35,6 @@ script = ExtResource("def_script")
 tier = 2
 title = "The Undertaker"
 max_hp = 48
-bounty = 120
+bounty = 45
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])
 next_phase = ExtResource("2")

@@ -11,7 +11,8 @@ extends Resource
 @export var title_prefix := "Veteran"
 ## Extra maximum HP, as a percentage of the lieutenant's base maximum HP.
 @export_range(0, 500, 1, "suffix:%") var max_hp_bonus_percent := 25
-@export_range(0, 10000, 1, "or_greater") var money := 8
+## Added to the lieutenant's bounty when it is fought as a Veteran.
+@export_range(0, 10000, 1, "or_greater") var bounty_bonus := 3
 ## Unused: Hunt XP pays every Veteran hunt as an Elite victory (HuntProgressionData).
 @export_range(0, 1000, 1, "or_greater") var xp := 75
 ## Difficulty labels in ascending order; the Veteran shows its base label
@@ -30,6 +31,7 @@ func build_enemy(contract: BountyData) -> EnemyDefinition:
 	veteran.base_definition = base
 	veteran.title = "%s %s" % [title_prefix, base.title] if not title_prefix.is_empty() else base.title
 	veteran.max_hp = max_hp_for(base.max_hp)
+	veteran.bounty = base.bounty + bounty_bonus
 	veteran.action_amount_bonuses.assign(contract.veteran_amount_bonus)
 	return veteran
 

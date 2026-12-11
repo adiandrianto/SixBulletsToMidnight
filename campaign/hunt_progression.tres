@@ -18,5 +18,4 @@ boss_victory_xp = 50
 defeat_xp = 0
 chapter_first_clear_xp = 50
 objective_bonus_xp = 0
-midnight_hour_xp = 0
 last_stand_difficulty_multipliers = PackedFloat32Array(1, 1.25, 1.5, 1.75, 2)

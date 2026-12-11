@@ -7,6 +7,6 @@ title = "Iron Defense"
 description = "Absorb 15 damage with block."
 metric = 2
 target = 15
-bonus_money = 30
+bonus_money = 5
 required_enemy_actions = Array[int]([0, 4])
 required_bullet_effects = Array[int]([1, 5])

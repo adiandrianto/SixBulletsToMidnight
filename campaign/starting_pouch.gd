@@ -6,7 +6,8 @@ var replacements := 0
 var cost := 0
 var problem := ""
 
-# Copy limits apply to the starting loadout only; rewards and the Gunsmith are uncapped.
+# Starting-loadout copy limits. During a run RunData.COPY_LIMITS and the revolver's
+# pouch_capacity apply to rewards and the Gunsmith.
 ## Basic (zero-cost) starter ammunition: max(default starter copies, BASIC_COPY_FLOOR).
 const BASIC_COPY_FLOOR := 3
 ## Everything else, by rarity. Wild Round overrides this with starting_copy_limit = 2.

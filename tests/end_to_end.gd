@@ -99,6 +99,12 @@ func take_reward() -> void:
 		check(str(bullet.id) in profile().unlocked_ammunition_ids, "Last Stand offers unlocked rounds only (%s)" % bullet.title)
 	else:
 		check(runs.data.chapter.allows_ammunition(bullet), "%s reward respects chapter limits (%s)" % [runs.data.chapter.id, bullet.title])
+	if runs.data.pouch_full:
+		# At capacity a reward is a swap: it replaces one carried round.
+		screen.swap_requested.emit(0, runs.data.pouch[0])
+		screen.swap_requested.emit(0, runs.data.pouch[0])
+		check(runs.data.pouch.size() == before, "Swap keeps a full pouch at capacity")
+		return
 	screen.choice_requested.emit(0)
 	screen.choice_requested.emit(0)
 	check(runs.data.pouch.size() == before + 1, "Reward joins the pouch once")
@@ -170,7 +176,7 @@ func campaign_journey() -> void:
 	check(profile().hunter_xp == 145 and profile().hunter_rank == 1, "Chapter 1 pays 145 XP: 2 regulars, elite, boss, first clear")
 	# Spend Money at the Gunsmith and the Doctor.
 	var shop_town := town()
-	shop_town.navigation.current_tab = TownHub.Service.GUNSMITH
+	shop_town.select_service(TownHub.Service.GUNSMITH)
 	var shop := shop_town.services.get_child(0) as Gunsmith
 	var offer: AmmunitionOffer
 	for candidate in run.shop_stock:
@@ -183,13 +189,13 @@ func campaign_journey() -> void:
 		check(runs.try_buy_ammunition(offer, shop) and not runs.try_buy_ammunition(offer, shop), "Gunsmith sale happens once")
 		check(run.money == money - offer.price and run.pouch.size() == pouch + 1, "Gunsmith spends Money")
 	run.hp = run.max_hp - 10
-	shop_town.navigation.current_tab = TownHub.Service.DOCTOR
+	shop_town.select_service(TownHub.Service.DOCTOR)
 	var treatment: TreatmentData = Doctor.TREATMENTS[0]
 	if run.money < treatment.price:
 		runs.earn_money(treatment.price)
 	var cash := run.money
 	check(runs.try_buy_treatment(treatment, shop_town) and run.hp > run.max_hp - 10 and run.money == cash - treatment.price, "Doctor heals for Money")
-	shop_town.navigation.current_tab = TownHub.Service.BOARD
+	shop_town.select_service(TownHub.Service.BOARD)
 	await clear_chapter()
 	check("wild_card" in profile().unlocked_trick_ids and profile().hunter_rank >= 2, "Rank unlock in Chapter 2: Wild Card")
 	await clear_chapter()

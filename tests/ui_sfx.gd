@@ -34,7 +34,7 @@ func exercise() -> void:
 	check(sfx.last_played.has(&"ride_out"), "Starting a hunt plays ride_out")
 	var town := manager.current as TownHub
 	check(town.is_in_group(&"ui_sfx_scope"), "Town is a sound scope")
-	town.navigation.current_tab = TownHub.Service.DOCTOR
+	town.select_service(TownHub.Service.DOCTOR)
 	await get_tree().process_frame
 	var doctor := town.services.get_child(0) as Doctor
 	sfx.last_played.clear()
@@ -46,7 +46,7 @@ func exercise() -> void:
 	sfx.last_played.clear()
 	manager.try_buy_treatment(Doctor.TREATMENTS[2], town)
 	check(sfx.last_played.has(&"ui_denied"), "Refused purchase plays ui_denied")
-	town.navigation.current_tab = TownHub.Service.BOARD
+	town.select_service(TownHub.Service.BOARD)
 	await get_tree().process_frame
 	var board := town.services.get_child(0) as BountyBoard
 	sfx.last_played.clear()

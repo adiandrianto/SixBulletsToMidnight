@@ -10,6 +10,9 @@ extends Resource
 @export var golden_multiplier := 2.0
 @export var max_tp := 5
 @export var reserve_capacity := 3
+## Most rounds the master pouch may hold during a run. At the cap a new round
+## replaces one already carried, so the loadout has to be chosen.
+@export_range(1, 60, 1) var pouch_capacity := 18
 @export var free_trick_each_turn: TrickDefinition
 @export var minimum_rank: HunterRankData
 @export var required_defeat: EnemyDefinition

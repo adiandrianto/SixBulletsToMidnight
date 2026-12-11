@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://ch7ybbt4q47rv"]
+
+[ext_resource type="Theme" uid="uid://ctdwby4cs3rwd" path="res://ui/styles/frontier_theme.tres" id="1_snldf"]
+
+[node name="BandolierRow" type="PanelContainer" unique_id=537677337]
+offset_right = 320.0
+theme = ExtResource("1_snldf")
+
+[node name="Row" type="HBoxContainer" parent="." unique_id=253264751]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Row" unique_id=1198041697]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 0
+stretch_mode = 5
+
+[node name="Details" type="VBoxContainer" parent="Row" unique_id=833674437]
+custom_minimum_size = Vector2(120, 0)
+custom_maximum_size = Vector2(120, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -2
+
+[node name="Title" type="Label" parent="Row/Details" unique_id=797675381]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ammo name"
+
+[node name="Description" type="Label" parent="Row/Details" unique_id=1554604117]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(120, -1)
+layout_mode = 2
+theme_override_constants/line_spacing = -4
+theme_override_font_sizes/font_size = 8
+text = "Description"
+autowrap_mode = 3
+
+[node name="Stats" type="HBoxContainer" parent="Row" unique_id=72049262]
+layout_mode = 2
+
+[node name="Rarity" type="Label" parent="Row/Stats" unique_id=1478169892]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 0)
+custom_maximum_size = Vector2(52, -1)
+layout_mode = 2
+text = "Common"
+vertical_alignment = 1
+
+[node name="Limit" type="Label" parent="Row/Stats" unique_id=666240464]
+unique_name_in_owner = true
+layout_mode = 2
+text = "No copy limit"
+
+[node name="Quantity" type="HBoxContainer" parent="Row" unique_id=1063454265]
+layout_mode = 2
+size_flags_horizontal = 10
+alignment = 2
+
+[node name="Decrease" type="Button" parent="Row/Quantity" unique_id=2112030707]
+unique_name_in_owner = true
+layout_mode = 2
+text = "−"
+
+[node name="Count" type="Label" parent="Row/Quantity" unique_id=399093175]
+unique_name_in_owner = true
+layout_mode = 2
+text = "2 / 5 owned"
+
+[node name="Increase" type="Button" parent="Row/Quantity" unique_id=925299220]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+"

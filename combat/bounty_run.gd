@@ -1,7 +1,7 @@
 class_name BountyRun
 extends RefCounted
 
-const MIN_POUCH := 9
+const MIN_POUCH := 11
 var encounter := 0
 var pouch: Array[BulletDefinition] = DuelCatalog.starting_pouch()
 var rewards: Array[BulletDefinition] = []

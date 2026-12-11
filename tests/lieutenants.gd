@@ -39,7 +39,7 @@ func selection_and_order(chapter: ChapterData) -> void:
 
 func board(manager: RunManager) -> BountyBoard:
 	var town := manager.current as TownHub
-	town.navigation.current_tab = TownHub.Service.BOARD
+	town.select_service(TownHub.Service.BOARD)
 	return town.services.get_child(0) as BountyBoard
 
 func exercise() -> void:
@@ -128,7 +128,7 @@ func exercise() -> void:
 	await win_hunt(manager, first)
 	check(run.regular_bounty_wins == 4 and run.can_hunt(chapter.gang_leader), "Boss available")
 	for service in [TownHub.Service.DOCTOR, TownHub.Service.GUNSMITH]:
-		manager.current.navigation.current_tab = service
+		manager.current.select_service(service)
 		check(manager.current.services.get_child_count() == 1, "Town services open")
 	for index in range(3, 6):
 		chapter = manager.campaign.chapters[index]

@@ -7,5 +7,5 @@ title = "Trickster"
 description = "Successfully use 5 Tricks."
 metric = 5
 target = 5
-bonus_money = 25
+bonus_money = 4
 requires_tricks = true

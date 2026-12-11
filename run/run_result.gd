@@ -19,6 +19,25 @@ func _ready() -> void:
 	%GiveFeedback.visible = feedback.playtest_mode
 	%GiveFeedback.pressed.connect(feedback.open_questionnaire)
 
+## Buttons ignore input for a moment after the screen opens, so a click or key
+## still meant for the fight cannot skip the result (e.g. retry straight into town).
+const INPUT_GRACE_SECONDS := 0.8
+
+func _guard_buttons() -> void:
+	if not is_inside_tree():
+		return
+	for button: Button in [%Retry, %Return]:
+		button.disabled = true
+	await get_tree().create_timer(INPUT_GRACE_SECONDS).timeout
+	if not is_inside_tree():
+		return
+	for button: Button in [%Retry, %Return]:
+		button.disabled = false
+	if focus_target and focus_target.is_visible_in_tree():
+		focus_target.grab_focus()
+
+var focus_target: Button
+
 func display(data: RunData) -> void:
 	if displayed:
 		return
@@ -28,7 +47,8 @@ func display(data: RunData) -> void:
 	%Subtitle.add_theme_color_override("font_color", accent)
 	%Retry.pressed.connect(retry_requested.emit, CONNECT_ONE_SHOT)
 	%Return.pressed.connect(hideout_requested.emit, CONNECT_ONE_SHOT)
-	%Return.text = "Return to Menu"
+	%Return.text = "Return to Hideout"
+	_guard_buttons()
 	if data.stand:
 		show_last_stand(data)
 	elif data.campaign_complete:
@@ -51,7 +71,7 @@ func show_campaign_run(data: RunData, won: bool) -> void:
 	show_signature(data)
 	%Retry.text = "Retry Chapter"
 	%Retry.tooltip_text = "Restart %s from its checkpoint: Money, HP and inventory as the chapter began." % data.chapter.display_name
-	(%Return if won else %Retry).grab_focus()
+	focus_target = %Return if won else %Retry
 
 ## Chapter 6 complete: the Campaign summary and what it unlocked for good.
 func show_campaign_victory(data: RunData) -> void:
@@ -66,7 +86,7 @@ func show_campaign_victory(data: RunData) -> void:
 	show_progression(data)
 	%Retry.text = "Hunt Again"
 	%Retry.tooltip_text = "Replay the Campaign from Chapter 1. Unlocks and Hunt Rank are kept."
-	%Return.grab_focus()
+	focus_target = %Return
 
 ## Last Stand over: encounters, bosses, personal best, Hunt XP, ranks and unlocks.
 func show_last_stand(data: RunData) -> void:
@@ -86,7 +106,7 @@ func show_last_stand(data: RunData) -> void:
 	show_progression(data)
 	%Retry.text = "Hunt Again"
 	%Retry.tooltip_text = "Start a fresh Last Stand."
-	%Retry.grab_focus()
+	focus_target = %Retry
 
 func captions(first: String, second: String, third: String) -> void:
 	%StageCaption.text = first
@@ -97,10 +117,6 @@ func show_money(data: RunData) -> void:
 	%RewardsHeading.text = "- EARNINGS -"
 	%EarnedMoney.text = "$%d earned this run" % data.money_earned
 	%EarnedMoney.tooltip_text = "Unspent Money expires at the end of the run."
-	if data.early_bonus_paid.y > 0:
-		%EarnedMoney.text += "  ·  before midnight +$%d, +%d XP" % [data.early_bonus_paid.x, data.early_bonus_paid.y]
-	elif data.early_bonus_paid.x > 0:
-		%EarnedMoney.text += "  ·  before midnight +$%d" % data.early_bonus_paid.x
 	var xp := 0
 	for amount: int in data.xp_breakdown.values():
 		xp += amount

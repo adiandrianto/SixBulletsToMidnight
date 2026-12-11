@@ -76,6 +76,8 @@ func prepare() -> void:
 	launch()
 	check(runs.load_mode(Mode.CAMPAIGN) == OK and runs.data.money == 19 and runs.data.hp == 12, "Active v7 checkpoint survives slot migration")
 	original_entry = disk().campaign.chapter_checkpoint
+	var bullet := runs.data.pouch[0]
+	runs.data.set_packed_quantity(bullet, runs.data.copies_of(bullet) - 1)
 	var first := runs.offered[0]
 	runs.select_contract(first, runs.current)
 	var campaign_before: Dictionary = disk().campaign
@@ -92,6 +94,7 @@ func prepare() -> void:
 	stand.xp_encounters = 9
 	live.stand.cycle = 4
 	live.pouch.assign([DuelCatalog.bullet_by_id("2"), DuelCatalog.bullet_by_id("2"), DuelCatalog.bullet_by_id("1")])
+	live.set_packed_quantity(live.pouch[0], 1)
 	live.owned_trinkets.append(&"badge")
 	live.equipped_trinkets.append(&"badge")
 	stand.statistics = {"shots": 23}
@@ -100,6 +103,7 @@ func prepare() -> void:
 	check(runs.save_last_stand() == ERR_INVALID_DATA and disk().last_stand.money == 43, "Rejected update keeps last valid snapshot")
 	live.money = 43
 	check(runs.load_mode(Mode.CAMPAIGN) == OK and runs.current is CombatScreen, "Campaign restores the interrupted encounter")
+	check((runs.current as CombatScreen).duel.pouch.size() == runs.data.pouch.size() - 1, "Resumed encounter uses packed ammo")
 	check(runs.data.active_contract.id == first.id and runs.data.hp == 12 and runs.data.money == 19, "Campaign combat resumes with the same resources")
 	check(runs.save_last_stand() == ERR_UNAVAILABLE, "Inactive Last Stand session cannot write")
 	stand.money = 888
@@ -114,6 +118,7 @@ func restart() -> void:
 	var stand := runs.last_stand
 	check(stand.hp == 7 and stand.money == 43 and stand.encounters_completed == 9 and stand.difficulty == 4, "Restored Last Stand progression and vitals")
 	check(runs.current is TownHub and runs.data.stand.cycle == 4 and stand.statistics.shots == 24 and stand.pouch == PackedStringArray(["2", "2", "1"]) and "badge" in stand.equipped_trinkets, "Restored town, statistics and inventory")
+	check(runs.data.packed_quantity(DuelCatalog.bullet_by_id("2")) == 1, "Last Stand restores partial stack")
 	check(runs.load_mode(Mode.CAMPAIGN) == OK and runs.data.money == 19 and "flask" in runs.data.owned_trinkets, "Both saves survive restart")
 	check(runs.start_mode(Mode.LAST_STAND) == OK and runs.last_stand.money == 0 and runs.data.stand.cycle == 1 and runs.last_stand.encounters_completed == 0, "New Last Stand clears its slot")
 	check(disk().campaign == original.campaign and disk().profile.last_stand_runs == original.profile.last_stand_runs + 1 and disk().profile.hunter_xp == original.profile.hunter_xp, "Replacing a Last Stand records it and preserves the Campaign")

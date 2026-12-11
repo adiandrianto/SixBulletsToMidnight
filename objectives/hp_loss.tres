@@ -7,4 +7,4 @@ title = "Untouchable"
 description = "Win without losing HP."
 metric = 3
 target = 0
-bonus_money = 50
+bonus_money = 7

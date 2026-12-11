@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://behqemxiy7867"]
 
 [ext_resource type="Script" uid="uid://lu0sgdetogjx" path="res://prefabs/bullet_prefab.gd" id="1_dk3om"]
-[ext_resource type="Texture2D" uid="uid://fuyvb64k72jt" path="res://ui/bullets_topdown/guard_topdown_2.png" id="2_4163s"]
+[ext_resource type="Texture2D" uid="uid://fuyvb64k72jt" path="res://assets/bullets_topdown/guard_topdown_2.png" id="2_4163s"]
 [ext_resource type="Resource" uid="uid://cp2yt4niei8so" path="res://data/bullets/attack.tres" id="2_g0chm"]
 [ext_resource type="FontFile" uid="uid://dh2ecxp0pmrrd" path="res://ui/font/static/Bitter-Bold.ttf" id="5_dgxxo"]
 [ext_resource type="Theme" uid="uid://d4kuy1n0ww4b2" path="res://prefabs/bullet_theme.tres" id="theme"]
@@ -10,7 +10,7 @@
 font = ExtResource("5_dgxxo")
 font_size = 12
 font_color = Color(0.92941177, 0.74509805, 0.4509804, 1)
-shadow_color = Color(0, 0, 0, 1)
+shadow_color = Color(0.0627451, 0.0627451, 0.0627451, 1)
 
 [node name="BulletSprite" type="TextureRect" unique_id=1209447960]
 offset_right = 32.0

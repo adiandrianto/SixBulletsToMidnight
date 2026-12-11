@@ -17,7 +17,7 @@ func run() -> void:
 	var manager: RunManager = game.get_node("RunManager")
 	var data := manager.data
 	var town := manager.current as TownHub
-	town.navigation.current_tab = TownHub.Service.GUNSMITH
+	town.select_service(TownHub.Service.GUNSMITH)
 	var shop := town.services.get_child(0) as Gunsmith
 	var offer := data.shop_trinket
 	shop.trinket_requested.emit()
@@ -25,11 +25,23 @@ func run() -> void:
 	manager.earn_money(20)
 	shop.trinket_requested.emit()
 	shop.trinket_requested.emit()
-	check(data.money == 8 and data.owned_trinkets == [offer.id] and data.shop_trinket_sold, "one $12 transaction")
-	town.navigation.current_tab = TownHub.Service.LOADOUT
-	var inventory := town.services.get_child(1) as TrinketInventory
-	(inventory.get_node("%Items").get_child(0) as Button).pressed.emit()
+	check(data.money == 20 - manager.economy.trinket_price and data.owned_trinkets == [offer.id] and data.shop_trinket_sold, "one trinket transaction")
+	town.select_service(TownHub.Service.LOADOUT)
+	var inventory := town.services.get_child(0) as TownHub.Loadout
+	inventory.get_node("%Tabs").current_tab = 1
+	inventory.trinket_buttons[offer.id].pressed.emit()
 	check(data.equipped_trinkets == [offer.id], "inventory equips")
+	var saved_slots := data.max_trinket
+	data.max_trinket = 1
+	var second_id: StringName = &"ace" if offer.id != &"ace" else &"flask"
+	data.owned_trinkets.append(second_id)
+	town.select_service(TownHub.Service.BOARD)
+	town.select_service(TownHub.Service.LOADOUT)
+	inventory = town.services.get_child(0) as TownHub.Loadout
+	check(inventory.trinket_buttons[second_id].disabled, "Full loadout disables Equip")
+	inventory.trinket_buttons[offer.id].pressed.emit()
+	check(not inventory.trinket_buttons[second_id].disabled, "Unequip frees a slot")
+	data.max_trinket = saved_slots
 	data.owned_trinkets.assign(TrinketManager.ITEMS.keys())
 	data.equipped_trinkets.assign([&"ace", &"tooth", &"resolve"])
 	TrinketManager.equip(data, &"flask", 1)
@@ -37,7 +49,7 @@ func run() -> void:
 	check(TrinketManager.random_unowned(data, manager.rng) == null, "exhausted pool")
 	data.owned_trinkets.erase(&"fang")
 	data.equipped_trinkets.assign([&"blood_money", &"flask"])
-	town.navigation.current_tab = TownHub.Service.BOARD
+	town.select_service(TownHub.Service.BOARD)
 	var high := preload("uid://be6vbjdfpj18c")  # res://run/contracts/sheriff.tres
 	data.current_offers.assign([high])
 	town.contract_selected.emit(high)
@@ -45,7 +57,7 @@ func run() -> void:
 	check(not TrinketManager.equip(data, &"ace", 2), "combat equipment locked")
 	screen.combat_finished.emit(true, 21, screen.duel.pouch)
 	await process_frame
-	check(manager.current is RewardScreen and data.money == 8 + data.contract_reward(high) + 20 and data.hp == 21 + manager.economy.bounty_recovery_hp * int(manager.economy.bounty_recovery_enabled) + 3, "lieutenant reward plus Blood Money and Flask")
+	check(manager.current is RewardScreen and data.money == 20 - manager.economy.trinket_price + data.contract_reward(high) + 3 and data.hp == 21 + manager.economy.bounty_recovery_hp * int(manager.economy.bounty_recovery_enabled) + 3, "lieutenant reward plus Blood Money and Flask")
 	check(data.owned_trinkets.count(&"fang") == 1 and data.shop_trinket == null, "automatic unowned reward")
 	(manager.current as RewardScreen).choice_requested.emit(-1)
 	manager.start_run()

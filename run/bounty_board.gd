@@ -4,21 +4,17 @@ extends PanelContainer
 signal contract_selected(contract: BountyData)
 const ROW := preload("res://run/bounty_row.tscn")
 
-@export_group("Board artwork")
-@export var boss_icon: Texture2D
-@export var elite_icon: Texture2D
-@export var normal_icon: Texture2D
-@export var detail_background: Texture2D
-
 @onready var card: BountyCard = %DetailCard
+
 var _chosen: BountyData
 var _data: RunData
 var _rows: Dictionary[BountyData, Button] = {}
 var _group := ButtonGroup.new()
 
 func _ready() -> void:
-	(card.get_node("%Artwork") as TextureRect).texture = detail_background
 	card.selected.connect(_accept)
+	# The last huntable row clicked is the chosen contract; no separate button.
+	card.accept_button.hide()
 
 func display(data: RunData, offers: Array[BountyData], boss: BountyData) -> void:
 	_data = data
@@ -27,11 +23,11 @@ func display(data: RunData, offers: Array[BountyData], boss: BountyData) -> void
 		row.get_parent().remove_child(row)
 		row.queue_free()
 	_rows.clear()
-	add_row(boss, %BossRows, boss_icon)
+	add_row(boss, %BossRows)
 	for target in data.lieutenants:
-		add_row(target, %EliteRows, elite_icon)
+		add_row(target, %EliteRows)
 	for target in offers:
-		add_row(target, %NormalRows, normal_icon)
+		add_row(target, %NormalRows)
 	var heading: Label = %NormalRows.get_node("../Heading")
 	heading.text = "Normal · %d/%d" % [data.regular_bounty_wins, data.chapter.regular_limit]
 	if data.stand:
@@ -48,13 +44,12 @@ func display(data: RunData, offers: Array[BountyData], boss: BountyData) -> void
 			first_available = target
 	preview(first_available if first_available else boss)
 
-func add_row(target: BountyData, slot: Container, icon: Texture2D) -> void:
+func add_row(target: BountyData, slot: Container) -> void:
 	var row := ROW.instantiate() as Button
 	slot.add_child(row)
 	_rows[target] = row
 	row.button_group = _group
 	var enemy := _data.encounter_enemy(target)
-	row.get_node("Line/Portrait").texture = icon if icon else enemy.portrait
 	row.get_node("Line/Summary/Name").text = enemy.title
 	var prizes := BountyCard.prizes_for(target, _data)
 	var rewards := str(_data.contract_reward(target))
@@ -68,7 +63,7 @@ func add_row(target: BountyData, slot: Container, icon: Texture2D) -> void:
 		progress.text = elite_progress(target)
 	row.tooltip_text = "%s · %s\n$%s %s" % [enemy.title, _data.encounter_difficulty(target), rewards, progress.text]
 	row.accessibility_name = row.tooltip_text
-	row.pressed.connect(preview.bind(target))
+	row.pressed.connect(select.bind(target))
 
 func elite_progress(target: BountyData) -> String:
 	if target.id in _data.defeated_lieutenant_ids:
@@ -104,11 +99,19 @@ func preview(target: BountyData) -> void:
 	var objective: BountyObjectiveData = _data.offer_objectives.get(target.id)
 	if objective:
 		card.add_detail("%s (+$%d)\n%s" % [objective.title, objective.bonus_money, objective.description])
-	if tier == "Boss" and not _data.stand:
-		card.add_detail(clock_summary(_data))
 	card.set_status(lock_reason(target))
 	card.accept_button.text = "CONTRACT SELECTED" if target == _chosen else "TAKE CONTRACT"
 	card.accept_button.disabled = card.accept_button.disabled or target == _chosen
+
+## A row click: show the contract and take it when it can be hunted. A locked
+## contract clears the choice, so Start Hunt always matches the card on view.
+func select(target: BountyData) -> void:
+	preview(target)
+	if _data.can_hunt(target):
+		_accept(target)
+	elif _chosen:
+		_chosen = null
+		contract_selected.emit(null)
 
 func mark_chosen(target: BountyData) -> void:
 	_chosen = target
@@ -120,16 +123,3 @@ func _accept(target: BountyData) -> void:
 	if _data.can_hunt(target):
 		mark_chosen(target)
 		contract_selected.emit(target)
-
-
-## What the Gang Leader brings at this hour, and what riding out now pays.
-static func clock_summary(data: RunData) -> String:
-	var gains := PackedStringArray()
-	for modifier in data.midnight_modifiers():
-		gains.append(modifier.title)
-	var leader := data.chapter.gang_leader.display_name if data.chapter.gang_leader else "Gang Leader"
-	var text := "%s at this hour: %s" % [leader, ", ".join(gains) if not gains.is_empty() else "no advantages yet"]
-	var bonus := data.early_showdown_bonus()
-	if bonus != Vector2i.ZERO:
-		text += "\nWin before midnight: +$%d, +%d XP (%d hour%s left)" % [bonus.x, bonus.y, data.hours_left, "" if data.hours_left == 1 else "s"]
-	return text

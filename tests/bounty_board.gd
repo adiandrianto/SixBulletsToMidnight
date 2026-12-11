@@ -26,32 +26,34 @@ func exercise_run() -> void:
 	check(manager.offered == seeded, "seeded offers")
 	var town := manager.current as TownHub
 	var board := town.services.get_child(0) as BountyBoard
-	for tab in [1, 2, 3, 0]:
-		town.navigation.current_tab = tab
+	for service in [TownHub.Service.DOCTOR, TownHub.Service.GUNSMITH, TownHub.Service.LOADOUT, TownHub.Service.BOARD]:
+		town.select_service(service)
+		check(town.current_service == service, "Navigation opens service %d across decorative tabs" % service)
+		check(not town.navigation.is_tab_disabled(town.navigation.current_tab), "The active service tab is enabled")
 	check(manager.offered == seeded, "navigation preserves offers")
 	board = town.services.get_child(0)
 	board.display(data, manager.offered, data.chapter.gang_leader)
 	check(board.get_node("%NormalRows").get_child_count() == seeded.size(), "refresh replaces offers")
 	check(board.get_node("%EliteRows").get_child_count() == data.lieutenants.size(), "refresh replaces lieutenants")
-	check(town.start_hunt.disabled, "Select a contract before starting")
-	town.start_hunt.pressed.emit()
+	check(not town.start_hunt.disabled and town.chosen_contract == board.card.bounty and data.can_hunt(town.chosen_contract), "Opening the board takes the first huntable contract")
 	board.get_node("%BossRows").get_child(0).pressed.emit()
-	check(board.card.bounty == data.chapter.gang_leader and board.card.accept_button.disabled, "locked boss can be previewed")
+	check(board.card.bounty == data.chapter.gang_leader and town.chosen_contract == null and town.start_hunt.disabled, "Clicking the locked boss previews it and clears the choice")
+	town.start_hunt.pressed.emit()
 	board.card.accept_button.pressed.emit()
 	check(manager.current == town, "locked preview cannot start combat")
+	check(not board.card.accept_button.visible, "No separate Take Contract button")
 	board.get_node("%NormalRows").get_child(1).pressed.emit()
+	check(town.chosen_contract == seeded[1] and not town.start_hunt.disabled, "Clicking a row takes that contract")
 	board.display(data, manager.offered, data.chapter.gang_leader)
-	check(board.card.bounty == seeded[1] and not board.card.accept_button.disabled, "refresh keeps selected normal bounty")
-	board.card.accept_button.pressed.emit()
+	check(board.card.bounty == seeded[1], "refresh keeps selected normal bounty")
 	board.preview(seeded[0])
-	check(town.chosen_contract == seeded[1] and manager.current == town, "Browsing preserves the taken contract")
-	town.navigation.current_tab = TownHub.Service.LOADOUT
-	town.navigation.current_tab = TownHub.Service.BOARD
+	check(town.chosen_contract == seeded[1] and manager.current == town, "Previewing without a click preserves the taken contract")
+	town.select_service(TownHub.Service.LOADOUT)
+	town.select_service(TownHub.Service.BOARD)
 	board = town.services.get_child(0)
-	check(board.card.bounty == seeded[1] and board.card.accept_button.disabled, "Returning to board shows the chosen contract")
-	board.preview(seeded[0])
-	board.card.accept_button.pressed.emit()
-	check(town.chosen_contract == seeded[0], "Taking a different contract replaces the choice")
+	check(board.card.bounty == seeded[1] and town.chosen_contract == seeded[1], "Returning to board shows the chosen contract")
+	board.get_node("%NormalRows").get_child(0).pressed.emit()
+	check(town.chosen_contract == seeded[0], "Clicking a different row replaces the choice")
 	await check_layout(data, manager.offered)
 	var prefab := preload("uid://ctec7cyga7aum").instantiate() as BountyCard
 	prefab.display(seeded[0], 2)
@@ -82,12 +84,37 @@ func exercise_run() -> void:
 	board.card.accept_button.pressed.emit()
 	check(accepted == ([] if already_chosen else [expected]), "Only a new choice emits selection")
 	check(manager.current == town and town.chosen_contract == expected, "Taking a replacement stays in town")
-	town.navigation.current_tab = TownHub.Service.LOADOUT
+	while data.pouch.size() < data.pouch_capacity:
+		data.pouch.append(data.pouch[0])
+	town.select_service(TownHub.Service.LOADOUT)
+	var loadout := town.services.get_child(0) as TownHub.Loadout
+	check(town.services.get_child_count() == 1, "One loadout service")
+	var round_type := data.pouch[0]
+	var inventory_size := data.pouch.size()
+	for bullet in data.pouch:
+		(loadout.ammo_rows[bullet.id].get_node("%Decrease") as Button).pressed.emit()
+	var bar := loadout.get_node("%AmmoBar") as ProgressBar
+	check(bar.min_value == BountyRun.MIN_POUCH and bar.max_value == data.pouch_capacity, "Ammo bar uses run limits")
+	check(data.loadout_rounds().size() == BountyRun.MIN_POUCH and bar.value == BountyRun.MIN_POUCH, "Unpacking stops at minimum")
+	for row in loadout.ammo_rows.values():
+		check(row.get_node("%Decrease").disabled, "Every minus button disables at minimum")
+	for bullet in data.pouch:
+		(loadout.ammo_rows[bullet.id].get_node("%Increase") as Button).pressed.emit()
+	check(bar.value == data.pouch_capacity and not town.start_hunt.disabled, "Repacking fills the bar")
+	for row in loadout.ammo_rows.values():
+		check(row.get_node("%Increase").disabled, "Every plus button disables at capacity")
+	var packed_before := data.packed_quantity(round_type)
+	var controls := loadout.ammo_rows[round_type.id]
+	(controls.get_node("%Decrease") as Button).pressed.emit()
+	check(data.packed_quantity(round_type) == packed_before - 1, "Unpack one copy")
+	check(manager.campaign.data.campaign.checkpoint.reserved_ammo == data.loadout_rounds(true).map(func(b: BulletDefinition): return str(b.id)), "Loadout edit checkpointed")
 	town.start_hunt.pressed.emit()
 	check(data.active_contract == expected, "Start Hunt launches the chosen bounty from another tab")
 	var combat := manager.current as CombatScreen
+	check(combat.duel.pouch.size() == data.pouch_capacity - 1, "Only packed rounds enter combat")
 	combat.combat_finished.emit(false, 0, combat.duel.pouch)
 	await get_tree().process_frame
+	check(data.pouch.size() == inventory_size and data.packed_quantity(round_type) == packed_before - 1, "Combat returns rounds alongside the reserved copy")
 	check(manager.current is RunResult and data.hunt_stage == 1, "defeat does not advance")
 	var profile := RewardProfile.new()
 	profile.rarity_weights = [0.0, 0.0, 1.0]
@@ -143,4 +170,17 @@ func check_layout(data: RunData, offers: Array[BountyData]) -> void:
 		click.pressed = pressed
 		viewport.push_input(click, true)
 	check(board.card.bounty == data.chapter.gang_leader, "Click previews a bounty without switching tabs")
+	hub.select_service(TownHub.Service.LOADOUT)
+	hub.animation.advance(1.0)
+	var loadout := hub.services.get_child(0) as TownHub.Loadout
+	for dimensions in [Vector2i(480, 270), Vector2i(640, 360)]:
+		viewport.size = dimensions
+		for tab in 2:
+			loadout.get_node("%Tabs").current_tab = tab
+			await get_tree().process_frame
+			await get_tree().process_frame
+			var tabs: Rect2 = loadout.get_node("%Tabs").get_global_rect()
+			var dashboard: Rect2 = loadout.get_node("MarginContainer/Columns/Dashboard").get_global_rect()
+			check(tabs.end.x <= dashboard.position.x and dashboard.end.x <= dimensions.x, "Loadout columns fit at %s" % dimensions)
+			check(tabs.position.y >= hub.hud.get_global_rect().end.y and tabs.end.y <= hub.navigation_row.position.y, "Loadout at %s: tabs %s, HUD ends %s, nav starts %s" % [dimensions, tabs, hub.hud.get_global_rect().end.y, hub.navigation_row.position.y])
 	viewport.free()

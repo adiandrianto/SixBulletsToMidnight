@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ckx11l15fv85a"]
 
 [ext_resource type="Texture2D" uid="uid://ep2shcr2rgum" path="res://assets/bullets_side/bullet_attack_side.png" id="1_67py8"]
+[ext_resource type="FontFile" uid="uid://dh2ecxp0pmrrd" path="res://ui/font/static/Bitter-Bold.ttf" id="5_ffll6"]
 [ext_resource type="Shader" uid="uid://dhpd4s1dru4wa" path="res://prefabs/reserve_hover_outline.gdshader" id="outline"]
 [ext_resource type="Script" uid="uid://cfhokalgsn257" path="res://prefabs/reserve_prefab.gd" id="script"]
 [ext_resource type="Theme" uid="uid://d4kuy1n0ww4b2" path="res://prefabs/bullet_theme.tres" id="theme"]
@@ -64,6 +65,12 @@ _data = {
 &"hovered": SubResource("Animation_e0cl2")
 }
 
+[sub_resource type="LabelSettings" id="LabelSettings_eafik"]
+font = ExtResource("5_ffll6")
+font_size = 12
+font_color = Color(0.92941177, 0.74509805, 0.4509804, 1)
+shadow_color = Color(0.0627451, 0.0627451, 0.0627451, 1)
+
 [node name="Reserve" type="TextureButton" unique_id=1268063230]
 texture_filter = 1
 material = SubResource("HoverOutline")
@@ -119,3 +126,18 @@ theme_override_styles/panel = SubResource("TargetFrame")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1882157541]
 libraries/ = SubResource("AnimationLibrary_huvmb")
+
+[node name="AmountLabel" type="Label" parent="." unique_id=694828572]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(2, 4)
+text = "3"
+label_settings = SubResource("LabelSettings_eafik")
+horizontal_alignment = 1
+vertical_alignment = 2

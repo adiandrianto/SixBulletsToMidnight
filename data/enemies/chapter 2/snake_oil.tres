@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://dy17scyf3kfx0"]
 
-[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="2_o6md1"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/poison_3.tres" id="poison_3"]
-[ext_resource type="Resource" path="res://data/enemy_actions/heal_5.tres" id="heal_5"]
 [ext_resource type="Resource" path="res://data/enemy_actions/attack_10.tres" id="attack_10"]
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
+[ext_resource type="Resource" path="res://data/enemy_actions/heal_5.tres" id="heal_5"]
+[ext_resource type="Resource" path="res://data/enemy_actions/poison_3.tres" id="poison_3"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 
 [sub_resource type="Resource" id="Slot_1"]
@@ -27,5 +27,5 @@ options = Array[ExtResource("action_script")]([ExtResource("attack_10")])
 script = ExtResource("def_script")
 title = "Snake Oil Peddler"
 max_hp = 52
-bounty = 50
+bounty = 7
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://qsfnavyf7oyo" path="res://run/town/town_hub.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://dug4xkch5iukb" path="res://run/town/run_hud.tscn" id="3"]
 [ext_resource type="Texture2D" uid="uid://c0s6p1pguoexg" path="res://assets/frame_ninepatch_1.png" id="6_qeodn"]
+[ext_resource type="Texture2D" uid="uid://dbbs8iyp8vmae" path="res://assets/icons/hub_star.png" id="7_a66hd"]
 [ext_resource type="Texture2D" uid="uid://bxs8qu3psgbti" path="res://assets/icons/town_hub_doctor.png" id="7_vned5"]
 [ext_resource type="Texture2D" uid="uid://ddup8xlgi3840" path="res://assets/icons/town_hub_bounty.png" id="8_dywi4"]
 [ext_resource type="Texture2D" uid="uid://c2wcsx40frdjm" path="res://assets/icons/town_hub_gunsmith.png" id="8_vned5"]
@@ -10,13 +11,9 @@
 [ext_resource type="FontFile" uid="uid://c2hdnieoudys3" path="res://ui/font/IMFellEnglishSC-Regular.ttf" id="navigation_font"]
 [ext_resource type="Theme" uid="uid://ctdwby4cs3rwd" path="res://ui/styles/frontier_theme.tres" id="theme"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w3xcy"]
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m3wv5"]
 content_margin_left = 4.0
-content_margin_top = 2.0
 content_margin_right = 4.0
-content_margin_bottom = 2.0
 texture = ExtResource("6_qeodn")
 texture_margin_left = 7.0
 texture_margin_top = 7.0
@@ -44,6 +41,8 @@ texture_margin_left = 7.0
 texture_margin_top = 7.0
 texture_margin_right = 7.0
 texture_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qvl16"]
 
 [sub_resource type="Animation" id="slide"]
 resource_name = "slide"
@@ -113,17 +112,15 @@ anchor_bottom = 1.0
 offset_right = -8.0
 offset_bottom = -6.0
 
-[node name="Content4" type="HBoxContainer" parent="Pages" unique_id=763148441]
+[node name="Content4" type="MarginContainer" parent="Pages" unique_id=763148441]
 visible = false
-custom_minimum_size = Vector2(480, 270)
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -8.0
-offset_bottom = -6.0
 
 [node name="RunHUD" parent="." unique_id=55716704 instance=ExtResource("3")]
 unique_name_in_owner = true
+z_index = 1
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -132,9 +129,9 @@ offset_top = 3.0
 offset_right = -5.0
 offset_bottom = 21.0
 grow_horizontal = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_w3xcy")
 
 [node name="NavigationRow" type="HBoxContainer" parent="." unique_id=1509718228]
+custom_maximum_size = Vector2(-1, 32)
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -150,26 +147,34 @@ theme_override_constants/separation = 13
 
 [node name="Navigation" type="TabBar" parent="NavigationRow" unique_id=1269746687]
 unique_name_in_owner = true
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/tab_separation = 16
+size_flags_vertical = 8
+theme_override_constants/tab_separation = 2
 theme_override_constants/hover_switch_wait_msec = 250
 theme_override_fonts/font = ExtResource("navigation_font")
 theme_override_font_sizes/font_size = 14
 theme_override_styles/tab_unselected = SubResource("StyleBoxTexture_m3wv5")
 theme_override_styles/tab_hovered = SubResource("StyleBoxTexture_n0uyi")
 theme_override_styles/tab_selected = SubResource("StyleBoxTexture_e0pab")
+theme_override_styles/tab_disabled = SubResource("StyleBoxEmpty_qvl16")
 current_tab = 0
-tab_alignment = 1
-tab_count = 4
+tab_count = 7
 tab_0/title = "Bounty"
 tab_0/icon = ExtResource("8_dywi4")
-tab_1/title = "Doctor"
-tab_1/icon = ExtResource("7_vned5")
-tab_2/title = "Gunsmith"
-tab_2/icon = ExtResource("8_vned5")
-tab_3/title = "Loadout"
-tab_3/icon = ExtResource("11_mr7m6")
+tab_1/icon = ExtResource("7_a66hd")
+tab_1/disabled = true
+tab_2/title = "Doctor"
+tab_2/icon = ExtResource("7_vned5")
+tab_3/icon = ExtResource("7_a66hd")
+tab_3/disabled = true
+tab_4/title = "Gunsmith"
+tab_4/icon = ExtResource("8_vned5")
+tab_5/icon = ExtResource("7_a66hd")
+tab_5/disabled = true
+tab_6/title = "Loadout"
+tab_6/icon = ExtResource("11_mr7m6")
 
 [node name="StartHunt" type="Button" parent="NavigationRow" unique_id=1506862887]
 unique_name_in_owner = true

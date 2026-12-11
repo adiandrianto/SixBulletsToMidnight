@@ -7,5 +7,5 @@ title = "Golden Gunslinger"
 description = "Fire 3 loaded Golden Chamber shots."
 metric = 4
 target = 3
-bonus_money = 25
+bonus_money = 4
 requires_golden = true

@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://dj48f25dgh8sv"]
 
-[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="1_vav62"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/jam_1.tres" id="jam_1"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_13.tres" id="attack_13"]
 [ext_resource type="Resource" path="res://data/enemy_actions/attack_8x2.tres" id="attack_8x2"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_15.tres" id="attack_15"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_12.tres" id="attack_12"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_13.tres" id="attack_13"]
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
+[ext_resource type="Resource" path="res://data/enemy_actions/jam_1.tres" id="jam_1"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 
 [sub_resource type="Resource" id="Slot_1"]
@@ -17,7 +17,7 @@ options = Array[ExtResource("action_script")]([ExtResource("jam_1")])
 [sub_resource type="Resource" id="Slot_2"]
 resource_name = "Slot 2"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("attack_13")])
+options = Array[ExtResource("action_script")]([ExtResource("attack_12")])
 
 [sub_resource type="Resource" id="Slot_3"]
 resource_name = "Slot 3"
@@ -32,7 +32,7 @@ options = Array[ExtResource("action_script")]([ExtResource("jam_1")])
 [sub_resource type="Resource" id="Slot_5"]
 resource_name = "Slot 5"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("attack_15")])
+options = Array[ExtResource("action_script")]([ExtResource("attack_13")])
 
 [resource]
 script = ExtResource("def_script")

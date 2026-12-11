@@ -24,5 +24,6 @@ description = "A stronger Golden Chamber with less room for spare rounds."
 golden_indices = PackedInt32Array(0)
 golden_multiplier = 3.0
 reserve_capacity = 2
+pouch_capacity = 16
 required_defeat = ExtResource("enemy")
 unlock = SubResource("Resource_rglmq")

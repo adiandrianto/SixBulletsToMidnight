@@ -9,5 +9,5 @@ title = "Combo Discipline"
 description = "Trigger at least 3 different combos."
 metric = 7
 target = 3
-bonus_money = 30
+bonus_money = 5
 min_shots = 2

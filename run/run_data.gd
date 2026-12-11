@@ -32,32 +32,6 @@ func showdown_roster() -> Array[BountyData]:
 var preparation_complete: bool:
 	get: return surviving_lieutenants().is_empty()
 
-## Midnight clock: one hour per completed hunt, up to the chapter's hunt count.
-var hours_passed: int:
-	get: return clampi(hunt_stage - 1, 0, total_hunt_stages)
-## Hunts still possible before midnight; each pays the early-showdown bonus.
-var hours_left: int:
-	get: return total_hunt_stages - hours_passed
-var midnight_clock: bool:
-	get: return chapter != null and chapter.has_method("has_midnight_clock") and chapter.has_midnight_clock()
-
-## Boss modifiers the Gang Leader brings to the showdown at this hour.
-func midnight_modifiers() -> Array[BossModifierData]:
-	if not midnight_clock:
-		var none: Array[BossModifierData] = []
-		return none
-	return chapter.midnight_modifiers_at(hours_passed)
-
-## Showdown-victory bonus for the hours left: x = money, y = XP.
-func early_showdown_bonus() -> Vector2i:
-	if not midnight_clock:
-		return Vector2i.ZERO
-	return chapter.midnight_clock.early_bonus_per_hour() * hours_left
-
-## Hunt XP for beating the Gang Leader early: per_hour for every hour left.
-func early_showdown_xp(per_hour: int) -> int:
-	return maxi(0, per_hour) * hours_left if midnight_clock else 0
-
 ## Set when this run completed the last chapter: the Campaign is won.
 var campaign_complete := false
 var regular_bounty_wins := 0
@@ -96,16 +70,14 @@ func encounter_enemy(contract: BountyData) -> EnemyDefinition:
 func encounter_difficulty(contract: BountyData) -> String:
 	return chapter.veteran_variant.difficulty_for(contract) if is_veteran(contract) else contract.difficulty
 
-## Profile overrides apply equally to regular, elite, Veteran and boss hunts.
+## Money for winning this contract: the enemy's bounty (a Veteran's includes its
+## bonus). A reward profile with money >= 0 overrides it for any hunt; Last Stand
+## then applies its cycle multiplier.
 func contract_reward(contract: BountyData) -> int:
-	if stand:
-		var base := contract.reward_profile.money if contract.reward_profile and contract.reward_profile.money >= 0 else economy.reward_for(contract, chapter)
-		return roundi(base * stand.money_multiplier())
+	var base := encounter_enemy(contract).bounty
 	if contract.reward_profile and contract.reward_profile.money >= 0:
-		return contract.reward_profile.money
-	if is_veteran(contract):
-		return chapter.veteran_variant.money
-	return economy.reward_for(contract, chapter)
+		base = contract.reward_profile.money
+	return roundi(base * stand.money_multiplier()) if stand else maxi(0, base)
 
 var owned_trinkets: Array[StringName] = []
 var equipped_trinkets: Array[StringName] = []
@@ -120,6 +92,73 @@ var defeated_enemies: Array[StringName] = []
 var max_hp := 25
 var hp := max_hp
 var pouch: Array[BulletDefinition] = DuelCatalog.starting_pouch()
+## Copies of one round a run's pouch may hold, by rarity. Common rounds are
+## limited only by the pouch capacity.
+const COPY_LIMITS: Dictionary[BulletDefinition.Rarity, int] = {
+	BulletDefinition.Rarity.UNCOMMON: 3,
+	BulletDefinition.Rarity.RARE: 2,
+}
+var pouch_capacity: int:
+	get: return revolver.pouch_capacity if revolver else 18
+var pouch_full: bool:
+	get: return pouch.size() >= pouch_capacity
+
+func copies_of(bullet: BulletDefinition) -> int:
+	return pouch.reduce(func(total: int, carried: BulletDefinition) -> int: return total + int(carried.id == bullet.id), 0)
+
+## Copies kept in town, keyed by round ID. New purchases are packed automatically.
+var held_back: Dictionary[int, int] = {}
+
+func has_valid_ammo_count() -> bool:
+	var total := loadout_rounds().size()
+	return total >= BountyRun.MIN_POUCH and total <= pouch_capacity
+
+func adjust_packed_quantity(bullet: BulletDefinition, delta: int) -> bool:
+	var total := loadout_rounds().size()
+	var packed := packed_quantity(bullet)
+	var quantity := clampi(packed + delta, 0, copies_of(bullet))
+	var next_total := total + quantity - packed
+	if quantity == packed or (delta < 0 and next_total < BountyRun.MIN_POUCH) or (delta > 0 and next_total > pouch_capacity):
+		return false
+	set_packed_quantity(bullet, quantity)
+	return true
+
+func set_packed_quantity(bullet: BulletDefinition, quantity: int) -> void:
+	var owned := copies_of(bullet)
+	var reserved := clampi(owned - quantity, 0, owned)
+	if reserved == 0:
+		held_back.erase(bullet.id)
+	else:
+		held_back[bullet.id] = reserved
+
+func packed_quantity(bullet: BulletDefinition) -> int:
+	return maxi(0, copies_of(bullet) - held_back.get(bullet.id, 0))
+
+func loadout_rounds(in_town := false) -> Array[BulletDefinition]:
+	var remaining := held_back.duplicate()
+	var rounds: Array[BulletDefinition] = []
+	for bullet in pouch:
+		var reserved: bool = remaining.get(bullet.id, 0) > 0
+		if reserved:
+			remaining[bullet.id] -= 1
+		if reserved == in_town:
+			rounds.append(bullet)
+	return rounds
+
+func remove_owned_round(index: int) -> void:
+	var bullet := pouch[index]
+	var packed := packed_quantity(bullet)
+	pouch.remove_at(index)
+	set_packed_quantity(bullet, maxi(0, packed - 1))
+
+func copy_limit_reached(bullet: BulletDefinition) -> bool:
+	var limit: int = COPY_LIMITS.get(bullet.rarity, -1)
+	return limit >= 0 and copies_of(bullet) >= limit
+
+## Rounds that may still be added to this pouch (copy limits only; at capacity
+## a new round is a swap).
+func addable(bullets: Array[BulletDefinition]) -> Array[BulletDefinition]:
+	return bullets.filter(func(bullet: BulletDefinition) -> bool: return bullet and not copy_limit_reached(bullet))
 var starting_tricks: Array[TrickDefinition] = []
 ## Reward eligibility snapshot: permanent unlocks when the run started. Items
 ## unlocked later join this run only through Campaign Discovery offers.
@@ -136,8 +175,6 @@ var money_earned := 0
 var economy: EconomyData
 var xp_encounters := 0
 var xp_breakdown: Dictionary[String, int] = {}
-## Midnight-clock bonus paid on a showdown victory: x = money, y = XP.
-var early_bonus_paid := Vector2i.ZERO
 var ranks_gained: Array[HunterRankData] = []
 var completed_ids: Array[StringName] = []
 var elapsed_seconds := 0.0

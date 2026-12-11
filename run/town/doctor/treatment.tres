@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("1")
 title = "Treatment"
-price = 20
+price = 13
 healing = 12

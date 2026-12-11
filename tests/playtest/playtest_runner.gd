@@ -292,7 +292,17 @@ func simulate_run(profile: PlaytestProfile, seed_value: int) -> RunRecord:
 			continue
 		var reward := runs.current as RewardScreen
 		if reward:
-			reward.choice_requested.emit(PlaytestShopper.pick_reward(reward, profile))
+			var pick := PlaytestShopper.pick_reward(reward, profile)
+			var cards := reward.get_node("%Cards").get_children()
+			if runs.data.pouch_full and pick != AmmunitionRewards.SKIP:
+				var discard := PlaytestShopper.pick_discard(runs.data.pouch, profile)
+				var offered := (cards[pick] as BulletCard).bullet
+				if PlaytestShopper.bullet_score(offered, profile) > PlaytestShopper.bullet_score(discard, profile):
+					reward.swap_requested.emit(pick, discard)
+				else:
+					reward.choice_requested.emit(AmmunitionRewards.SKIP)
+			else:
+				reward.choice_requested.emit(pick)
 			await get_tree().process_frame
 		elif runs.current is RunResult:
 			break

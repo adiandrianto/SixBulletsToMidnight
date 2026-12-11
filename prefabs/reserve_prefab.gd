@@ -47,7 +47,8 @@ func refresh_display() -> void:
 	var category := BulletPresentation.category(bullet) if bullet else ""
 	tooltip_text = TooltipHelper.colorize("%s - %s\n%s" % [bullet.title, category, bullet.description]) if bullet else "Empty reserve"
 	%BulletName.text = bullet.title.trim_suffix(" Round") if bullet else "Empty"
-	%Summary.text = ("%s %s" % [category, BulletPresentation.primary_value(bullet)]).strip_edges() if bullet else ""
+	%Summary.text = category
+	%AmountLabel.text = BulletPresentation.effect_values(bullet) if bullet else ""
 	if bullet:
 		%Summary.modulate = get_theme_color(category.to_lower(), &"Bullet")
 	target_frame.visible = selected or not disabled or has_focus()

@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://ayyu1r0uzcwyo"]
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://yyu1r0u0cwyo"]
 
-[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
+[ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="6_1eumv"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/block_6.tres" id="block_6"]
 [ext_resource type="Resource" path="res://data/enemy_actions/attack_9.tres" id="attack_9"]
+[ext_resource type="Resource" path="res://data/enemy_actions/block_6.tres" id="block_6"]
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Resource" path="res://data/enemy_actions/heal_4.tres" id="heal_4"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 
@@ -26,5 +27,5 @@ options = Array[ExtResource("action_script")]([ExtResource("heal_4")])
 script = ExtResource("def_script")
 title = "Gravedigger"
 max_hp = 52
-bounty = 40
+bounty = 5
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])

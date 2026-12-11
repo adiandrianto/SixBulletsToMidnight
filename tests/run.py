@@ -77,6 +77,9 @@ def main() -> None:
         run(suite, [f"res://tests/{suite}.tscn", "--fixed-fps", "60", "--quit-after", "1500"], f"{suite.capitalize()} failures: 0")
     run("bounty_board", ["res://tests/bounty_board.tscn"], "Bounty board failures: 0")
     run("lieutenants", ["res://tests/lieutenants.tscn"], "Lieutenant failures: 0")
+    run("pouch_capacity", ["res://tests/pouch_capacity.tscn"], "Pouch capacity:")
+    if "checks, 0 failures" not in (logs / "pouch_capacity.log").read_text(errors="replace"):
+        raise SystemExit("pouch_capacity reported failures")
     run("collection_unlocks", ["res://tests/collection_unlocks.tscn"], "Collection unlocks:")
     if "checks, 0 failures" not in (logs / "collection_unlocks.log").read_text(errors="replace"):
         raise SystemExit("collection_unlocks reported failures")

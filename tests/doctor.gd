@@ -21,7 +21,7 @@ func exercise_doctor() -> void:
 	check(not manager.pay(6) and manager.pay(5) and not manager.pay(0), "exact balance and invalid price")
 	var town := manager.current as TownHub
 	data.hp = 7
-	town.navigation.current_tab = TownHub.Service.DOCTOR
+	town.select_service(TownHub.Service.DOCTOR)
 	var doctor := town.services.get_child(0) as Doctor
 	await get_tree().process_frame
 	town.animation.advance(1.0)

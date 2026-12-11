@@ -5,7 +5,7 @@
 [ext_resource type="Resource" uid="uid://b6bg3e8xyl8fs" path="res://run/contracts/gambler.tres" id="4_5xupd"]
 [ext_resource type="PackedScene" uid="uid://ctec7cyga7aum" path="res://run/bounty_card.tscn" id="card"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dywi4"]
+[ext_resource type="StyleBox" path="res://ui/styles/run_panel.tres" id="run_panel"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gnmpg"]
 texture = ExtResource("2_hg1cr")
@@ -14,13 +14,13 @@ texture = ExtResource("2_hg1cr")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_dywi4")
+theme_override_styles/panel = ExtResource("run_panel")
 script = ExtResource("1")
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=451266631]
 layout_mode = 2
 theme_override_constants/margin_left = 1
-theme_override_constants/margin_top = 2
+theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 1
 theme_override_constants/margin_bottom = 2
 

@@ -29,8 +29,8 @@ func run() -> void:
 	runs.data.offers_generated = false
 	runs.show_town()
 	var town := runs.current as TownHub
-	for tab in 5:
-		town.navigation.current_tab = tab
+	for tab in TownHub.Service.size():
+		town.select_service(tab)
 		await snap("town_%d" % tab)
 	runs.data.hunt_stage = 4
 	runs.data.offers_generated = false

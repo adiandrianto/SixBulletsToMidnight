@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://gk5dgczyew56s"]
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://cpqhua3ptqbf1"]
 
-[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
+[ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="6_3af3d"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/jam_1.tres" id="jam_1"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_9.tres" id="attack_9"]
 [ext_resource type="Resource" path="res://data/enemy_actions/attack_6x2.tres" id="attack_6x2"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_9.tres" id="attack_9"]
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
+[ext_resource type="Resource" path="res://data/enemy_actions/jam_1.tres" id="jam_1"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 
 [sub_resource type="Resource" id="Slot_1"]
@@ -26,5 +27,5 @@ options = Array[ExtResource("action_script")]([ExtResource("attack_6x2")])
 script = ExtResource("def_script")
 title = "Claim Jumper"
 max_hp = 50
-bounty = 80
+bounty = 7
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])

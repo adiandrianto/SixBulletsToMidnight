@@ -7,4 +7,4 @@ title = "Quick Justice"
 description = "Win by the end of turn 5."
 metric = 1
 target = 5
-bonus_money = 35
+bonus_money = 6

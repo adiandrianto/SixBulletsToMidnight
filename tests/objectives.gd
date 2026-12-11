@@ -25,8 +25,8 @@ func exercise() -> void:
 	runs.rng.seed = 63
 	runs.generate_offers()
 	check(runs.data.offer_objectives == offers, "Objective rolls are seeded")
-	runs.current.navigation.current_tab = TownHub.Service.DOCTOR
-	runs.current.navigation.current_tab = TownHub.Service.BOARD
+	runs.current.select_service(TownHub.Service.DOCTOR)
+	runs.current.select_service(TownHub.Service.BOARD)
 	check(runs.data.offer_objectives == offers, "Navigation preserves objective rolls")
 	var probe := Duel.new()
 	probe.max_trick = 0
@@ -110,7 +110,7 @@ func exercise() -> void:
 		await process_frame
 		var earned := definition.metric != BountyObjectiveData.Metric.HP_LOSS
 		check((tracker.status == success) == earned, definition.title + " outcome")
-		var prize := runs.economy.reward_for(offer, data.chapter)
+		var prize := data.contract_reward(offer)
 		check(data.money == money_before + prize + (definition.bonus_money if earned else 0), "Exactly one payout: bounty and objective Money")
 		check(runs.current is RewardScreen and runs.current.get_node("%Summary").text.contains(definition.title), "Objective result displayed")
 		runs.current.choice_requested.emit(-1)

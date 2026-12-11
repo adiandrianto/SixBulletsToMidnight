@@ -181,20 +181,24 @@ func lethal_volleys() -> void:
 func economy_and_roster() -> void:
 	var chapter := preload("uid://cxx0jvg3xf7ix") as ChapterData  # res://campaign/chapters/chapter_01.tres
 	var economy := preload("uid://cwqhm18bsmpaj") as EconomyData  # res://run/economy/default_economy.tres
-	var table := {"Easy": 3, "Medium": 5, "Hard": 7}
-	check(chapter.contract_pool.size() == 3 and chapter.lieutenant_pool.size() == 1, "Chapter 1 roster")
+	check(chapter.contract_pool.size() == 4 and chapter.lieutenant_pool.size() == 1, "Chapter 1 roster")
+	var run := RunData.new()
+	run.chapter = chapter
+	run.economy = economy
+	var top_regular := 0
 	var ids: Array[StringName] = []
 	var enemies: Array[EnemyDefinition] = []
 	for contract in chapter.contract_pool:
-		check(economy.reward_for(contract, chapter) == table[contract.difficulty], "%s pays the %s tier" % [contract.id, contract.difficulty])
+		check(contract.enemy.bounty > 0 and run.contract_reward(contract) == contract.enemy.bounty, "%s pays its enemy's bounty" % contract.id)
+		top_regular = maxi(top_regular, contract.enemy.bounty)
 		check(contract.contract_type != BountyData.ContractType.LIEUTENANT, "%s is a regular contract" % contract.id)
 		ids.append(contract.id)
 		enemies.append(contract.enemy)
 	for contract in chapter.lieutenant_pool:
-		check(economy.reward_for(contract, chapter) == 6, "%s lieutenant and showdown payouts" % contract.id)
+		check(run.contract_reward(contract) == contract.enemy.bounty and contract.enemy.bounty > top_regular, "%s elite out-pays every regular" % contract.id)
 		check(contract.id not in ids and contract.enemy not in enemies, "%s lieutenant ID is distinct from regular contracts" % contract.id)
 		ids.append(contract.id)
-	check(economy.reward_for(chapter.gang_leader, chapter) == 300 and chapter.gang_leader.id not in ids, "Gang Leader pays $300 and is distinct")
+	check(run.contract_reward(chapter.gang_leader) == chapter.gang_leader.enemy.bounty and chapter.gang_leader.enemy.bounty > top_regular and chapter.gang_leader.id not in ids, "Gang Leader pays its bounty and is distinct")
 	var difficulties := {}
 	for contract in chapter.lieutenant_pool:
 		difficulties[contract.id] = contract.difficulty
@@ -202,8 +206,8 @@ func economy_and_roster() -> void:
 	var originals := ["drifter", "rustler", "dusty_pete", "sodbuster_sam"]
 	for id in originals:
 		check(StringName(id) in ids, "Existing regular %s preserved" % id)
-	check(economy.ammunition_prices[BulletDefinition.Rarity.RARE] == 12 and economy.removal_price == 5 and economy.trinket_price == 12, "Run Money prices")
-	check(preload("uid://cpwo28u0sxtbh").bonus_money == 30, "Combo Discipline pays $30")  # res://objectives/combo_discipline.tres
+	check(economy.ammunition_prices[BulletDefinition.Rarity.RARE] == 15 and economy.removal_price == 4 and economy.trinket_price == 18, "Run Money prices")
+	check(preload("uid://cpwo28u0sxtbh").bonus_money == 5, "Combo Discipline pays $5")  # res://objectives/combo_discipline.tres
 
 func contract_restart() -> void:
 	var screen := preload("uid://7vp1qae610lr").instantiate() as CombatScreen  # res://ui/combat_screen.tscn

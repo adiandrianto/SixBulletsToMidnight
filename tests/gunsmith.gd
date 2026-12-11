@@ -17,7 +17,7 @@ func check_stock(stock: Array[AmmunitionOffer]) -> void:
 		check(offer.bullet in DuelCatalog.BULLETS and offer.bullet not in bullets, "distinct catalogue ammunition")
 		bullets.append(offer.bullet)
 		counts[offer.bullet.rarity] += 1
-		check(offer.price == [4, 7, 12][offer.bullet.rarity] and not offer.sold, "fresh rarity price and availability")
+		check(offer.price == [5, 9, 15][offer.bullet.rarity] and not offer.sold, "fresh rarity price and availability")
 	check(counts == [3, 2, 1], "stock rarity distribution")
 
 func exercise_shop() -> void:
@@ -38,7 +38,7 @@ func exercise_shop() -> void:
 	var stock: Array[AmmunitionOffer] = data.shop_stock.duplicate()
 	var rng_state := manager.rng.state
 	check_stock(stock)
-	town.navigation.current_tab = TownHub.Service.GUNSMITH
+	town.select_service(TownHub.Service.GUNSMITH)
 	var shop := town.services.get_child(0) as Gunsmith
 	await get_tree().process_frame
 	var minimum: Vector2 = town.get_node("Layout").get_combined_minimum_size()
@@ -67,12 +67,12 @@ func exercise_shop() -> void:
 	expected.append(second.offer.bullet)
 	check(second.offer.sold and data.money == 0 and data.pouch == expected, "money purchase charges money only")
 	check(SaveManager.new(fixture.path).load_campaign().campaign.checkpoint.money == 0, "purchase saved in the checkpoint")
-	town.navigation.current_tab = TownHub.Service.LOADOUT
+	town.select_service(TownHub.Service.LOADOUT)
 	check(town.services.get_child(0).get_node("%Total").text.contains(str(expected.size())), "pouch view reflects purchases")
 	manager.earn_money(500)
 	shop.purchase_requested.emit(stock[1])
 	check(not stock[1].sold, "stale shop rejected")
-	town.navigation.current_tab = TownHub.Service.GUNSMITH
+	town.select_service(TownHub.Service.GUNSMITH)
 	shop = town.services.get_child(0) as Gunsmith
 	check(data.shop_stock == stock and manager.rng.state == rng_state, "persistent stock across navigation")
 	# Removal rechecks the price and balance when confirmed.
@@ -121,7 +121,7 @@ func exercise_shop() -> void:
 	shop.trinket_requested.emit()
 	check(data.shop_trinket_sold and data.owned_trinkets == [item.id] and data.money == 0, "Trinket bought once with money")
 	# Next encounter, refresh and defeat.
-	town.navigation.current_tab = TownHub.Service.BOARD
+	town.select_service(TownHub.Service.BOARD)
 	town.contract_selected.emit(manager.offered[0])
 	var combat := manager.current as CombatScreen
 	check(combat.duel.pouch == expected and data.shop_stock == stock, "next encounter uses edited pouch")
@@ -133,10 +133,10 @@ func exercise_shop() -> void:
 	reward.choice_requested.emit(AmmunitionRewards.SKIP)
 	check(data.shop_stock == refreshed, "claim does not refresh again")
 	town = manager.current as TownHub
-	town.navigation.current_tab = TownHub.Service.GUNSMITH
+	town.select_service(TownHub.Service.GUNSMITH)
 	shop = town.services.get_child(0) as Gunsmith
 	check(not manager.try_buy_ammunition(stock[1], shop), "obsolete offer rejected")
-	town.navigation.current_tab = TownHub.Service.BOARD
+	town.select_service(TownHub.Service.BOARD)
 	town.contract_selected.emit(manager.offered[0])
 	combat = manager.current as CombatScreen
 	combat.combat_finished.emit(false, 0, combat.duel.pouch)
