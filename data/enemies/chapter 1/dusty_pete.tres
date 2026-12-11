@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://bvqhc66ugt2eb"]
+
+[ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="1_5t1xp"]
+[ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="2_n78uo"]
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="3_r80jg"]
+
+[resource]
+script = ExtResource("3_r80jg")
+metadata/_custom_type_script = "uid://bfc7s1qlkhx3n"

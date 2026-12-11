@@ -65,6 +65,11 @@ func play_step(runs: RunManager, won := true) -> E:
 	match step:
 		E.REGULAR:
 			check(runs.offered.size() >= 2, "Regular step offers a choice (%d)" % runs.offered.size())
+			var town := runs.current as TownHub
+			var board := town.services.get_child(0) as BountyBoard
+			board.preview(run.lieutenants[0])
+			if run.defeated_lieutenant_ids.is_empty():
+				check(board.card.get_node("%Status").text == "Encounter %d" % (stand.elite_position(0) + 1), "Elite preview shows its scheduled encounter")
 			for elite in run.lieutenants:
 				check(not run.can_hunt(elite), "Elites wait for their place in the cycle")
 			check(not run.can_hunt(run.chapter.gang_leader), "The Boss waits for the end of the cycle")
@@ -197,7 +202,7 @@ func cycles_rewards_and_resume() -> void:
 	runs.data.owned_trinkets.append(&"flask")
 	runs.checkpoint()
 	var campaign_before := on_disk().campaign
-	(runs.current.get_node("%MenuButton") as Button).pressed.emit()
+	runs.return_to_menu(runs.current)
 	(runs.current as HuntersHideout).last_stand_button.pressed.emit()
 	var run := runs.data
 	var stand := run.stand
@@ -258,7 +263,7 @@ func cycles_rewards_and_resume() -> void:
 	var snapshot := {"money": run.money, "hp": run.hp, "pouch": run.pouch.size(), "trinkets": run.owned_trinkets.duplicate(),
 		"wins": run.regular_bounty_wins, "offers": runs.offered.map(func(c: BountyData) -> String: return c.id), "cycle": stand.cycle,
 		"elites": stand.elite_ids, "boss": stand.boss_id, "stats": stand.summary(), "xp": xp(runs)}
-	(runs.current.get_node("%MenuButton") as Button).pressed.emit()
+	runs.return_to_menu(runs.current)
 	check(runs.current is HuntersHideout and (runs.current as HuntersHideout).last_stand_button.text == "Resume Last Stand" and "Cycle 3" in (runs.current as HuntersHideout).last_stand_button.tooltip_text, "Suspended Last Stand offers Continue")
 	check(runs.load_mode(Mode.CAMPAIGN) == OK and runs.data.money == 33 and &"flask" in runs.data.owned_trinkets, "Campaign resumes with its own Money and inventory")
 	await close(runs)

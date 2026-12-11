@@ -152,7 +152,6 @@ func show_town() -> void:
 
 func bind_town(town: TownHub) -> void:
 	town.display(data, offered, data.chapter.gang_leader, can_buy_treatment)
-	town.menu_requested.connect(return_to_menu.bind(town))
 	town.contract_selected.connect(select_contract.bind(town))
 	town.treatment_requested.connect(try_buy_treatment.bind(town))
 	town.gunsmith_opened.connect(open_gunsmith)

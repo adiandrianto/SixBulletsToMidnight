@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dxewa8vv7yvxk"
-path="res://.godot/imported/spin_and_fire_icon.png-6a9b1ad80065e6adefba3b1089806016.ctex"
+uid="uid://cifp85bdchbhb"
+path="res://.godot/imported/favor.png-2752af14110beecb4877984a5ff77aed.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/icons/spin_and_fire_icon.png"
-dest_files=["res://.godot/imported/spin_and_fire_icon.png-6a9b1ad80065e6adefba3b1089806016.ctex"]
+source_file="res://assets/icons/favor.png"
+dest_files=["res://.godot/imported/favor.png-2752af14110beecb4877984a5ff77aed.ctex"]
 
 [params]
 

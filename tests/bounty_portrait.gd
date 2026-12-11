@@ -24,16 +24,20 @@ func run_checks() -> void:
 	variant.portrait = preload("uid://co4g25d6r10hx")  # res://ui/enemy.png
 	card.display(CONTRACT, 0, true, 0, variant)
 	check(card.portrait.texture == variant.portrait, "Bounty card ignores the encounter variant portrait")
-	var enemy_files := DirAccess.get_files_at("res://data/enemies")
-	var enemy_count := 0
-	for filename in enemy_files:
-		if not filename.ends_with(".tres"):
-			continue
-		var enemy := load("res://data/enemies/" + filename) as EnemyDefinition
-		check(enemy != null and enemy.portrait != null, "%s lost its portrait during the rename" % filename)
-		enemy_count += 1
+	var enemy_count := check_portraits("res://data/enemies")
 	check(enemy_count == 16, "Expected all 16 enemy resources to be checked")
 	card.queue_free()
 	await get_tree().process_frame
 	print("Bounty portrait checks: %d, %d failures" % [checks, failures])
 	get_tree().quit(0 if failures == 0 else 1)
+
+func check_portraits(directory: String) -> int:
+	var count := 0
+	for filename in DirAccess.get_files_at(directory):
+		if filename.ends_with(".tres"):
+			var enemy := load(directory.path_join(filename)) as EnemyDefinition
+			check(enemy != null and enemy.portrait != null, "%s needs a portrait" % filename)
+			count += 1
+	for child in DirAccess.get_directories_at(directory):
+		count += check_portraits(directory.path_join(child))
+	return count

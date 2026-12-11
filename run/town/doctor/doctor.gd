@@ -10,22 +10,43 @@ const TREATMENTS: Array[TreatmentData] = [
 	preload("uid://bhmiteup588mf"),  # res://run/town/doctor/full_recovery.tres
 ]
 
+@onready var buy_button: Button = %BuyButton
+
 var data: RunData
 var can_purchase: Callable
+var choices := ButtonGroup.new()
 
 func _ready() -> void:
+	buy_button.pressed.connect(_buy_selected)
+	choices.pressed.connect(func(_card: BaseButton) -> void: _update_buy_button())
 	for treatment in TREATMENTS:
 		var card := CARD.instantiate() as TreatmentCard
+		card.button_group = choices
 		%TreatmentList.add_child(card)
 		card.display(treatment)
-		card.pressed.connect(func() -> void: treatment_requested.emit(treatment))
+	_update_buy_button()
 
 func refresh(run_data: RunData, purchase_check: Callable) -> void:
 	data = run_data
 	can_purchase = purchase_check
-	if data == null:
-		return
-	%HealthDisplay.text = "HP %d/%d" % [data.hp, data.max_hp]
-	%MoneyLabel.text = str(data.money)
-	for card: TreatmentCard in %TreatmentList.get_children():
-		card.disabled = not can_purchase.call(card.treatment)
+	_update_buy_button()
+
+func _update_buy_button() -> void:
+	var card := choices.get_pressed_button() as TreatmentCard
+	buy_button.disabled = not (data and card and can_purchase.call(card.treatment))
+	buy_button.tooltip_text = ""
+	if not data:
+		buy_button.tooltip_text = "Treatment is available from the Doctor in town."
+	elif not card:
+		buy_button.tooltip_text = "Select a treatment."
+	elif data.hp >= data.max_hp:
+		buy_button.tooltip_text = "Your health is already full."
+	elif data.money < card.treatment.price:
+		buy_button.tooltip_text = "You need $%d more for this treatment." % (card.treatment.price - data.money)
+	print(buy_button.disabled)
+
+func _buy_selected() -> void:
+	_update_buy_button()
+	if not buy_button.disabled:
+		var card := choices.get_pressed_button() as TreatmentCard
+		treatment_requested.emit(card.treatment)

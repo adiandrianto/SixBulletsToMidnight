@@ -147,7 +147,7 @@ func story_flow() -> void:
 	runs.earn_money(7)
 	var money := run.money
 	# Main menu and back without losing anything.
-	(runs.current.get_node("%MenuButton") as Button).pressed.emit()
+	runs.return_to_menu(runs.current)
 	hideout = runs.current as HuntersHideout
 	check(hideout != null and runs.data == null and not on_disk().campaign.checkpoint.is_empty(), "Town returns to the Hideout with its checkpoint saved")
 	check(hideout.get_node("%StartHunt").text == "Continue Campaign" and hideout.new_campaign_button.visible, "Hideout offers Continue and New Campaign")
@@ -155,7 +155,7 @@ func story_flow() -> void:
 	check(runs.start_mode(Mode.LAST_STAND) == OK and runs.active_mode == Mode.LAST_STAND, "Switch to Last Stand")
 	check(runs.load_mode(Mode.CAMPAIGN) == OK and runs.data.money == money and runs.data.chapter.id == &"chapter_01", "Switching back keeps Campaign progress")
 	career.data.profile.unlock_flags.erase("last_stand")
-	(runs.current.get_node("%MenuButton") as Button).pressed.emit()
+	runs.return_to_menu(runs.current)
 	await close(runs)
 	runs = launch()
 	career = runs.campaign
@@ -163,7 +163,7 @@ func story_flow() -> void:
 	check(runs.data.money == money and runs.data.contracts_completed == 1 and xp(runs) == 10, "Continue Campaign restores the save")
 	# A new Campaign over an unfinished one needs confirmation.
 	check(runs.new_campaign() == ERR_ALREADY_EXISTS and runs.data.money == money, "Unconfirmed New Campaign changes nothing")
-	(runs.current.get_node("%MenuButton") as Button).pressed.emit()
+	runs.return_to_menu(runs.current)
 	hideout = runs.current as HuntersHideout
 	hideout.new_campaign_button.pressed.emit()
 	check(hideout.confirm_new_campaign.visible and runs.data == null, "New Campaign asks first")

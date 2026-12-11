@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddhe28jx6qhel"
-path="res://.godot/imported/combo_list_icon.png-6334f7e340e6df7ac12189a794f555d3.ctex"
+uid="uid://itcubd6sgn42"
+path="res://.godot/imported/frame_ninepatch_2.png-fc1625b39854ce33482ab0f1fb78456d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/icons/combo_list_icon.png"
-dest_files=["res://.godot/imported/combo_list_icon.png-6334f7e340e6df7ac12189a794f555d3.ctex"]
+source_file="res://assets/frame_ninepatch_2.png"
+dest_files=["res://.godot/imported/frame_ninepatch_2.png-fc1625b39854ce33482ab0f1fb78456d.ctex"]
 
 [params]
 

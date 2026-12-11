@@ -13,23 +13,23 @@ func _ready() -> void:
 	for label: Label in [town_label]:
 		label.clip_text = true
 		label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	milestone_label = Label.new()
-	milestone_label.name = "Milestone"
-	milestone_label.unique_name_in_owner = true
-	milestone_label.theme_type_variation = &"MutedLabel"
-	milestone_label.clip_text = true
-	milestone_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	milestone_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	milestone_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	milestone_label.mouse_filter = Control.MOUSE_FILTER_PASS
-	town_label.add_sibling(milestone_label)
-	milestone_label.owner = self
+	#milestone_label = Label.new()
+	#milestone_label.name = "Milestone"
+	#milestone_label.unique_name_in_owner = true
+	#milestone_label.theme_type_variation = &"MutedLabel"
+	#milestone_label.clip_text = true
+	#milestone_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	#milestone_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	#milestone_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	#milestone_label.mouse_filter = Control.MOUSE_FILTER_PASS
+	#town_label.add_sibling(milestone_label)
+	#milestone_label.owner = self
 
 func display(data: RunData) -> void:
 	town_label.text = location(data)
-	milestone_label.text = milestone(data)
-	milestone_label.tooltip_text = milestone_detail(data)
-	town_label.tooltip_text = milestone_label.tooltip_text
+	#milestone_label.text = milestone(data)
+	#milestone_label.tooltip_text = milestone_detail(data)
+	#town_label.tooltip_text = milestone_label.tooltip_text
 	hp_label.text = "%d/%d" % [data.hp, data.max_hp]
 	hp_bar.max_value = data.max_hp
 	hp_bar.value = data.hp

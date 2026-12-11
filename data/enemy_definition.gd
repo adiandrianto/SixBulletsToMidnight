@@ -18,7 +18,7 @@ enum Tier { NORMAL, ELITE, BOSS }
 var action_amount_bonuses: Array[int] = []
 @export var low_health_attack_bonus: int
 @export var counter_block: int
-@export var portrait: Texture2D = preload("uid://kf1s42trfo17")  # res://ui/portrait_siluet.png
+@export var portrait: Texture2D = preload("uid://drg1mkpdwkm52")  # res://assets/icons/bounty_portrait_01.png
 ## Combat poses. Leave empty to use the shared combat art.
 @export_group("Combat poses")
 @export var pose_idle: Texture2D

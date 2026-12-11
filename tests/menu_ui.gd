@@ -142,7 +142,7 @@ func campaign_screens() -> void:
 	var hud := town.hud
 	check(hud.get_node("%TownName").text.begins_with("Chapter 1") and hud.get_node("%Milestone").text.begins_with("Elites 0/") and "Boss locked" in hud.get_node("%Milestone").text, "Town shows mode, chapter and elite/boss progress")
 	check(hud.get_node("%MoneyLabel").text == "0", "Town shows the run's Money")
-	check(town.navigation.tab_count >= 3 and town.get_node("%MenuButton").visible, "Doctor, Gunsmith and board kept, plus Hideout")
+	check(town.navigation.tab_count >= 3 and town.start_hunt.visible, "Doctor, Gunsmith and board kept, plus Start Hunt")
 	check(not Array(texts(town)).any(func(t: String) -> bool: return "Favor" in t), "No Favor UI in town")
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -150,7 +150,7 @@ func campaign_screens() -> void:
 	check(minimum.x <= 470 and minimum.y <= 264, "Town fits %s" % minimum)
 	runs.earn_money(12)
 	check(hud.get_node("%MoneyLabel").text == "12", "Money label follows the run wallet")
-	(town.get_node("%MenuButton") as Button).pressed.emit()
+	runs.return_to_menu(town)
 	var home := hideout(runs)
 	check(home.get_node("%StartHunt").text == "Continue Campaign" and home.new_campaign_button.visible, "Saved Campaign: Continue and New Campaign")
 	check("Chapter 1" in home.get_node("%StartHunt").tooltip_text and "In progress" in home.module.get_node("%CampaignStatus").text, "Continue names the chapter")
@@ -182,7 +182,7 @@ func last_stand_screens() -> void:
 		await stand_step(runs)
 	town = runs.current as TownHub
 	check(town.hud.get_node("%Milestone").text == "Encounter 4/9  -  Elite now", "Milestone: the Elite is due")
-	(town.get_node("%MenuButton") as Button).pressed.emit()
+	runs.return_to_menu(town)
 	home = hideout(runs)
 	check(home.last_stand_button.text == "Resume Last Stand" and "Suspended" in home.last_stand_button.tooltip_text, "Suspended run offers Resume Last Stand")
 	home.last_stand_button.pressed.emit()

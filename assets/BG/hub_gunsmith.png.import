@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cifp85bdchbhb"
-path="res://.godot/imported/favor.png-e59dde83f5aa98716346104151955c59.ctex"
+uid="uid://0wc4jps2povs"
+path="res://.godot/imported/hub_gunsmith.png-857537dc7b040ab74520e9c4a1345bba.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/icons/favor.png"
-dest_files=["res://.godot/imported/favor.png-e59dde83f5aa98716346104151955c59.ctex"]
+source_file="res://assets/BG/hub_gunsmith.png"
+dest_files=["res://.godot/imported/hub_gunsmith.png-857537dc7b040ab74520e9c4a1345bba.ctex"]
 
 [params]
 

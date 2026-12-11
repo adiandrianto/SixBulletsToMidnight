@@ -72,17 +72,22 @@ func exercise() -> void:
 	var run := manager.data
 	await get_tree().process_frame
 	await get_tree().process_frame
-	var minimum: Vector2 = manager.current.get_node("Layout").get_combined_minimum_size()
+	var minimum: Vector2 = board(manager).get_combined_minimum_size()
 	check(minimum.x <= 470 and minimum.y <= 264, "Chapter board fits viewport %s" % minimum)
 	var first := run.lieutenants[0]
 	var second := run.lieutenants[1]
-	check(not run.can_hunt(first) and not run.can_hunt(second) and board(manager).leader_button.disabled, "Start locked")
+	board(manager).preview(chapter.gang_leader)
+	check(not run.can_hunt(first) and not run.can_hunt(second) and board(manager).card.accept_button.disabled, "Start locked")
 	for i in 4:
 		await win_hunt(manager, manager.offered[0])
 		check(run.regular_bounty_wins == i + 1, "Cumulative regular wins")
 		check(run.can_hunt(first) == (i >= 1), "First threshold")
 		check(run.can_hunt(second) == (i == 3), "Second threshold")
 	check(manager.offered.is_empty(), "All leads collected")
+	board(manager).preview(second)
+	var veteran_card := board(manager).card
+	check(veteran_card.name_label.text == run.encounter_enemy(second).title and veteran_card.reward_money_label.text == str(run.contract_reward(second)), "Veteran preview matches encounter")
+	check(board(manager).elite_progress(first).ends_with("2/2"), "Star progress caps at the unlock threshold")
 	manager.select_contract(second, manager.current)
 	var fight := manager.current as CombatScreen
 	fight.combat_finished.emit(true, 20, fight.duel.pouch)
@@ -129,7 +134,7 @@ func exercise() -> void:
 		if index > 3:
 			await get_tree().process_frame
 			await get_tree().process_frame
-			minimum = manager.current.get_node("Layout").get_combined_minimum_size()
+			minimum = board(manager).get_combined_minimum_size()
 			check(minimum.x <= 470 and minimum.y <= 264, "Chapter %d fits viewport %s" % [index + 1, minimum])
 			check(run.chapter == chapter and run.regular_bounty_wins == 0 and run.defeated_lieutenant_ids.is_empty(), "New chapter")
 			for i in chapter.regular_limit:

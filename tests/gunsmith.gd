@@ -67,7 +67,7 @@ func exercise_shop() -> void:
 	expected.append(second.offer.bullet)
 	check(second.offer.sold and data.money == 0 and data.pouch == expected, "money purchase charges money only")
 	check(SaveManager.new(fixture.path).load_campaign().campaign.checkpoint.money == 0, "purchase saved in the checkpoint")
-	town.navigation.current_tab = TownHub.Service.POUCH
+	town.navigation.current_tab = TownHub.Service.LOADOUT
 	check(town.services.get_child(0).get_node("%Total").text.contains(str(expected.size())), "pouch view reflects purchases")
 	manager.earn_money(500)
 	shop.purchase_requested.emit(stock[1])

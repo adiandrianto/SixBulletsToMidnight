@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ca5wff6alnvog"
-path="res://.godot/imported/cylinder_placeholder.png-742de82b1897fc8805bfe63978666413.ctex"
+uid="uid://bxs8qu3psgbti"
+path="res://.godot/imported/town_hub_doctor.png-5e72ce88db0290c44366fabeebafb192.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/midnight_clock/cylinder_placeholder.png"
-dest_files=["res://.godot/imported/cylinder_placeholder.png-742de82b1897fc8805bfe63978666413.ctex"]
+source_file="res://assets/icons/town_hub_doctor.png"
+dest_files=["res://.godot/imported/town_hub_doctor.png-5e72ce88db0290c44366fabeebafb192.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwicsdgukf4w0"
-path="res://.godot/imported/chamber_next_placeholder.png-24599bcc4fbc515585159f44016f74e2.ctex"
+uid="uid://ddhe28jx6qhel"
+path="res://.godot/imported/combo_list_icon.png-010c4431192d720c75257ac33726e73d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/midnight_clock/chamber_next_placeholder.png"
-dest_files=["res://.godot/imported/chamber_next_placeholder.png-24599bcc4fbc515585159f44016f74e2.ctex"]
+source_file="res://assets/icons/combo_list_icon.png"
+dest_files=["res://.godot/imported/combo_list_icon.png-010c4431192d720c75257ac33726e73d.ctex"]
 
 [params]
 

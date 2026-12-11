@@ -2,91 +2,124 @@ class_name BountyBoard
 extends PanelContainer
 
 signal contract_selected(contract: BountyData)
-const CARD := preload("uid://ctec7cyga7aum")  # res://run/bounty_card.tscn
+const ROW := preload("res://run/bounty_row.tscn")
 
-var _boss: BountyData
+@export_group("Board artwork")
+@export var boss_icon: Texture2D
+@export var elite_icon: Texture2D
+@export var normal_icon: Texture2D
+@export var detail_background: Texture2D
+
+@onready var card: BountyCard = %DetailCard
+var _chosen: BountyData
 var _data: RunData
-@onready var leader_button: Button = %LeaderButton
-@onready var confirm: ConfirmationDialog = %ShowdownConfirm
-@onready var clock_next: Label = %ClockNext
+var _rows: Dictionary[BountyData, Button] = {}
+var _group := ButtonGroup.new()
 
 func _ready() -> void:
-	leader_button.pressed.connect(_on_leader_pressed)
-	confirm.confirmed.connect(_on_showdown_confirmed)
+	(card.get_node("%Artwork") as TextureRect).texture = detail_background
+	card.selected.connect(_accept)
 
 func display(data: RunData, offers: Array[BountyData], boss: BountyData) -> void:
-	for child in %Cards.get_children():
-		%Cards.remove_child(child)
-		child.queue_free()
-	_boss = boss
 	_data = data
-	var payout := data.contract_reward(boss)
-	%Leader.text = "%s - Boss $%d" % [boss.display_name, payout]
-	leader_button.icon = boss.enemy.portrait
-	leader_button.add_theme_constant_override("icon_max_width", 18)
-	leader_button.disabled = not data.can_hunt(boss)
-	leader_button.text = "Defeat all elites (%d/%d)" % [data.defeated_lieutenant_ids.size(), data.lieutenants.size()] if leader_button.disabled else "Hunt Target"
-	if data.stand and leader_button.disabled:
-		leader_button.text = "Encounter %d" % data.stand.config.cycle.size()
-	for child in %Lieutenants.get_children():
-		%Lieutenants.remove_child(child)
-		child.queue_free()
-	%Lieutenants.size_flags_stretch_ratio = maxf(1, data.lieutenants.size())
-	for i in data.lieutenants.size():
-		var target := data.lieutenants[i]
-		var button := Button.new()
-		%Lieutenants.add_child(button)
-		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.add_theme_font_size_override("font_size", 10)
-		button.icon = target.enemy.portrait
-		button.add_theme_constant_override("icon_max_width", 18)
-		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		button.disabled = not data.can_hunt(target)
-		var state := "Hunt Target"
-		if target.id in data.defeated_lieutenant_ids:
-			state = "DEFEATED"
-		elif button.disabled and data.stand:
-			state = "Encounter %d" % (data.stand.elite_position(i) + 1)
-		elif button.disabled:
-			state = "Bounties %d/%d" % [data.regular_bounty_wins, target.enemy.required_bounty_wins]
-		var categories := PackedStringArray(["$%d" % data.contract_reward(target)])
-		if target.awards_ammunition():
-			categories.append("Ammo")
-		if target.awards_trinket():
-			categories.append("Trinket")
-		button.text = "Elite %s\n%s\n%s" % [target.display_name, " / ".join(categories), state]
-		button.tooltip_text = "Elite: %s" % data.encounter_enemy(target).title
-		button.pressed.connect(contract_selected.emit.bind(target))
-	%Available.text = "Regular Bounties: %d/%d" % [data.regular_bounty_wins, data.chapter.regular_limit]
+	var previous := card.bounty
+	for row in _rows.values():
+		row.get_parent().remove_child(row)
+		row.queue_free()
+	_rows.clear()
+	add_row(boss, %BossRows, boss_icon)
+	for target in data.lieutenants:
+		add_row(target, %EliteRows, elite_icon)
+	for target in offers:
+		add_row(target, %NormalRows, normal_icon)
+	var heading: Label = %NormalRows.get_node("../Heading")
+	heading.text = "Normal · %d/%d" % [data.regular_bounty_wins, data.chapter.regular_limit]
 	if data.stand:
-		%Available.text = "Cycle %d  -  %s" % [data.stand.cycle, data.stand.milestone_text(data)]
+		heading.text = "Normal · Cycle %d" % data.stand.cycle
+		heading.tooltip_text = data.stand.milestone_text(data)
 	elif offers.is_empty():
-		%Available.text += " - All leads collected"
-	for contract in offers:
-		var card := add_card(%Cards, contract, 0)
-		var objective: BountyObjectiveData = data.offer_objectives.get(contract.id)
-		if objective:
-			card.add_detail("%s · +$%d" % [objective.title, objective.bonus_money])
-			card.tooltip_text += "\n" + objective.description
+		heading.text += " · All leads collected"
+	var first_available: BountyData
+	for target in _rows:
+		if previous and target.id == previous.id:
+			preview(target)
+			return
+		if not first_available and data.can_hunt(target):
+			first_available = target
+	preview(first_available if first_available else boss)
 
-func add_card(slot: Container, contract: BountyData, lock_threshold: int, unowned_available := true) -> BountyCard:
-	var card := CARD.instantiate() as BountyCard
-	slot.add_child(card)
-	if not _data:
-		card.display(contract, lock_threshold, unowned_available)
-	else:
-		# Cards show the encounter actually fought: Veteran HP, label and pay.
-		card.display(contract, lock_threshold, unowned_available, _data.contract_reward(contract),
-			_data.encounter_enemy(contract), _data.encounter_difficulty(contract))
-	card.selected.connect(contract_selected.emit)
-	return card
+func add_row(target: BountyData, slot: Container, icon: Texture2D) -> void:
+	var row := ROW.instantiate() as Button
+	slot.add_child(row)
+	_rows[target] = row
+	row.button_group = _group
+	var enemy := _data.encounter_enemy(target)
+	row.get_node("Line/Portrait").texture = icon if icon else enemy.portrait
+	row.get_node("Line/Summary/Name").text = enemy.title
+	var prizes := BountyCard.prizes_for(target, _data)
+	var rewards := str(_data.contract_reward(target))
+	for prize in prizes:
+		rewards += " " + prize.replace("Ammo Pack", "Ammo")
+	row.get_node("Line/Summary/Stats/Rewards").text = rewards
+	row.get_node("Line/Summary/Stats/Difficulty").text = _data.encounter_difficulty(target)
+	var progress: Label = row.get_node("Line/Progress")
+	progress.visible = target in _data.lieutenants
+	if progress.visible:
+		progress.text = elite_progress(target)
+	row.tooltip_text = "%s · %s\n$%s %s" % [enemy.title, _data.encounter_difficulty(target), rewards, progress.text]
+	row.accessibility_name = row.tooltip_text
+	row.pressed.connect(preview.bind(target))
 
-func _on_leader_pressed() -> void:
-	_on_showdown_confirmed()
+func elite_progress(target: BountyData) -> String:
+	if target.id in _data.defeated_lieutenant_ids:
+		return "Defeated"
+	if _data.stand:
+		return "Encounter %d" % (_data.stand.elite_position(_data.lieutenants.find(target)) + 1)
+	var required := target.enemy.required_bounty_wins
+	return "★ %d/%d" % [mini(_data.regular_bounty_wins, required), required]
 
-func _on_showdown_confirmed() -> void:
-	if _boss and not leader_button.disabled:
-		contract_selected.emit(_boss)
+func lock_reason(target: BountyData) -> String:
+	if _data.can_hunt(target):
+		return ""
+	if target in _data.lieutenants:
+		var progress := elite_progress(target)
+		if _data.stand or target.id in _data.defeated_lieutenant_ids:
+			return progress
+		return "Complete normal bounties · " + progress
+	if target == _data.chapter.gang_leader:
+		if _data.stand:
+			return "Encounter %d" % _data.stand.config.cycle.size()
+		return "Defeat all elites · %d/%d" % [_data.defeated_lieutenant_ids.size(), _data.lieutenants.size()]
+	return "Unavailable"
+
+func preview(target: BountyData) -> void:
+	_rows[target].button_pressed = true
+	card.display(target, 0, true, _data.contract_reward(target), _data.encounter_enemy(target), _data.encounter_difficulty(target), _data)
+	var tier := "Normal"
+	if target == _data.chapter.gang_leader:
+		tier = "Boss"
+	elif target in _data.lieutenants:
+		tier = "Elite"
+	card.add_detail(tier if target.fighting_style.is_empty() else "%s · %s" % [tier, target.fighting_style])
+	var objective: BountyObjectiveData = _data.offer_objectives.get(target.id)
+	if objective:
+		card.add_detail("%s (+$%d)\n%s" % [objective.title, objective.bonus_money, objective.description])
+	if tier == "Boss" and not _data.stand:
+		card.add_detail(clock_summary(_data))
+	card.set_status(lock_reason(target))
+	card.accept_button.text = "CONTRACT SELECTED" if target == _chosen else "TAKE CONTRACT"
+	card.accept_button.disabled = card.accept_button.disabled or target == _chosen
+
+func mark_chosen(target: BountyData) -> void:
+	_chosen = target
+	if card.bounty == target:
+		card.accept_button.text = "CONTRACT SELECTED"
+		card.accept_button.disabled = true
+
+func _accept(target: BountyData) -> void:
+	if _data.can_hunt(target):
+		mark_chosen(target)
+		contract_selected.emit(target)
 
 
 ## What the Gang Leader brings at this hour, and what riding out now pays.

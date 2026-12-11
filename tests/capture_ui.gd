@@ -83,7 +83,7 @@ func run() -> void:
 	for i in 3:
 		await stand_step(runs)
 	await snap("09_town_last_stand_elite_due")
-	(runs.current.get_node("%MenuButton") as Button).pressed.emit()
+	runs.return_to_menu(runs.current)
 	home = runs.current as HuntersHideout
 	home.navigation.item_selected.emit(0)
 	await snap("10_menu_last_stand_suspended")

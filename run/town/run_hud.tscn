@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dug4xkch5iukb"]
 
 [ext_resource type="Script" uid="uid://b3opfocfxumbt" path="res://run/town/run_hud.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://etffxnpynwom" path="res://ui/icons/money.png" id="3_msajk"]
+[ext_resource type="Texture2D" uid="uid://etffxnpynwom" path="res://assets/icons/money.png" id="3_msajk"]
 
 [node name="RunHUD" type="PanelContainer" unique_id=1490937229]
 script = ExtResource("1")

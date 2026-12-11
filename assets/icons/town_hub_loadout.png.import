@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c46u2kl3mug11"
-path="res://.godot/imported/chamber_passed_placeholder.png-8ab450715649b60af17e94b61aaf485b.ctex"
+uid="uid://b7c7w8w4dsnfg"
+path="res://.godot/imported/town_hub_loadout.png-1293983029242b25a3c87c3ac992541b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/midnight_clock/chamber_passed_placeholder.png"
-dest_files=["res://.godot/imported/chamber_passed_placeholder.png-8ab450715649b60af17e94b61aaf485b.ctex"]
+source_file="res://assets/icons/town_hub_loadout.png"
+dest_files=["res://.godot/imported/town_hub_loadout.png-1293983029242b25a3c87c3ac992541b.ctex"]
 
 [params]
 

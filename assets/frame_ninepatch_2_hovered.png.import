@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkhehucytdniu"
-path="res://.godot/imported/chamber_ahead_placeholder.png-a8dd2e8f75e4b88d47ae7c90d3d99926.ctex"
+uid="uid://bg7drp3ncfchk"
+path="res://.godot/imported/frame_ninepatch_2_hovered.png-fc633881276d723442690dcded2dba7b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/midnight_clock/chamber_ahead_placeholder.png"
-dest_files=["res://.godot/imported/chamber_ahead_placeholder.png-a8dd2e8f75e4b88d47ae7c90d3d99926.ctex"]
+source_file="res://assets/frame_ninepatch_2_hovered.png"
+dest_files=["res://.godot/imported/frame_ninepatch_2_hovered.png-fc633881276d723442690dcded2dba7b.ctex"]
 
 [params]
 

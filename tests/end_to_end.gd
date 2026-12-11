@@ -198,12 +198,12 @@ func campaign_journey() -> void:
 	run = runs.data
 	await fight(regular(), true)
 	var campaign_state := [run.money, run.hp, run.pouch.size(), run.contracts_completed, profile().hunter_xp]
-	(town().get_node("%MenuButton") as Button).pressed.emit()
+	runs.return_to_menu(town())
 	check(not hideout().last_stand_button.disabled, "Last Stand enabled in the menu")
 	hideout().last_stand_button.pressed.emit()
 	check(runs.active_mode == Mode.LAST_STAND and runs.data.money == 0, "Last Stand starts separately")
 	await fight(regular(), true)
-	(town().get_node("%MenuButton") as Button).pressed.emit()
+	runs.return_to_menu(town())
 	(hideout().get_node("%StartHunt") as Button).pressed.emit()
 	run = runs.data
 	check(run.chapter.id == &"chapter_04" and [run.money, run.hp, run.pouch.size(), run.contracts_completed] == campaign_state.slice(0, 4), "Campaign preserved across the mode switch")
@@ -242,7 +242,7 @@ func campaign_journey() -> void:
 	check(run.chapter.id == &"chapter_01" and run.money == 0 and run.owned_trinkets.is_empty() and profile().hunter_xp == xp_after and profile().hunter_rank == rank, "Replay from Chapter 1 keeps Hunt XP and rank")
 	await clear_chapter()
 	check(profile().first_clear_bonus_chapter_ids.count(&"chapter_01") == 1 and profile().hunter_xp == xp_after + PROGRESSION.victory_xp(EnemyDefinition.Tier.ELITE) + PROGRESSION.victory_xp(EnemyDefinition.Tier.BOSS), "Replay pays encounter XP but no second first-clear bonus")
-	(town().get_node("%MenuButton") as Button).pressed.emit()
+	runs.return_to_menu(town())
 
 # --- Last Stand -------------------------------------------------------------------------
 
@@ -286,7 +286,7 @@ func last_stand_journey() -> void:
 			if cycle == 2 and i == 4:
 				# Suspend in town and restart the application.
 				var state := [run.money, run.hp, run.pouch.size(), run.stand.cycle, run.regular_bounty_wins, profile().hunter_xp]
-				(town().get_node("%MenuButton") as Button).pressed.emit()
+				runs.return_to_menu(town())
 				await relaunch()
 				hideout().last_stand_button.pressed.emit()
 				run = runs.data

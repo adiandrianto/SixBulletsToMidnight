@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kf1s42trfo17"
-path="res://.godot/imported/portrait_siluet.png-11a9d0950ef8fdd89486f8cd920a6c0a.ctex"
+uid="uid://d0dknevwph0e2"
+path="res://.godot/imported/hub_bounty_board.png-d83fd7afd286f963b647b787e19d71f2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/portrait_siluet.png"
-dest_files=["res://.godot/imported/portrait_siluet.png-11a9d0950ef8fdd89486f8cd920a6c0a.ctex"]
+source_file="res://assets/BG/hub_bounty_board.png"
+dest_files=["res://.godot/imported/hub_bounty_board.png-d83fd7afd286f963b647b787e19d71f2.ctex"]
 
 [params]
 

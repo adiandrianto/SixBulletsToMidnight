@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://etffxnpynwom"
-path="res://.godot/imported/money.png-17bfd9a2f41aacddf71ef3445598f6a9.ctex"
+uid="uid://dgpkr8u3el8dd"
+path="res://.godot/imported/hub_doctor.png-f52cbbc5e3efbe43bd3654d8cf8d0dc0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/icons/money.png"
-dest_files=["res://.godot/imported/money.png-17bfd9a2f41aacddf71ef3445598f6a9.ctex"]
+source_file="res://assets/BG/hub_doctor.png"
+dest_files=["res://.godot/imported/hub_doctor.png-f52cbbc5e3efbe43bd3654d8cf8d0dc0.ctex"]
 
 [params]
 

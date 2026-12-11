@@ -26,8 +26,8 @@ func run() -> void:
 	shop.trinket_requested.emit()
 	shop.trinket_requested.emit()
 	check(data.money == 8 and data.owned_trinkets == [offer.id] and data.shop_trinket_sold, "one $12 transaction")
-	town.navigation.current_tab = TownHub.Service.TRINKETS
-	var inventory := town.services.get_child(0) as TrinketInventory
+	town.navigation.current_tab = TownHub.Service.LOADOUT
+	var inventory := town.services.get_child(1) as TrinketInventory
 	(inventory.get_node("%Items").get_child(0) as Button).pressed.emit()
 	check(data.equipped_trinkets == [offer.id], "inventory equips")
 	data.owned_trinkets.assign(TrinketManager.ITEMS.keys())

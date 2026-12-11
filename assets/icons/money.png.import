@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bhswjhuaxdk27"
-path="res://.godot/imported/hub_placeholder.png-800afd38adf60d0aee20f025d74ac646.ctex"
+uid="uid://etffxnpynwom"
+path="res://.godot/imported/money.png-bc8cd76aadecb8a413fa814b32c88ab9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/midnight_clock/hub_placeholder.png"
-dest_files=["res://.godot/imported/hub_placeholder.png-800afd38adf60d0aee20f025d74ac646.ctex"]
+source_file="res://assets/icons/money.png"
+dest_files=["res://.godot/imported/money.png-bc8cd76aadecb8a413fa814b32c88ab9.ctex"]
 
 [params]
 

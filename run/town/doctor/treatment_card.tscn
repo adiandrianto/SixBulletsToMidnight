@@ -1,35 +1,67 @@
 [gd_scene format=3 uid="uid://dmx6b0yjo1ck"]
 
 [ext_resource type="Script" uid="uid://c5ypuseb2rpwe" path="res://run/town/doctor/treatment_card.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://etffxnpynwom" path="res://ui/icons/money.png" id="3_8mbyv"]
+[ext_resource type="Theme" uid="uid://ctdwby4cs3rwd" path="res://ui/styles/frontier_theme.tres" id="1_3njv6"]
+[ext_resource type="Texture2D" uid="uid://etffxnpynwom" path="res://assets/icons/money.png" id="3_8mbyv"]
+[ext_resource type="FontFile" uid="uid://dh2ecxp0pmrrd" path="res://ui/font/static/Bitter-Bold.ttf" id="3_turvf"]
 
 [node name="TreatmentCard" type="Button" unique_id=1422020204]
-custom_minimum_size = Vector2(360, 30)
-size_flags_horizontal = 0
-theme_override_colors/font_disabled_color = Color(0.72, 0.72, 0.72, 1)
-theme_override_font_sizes/font_size = 14
+custom_minimum_size = Vector2(150, 36)
+offset_right = 96.0
+offset_bottom = 30.0
+theme = ExtResource("1_3njv6")
+toggle_mode = true
 alignment = 0
 script = ExtResource("1")
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=509047196]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1611358400]
+mouse_behavior_recursive = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_right = 8
 
-[node name="HealthDisplay" type="Label" parent="HBoxContainer2" unique_id=1491034322]
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer" unique_id=509047196]
+layout_mode = 2
+
+[node name="ServiceIcon" type="TextureRect" parent="MarginContainer/HBoxContainer2" unique_id=650675815]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer2" unique_id=1155793759]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ServiceName" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer" unique_id=1810357601]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.76, 0.43, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_fonts/font = ExtResource("3_turvf")
+theme_override_font_sizes/font_size = 14
+text = "Bandage"
 
-[node name="Money" type="TextureRect" parent="HBoxContainer2" unique_id=495822797]
+[node name="HealthDisplay" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer" unique_id=1491034322]
+unique_name_in_owner = true
 layout_mode = 2
+text = "Fuasdn"
+
+[node name="Money" type="TextureRect" parent="MarginContainer/HBoxContainer2" unique_id=495822797]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
 texture = ExtResource("3_8mbyv")
 stretch_mode = 3
 
-[node name="MoneyLabel" type="Label" parent="HBoxContainer2" unique_id=1210311786]
+[node name="MoneyLabel" type="Label" parent="MarginContainer/HBoxContainer2" unique_id=1210311786]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 20
+text = "40"

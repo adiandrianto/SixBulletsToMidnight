@@ -3,10 +3,14 @@ extends Button
 
 var treatment: TreatmentData
 
+@onready var service_name: Label = %ServiceName
+@onready var health_display: Label = %HealthDisplay
+@onready var money_label: Label = %MoneyLabel
+
 func display(definition: TreatmentData) -> void:
 	treatment = definition
-	# The transaction plays its own sound (see RunManager.sound).
-	set_meta(&"sfx", &"")
+	set_meta(&"sfx", &"ui_select")
 	var effect := "Restore full HP" if treatment.full_recovery else "Restore %d HP" % treatment.healing
-	%HealthDisplay.text = " %s · %s" % [treatment.title, effect]
-	%MoneyLabel.text = str(treatment.price)
+	service_name.text = treatment.title
+	health_display.text = effect
+	money_label.text = "$ " + str(treatment.price)
