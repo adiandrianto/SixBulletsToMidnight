@@ -99,12 +99,6 @@ func take_reward() -> void:
 		check(str(bullet.id) in profile().unlocked_ammunition_ids, "Last Stand offers unlocked rounds only (%s)" % bullet.title)
 	else:
 		check(runs.data.chapter.allows_ammunition(bullet), "%s reward respects chapter limits (%s)" % [runs.data.chapter.id, bullet.title])
-	if runs.data.pouch_full:
-		# At capacity a reward is a swap: it replaces one carried round.
-		screen.swap_requested.emit(0, runs.data.pouch[0])
-		screen.swap_requested.emit(0, runs.data.pouch[0])
-		check(runs.data.pouch.size() == before, "Swap keeps a full pouch at capacity")
-		return
 	screen.choice_requested.emit(0)
 	screen.choice_requested.emit(0)
 	check(runs.data.pouch.size() == before + 1, "Reward joins the pouch once")

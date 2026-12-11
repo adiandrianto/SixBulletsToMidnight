@@ -155,8 +155,8 @@ func copy_limit_reached(bullet: BulletDefinition) -> bool:
 	var limit: int = COPY_LIMITS.get(bullet.rarity, -1)
 	return limit >= 0 and copies_of(bullet) >= limit
 
-## Rounds that may still be added to this pouch (copy limits only; at capacity
-## a new round is a swap).
+## Rounds that may still be added to this pouch (copy limits only; past the
+## bandolier's capacity a new round is held back in town).
 func addable(bullets: Array[BulletDefinition]) -> Array[BulletDefinition]:
 	return bullets.filter(func(bullet: BulletDefinition) -> bool: return bullet and not copy_limit_reached(bullet))
 var starting_tricks: Array[TrickDefinition] = []

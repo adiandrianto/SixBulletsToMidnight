@@ -294,11 +294,16 @@ func simulate_run(profile: PlaytestProfile, seed_value: int) -> RunRecord:
 		if reward:
 			var pick := PlaytestShopper.pick_reward(reward, profile)
 			var cards := reward.get_node("%Cards").get_children()
-			if runs.data.pouch_full and pick != AmmunitionRewards.SKIP:
-				var discard := PlaytestShopper.pick_discard(runs.data.pouch, profile)
+			var packed := runs.data.loadout_rounds()
+			if packed.size() >= runs.data.pouch_capacity and pick != AmmunitionRewards.SKIP:
+				# A full bandolier: take the reward, then pack it over the weakest
+				# packed round, as a player would in the Loadout.
+				var discard := PlaytestShopper.pick_discard(packed, profile)
 				var offered := (cards[pick] as BulletCard).bullet
 				if PlaytestShopper.bullet_score(offered, profile) > PlaytestShopper.bullet_score(discard, profile):
-					reward.swap_requested.emit(pick, discard)
+					reward.choice_requested.emit(pick)
+					runs.data.set_packed_quantity(discard, runs.data.packed_quantity(discard) - 1)
+					runs.data.set_packed_quantity(offered, runs.data.packed_quantity(offered) + 1)
 				else:
 					reward.choice_requested.emit(AmmunitionRewards.SKIP)
 			else:

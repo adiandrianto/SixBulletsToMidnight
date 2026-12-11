@@ -104,10 +104,7 @@ func claim(runs: RunManager, pick := 0) -> Array[BulletDefinition]:
 		for card in cards.get_children():
 			options.append(card.bullet)
 		offered_rounds += options.size()
-		if runs.data.pouch_full and options.size() > pick:
-			screen.swap_requested.emit(pick, runs.data.pouch[0])
-		else:
-			screen.choice_requested.emit(pick if options.size() > pick else AmmunitionRewards.SKIP)
+		screen.choice_requested.emit(pick if options.size() > pick else AmmunitionRewards.SKIP)
 	return options
 
 # --- Suites -----------------------------------------------------------------------------

@@ -1,5 +1,5 @@
 extends Node
-## Run pouch limits: revolver capacity, swap-at-capacity rewards, Gunsmith
+## Run pouch limits: revolver capacity, rewards past a full bandolier, Gunsmith
 ## purchases and per-rarity copy limits.
 
 var failures := 0
@@ -63,7 +63,7 @@ func exercise() -> void:
 	var packed_before_purchase := data.packed_quantity(rare)
 	check(runs.try_buy_ammunition(offer, shop) and data.packed_quantity(rare) == packed_before_purchase + 1, "Purchased round starts packed")
 
-	# Fill to capacity: rewards become swaps.
+	# Fill to capacity: a reward still joins the master pouch and waits in town.
 	while data.pouch.size() < data.pouch_capacity:
 		data.pouch.append(DuelCatalog.starting_pouch()[0])
 	check(data.pouch_full and not runs.can_buy_ammunition(offer), "Full pouch blocks Gunsmith purchases")
@@ -73,31 +73,26 @@ func exercise() -> void:
 		finish()
 		return
 	var options := screen.card_container.get_child_count()
-	check(options > 0 and screen.instruction.text.begins_with("Pouch full"), "Full pouch explains the swap")
-	screen.choice_requested.emit(0)
-	await get_tree().process_frame
-	check(runs.current == screen and data.pouch.size() == data.pouch_capacity, "A plain pick cannot overfill the pouch")
+	check(options > 0 and screen.instruction.text.begins_with("Bandolier full"), "Full bandolier explains where the reward goes")
+	check(not screen.has_signal(&"swap_requested"), "Reward screen has no swap step")
 	var offered := (screen.card_container.get_child(0) as BulletCard).bullet
-	screen.card_container.get_child(0).pressed.emit()
-	await get_tree().process_frame
-	check(screen.skip_button.text == "Back" and screen.card_container.get_child_count() >= 1, "Picking a reward lists rounds to leave behind")
-	screen.skip_button.pressed.emit()
-	await get_tree().process_frame
-	check(screen.card_container.get_child_count() == options and screen.skip_button.text != "Back", "Back returns to the reward choice")
-	screen.card_container.get_child(0).pressed.emit()
-	await get_tree().process_frame
-	var discard := (screen.card_container.get_child(0) as BulletCard).bullet
-	var before := data.copies_of(discard)
+	var owned_before := data.pouch.size()
 	var offered_before := data.copies_of(offered)
-	data.set_packed_quantity(discard, 0)
-	var packed_before := data.packed_quantity(offered)
+	var packed_offered_before := data.packed_quantity(offered)
+	var packed_before := data.loadout_rounds().map(func(b: BulletDefinition): return b.id)
+	packed_before.sort()
 	screen.card_container.get_child(0).pressed.emit()
 	await get_tree().process_frame
-	check(data.pouch.size() == data.pouch_capacity, "Swap keeps the pouch at capacity")
-	if offered.id != discard.id:
-		check(data.copies_of(discard) == before - 1 and data.copies_of(offered) == offered_before + 1, "Swap replaces exactly one round")
-	check(data.packed_quantity(offered) == packed_before + 1, "Swapping a reserved copy packs the new reward")
-	check(runs.current is TownHub, "Swap returns to town")
+	check(runs.current is TownHub, "Picking a reward returns to town")
+	check(data.pouch.size() == owned_before + 1 and data.copies_of(offered) == offered_before + 1, "The reward joins the master pouch")
+	check(data.loadout_rounds().size() == data.pouch_capacity, "The bandolier stays at capacity")
+	var packed_after := data.loadout_rounds().map(func(b: BulletDefinition): return b.id)
+	packed_after.sort()
+	check(packed_after == packed_before, "Packed rounds are untouched")
+	check(data.packed_quantity(offered) == packed_offered_before, "The reward waits in town")
+	check(data.adjust_packed_quantity(offered, 1) == false, "Packing it needs a free slot first")
+	var first := data.loadout_rounds()[0]
+	check(data.adjust_packed_quantity(first, -1) and data.adjust_packed_quantity(offered, 1), "The Loadout swaps it in")
 	finish()
 
 func finish() -> void:

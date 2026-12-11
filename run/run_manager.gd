@@ -205,28 +205,16 @@ func finish_reward(contract: BountyData, recovered: int, options: Array[BulletDe
 func open_reward(contract: BountyData, recovered: int, options: Array[BulletDefinition], payout: int, item: TrinketData, progress: ObjectiveProgress) -> void:
 	var screen := router.open(REWARD) as RewardScreen
 	screen.display(contract, recovered, options, payout, item, progress)
-	if data.pouch_full and not options.is_empty():
-		screen.require_swap(data.pouch, data.pouch_capacity)
+	if data.loadout_rounds().size() >= data.pouch_capacity:
+		screen.note_full_bandolier(data.pouch_capacity)
 	screen.choice_requested.connect(claim_reward.bind(screen, options))
-	screen.swap_requested.connect(claim_swap.bind(screen, options))
-
-
-## A full pouch: the chosen reward replaces one carried round.
-func claim_swap(index: int, discard: BulletDefinition, screen: RewardScreen, options: Array[BulletDefinition]) -> void:
-	if not router.is_current(screen) or index < 0 or index >= options.size():
-		return
-	var slot := data.pouch.find_custom(func(carried: BulletDefinition) -> bool: return discard != null and carried.id == discard.id)
-	if slot < 0:
-		return
-	data.remove_owned_round(slot)
-	claim_reward(index, screen, options)
 
 
 func claim_reward(index: int, screen: RewardScreen, options: Array[BulletDefinition]) -> void:
 	if not router.is_current(screen):
 		return
-	if index != AmmunitionRewards.SKIP and data.pouch_full:
-		return  # A full pouch takes a reward only as a swap (claim_swap).
+	# A reward always joins the master pouch. With the bandolier packed full,
+	# show_town() holds the new round back in town for the Loadout.
 	if AmmunitionRewards.apply_choice(index, options, data.pouch):
 		if index != AmmunitionRewards.SKIP:
 			# First-time acquisition of a Discovery round unlocks it; saved by show_town().
