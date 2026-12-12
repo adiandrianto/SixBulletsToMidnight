@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ctlghct26qcy8"]
+
+[ext_resource type="Script" uid="uid://q8qqtswtuflr" path="res://tests/chapter_intro_preview.gd" id="1"]
+
+[node name="ChapterIntroPreview" type="Node" unique_id=1965545635]
+script = ExtResource("1")
+chapter_number = 2

@@ -27,6 +27,9 @@ enum Layout {
 @export var layout := Layout.DIALOGUE
 ## Dialogue: 960×214 (letterbox). Monologue: 960×540 (full screen).
 @export var illustration: Texture2D
+@export var animated_art: PackedScene
+## Use full-bleed artwork with dialogue for the finale.
+@export var full_screen := false
 ## The chapter's one accent colour: the clock hands, the hour on the finale.
 @export var accent := Color(0.937, 0.882, 0.78)
 ## Last button, which starts the chapter.

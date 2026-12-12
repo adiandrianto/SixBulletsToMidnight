@@ -3,30 +3,29 @@
 [ext_resource type="Script" uid="uid://bvdjif7lm7ews" path="res://campaign/chapter_data.gd" id="1"]
 [ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="2"]
 [ext_resource type="Resource" uid="uid://gmrdispv0veq" path="res://campaign/reward_pools/chapter_02_rewards.tres" id="8_mu51r"]
-[ext_resource type="Resource" uid="uid://di6rqjbcs87mw" path="res://run/lieutenants/veteran.tres" id="veteran"]
 [ext_resource type="Resource" uid="uid://buiuilllvqv53" path="res://data/bosses/sister_mercy/sister_mercy_contract.tres" id="boss"]
 [ext_resource type="Resource" uid="uid://cdvjicgvh86t8" path="res://run/contracts/bootlegger.tres" id="c_bootlegger"]
-[ext_resource type="Resource" uid="uid://mh4rwgqj2bz41" path="res://run/contracts/gravedigger.tres" id="c_gravedigger"]
 [ext_resource type="Resource" uid="uid://b6bg3e8xyl8fs" path="res://run/contracts/gambler.tres" id="c_gambler"]
-[ext_resource type="Resource" uid="uid://tyfsc4xa808h" path="res://run/contracts/snake_oil.tres" id="c_snake_oil"]
-[ext_resource type="Resource" uid="uid://n61kw6jelcv" path="res://run/contracts/snakebite.tres" id="c_snakebite"]
+[ext_resource type="Resource" uid="uid://vv55aysdpeuq" path="res://run/contracts/gravedigger.tres" id="c_gravedigger"]
 [ext_resource type="Resource" uid="uid://di46ldsma32y3" path="res://run/contracts/hangman.tres" id="c_hangman"]
+[ext_resource type="Resource" uid="uid://n61kw6jelcv" path="res://run/contracts/snakebite.tres" id="c_snakebite"]
+[ext_resource type="Resource" uid="uid://tyfsc4xa808h" path="res://run/contracts/snake_oil.tres" id="c_snake_oil"]
 [ext_resource type="Resource" path="res://campaign/story/chapter_02_intro.tres" id="story_intro"]
+[ext_resource type="Resource" uid="uid://di6rqjbcs87mw" path="res://run/lieutenants/veteran.tres" id="veteran"]
 
 [resource]
 script = ExtResource("1")
-intro = ExtResource("story_intro")
-town_name = "Mercy Springs"
 id = &"chapter_02"
 display_name = "Chapter 2"
+town_name = "Mercy Springs"
 description = "Collect leads and defeat the elites to unlock the showdown."
 enemy_folder = "res://data/enemies/chapter 2"
 assigned_contracts = Array[ExtResource("2")]([ExtResource("boss"), ExtResource("c_bootlegger"), ExtResource("c_gravedigger"), ExtResource("c_gambler"), ExtResource("c_snake_oil"), ExtResource("c_snakebite"), ExtResource("c_hangman")])
 veteran_variant = ExtResource("veteran")
 next_chapter_id = &"chapter_03"
 reward_pool = ExtResource("8_mu51r")
+intro = ExtResource("story_intro")
 progression_focus = "Three-shot volleys and more Uncommon ammunition. Enemies Poison you and heal themselves."
-volley_length = 3
 max_ammunition_rarity = 1
 restricted_ammunition_categories = PackedInt32Array(7, 8)
 rarity_weight_multipliers = PackedFloat32Array(1, 2, 1)

@@ -4,7 +4,7 @@
 [ext_resource type="Resource" uid="uid://kyqb458xljy1" path="res://data/bullets/burn.tres" id="3_3qsjt"]
 [ext_resource type="Texture2D" uid="uid://cdbxovovfdcep" path="res://assets/bullets_topdown/jammed_topdown.png" id="3_jam"]
 [ext_resource type="Shader" uid="uid://dhpd4s1dru4wa" path="res://prefabs/reserve_hover_outline.gdshader" id="4_outline"]
-[ext_resource type="Shader" path="res://prefabs/golden_chamber.gdshader" id="5_golden"]
+[ext_resource type="Shader" uid="uid://dth61v8ubbqeu" path="res://prefabs/golden_chamber.gdshader" id="5_golden"]
 
 [sub_resource type="Gradient" id="Gradient_a2on0"]
 interpolation_mode = 1
@@ -18,14 +18,13 @@ height = 32
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
-[sub_resource type="ShaderMaterial" id="GoldenRing"]
-shader = ExtResource("5_golden")
-shader_parameter/glow = false
-shader_parameter/center = Vector2(15, 15)
-
 [sub_resource type="ShaderMaterial" id="GoldenGlowMaterial"]
 shader = ExtResource("5_golden")
 shader_parameter/glow = true
+shader_parameter/center = Vector2(15, 15)
+shader_parameter/period = 2.6
+shader_parameter/sweep_seconds = 0.7
+shader_parameter/shine = Color(1, 0.96, 0.78, 1)
 
 [sub_resource type="Gradient" id="GoldenGlowGradient"]
 offsets = PackedFloat32Array(0, 0.55, 1)
@@ -39,14 +38,13 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
-[sub_resource type="StyleBoxFlat" id="GoldenBadgeBox"]
-content_margin_left = 1.0
-content_margin_right = 1.0
-bg_color = Color(1, 0.8, 0.38, 1)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
+[sub_resource type="ShaderMaterial" id="GoldenRing"]
+shader = ExtResource("5_golden")
+shader_parameter/glow = false
+shader_parameter/center = Vector2(15, 15)
+shader_parameter/period = 2.6
+shader_parameter/sweep_seconds = 0.7
+shader_parameter/shine = Color(1, 0.96, 0.78, 1)
 
 [sub_resource type="StyleBoxFlat" id="GoldenFrame"]
 bg_color = Color(0, 0, 0, 0)
@@ -66,6 +64,15 @@ expand_margin_top = 1.0
 expand_margin_right = 1.0
 expand_margin_bottom = 1.0
 
+[sub_resource type="StyleBoxFlat" id="GoldenBadgeBox"]
+content_margin_left = 1.0
+content_margin_right = 1.0
+bg_color = Color(1, 0.8, 0.38, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nan86"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 border_width_left = 1
@@ -79,7 +86,7 @@ corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
 corner_detail = 12
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_3qsjt"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lhj1x"]
 resource_local_to_scene = true
 shader = ExtResource("4_outline")
 shader_parameter/hovered = false
@@ -97,7 +104,7 @@ texture_normal = SubResource("GradientTexture2D_kv1cf")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="GoldenGlow" type="TextureRect" parent="."]
+[node name="GoldenGlow" type="TextureRect" parent="." unique_id=237647031]
 visible = false
 material = SubResource("GoldenGlowMaterial")
 layout_mode = 1
@@ -117,6 +124,7 @@ texture = SubResource("GoldenGlowTexture")
 
 [node name="GoldenFrame" type="Panel" parent="." unique_id=258585372]
 visible = false
+material = SubResource("GoldenRing")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -129,11 +137,12 @@ offset_right = 15.0
 offset_bottom = 15.0
 grow_horizontal = 2
 grow_vertical = 2
-material = SubResource("GoldenRing")
 mouse_filter = 2
 theme_override_styles/panel = SubResource("GoldenFrame")
 
-[node name="GoldenBadge" type="Label" parent="GoldenFrame"]
+[node name="GoldenBadge" type="Label" parent="GoldenFrame" unique_id=435403031]
+modulate = Color(1, 1, 1, 0.78431374)
+z_index = 1
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -169,7 +178,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_nan86")
 
 [node name="BulletArt" parent="." unique_id=29428173 instance=ExtResource("2_bullet")]
 texture_filter = 1
-material = SubResource("ShaderMaterial_3qsjt")
+material = SubResource("ShaderMaterial_lhj1x")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

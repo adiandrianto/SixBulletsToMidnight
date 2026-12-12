@@ -19,6 +19,7 @@ func _ready() -> void:
 func exercise() -> void:
 	check_data()
 	await check_screen()
+	await check_reveals()
 	await check_campaign()
 	print("Chapter intro: %d checks, %d failures" % [checks, failures])
 	get_tree().quit(int(failures > 0))
@@ -57,13 +58,15 @@ func check_screen() -> void:
 	await get_tree().process_frame
 	var done := [false]
 	screen.finished.connect(func() -> void: done[0] = true)
+	check(screen.opening and not screen.dialogue.visible, "Clock precedes captions")
+	screen._opening.custom_step(2.0)
 	var line := screen._current_line()
 	check(screen.index == 0 and line.visible_ratio < 1.0, "The first line types out")
 	check(screen.get_node("%Band").visible and not screen.get_node("%Monologue").visible, "Dialogue layout uses the letterbox strip")
 	screen.advance()
 	check(screen.index == 0 and line.visible_ratio == 1.0, "A click finishes the line first")
 	screen.advance()
-	check(screen.index == 1 and screen.get_node("%Speaker").text == "GUNSMITH" and screen.get_node("%Previous").visible, "The next click shows the next beat, with the previous one above")
+	check(screen.index == 1 and screen.get_node("%Speaker").text == "GUNSMITH" and screen._current_line().visible, "The next click shows the gunsmith's line")
 	check(screen.get_node("%Dots").get_child_count() == screen.beats.size(), "One progress dot per beat")
 	screen.skip_to_end()
 	check(screen.is_last() and screen.continue_button.text == "Start the hunt" and not screen.skip_button.visible, "Skip jumps to the last beat")
@@ -74,9 +77,33 @@ func check_screen() -> void:
 	mono.intro = load("res://campaign/story/chapter_02_intro.tres")
 	add_child(mono)
 	await get_tree().process_frame
-	check(mono.get_node("%Monologue").visible and not mono.get_node("%Band").visible and mono.art.get_parent() == mono, "Monologue layout fills the screen")
+	mono.advance()
+	check(mono.monologue.visible and mono.band.size.y == 270 and mono.shade.visible, "Monologue layout fills the screen")
 	mono.queue_free()
 	await get_tree().process_frame
+
+func check_reveals() -> void:
+	var screen := preload("res://campaign/story/chapter_intro_screen.tscn").instantiate() as ChapterIntroScreen
+	screen.type_speed = 0
+	add_child(screen)
+	for chapter in range(1, 7):
+		var story: ChapterIntro = load("res://campaign/story/chapter_0%d_intro.tres" % chapter)
+		screen.show_intro(story)
+		screen.advance()
+		check(screen.index == 0 and screen.clock.display_hour == story.clock_hour and screen._current_line().visible_ratio == 1, "Click completes opening on first line")
+		var art := screen.tableau
+		check(art.ambient.is_playing() and art.reveal == 0, "Chapter %d starts with ambient motion only" % chapter)
+		var cue: int = [6, 3, 4, 3, 3, 6][chapter - 1]
+		for i in cue:
+			check(not art.reveal_player.is_playing(), "No early reveal")
+			screen.advance()
+		art.reveal_player.advance(0.4)
+		check(art.reveal > 0 and art.reveal < 1, "Chapter %d animates its story cue" % chapter)
+		screen.skip_to_end()
+		check(art.reveal == 1 and not art.reveal_player.is_playing() and screen.is_last(), "Skipping completes the reveal")
+		if chapter == 6:
+			check(screen.band.size.y == 270 and screen.dialogue.visible and screen.continue_button.text == "Face Vane", "Midnight has full-screen dialogue")
+	screen.free()
 
 func check_campaign() -> void:
 	var fixture := CampaignFixture.new()
@@ -95,7 +122,17 @@ func check_campaign() -> void:
 	check(runs.current is TownHub, "Finishing the intro goes to town")
 	check(ChapterIntroScreen.has_seen(profile, runs.data.chapter), "The intro is saved as seen")
 	runs.return_to_menu(runs.current)
-	check(runs.new_campaign(true) == OK and runs.current is TownHub, "A seen intro does not play again")
+	for chapter in runs.campaign.chapters:
+		ChapterIntroScreen.mark_seen(profile, chapter)
+	check(runs.new_campaign(true) == OK and runs.current is ChapterIntroScreen, "A new Campaign replays the Chapter 1 intro")
+	check(not ChapterIntroScreen.has_seen(profile, runs.data.chapter), "A new Campaign resets intro history")
+	check(runs.campaign.chapters.all(func(chapter: ChapterData) -> bool: return not ChapterIntroScreen.has_seen(profile, chapter)), "Every chapter intro can play in the new Campaign")
+	check(CampaignTutorial.is_complete(profile), "Replaying story keeps tutorial completion")
+	intro = runs.current as ChapterIntroScreen
+	intro.skip_to_end()
+	intro.advance()
+	await get_tree().process_frame
+	check(runs.return_to_menu(runs.current) == OK and runs.continue_campaign() == OK and runs.current is TownHub, "Continuing a Campaign keeps its town checkpoint")
 	game.free()
 	fixture.clean()
 

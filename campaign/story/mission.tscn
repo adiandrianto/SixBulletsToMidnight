@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://campaign/story/tableau.tscn" id="base"]
+[ext_resource type="Script" path="res://campaign/story/mission.gd" id="art"]
+
+[node name="mission" instance=ExtResource("base")]
+script = ExtResource("art")
+reveal_beat = 3

@@ -3,6 +3,19 @@
 Open the project once in Godot 4.7 and let it finish importing: folders were
 renamed, so every asset is re-imported on first open. Then run the test scenes.
 
+## Chapter intros
+
+Each Campaign chapter resource sets its `town_name` and links its `ChapterData.intro` to
+`campaign/story/chapter_0N_intro.tres`. Edit the lines there. The `animated_art` scene
+draws the illustration and sets its zero-based `reveal_beat` in the parsed script.
+`assets/story/chapter_0N.svg` is the static fallback. In `chapter_intro.gd`, `beats()` parses `NAME: words`
+as speech, `> words` as a stage direction, and plain text as narration.
+
+`campaign/story/chapter_intro_screen.gd` and its scene handle the typewriter, click to
+advance, and Skip. Dialogue uses a letterboxed art strip except at midnight, monologue uses full-screen art,
+and `clock_face.gd` draws the clock. In `run/run_manager.gd`, `start_chapter()` shows
+the intro before town unless the profile already has the `intro/<chapter id>` milestone.
+
 ## References
 - Scripts and scenes refer to resources by UID (`preload("uid://…")`), with the
   path kept as a trailing comment. Commit the `.uid` files.

@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://campaign/story/chapter_intro.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/story/chapter_02.svg" id="2"]
 
+[ext_resource type="PackedScene" path="res://campaign/story/mission.tscn" id="scene"]
+
 [resource]
 script = ExtResource("1")
 chapter_number = 2
@@ -11,6 +13,7 @@ clock_hour = 7
 place = "Mercy Springs · the mission"
 layout = 1
 illustration = ExtResource("2")
+animated_art = ExtResource("scene")
 accent = Color(0.937, 0.882, 0.78, 1)
 start_label = "Start the hunt"
 lines = "The mission bell rang seven times. Nobody was pulling the rope.\nSister Mercy ran the sick ward here for twenty years. Folks came in coughing and went out cured.\nThe ones who didn't, she held their hands at the end. She never let anybody die alone.\nTurns out she never let them die at all.\nVane gave her the bite, and she gives it to whoever is frightened enough to ask. She calls it mercy.\nThe rest of us call it poison.\nLucille used to bring her bread on Sundays.\nFive hours left. Mercy can pray for me if she likes. She'll need it for herself."

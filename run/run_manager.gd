@@ -546,6 +546,7 @@ func has_unfinished_campaign() -> bool:
 ## New or Replay Campaign: Chapter 1, 0 Money, the Hideout starting loadout.
 ## Unlocks, Hunt XP and Hunt Rank are kept. Replacing an unfinished Campaign
 ## needs confirmed; otherwise returns ERR_ALREADY_EXISTS and changes nothing.
+## Story intros replay from Chapter 1; tutorial completion stays on the profile.
 func new_campaign(confirmed := false) -> Error:
 	if campaign.chapters.is_empty():
 		return ERR_UNAVAILABLE
@@ -553,7 +554,7 @@ func new_campaign(confirmed := false) -> Error:
 		return ERR_ALREADY_EXISTS
 	if campaign.resolving_encounter:
 		return ERR_BUSY
-	return OK if start_chapter(campaign.chapters[0]) else FAILED
+	return OK if start_chapter(campaign.chapters[0], true) else FAILED
 
 
 ## Continue Campaign: the live checkpoint (town, fight or pending reward), or
@@ -610,7 +611,7 @@ func start_run(chapter_id: StringName = &"") -> void:
 	start_chapter(chapter)
 
 
-func start_chapter(chapter: ChapterData) -> bool:
+func start_chapter(chapter: ChapterData, replay_intros := false) -> bool:
 	if not chapter or chapter not in campaign.chapters or chapter.id not in campaign.data.profile.unlocked_chapter_ids:
 		return false
 	if not chapter.roster_problem().is_empty():
@@ -622,6 +623,13 @@ func start_chapter(chapter: ChapterData) -> bool:
 	if is_active():
 		abandon_run(false)
 	campaign.begin_new_campaign()
+	if replay_intros:
+		var profile := campaign.data.profile
+		for story_chapter in campaign.chapters:
+			var milestone := ChapterIntroScreen.seen_id(story_chapter)
+			var milestone_index := profile.completed_onboarding_milestones.find(milestone)
+			if milestone_index >= 0:
+				profile.completed_onboarding_milestones.remove_at(milestone_index)
 	var previous := data
 	data = RunData.new()
 	## test trinket

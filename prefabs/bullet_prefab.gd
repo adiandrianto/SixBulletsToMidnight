@@ -24,7 +24,7 @@ const CATEGORY_ART := {
 			refresh()
 
 @export var limit_hover_to_parent := false
-## Multiplies the amount shown (the golden chamber shows its doubled value).
+## Chamber multiplier used to style the amount label.
 ## Above 1 the amount turns gold.
 var amount_scale := 1.0:
 	set(value):
@@ -69,7 +69,7 @@ func refresh() -> void:
 		BulletDefinition.Category.DISRUPTION,
 	]
 
-	amount_label.text = str(roundi(def.amount * amount_scale)) if amount_label.visible else ""
+	amount_label.text = str(def.amount) if amount_label.visible else ""
 	if _plain_settings == null:
 		_plain_settings = amount_label.label_settings
 	if amount_scale > 1.0 and _plain_settings:

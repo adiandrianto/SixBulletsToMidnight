@@ -1,5 +1,5 @@
 extends SceneTree
-## Golden chamber presentation: the doubled amount and ×2 badge on the golden
+## Golden chamber presentation: the base amount and ×2 badge on the golden
 ## chamber only, the glow only while it holds a round, gold kept by the noir
 ## grade, and the golden shot feedback firing once per golden shot.
 
@@ -38,13 +38,13 @@ func run() -> void:
 	if golden < 0:
 		finish()
 		return
-	# Put a Standard Round there so the doubled amount is predictable.
+	# Put a Standard Round there so the base amount is predictable.
 	var standard: BulletDefinition = DuelCatalog.starting_pouch().filter(func(b: BulletDefinition) -> bool: return b.category == BulletDefinition.Category.ATTACK).front()
 	duel.ammo.chambers[golden].bullet = RoundInstance.new(standard)
 	screen.refresh()
 	var times := duel.golden_multiplier
 	var node := screen.chambers[golden]
-	check(amount_of(golden).text == str(roundi(standard.amount * times)), "Golden chamber shows the doubled amount (%s)" % amount_of(golden).text)
+	check(amount_of(golden).text == str(standard.amount), "Golden chamber shows the base amount (%s)" % amount_of(golden).text)
 	check(amount_of(golden).label_settings.font_size > (amount_of((golden + 1) % 6).label_settings.font_size), "Golden amount is a size up from the others")
 	check(node.get_node("GoldenFrame").visible and node.get_node("GoldenFrame/GoldenBadge").text == GoldenShotFeedback.times(times), "Golden frame and ×%s badge show" % String.num(times))
 	check(node.get_node("GoldenGlow").visible, "Glow shows while the golden chamber holds a round")

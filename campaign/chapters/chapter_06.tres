@@ -3,19 +3,17 @@
 [ext_resource type="Script" uid="uid://bvdjif7lm7ews" path="res://campaign/chapter_data.gd" id="1"]
 [ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="2"]
 [ext_resource type="Resource" uid="uid://cm0jtjorusmn0" path="res://campaign/reward_pools/chapter_06_rewards.tres" id="9_sl4k5"]
-[ext_resource type="Resource" uid="uid://di6rqjbcs87mw" path="res://run/lieutenants/veteran.tres" id="veteran"]
 [ext_resource type="Resource" uid="uid://b5fnbvgugrtwp" path="res://data/bosses/final_undertaker/final_undertaker_contract.tres" id="boss"]
-[ext_resource type="Resource" uid="uid://qh0cri9s1tun3" path="res://run/contracts/hollow_gunman.tres" id="c_hollow_gunman"]
-[ext_resource type="Resource" uid="uid://vlxru1qjta4kn" path="res://run/contracts/revenant.tres" id="c_revenant"]
-[ext_resource type="Resource" uid="uid://n5jb1thwvyh3w" path="res://run/contracts/plague_rider.tres" id="c_plague_rider"]
-[ext_resource type="Resource" uid="uid://wr7w5siiecm3j" path="res://run/contracts/gravekeeper.tres" id="c_gravekeeper"]
-[ext_resource type="Resource" uid="uid://d79ymfrwobmcf" path="res://run/contracts/coroner.tres" id="c_coroner"]
+[ext_resource type="Resource" uid="uid://du31dun33qkn" path="res://run/contracts/coroner.tres" id="c_coroner"]
+[ext_resource type="Resource" uid="uid://dg6k7iv8kcabp" path="res://run/contracts/gravekeeper.tres" id="c_gravekeeper"]
+[ext_resource type="Resource" uid="uid://1dufblsr1dm1" path="res://run/contracts/hollow_gunman.tres" id="c_hollow_gunman"]
+[ext_resource type="Resource" uid="uid://ckbpanp57dutm" path="res://run/contracts/plague_rider.tres" id="c_plague_rider"]
+[ext_resource type="Resource" uid="uid://cawfwq5a0aqrt" path="res://run/contracts/revenant.tres" id="c_revenant"]
 [ext_resource type="Resource" path="res://campaign/story/chapter_06_intro.tres" id="story_intro"]
+[ext_resource type="Resource" uid="uid://di6rqjbcs87mw" path="res://run/lieutenants/veteran.tres" id="veteran"]
 
 [resource]
 script = ExtResource("1")
-intro = ExtResource("story_intro")
-town_name = "Dustwater"
 id = &"chapter_06"
 display_name = "Chapter 6"
 description = "Collect leads and defeat the elites to unlock the showdown."
@@ -23,8 +21,7 @@ enemy_folder = "res://data/enemies/chapter 6"
 assigned_contracts = Array[ExtResource("2")]([ExtResource("boss"), ExtResource("c_hollow_gunman"), ExtResource("c_revenant"), ExtResource("c_plague_rider"), ExtResource("c_gravekeeper"), ExtResource("c_coroner")])
 veteran_variant = ExtResource("veteran")
 reward_pool = ExtResource("9_sl4k5")
+intro = ExtResource("story_intro")
 progression_focus = "The final judgment: the hardest combinations of everything you have faced."
-volley_length = 3
-max_ammunition_rarity = 2
 restricted_ammunition_categories = PackedInt32Array()
 rarity_weight_multipliers = PackedFloat32Array(1, 1, 1)

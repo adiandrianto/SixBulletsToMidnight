@@ -3,7 +3,7 @@ extends Node
 signal quit_confirmed
 
 @export var playtest_mode := true
-@export var questionnaire_url := "https://forms.gle/7qcS1DUymbeaX6PF9"
+@export var questionnaire_url := "https://docs.google.com/forms/d/e/1FAIpQLSdxU9lGhjce3TMxOlzYHTiOzC5shhTqxaxkE0qESa_0P316fA/viewform?usp=header"
 
 @onready var prompt: ConfirmationDialog = $QuitPrompt
 var questionnaire_opened := false

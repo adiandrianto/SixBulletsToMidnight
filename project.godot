@@ -13,7 +13,6 @@ config_version=5
 config/name="Six Bullets to Midnight"
 run/main_scene="uid://b1kqprnd3yrbr"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
 
 [autoload]
 

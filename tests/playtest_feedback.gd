@@ -18,7 +18,7 @@ func run() -> void:
 	var mode := OS.get_cmdline_user_args()
 	manager.playtest_mode = not mode.has("--disabled")
 	manager.launch_browser = func(url: String) -> Error:
-		check(url == "https://forms.gle/7qcS1DUymbeaX6PF9", "Unexpected form URL")
+		check(url == "https://docs.google.com/forms/d/e/1FAIpQLSdxU9lGhjce3TMxOlzYHTiOzC5shhTqxaxkE0qESa_0P316fA/viewform?usp=header", "Unexpected form URL")
 		launches += 1
 		return OK
 	var game := fixture.game()
