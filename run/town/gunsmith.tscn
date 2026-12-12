@@ -7,17 +7,7 @@
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qeodn"]
 texture = ExtResource("1_qvl16")
 
-[sub_resource type="StyleBoxFlat" id="Card"]
-content_margin_left = 5.0
-content_margin_top = 4.0
-content_margin_right = 5.0
-content_margin_bottom = 4.0
-bg_color = Color(0.07, 0.055, 0.043, 0.92)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.365, 0.298, 0.208, 1)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gnmpg"]
 
 [sub_resource type="StyleBoxFlat" id="ArtFrame"]
 bg_color = Color(0.05, 0.043, 0.035, 1)
@@ -27,13 +17,7 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.227, 0.192, 0.153, 1)
 
-[sub_resource type="StyleBoxFlat" id="Placeholder"]
-bg_color = Color(0.149, 0.137, 0.122, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.435, 0.396, 0.337, 1)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_612qp"]
 
 [sub_resource type="StyleBoxFlat" id="Checkout"]
 content_margin_left = 6.0
@@ -44,76 +28,79 @@ bg_color = Color(0.047, 0.039, 0.031, 0.88)
 border_width_top = 1
 border_color = Color(0.435, 0.396, 0.337, 1)
 
-[node name="Gunsmith" type="PanelContainer"]
+[node name="Gunsmith" type="PanelContainer" unique_id=735323195]
 custom_minimum_size = Vector2(480, 270)
 theme_override_styles/panel = SubResource("StyleBoxTexture_qeodn")
 script = ExtResource("1")
 
-[node name="Layer" type="Control" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1409659056]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 32
+
+[node name="HboxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=311307666]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Details" type="PanelContainer" parent="Layer"]
+[node name="Details" type="PanelContainer" parent="MarginContainer/HboxContainer" unique_id=623140772]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 8.0
-offset_top = 26.0
-offset_right = 218.0
-offset_bottom = 66.0
-theme_override_styles/panel = SubResource("Card")
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_gnmpg")
 
-[node name="Row" type="HBoxContainer" parent="Layer/Details"]
+[node name="Row" type="HBoxContainer" parent="MarginContainer/HboxContainer/Details" unique_id=1142296447]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="ArtFrame" type="PanelContainer" parent="Layer/Details/Row"]
+[node name="ArtFrame" type="PanelContainer" parent="MarginContainer/HboxContainer/Details/Row" unique_id=584928193]
 custom_minimum_size = Vector2(26, 32)
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_styles/panel = SubResource("ArtFrame")
 
-[node name="DetailArt" type="TextureRect" parent="Layer/Details/Row/ArtFrame"]
+[node name="DetailArt" type="TextureRect" parent="MarginContainer/HboxContainer/Details/Row/ArtFrame" unique_id=1028118325]
 unique_name_in_owner = true
+texture_filter = 1
 layout_mode = 2
 stretch_mode = 5
-texture_filter = 1
 
-[node name="Text" type="VBoxContainer" parent="Layer/Details/Row"]
+[node name="Text" type="VBoxContainer" parent="MarginContainer/HboxContainer/Details/Row" unique_id=2047639353]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 1
 
-[node name="Heading" type="HBoxContainer" parent="Layer/Details/Row/Text"]
+[node name="Heading" type="HBoxContainer" parent="MarginContainer/HboxContainer/Details/Row/Text" unique_id=823125418]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="DetailTitle" type="Label" parent="Layer/Details/Row/Text/Heading"]
+[node name="DetailTitle" type="Label" parent="MarginContainer/HboxContainer/Details/Row/Text/Heading" unique_id=1561048189]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.937, 0.882, 0.78, 1)
-theme_override_fonts/font = ExtResource("2_rye")
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 11
 text = "Pick from the shelf"
 
-[node name="DetailRarity" type="Label" parent="Layer/Details/Row/Text/Heading"]
+[node name="DetailRarity" type="Label" parent="MarginContainer/HboxContainer/Details/Row/Text/Heading" unique_id=160462750]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 4
 theme_override_font_sizes/font_size = 6
 text = "TIP"
 
-[node name="Spacer" type="Control" parent="Layer/Details/Row/Text/Heading"]
+[node name="Spacer" type="Control" parent="MarginContainer/HboxContainer/Details/Row/Text/Heading" unique_id=2028103019]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="DetailPrice" type="Label" parent="Layer/Details/Row/Text/Heading"]
+[node name="DetailPrice" type="Label" parent="MarginContainer/HboxContainer/Details/Row/Text/Heading" unique_id=1876204871]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.616, 0.569, 0.486, 1)
 theme_override_font_sizes/font_size = 8
 
-[node name="DetailText" type="Label" parent="Layer/Details/Row/Text"]
+[node name="DetailText" type="Label" parent="MarginContainer/HboxContainer/Details/Row/Text" unique_id=1543879083]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
@@ -122,42 +109,15 @@ theme_override_font_sizes/font_size = 8
 text = "Click items to add them. Click again to put one back."
 autowrap_mode = 3
 
-[node name="Cabinet" type="Control" parent="Layer"]
+[node name="Cabinet" type="Control" parent="MarginContainer/HboxContainer" unique_id=1303731575]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 235.0
-offset_top = 24.0
-offset_right = 472.0
-offset_bottom = 243.0
+custom_minimum_size = Vector2(250, 0)
+custom_maximum_size = Vector2(250, -1)
+layout_mode = 2
+size_flags_horizontal = 10
 mouse_filter = 2
 
-[node name="Placeholder" type="Panel" parent="Layer/Cabinet"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("Placeholder")
-
-[node name="PlaceholderLabel" type="Label" parent="Layer/Cabinet/Placeholder"]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -120.0
-offset_top = 2.0
-offset_right = -4.0
-offset_bottom = 10.0
-grow_horizontal = 0
-theme_override_colors/font_color = Color(0.616, 0.569, 0.486, 1)
-theme_override_font_sizes/font_size = 6
-text = "Cabinet texture · 237×219"
-horizontal_alignment = 2
-
-[node name="CabinetArt" type="TextureRect" parent="Layer/Cabinet"]
+[node name="Placeholder" type="Panel" parent="MarginContainer/HboxContainer/Cabinet" unique_id=357855347]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -166,10 +126,20 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-expand_mode = 1
+theme_override_styles/panel = SubResource("StyleBoxEmpty_612qp")
+
+[node name="CabinetArt" type="TextureRect" parent="MarginContainer/HboxContainer/Cabinet" unique_id=296311081]
+unique_name_in_owner = true
 texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="Content" type="MarginContainer" parent="Layer/Cabinet"]
+[node name="Content" type="MarginContainer" parent="MarginContainer/HboxContainer/Cabinet" unique_id=108536649]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -182,71 +152,70 @@ theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 1
 
-[node name="Shelves" type="VBoxContainer" parent="Layer/Cabinet/Content"]
+[node name="Shelves" type="VBoxContainer" parent="MarginContainer/HboxContainer/Cabinet/Content" unique_id=846449226]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 2
 
-[node name="Common" type="VBoxContainer" parent="Layer/Cabinet/Content/Shelves"]
+[node name="Common" type="VBoxContainer" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves" unique_id=325020210]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 0
 
-[node name="Fine" type="VBoxContainer" parent="Layer/Cabinet/Content/Shelves"]
+[node name="Fine" type="VBoxContainer" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves" unique_id=585733817]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 0
 
-[node name="Trinkets" type="VBoxContainer" parent="Layer/Cabinet/Content/Shelves"]
+[node name="Trinkets" type="VBoxContainer" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves" unique_id=1444119325]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 0
 
-[node name="Fill" type="Control" parent="Layer/Cabinet/Content/Shelves"]
+[node name="Fill" type="Control" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves" unique_id=469748815]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="Checkout" type="PanelContainer" parent="Layer/Cabinet/Content/Shelves"]
+[node name="Checkout" type="PanelContainer" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves" unique_id=1922289989]
 layout_mode = 2
 theme_override_styles/panel = SubResource("Checkout")
 
-[node name="Row" type="HBoxContainer" parent="Layer/Cabinet/Content/Shelves/Checkout"]
+[node name="Row" type="HBoxContainer" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves/Checkout" unique_id=958145617]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Summary" type="VBoxContainer" parent="Layer/Cabinet/Content/Shelves/Checkout/Row"]
+[node name="Summary" type="VBoxContainer" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves/Checkout/Row" unique_id=523946366]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_override_constants/separation = 0
 
-[node name="Count" type="Label" parent="Layer/Cabinet/Content/Shelves/Checkout/Row/Summary"]
+[node name="Count" type="Label" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves/Checkout/Row/Summary" unique_id=1780944923]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.616, 0.569, 0.486, 1)
 theme_override_font_sizes/font_size = 8
 text = "Nothing selected"
 
-[node name="After" type="Label" parent="Layer/Cabinet/Content/Shelves/Checkout/Row/Summary"]
+[node name="After" type="Label" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves/Checkout/Row/Summary" unique_id=1751230711]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 8
 text = "Money $0"
 
-[node name="Total" type="Label" parent="Layer/Cabinet/Content/Shelves/Checkout/Row"]
+[node name="Total" type="Label" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves/Checkout/Row" unique_id=1216563172]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 4
 theme_override_colors/font_color = Color(0.937, 0.882, 0.78, 1)
 theme_override_fonts/font = ExtResource("2_rye")
 theme_override_font_sizes/font_size = 12
 text = "$0"
 
-[node name="Buy" type="Button" parent="Layer/Cabinet/Content/Shelves/Checkout/Row"]
+[node name="Buy" type="Button" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves/Checkout/Row" unique_id=1345062622]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2

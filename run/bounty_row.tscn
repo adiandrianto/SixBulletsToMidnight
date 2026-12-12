@@ -48,10 +48,10 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 9
 text_overrun_behavior = 3
 
-[node name="Difficulty" type="Label" parent="Line/Summary/Stats" unique_id=1460646133]
+[node name="Progress" type="Label" parent="Line/Summary/Stats" unique_id=2835088]
 layout_mode = 2
 theme_override_font_sizes/font_size = 9
 
-[node name="Progress" type="Label" parent="Line" unique_id=2835088]
+[node name="Difficulty" type="Label" parent="Line/Summary/Stats" unique_id=1460646133]
 layout_mode = 2
 theme_override_font_sizes/font_size = 9

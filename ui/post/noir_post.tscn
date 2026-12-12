@@ -1,21 +1,63 @@
-[gd_scene load_steps=4 format=3 uid="uid://dpgxgfe7uhl5n"]
+[gd_scene format=3 uid="uid://dpgxgfe7uhl5n"]
 
 [ext_resource type="Script" uid="uid://q48psx3evklg" path="res://ui/post/noir_post.gd" id="1_post"]
 [ext_resource type="Shader" uid="uid://driue8uop0skw" path="res://ui/post/noir_post.gdshader" id="2_post"]
+[ext_resource type="Shader" uid="uid://dqu4qx4ckm7xq" path="res://ui/post/grain.gdshader" id="3_g6vdi"]
 
 [sub_resource type="ShaderMaterial" id="NoirGrade"]
 shader = ExtResource("2_post")
+shader_parameter/virtual_size = Vector2(480, 270)
+shader_parameter/grade_strength = 0.70000003325
+shader_parameter/ramp_ink = Color(0.035, 0.033, 0.04, 1)
+shader_parameter/ramp_shadow = Color(0.19, 0.19, 0.215, 1)
+shader_parameter/ramp_mid = Color(0.47, 0.445, 0.41, 1)
+shader_parameter/ramp_light = Color(0.75, 0.7, 0.61, 1)
+shader_parameter/ramp_paper = Color(0.94, 0.885, 0.78, 1)
+shader_parameter/contrast = 1.08
+shader_parameter/accent_color = Color(0.722, 0.227, 0.18, 1)
+shader_parameter/accent_keep = 1.0
+shader_parameter/color_keep = 0.6
+shader_parameter/vignette = 0.30000001425
+shader_parameter/grain = 0.030000001425
+shader_parameter/flicker = 0.0070000003325
+shader_parameter/film_fps = 12.0
+shader_parameter/burn = 0.0
+shader_parameter/poison = 0.0
+shader_parameter/critical = 0.0
+shader_parameter/heart_rate = 1.2
+shader_parameter/hurt = 0.0
+shader_parameter/burn_color = Color(1, 0.608, 0.259, 1)
+shader_parameter/poison_color = Color(0.42, 0.576, 0.22, 1)
+shader_parameter/blood_color = Color(0.722, 0.227, 0.18, 1)
+shader_parameter/hurt_color = Color(0.722, 0.227, 0.18, 1)
 
-[node name="PostFX" type="CanvasLayer"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gnmpg"]
+shader = ExtResource("3_g6vdi")
+shader_parameter/grain_amount = 0.18
+shader_parameter/vignette_strength = 0.31600001501
+shader_parameter/chroma_nudge = 2.0
+shader_parameter/base_color = Color(0.039215688, 0.039215688, 0.07058824, 0.44705883)
+shader_parameter/flash = 0.0
+shader_parameter/grain_speed = 11.0
+
+[node name="PostFX" type="CanvasLayer" unique_id=1177329146]
 process_mode = 3
 layer = 100
 script = ExtResource("1_post")
 
-[node name="Grade" type="ColorRect" parent="."]
+[node name="Grade" type="ColorRect" parent="." unique_id=294415325]
 material = SubResource("NoirGrade")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=60548012]
+visible = false
+material = SubResource("ShaderMaterial_gnmpg")
+custom_minimum_size = Vector2(480, 270)
+offset_right = 40.0
+offset_bottom = 40.0
 mouse_filter = 2

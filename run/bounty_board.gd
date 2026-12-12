@@ -57,7 +57,7 @@ func add_row(target: BountyData, slot: Container) -> void:
 		rewards += " " + prize.replace("Ammo Pack", "Ammo")
 	row.get_node("Line/Summary/Stats/Rewards").text = rewards
 	row.get_node("Line/Summary/Stats/Difficulty").text = _data.encounter_difficulty(target)
-	var progress: Label = row.get_node("Line/Progress")
+	var progress: Label = row.get_node("Line/Summary/Stats/Progress")
 	progress.visible = target in _data.lieutenants
 	if progress.visible:
 		progress.text = elite_progress(target)

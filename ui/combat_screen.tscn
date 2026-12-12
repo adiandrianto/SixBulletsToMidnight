@@ -1188,7 +1188,7 @@ size_flags_vertical = 8
 
 [node name="ReserveSlots" type="HFlowContainer" parent="MarginContainer/LeftPanel/ReservePanelContainer/MarginContainer/ReservePanel" unique_id=1129093392]
 layout_mode = 2
-theme_override_constants/h_separation = -4
+theme_override_constants/h_separation = 0
 
 [node name="Reserve1" parent="MarginContainer/LeftPanel/ReservePanelContainer/MarginContainer/ReservePanel/ReserveSlots" unique_id=1296715486 instance=ExtResource("reserve")]
 unique_name_in_owner = true
