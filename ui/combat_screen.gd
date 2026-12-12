@@ -351,9 +351,9 @@ func attack_input_roots() -> Array[Control]:
 		$MarginContainer/LeftPanel/TurnPanel,
 		$MarginContainer/LeftPanel/TPHBoxContainer,
 		$MarginContainer/LeftPanel/TricksPanelContainer,
-		$MarginContainer/LeftPanel/Title,
+		%ReserveTitle,
 		$MarginContainer/LeftPanel/ReservePanelContainer,
-		$MarginContainer/LeftPanel/HBoxContainer/VBoxContainer,
+		%TrinketContainer,
 	]
 
 

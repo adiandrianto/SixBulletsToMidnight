@@ -1162,6 +1162,7 @@ autowrap_mode = 3
 max_lines_visible = 2
 
 [node name="ReserveTitle" type="Label" parent="MarginContainer/LeftPanel" unique_id=989359231]
+unique_name_in_owner = true
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 3)
@@ -1377,31 +1378,32 @@ theme_override_font_sizes/font_size = 8
 text = "Turn 1"
 autowrap_mode = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/LeftPanel/HBoxContainer" unique_id=1972344957]
+[node name="TrinketContainer" type="VBoxContainer" parent="MarginContainer/LeftPanel/HBoxContainer" unique_id=1972344957]
+unique_name_in_owner = true
 layout_mode = 2
 offset_transform_enabled = true
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="MarginContainer/LeftPanel/HBoxContainer/VBoxContainer" unique_id=1756091633]
+[node name="Label" type="Label" parent="MarginContainer/LeftPanel/HBoxContainer/TrinketContainer" unique_id=1756091633]
 layout_mode = 2
 size_flags_vertical = 10
 text = "TRINKETS"
 vertical_alignment = 1
 
-[node name="TrinketSlot" type="HBoxContainer" parent="MarginContainer/LeftPanel/HBoxContainer/VBoxContainer" unique_id=1157559699]
+[node name="TrinketSlot" type="HBoxContainer" parent="MarginContainer/LeftPanel/HBoxContainer/TrinketContainer" unique_id=1157559699]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Trinket1" parent="MarginContainer/LeftPanel/HBoxContainer/VBoxContainer/TrinketSlot" unique_id=1673584694 instance=ExtResource("trinket_card")]
+[node name="Trinket1" parent="MarginContainer/LeftPanel/HBoxContainer/TrinketContainer/TrinketSlot" unique_id=1673584694 instance=ExtResource("trinket_card")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Trinket2" parent="MarginContainer/LeftPanel/HBoxContainer/VBoxContainer/TrinketSlot" unique_id=1977574329 instance=ExtResource("trinket_card")]
+[node name="Trinket2" parent="MarginContainer/LeftPanel/HBoxContainer/TrinketContainer/TrinketSlot" unique_id=1977574329 instance=ExtResource("trinket_card")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Trinket3" parent="MarginContainer/LeftPanel/HBoxContainer/VBoxContainer/TrinketSlot" unique_id=435295139 instance=ExtResource("trinket_card")]
+[node name="Trinket3" parent="MarginContainer/LeftPanel/HBoxContainer/TrinketContainer/TrinketSlot" unique_id=435295139 instance=ExtResource("trinket_card")]
 unique_name_in_owner = true
 layout_mode = 2
 
