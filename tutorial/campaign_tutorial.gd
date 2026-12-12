@@ -36,8 +36,21 @@ var current: TutorialLesson
 var current_turn := 0
 var combos_seen := {}
 var burn_ticked := false
+## Set when the player opens the combo list during a lesson's fight.
+var combo_list_opened := false
 var _evaluating := false
 var _skip_armed := false
+var _poll := 0.0
+
+
+func _process(_delta: float) -> void:
+	# Some moments (a reload animation ending) emit no duel signal; re-check
+	# a few times a second while lessons are waiting.
+	if is_instance_valid(combat) and (current == null or not current.needs_continue) and (current or not lessons.is_empty()):
+		_poll += _delta
+		if _poll >= 0.2:
+			_poll = 0.0
+			_queue_evaluate()
 
 
 func _ready() -> void:
@@ -84,6 +97,8 @@ func attach_combat(screen: CombatScreen, contract_id: StringName) -> void:
 	combat = screen
 	combos_seen.clear()
 	burn_ticked = false
+	combo_list_opened = false
+	combat.combo_list_button.pressed.connect(_on_combo_list)
 	lessons.assign(_lessons_for(contract_id).filter(func(lesson: TutorialLesson) -> bool: return not _seen(lesson.id)))
 	var duel := combat.duel
 	duel.changed.connect(_queue_evaluate)
@@ -111,6 +126,8 @@ func detach() -> void:
 			combat.practice_gate = Callable()
 		if combat.tree_exiting.is_connected(detach):
 			combat.tree_exiting.disconnect(detach)
+		if combat.combo_list_button.pressed.is_connected(_on_combo_list):
+			combat.combo_list_button.pressed.disconnect(_on_combo_list)
 	combat = null
 	lessons.clear()
 	current = null
@@ -132,6 +149,9 @@ func _drifter_lessons() -> Array[TutorialLesson]:
 		TutorialLesson.make(&"intent", "Every turn starts with the enemy's intent: what they will do after you fire. Here Drifter plans to shoot you. Hover an intent for details.", _turn_prep.bind(1), true) \
 			.pointing(func() -> Control: return combat.intent) \
 			.then(_stage.bind([standard, standard])),
+		TutorialLesson.make(&"golden", "This is the golden chamber. A round fired from it counts %s: damage, Block, healing, all of it. Your first spin starts here." % _golden_word(), _turn_prep.bind(1), true) \
+			.pointing(func() -> Control: return _chamber_control(_golden_index())) \
+			.unless(func() -> bool: return _golden_index() < 0),
 		TutorialLesson.make(&"spin", "In Chapter 1 your revolver fires 2 chambers a turn. SPIN & FIRE picks a starting chamber, then fires clockwise. Press SPIN & FIRE.", _turn_prep.bind(1)) \
 			.pointing(func() -> Control: return combat.fire) \
 			.until(func() -> bool: return not _prep()),
@@ -139,6 +159,9 @@ func _drifter_lessons() -> Array[TutorialLesson]:
 			.pointing(func() -> Control: return combat.volley_hud) \
 			.until(_next_turn) \
 			.unless(_next_turn),
+		TutorialLesson.make(&"combo_list", "Every combo and the rounds it needs are in the combo list. Open it any time on your turn.", func() -> bool: return _settled() and _turn() >= 2) \
+			.pointing(func() -> Control: return combat.combo_list_button) \
+			.until(func() -> bool: return combo_list_opened or not _prep()),
 		TutorialLesson.make(&"guard", "Drifter will shoot again. A Guard Round gives Block, and Block soaks damage before your HP. Fire one before he shoots.", func() -> bool: return _prep() and _turn() >= 2 and _intent() in [Intent.ATTACK, Intent.MULTI_ATTACK] and _loaded_index(Category.GUARD) >= 0, true) \
 			.pointing(func() -> Control: return _chamber_control(_loaded_index(Category.GUARD))),
 		TutorialLesson.make(&"quick_load", "Tricks cost TP, and you get 1 TP back every turn. Quick Load (1 TP) swaps a reserve round with a chamber. Use it to put two Standard Rounds side by side for another Double Tap.", func() -> bool: return _prep() and _turn() >= 2 and combat.duel.tp >= 1 and _trick(&"quick_load") != null, true) \
@@ -342,6 +365,30 @@ func _mark_seen(lesson_id: StringName) -> void:
 
 
 # --- Duel reads and staging -----------------------------------------------------------
+
+func _on_combo_list() -> void:
+	combo_list_opened = true
+	_queue_evaluate()
+
+
+## The first golden chamber, or -1 when this revolver has none.
+func _golden_index() -> int:
+	for chamber in combat.duel.ammo.chambers:
+		if chamber.modifier == Chamber.Modifier.GOLDEN:
+			return chamber.index
+	return -1
+
+
+func _golden_word() -> String:
+	var times := combat.duel.golden_multiplier
+	return "double" if is_equal_approx(times, 2.0) else "×%s" % String.num(times)
+
+
+## Preparation with the cylinder's reload animation finished, so every
+## control the lesson points at can be used.
+func _settled() -> bool:
+	return _prep() and combat.reload_tween == null
+
 
 func _prep() -> bool:
 	return is_instance_valid(combat) and combat.duel.state == Duel.State.PLAYER_PREPARATION
