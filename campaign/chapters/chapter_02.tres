@@ -11,9 +11,12 @@
 [ext_resource type="Resource" uid="uid://tyfsc4xa808h" path="res://run/contracts/snake_oil.tres" id="c_snake_oil"]
 [ext_resource type="Resource" uid="uid://n61kw6jelcv" path="res://run/contracts/snakebite.tres" id="c_snakebite"]
 [ext_resource type="Resource" uid="uid://di46ldsma32y3" path="res://run/contracts/hangman.tres" id="c_hangman"]
+[ext_resource type="Resource" path="res://campaign/story/chapter_02_intro.tres" id="story_intro"]
 
 [resource]
 script = ExtResource("1")
+intro = ExtResource("story_intro")
+town_name = "Mercy Springs"
 id = &"chapter_02"
 display_name = "Chapter 2"
 description = "Collect leads and defeat the elites to unlock the showdown."

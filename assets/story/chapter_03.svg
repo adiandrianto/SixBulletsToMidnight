@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="214" viewBox="0 0 960 214">
+<!-- Chapter 3: the saloon at Coyote Crossing. Accent: red (the queen of hearts on the bar). -->
+<rect width="960" height="214" fill="#14120f"/>
+<path d="M480 0 L480 40" stroke="#0b0a09" stroke-width="3"/>
+<path d="M452 40 L508 40 L496 58 L464 58 Z" fill="#0b0a09"/>
+<ellipse cx="480" cy="66" rx="70" ry="22" fill="#cfc6b0" opacity="0.12"/>
+<rect x="250" y="60" width="460" height="10" fill="#0b0a09"/>
+<g fill="#0b0a09"><rect x="282" y="40" width="10" height="20"/><rect x="300" y="34" width="10" height="26"/><rect x="318" y="44" width="10" height="16"/><rect x="650" y="38" width="10" height="22"/><rect x="668" y="44" width="10" height="16"/></g>
+<rect x="0" y="150" width="960" height="64" fill="#0b0a09"/>
+<rect x="200" y="142" width="560" height="10" fill="#050504"/>
+<path d="M590 142 L590 84 Q590 70 604 66 Q596 58 600 50 Q608 42 618 46 Q628 52 622 66 Q636 70 636 84 L636 142 Z" fill="#050504"/>
+<rect x="636" y="96" width="22" height="5" fill="#050504"/>
+<path d="M300 214 L304 130 Q306 116 318 112 L314 104 L290 104 Q296 96 314 96 L330 96 Q348 96 354 104 L330 104 L326 112 Q338 116 340 130 L346 214 Z" fill="#030303"/>
+<g transform="translate(468 120) rotate(-8)"><rect width="18" height="24" fill="#cfc6b0"/><path d="M9 8 C5 3 1 8 9 15 C17 8 13 3 9 8 Z" fill="#d94c49"/></g>
+</svg>

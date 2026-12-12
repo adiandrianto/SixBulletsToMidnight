@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ChapterIntro" format=3]
+
+[ext_resource type="Script" path="res://campaign/story/chapter_intro.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/story/chapter_01.svg" id="2"]
+
+[resource]
+script = ExtResource("1")
+chapter_number = 1
+hour = "Six O'Clock"
+clock_hour = 6
+place = "Dustwater · the Gunsmith's back room"
+layout = 0
+illustration = ExtResource("2")
+accent = Color(0.937, 0.882, 0.78, 1)
+start_label = "Start the hunt"
+lines = "> The forge glows. The Gambler sets a small silver cross on the anvil.\nGUNSMITH: That's Lucille's.\nGAMBLER: She gave it to me this morning. Said I needed it more than she did.\nGUNSMITH: And tonight Vane took her up to the chapel on the hill. You know what happens at midnight.\nGAMBLER: She stops being Lucille. Unless the one who bit her is in the ground first.\nGUNSMITH: Then you'll want this melted into your iron.\n> He pours. The silver runs into one chamber of the cylinder and cools gold in the firelight.\nGUNSMITH: One chamber. Whatever leaves it hits twice as hard. Holy things don't like to be wasted.\nGAMBLER: Six chambers. Six hours.\nGUNSMITH: Five of his stand between you and him. His Grave Rider's on the road tonight, digging holes for anyone who comes looking.\nGUNSMITH: Start there. And learn to aim, boy."

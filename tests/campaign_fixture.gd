@@ -6,6 +6,9 @@ var path := directory.path_join("campaign.json")
 ## Most suites test the game past its first Campaign, so the Chapter 1
 ## tutorial counts as done. Set true to play it (tests/campaign_tutorial.gd).
 var tutorial := false
+## Chapter intro scenes count as seen, so a new chapter opens straight on its
+## town. Set true to play them (tests/chapter_intro.gd).
+var intros := false
 
 func game() -> Node:
 	DirAccess.make_dir_recursive_absolute(directory)
@@ -15,6 +18,10 @@ func game() -> Node:
 	campaign.save_path = path
 	if not tutorial:
 		campaign.ready.connect(func() -> void: CampaignTutorial.mark_complete(campaign.data.profile), CONNECT_ONE_SHOT)
+	if not intros:
+		campaign.ready.connect(func() -> void:
+			for chapter in campaign.chapters:
+				ChapterIntroScreen.mark_seen(campaign.data.profile, chapter), CONNECT_ONE_SHOT)
 	return instance
 
 func hunt() -> Node:

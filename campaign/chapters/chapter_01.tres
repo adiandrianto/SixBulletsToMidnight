@@ -10,9 +10,12 @@
 [ext_resource type="Resource" uid="uid://9t44pj0tsgx8i" path="res://run/contracts/dusty_pete.tres" id="c_dusty_pete"]
 [ext_resource type="Resource" uid="uid://k28d69ep3gvy4" path="res://run/contracts/sodbuster_sam.tres" id="c_sodbuster_sam"]
 [ext_resource type="Resource" uid="uid://c4rqxg7mkc6s7" path="res://run/contracts/quickdraw.tres" id="c_quickdraw"]
+[ext_resource type="Resource" path="res://campaign/story/chapter_01_intro.tres" id="story_intro"]
 
 [resource]
 script = ExtResource("1")
+intro = ExtResource("story_intro")
+town_name = "Dustwater"
 id = &"chapter_01"
 display_name = "Chapter 1"
 description = "Collect leads and defeat the elites to unlock the showdown."

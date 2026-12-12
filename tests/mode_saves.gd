@@ -20,6 +20,9 @@ func launch() -> void:
 	campaign.save_path = save_path
 	# Saves here are about modes, not the Chapter 1 tutorial.
 	campaign.ready.connect(func() -> void: CampaignTutorial.mark_complete(campaign.data.profile), CONNECT_ONE_SHOT)
+	campaign.ready.connect(func() -> void:
+		for chapter in campaign.chapters:
+			ChapterIntroScreen.mark_seen(campaign.data.profile, chapter), CONNECT_ONE_SHOT)
 	add_child(game)
 	runs = game.get_node("RunManager")
 

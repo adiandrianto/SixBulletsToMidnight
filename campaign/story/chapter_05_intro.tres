@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ChapterIntro" format=3]
+
+[ext_resource type="Script" path="res://campaign/story/chapter_intro.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/story/chapter_05.svg" id="2"]
+
+[resource]
+script = ExtResource("1")
+chapter_number = 5
+hour = "Ten O'Clock"
+clock_hour = 10
+place = "Hollow Creek · by moonlight"
+layout = 1
+illustration = ExtResource("2")
+accent = Color(0.937, 0.882, 0.78, 1)
+start_label = "Start the hunt"
+lines = "Tommy was nineteen. Lucille's little brother.\nHe wanted to be a lawman so bad, she sewed him a star out of tin before he ever earned one.\nVane bit him an hour after her. He'll make a good deputy, Vane said. Loyal. Pale as the moon.\nI found his tin star in the creek. He threw it there himself.\nSomewhere inside him, he still knows what he's become.\nHe'll come at me with his old revolver. It jams; he never could keep it clean. I taught him to shoot on this creek.\nTwo hours left. If I can't save Tommy, I can still save his sister.\nI'm sorry, kid."

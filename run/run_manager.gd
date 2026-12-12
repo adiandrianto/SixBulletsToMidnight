@@ -21,6 +21,7 @@ const RESULT := preload("uid://btjlli41hckxj")  # res://run/run_result.tscn
 const REWARD := preload("uid://fupkhf4gspp3")  # res://run/rewards/reward_screen.tscn
 const OBJECTIVE_TRACKER := preload("uid://c7qlxnqk6hvie")  # res://objectives/objective_tracker.tscn
 const TUTORIAL := preload("res://tutorial/campaign_tutorial.tscn")
+const CHAPTER_INTRO := preload("res://campaign/story/chapter_intro_screen.tscn")
 
 @export var objectives: Array[BountyObjectiveData] = [
 	preload("uid://x1oao5h58t4a"),  # res://objectives/combos.tres
@@ -644,7 +645,10 @@ func start_chapter(chapter: ChapterData) -> bool:
 	campaign.begin_attempt(data)
 	UiSfxPlayer.cue(self, &"ride_out")
 	refresh_shop_stock()
-	show_town()
+	if chapter.intro and not ChapterIntroScreen.has_seen(campaign.data.profile, chapter):
+		show_chapter_intro(chapter)
+	else:
+		show_town()
 	if previous and previous.hp != data.hp:
 		hp_changed.emit(data.hp)
 	return true
@@ -1046,6 +1050,20 @@ func complete_hunt(contract: BountyData, health: int, payout: int, progress: Obj
 	recovery += duel.trinkets.trigger(&"flask", duel.turn)
 	set_hp(mini(health + recovery, data.max_hp))
 	show_reward(contract, data.hp - health, payout, progress)
+
+
+## A chapter's story scene, the first time it starts; then the town.
+func show_chapter_intro(chapter: ChapterData) -> void:
+	router.open(CHAPTER_INTRO, func(screen: ChapterIntroScreen) -> void: screen.intro = chapter.intro,
+		func(screen: ChapterIntroScreen) -> void: screen.finished.connect(finish_chapter_intro.bind(screen, chapter), CONNECT_ONE_SHOT))
+
+
+func finish_chapter_intro(screen: ChapterIntroScreen, chapter: ChapterData) -> void:
+	if not router.is_current(screen) or data == null:
+		return
+	ChapterIntroScreen.mark_seen(campaign.data.profile, chapter)
+	campaign.data.emit_changed()
+	show_town()
 
 
 func tutorial() -> CampaignTutorial:

@@ -10,9 +10,12 @@
 [ext_resource type="Resource" uid="uid://n5jb1thwvyh3w" path="res://run/contracts/plague_rider.tres" id="c_plague_rider"]
 [ext_resource type="Resource" uid="uid://wr7w5siiecm3j" path="res://run/contracts/gravekeeper.tres" id="c_gravekeeper"]
 [ext_resource type="Resource" uid="uid://d79ymfrwobmcf" path="res://run/contracts/coroner.tres" id="c_coroner"]
+[ext_resource type="Resource" path="res://campaign/story/chapter_06_intro.tres" id="story_intro"]
 
 [resource]
 script = ExtResource("1")
+intro = ExtResource("story_intro")
+town_name = "Dustwater"
 id = &"chapter_06"
 display_name = "Chapter 6"
 description = "Collect leads and defeat the elites to unlock the showdown."

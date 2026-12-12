@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<!-- Chapter 5: Hollow Creek by moonlight. Accent: gold (Tommy's tin star in the water). -->
+<rect width="960" height="540" fill="#141310"/>
+<circle cx="700" cy="120" r="64" fill="#cfc6b0"/>
+<path d="M0 290 Q240 262 480 280 Q720 298 960 270 L960 540 L0 540 Z" fill="#0d0c0a"/>
+<path d="M0 330 Q300 316 560 336 Q780 352 960 330 L960 380 Q760 396 520 378 Q280 362 0 376 Z" fill="#26241f"/>
+<g fill="#cfc6b0" opacity="0.35"><rect x="690" y="346" width="26" height="2"/><rect x="670" y="356" width="60" height="2"/><rect x="700" y="366" width="20" height="2"/></g>
+<path d="M610 350 L614 342 L622 340 L616 334 L618 326 L610 331 L602 326 L604 334 L598 340 L606 342 Z" fill="#e1bb62"/>
+<path d="M260 300 L260 150 M260 190 L220 150 M260 220 L310 170 M310 170 L330 172 M220 150 L210 132" stroke="#070605" stroke-width="7" fill="none"/>
+<g stroke="#070605" stroke-width="3"><path d="M120 330 L116 290"/><path d="M130 332 L136 296"/><path d="M842 334 L838 300"/><path d="M852 336 L858 304"/></g>
+<rect x="0" y="380" width="960" height="160" fill="#070605"/>
+</svg>

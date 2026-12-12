@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ChapterIntro" format=3]
+
+[ext_resource type="Script" path="res://campaign/story/chapter_intro.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/story/chapter_03.svg" id="2"]
+
+[resource]
+script = ExtResource("1")
+chapter_number = 3
+hour = "Eight O'Clock"
+clock_hour = 8
+place = "Coyote Crossing · the saloon"
+layout = 0
+illustration = ExtResource("2")
+accent = Color(0.937, 0.882, 0.78, 1)
+start_label = "Start the hunt"
+lines = "> Cards on every table, nobody playing. The bartender polishes the same glass over and over.\nBARTENDER: You're the one asking about the Jackal.\nGAMBLER: He was my partner, once. Best cardsharp south of the river.\nBARTENDER: Still is. Only now he deals for Vane. Brings him whoever loses big.\n> He sets down a card: the queen of hearts, a bloody thumbprint on it.\nBARTENDER: He left that for you. Said you'd know it.\nGAMBLER: Lucille's card. She always drew the queen.\nBARTENDER: He's the one who told Vane where she'd be last night. Sold her for a seat at the high table.\nGAMBLER: He's human?\nBARTENDER: Just about. Silver won't do much. Lead will.\nGAMBLER: Then it's lead tonight."

@@ -13,9 +13,12 @@
 [ext_resource type="Resource" uid="uid://dwipu18poqkdt" path="res://run/contracts/iron_widow.tres" id="c_iron_widow"]
 [ext_resource type="Resource" uid="uid://vrlhk1v8vv5vw" path="res://run/contracts/hex_gunner.tres" id="c_hex_gunner"]
 [ext_resource type="Resource" uid="uid://jkwvlp3ae2ki6" path="res://run/contracts/bounty_killer.tres" id="c_bounty_killer"]
+[ext_resource type="Resource" path="res://campaign/story/chapter_05_intro.tres" id="story_intro"]
 
 [resource]
 script = ExtResource("1")
+intro = ExtResource("story_intro")
+town_name = "Hollow Creek"
 id = &"chapter_05"
 display_name = "Chapter 5"
 description = "Collect leads and defeat the elites to unlock the showdown."

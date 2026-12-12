@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="214" viewBox="0 0 960 214">
+<!-- Chapter 6: the chapel at midnight. Accent: blood red (the rose window, the candles). -->
+<rect width="960" height="214" fill="#120f0d"/>
+<path d="M330 214 L330 70 Q480 -10 630 70 L630 214 Z" fill="#0a0807"/>
+<circle cx="480" cy="78" r="34" fill="#b83a2e"/>
+<path d="M480 44 L480 112 M446 78 L514 78 M456 54 L504 102 M504 54 L456 102" stroke="#0a0807" stroke-width="4"/>
+<rect x="400" y="150" width="160" height="10" fill="#050404"/>
+<path d="M420 176 L432 158 L528 158 L540 176 L528 194 L432 194 Z" fill="#050404"/>
+<rect x="372" y="146" width="6" height="30" fill="#050404"/><ellipse cx="375" cy="141" rx="3" ry="5" fill="#d0574a"/>
+<rect x="582" y="146" width="6" height="30" fill="#050404"/><ellipse cx="585" cy="141" rx="3" ry="5" fill="#d0574a"/>
+<rect x="0" y="194" width="960" height="20" fill="#050404"/>
+<path d="M690 194 L694 112 Q696 98 710 94 Q702 84 708 74 Q716 66 726 70 Q736 76 730 92 Q746 98 748 112 L752 194 Z" fill="#030303"/>
+<path d="M686 110 L668 150 L676 152 L696 116 Z" fill="#030303"/>
+<path d="M230 194 L234 136 Q236 122 248 118 L244 110 L220 110 Q226 102 244 102 L260 102 Q278 102 284 110 L260 110 L256 118 Q268 122 270 136 L276 194 Z" fill="#030303"/>
+</svg>

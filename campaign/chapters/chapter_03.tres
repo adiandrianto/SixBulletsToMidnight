@@ -11,9 +11,12 @@
 [ext_resource type="Resource" uid="uid://bloty4clcrkvy" path="res://run/contracts/duelist.tres" id="c_duelist"]
 [ext_resource type="Resource" uid="uid://en6brihssus8" path="res://run/contracts/undertaker.tres" id="c_undertaker"]
 [ext_resource type="Resource" uid="uid://xbzsz9utbw8sk" path="res://run/contracts/silver_tongue.tres" id="c_silver_tongue"]
+[ext_resource type="Resource" path="res://campaign/story/chapter_03_intro.tres" id="story_intro"]
 
 [resource]
 script = ExtResource("1")
+intro = ExtResource("story_intro")
+town_name = "Coyote Crossing"
 id = &"chapter_03"
 display_name = "Chapter 3"
 description = "Collect leads and defeat the elites to unlock the showdown."

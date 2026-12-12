@@ -47,6 +47,8 @@ var regular_limit: int:
 @export var reward_pool: ChapterRewardPool
 
 @export_group("Story progression")
+## Scene shown once, the first time this chapter starts in the Campaign.
+@export var intro: ChapterIntro
 ## What this chapter teaches, shown in the Hideout's Campaign list.
 @export_multiline var progression_focus := ""
 ## Shots per volley in this chapter's fights (overrides DuelConfig.shots_per_turn).

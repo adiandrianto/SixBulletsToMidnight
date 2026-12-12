@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="214" viewBox="0 0 960 214">
+<!-- Chapter 1: the Gunsmith's back room. Accent: gold (the forge, Lucille's cross). -->
+<defs><radialGradient id="forge" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffcc66" stop-opacity="0.9"/><stop offset="0.4" stop-color="#e8a040" stop-opacity="0.35"/><stop offset="1" stop-color="#e8a040" stop-opacity="0"/></radialGradient></defs>
+<rect width="960" height="214" fill="#14110e"/>
+<circle cx="560" cy="150" r="150" fill="url(#forge)"/>
+<rect x="0" y="176" width="960" height="38" fill="#0b0a09"/>
+<path d="M610 176 L610 112 Q640 92 670 112 L670 176 Z" fill="#0b0a09"/>
+<ellipse cx="640" cy="132" rx="14" ry="9" fill="#ffcc66"/>
+<path d="M470 176 L486 150 L466 150 L462 140 L540 140 Q548 140 552 132 L560 132 L556 146 L520 150 L534 176 Z" fill="#0b0a09"/>
+<path d="M505 112 L505 136 M497 120 L513 120" stroke="#ffd36b" stroke-width="3" fill="none"/>
+<path d="M300 176 L304 118 Q306 104 318 100 L314 92 L290 92 Q296 84 314 84 L330 84 Q348 84 354 92 L330 92 L326 100 Q338 104 340 118 L346 176 Z" fill="#050504"/>
+<path d="M720 176 L716 122 Q716 108 728 104 Q722 96 726 88 Q734 80 744 84 Q754 90 748 104 Q760 108 760 122 L756 176 Z" fill="#050504"/>
+<rect x="752" y="118" width="26" height="6" fill="#050504"/>
+</svg>

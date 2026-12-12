@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="214" viewBox="0 0 960 214">
+<!-- Chapter 4: Cinder Gulch, burned out. Accent: orange (Eli's lantern). -->
+<defs><radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffb24a" stop-opacity="0.75"/><stop offset="1" stop-color="#ffb24a" stop-opacity="0"/></radialGradient></defs>
+<rect width="960" height="214" fill="#151310"/>
+<path d="M640 176 L640 96 Q700 70 760 96 L760 176 Z" fill="#070605"/>
+<path d="M670 176 L670 120 Q700 106 730 120 L730 176 Z" fill="#000000"/>
+<g stroke="#0b0a09" stroke-width="6" fill="none"><path d="M140 176 L140 92 L210 60 L280 92 L280 176"/><path d="M160 176 L160 110 M260 176 L260 120 M210 60 L196 176"/><path d="M360 176 L360 118 L420 90 L470 118"/></g>
+<g fill="#776f6a" opacity="0.55"><rect x="120" y="30" width="3" height="3"/><rect x="300" y="52" width="2" height="2"/><rect x="520" y="22" width="3" height="3"/><rect x="590" y="70" width="2" height="2"/><rect x="820" y="40" width="3" height="3"/><rect x="420" y="40" width="2" height="2"/><rect x="880" y="88" width="2" height="2"/><rect x="60" y="80" width="2" height="2"/></g>
+<circle cx="520" cy="150" r="70" fill="url(#lamp)"/>
+<rect x="0" y="176" width="960" height="38" fill="#0b0a09"/>
+<rect x="440" y="160" width="140" height="8" fill="#050504"/>
+<path d="M496 160 L494 132 Q494 122 503 119 Q498 113 501 107 Q507 101 514 104 Q521 109 517 119 Q526 122 526 132 L524 160 Z" fill="#050504"/>
+<rect x="530" y="138" width="10" height="13" fill="#ffb24a"/>
+<path d="M528 138 L542 138 L535 131 Z" fill="#050504"/>
+<path d="M840 176 L844 118 Q846 104 858 100 L854 92 L830 92 Q836 84 854 84 L870 84 Q888 84 894 92 L870 92 L866 100 Q878 104 880 118 L886 176 Z" fill="#030303"/>
+</svg>

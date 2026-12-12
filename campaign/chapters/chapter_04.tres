@@ -11,9 +11,12 @@
 [ext_resource type="Resource" uid="uid://5rrr258lq4dve" path="res://run/contracts/mule_skinner.tres" id="c_mule_skinner"]
 [ext_resource type="Resource" uid="uid://be6vbjdfpj18c" path="res://run/contracts/sheriff.tres" id="c_sheriff"]
 [ext_resource type="Resource" uid="uid://jqhup2tl3awai" path="res://run/contracts/saboteur.tres" id="c_saboteur"]
+[ext_resource type="Resource" path="res://campaign/story/chapter_04_intro.tres" id="story_intro"]
 
 [resource]
 script = ExtResource("1")
+intro = ExtResource("story_intro")
+town_name = "Cinder Gulch"
 id = &"chapter_04"
 display_name = "Chapter 4"
 description = "Collect leads and defeat the elites to unlock the showdown."
