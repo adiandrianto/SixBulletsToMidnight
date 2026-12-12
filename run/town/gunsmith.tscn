@@ -2,67 +2,254 @@
 
 [ext_resource type="Script" uid="uid://comipetctkpjw" path="res://run/town/gunsmith/gunsmith.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://0wc4jps2povs" path="res://assets/BG/hub_gunsmith.png" id="1_qvl16"]
+[ext_resource type="FontFile" uid="uid://cgumqgeqss84w" path="res://ui/font/Rye-Regular.ttf" id="2_rye"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qeodn"]
 texture = ExtResource("1_qvl16")
 
-[node name="Gunsmith" type="PanelContainer" unique_id=1746025606]
+[sub_resource type="StyleBoxFlat" id="Card"]
+content_margin_left = 5.0
+content_margin_top = 4.0
+content_margin_right = 5.0
+content_margin_bottom = 4.0
+bg_color = Color(0.07, 0.055, 0.043, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.365, 0.298, 0.208, 1)
+
+[sub_resource type="StyleBoxFlat" id="ArtFrame"]
+bg_color = Color(0.05, 0.043, 0.035, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.227, 0.192, 0.153, 1)
+
+[sub_resource type="StyleBoxFlat" id="Placeholder"]
+bg_color = Color(0.149, 0.137, 0.122, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.435, 0.396, 0.337, 1)
+
+[sub_resource type="StyleBoxFlat" id="Checkout"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 4.0
+content_margin_bottom = 3.0
+bg_color = Color(0.047, 0.039, 0.031, 0.88)
+border_width_top = 1
+border_color = Color(0.435, 0.396, 0.337, 1)
+
+[node name="Gunsmith" type="PanelContainer"]
 custom_minimum_size = Vector2(480, 270)
 theme_override_styles/panel = SubResource("StyleBoxTexture_qeodn")
 script = ExtResource("1")
 
-[node name="Confirm" type="ConfirmationDialog" parent="." unique_id=702391782]
+[node name="Layer" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Details" type="PanelContainer" parent="Layer"]
 unique_name_in_owner = true
-title = "Confirm removal"
-ok_button_text = "Remove"
+layout_mode = 0
+offset_left = 8.0
+offset_top = 26.0
+offset_right = 218.0
+offset_bottom = 66.0
+theme_override_styles/panel = SubResource("Card")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=342303611]
+[node name="Row" type="HBoxContainer" parent="Layer/Details"]
 layout_mode = 2
-theme_override_constants/margin_top = 30
-theme_override_constants/margin_bottom = 32
+theme_override_constants/separation = 6
 
-[node name="Tabs" type="TabContainer" parent="MarginContainer" unique_id=502612874]
+[node name="ArtFrame" type="PanelContainer" parent="Layer/Details/Row"]
+custom_minimum_size = Vector2(26, 32)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("ArtFrame")
+
+[node name="DetailArt" type="TextureRect" parent="Layer/Details/Row/ArtFrame"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
-theme_override_font_sizes/font_size = 14
-current_tab = 0
+stretch_mode = 5
+texture_filter = 1
 
-[node name="Buy" type="ScrollContainer" parent="MarginContainer/Tabs" unique_id=714747733]
-layout_mode = 2
-follow_focus = true
-horizontal_scroll_mode = 0
-metadata/_tab_index = 0
-
-[node name="BuyList" type="VBoxContainer" parent="MarginContainer/Tabs/Buy" unique_id=436877378]
+[node name="Text" type="VBoxContainer" parent="Layer/Details/Row"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Heading" type="HBoxContainer" parent="Layer/Details/Row/Text"]
+layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="Stock" type="GridContainer" parent="MarginContainer/Tabs/Buy/BuyList" unique_id=841963806]
+[node name="DetailTitle" type="Label" parent="Layer/Details/Row/Text/Heading"]
 unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.937, 0.882, 0.78, 1)
+theme_override_fonts/font = ExtResource("2_rye")
+theme_override_font_sizes/font_size = 10
+text = "Pick from the shelf"
+
+[node name="DetailRarity" type="Label" parent="Layer/Details/Row/Text/Heading"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 6
+text = "TIP"
+
+[node name="Spacer" type="Control" parent="Layer/Details/Row/Text/Heading"]
 layout_mode = 2
 size_flags_horizontal = 3
-columns = 3
+mouse_filter = 2
 
-[node name="Remove" type="VBoxContainer" parent="MarginContainer/Tabs" unique_id=1315211385]
-visible = false
-layout_mode = 2
-metadata/_tab_index = 1
-
-[node name="PouchSize" type="Label" parent="MarginContainer/Tabs/Remove" unique_id=1089422427]
+[node name="DetailPrice" type="Label" parent="Layer/Details/Row/Text/Heading"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.616, 0.569, 0.486, 1)
+theme_override_font_sizes/font_size = 8
 
-[node name="Rounds" type="ItemList" parent="MarginContainer/Tabs/Remove" unique_id=971222981]
+[node name="DetailText" type="Label" parent="Layer/Details/Row/Text"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.81, 0.76, 0.663, 1)
+theme_override_font_sizes/font_size = 8
+text = "Click items to add them. Click again to put one back."
+autowrap_mode = 3
+
+[node name="Cabinet" type="Control" parent="Layer"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 235.0
+offset_top = 24.0
+offset_right = 472.0
+offset_bottom = 243.0
+mouse_filter = 2
+
+[node name="Placeholder" type="Panel" parent="Layer/Cabinet"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Placeholder")
+
+[node name="PlaceholderLabel" type="Label" parent="Layer/Cabinet/Placeholder"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -120.0
+offset_top = 2.0
+offset_right = -4.0
+offset_bottom = 10.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.616, 0.569, 0.486, 1)
+theme_override_font_sizes/font_size = 6
+text = "Cabinet texture · 237×219"
+horizontal_alignment = 2
+
+[node name="CabinetArt" type="TextureRect" parent="Layer/Cabinet"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+texture_filter = 1
+
+[node name="Content" type="MarginContainer" parent="Layer/Cabinet"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 1
+
+[node name="Shelves" type="VBoxContainer" parent="Layer/Cabinet/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Common" type="VBoxContainer" parent="Layer/Cabinet/Content/Shelves"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Fine" type="VBoxContainer" parent="Layer/Cabinet/Content/Shelves"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Trinkets" type="VBoxContainer" parent="Layer/Cabinet/Content/Shelves"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Fill" type="Control" parent="Layer/Cabinet/Content/Shelves"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 14
-fixed_icon_size = Vector2i(20, 16)
+mouse_filter = 2
 
-[node name="RemoveButton" type="Button" parent="MarginContainer/Tabs/Remove" unique_id=1185546695]
+[node name="Checkout" type="PanelContainer" parent="Layer/Cabinet/Content/Shelves"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Checkout")
+
+[node name="Row" type="HBoxContainer" parent="Layer/Cabinet/Content/Shelves/Checkout"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Summary" type="VBoxContainer" parent="Layer/Cabinet/Content/Shelves/Checkout/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="Count" type="Label" parent="Layer/Cabinet/Content/Shelves/Checkout/Row/Summary"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.616, 0.569, 0.486, 1)
+theme_override_font_sizes/font_size = 8
+text = "Nothing selected"
+
+[node name="After" type="Label" parent="Layer/Cabinet/Content/Shelves/Checkout/Row/Summary"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Money $0"
+
+[node name="Total" type="Label" parent="Layer/Cabinet/Content/Shelves/Checkout/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.937, 0.882, 0.78, 1)
+theme_override_fonts/font = ExtResource("2_rye")
+theme_override_font_sizes/font_size = 12
+text = "$0"
+
+[node name="Buy" type="Button" parent="Layer/Cabinet/Content/Shelves/Checkout/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 9
+text = "Buy selected"

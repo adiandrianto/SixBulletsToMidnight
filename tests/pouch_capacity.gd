@@ -60,13 +60,21 @@ func exercise() -> void:
 	var town := runs.current as TownHub
 	town.select_service(TownHub.Service.GUNSMITH)
 	var shop := town.services.get_child(0) as Gunsmith
+	# Make room in the bandolier: a purchase is packed only while there is space.
+	var spare := data.loadout_rounds()[0]
+	data.set_packed_quantity(spare, data.packed_quantity(spare) - 1)
 	var packed_before_purchase := data.packed_quantity(rare)
 	check(runs.try_buy_ammunition(offer, shop) and data.packed_quantity(rare) == packed_before_purchase + 1, "Purchased round starts packed")
 
 	# Fill to capacity: a reward still joins the master pouch and waits in town.
 	while data.pouch.size() < data.pouch_capacity:
 		data.pouch.append(DuelCatalog.starting_pouch()[0])
-	check(data.pouch_full and not runs.can_buy_ammunition(offer), "Full pouch blocks Gunsmith purchases")
+	var extra := AmmunitionOffer.new()
+	extra.bullet = DuelCatalog.starting_pouch()[0]
+	extra.price = 1
+	data.shop_stock.append(extra)
+	check(data.pouch_full and runs.can_buy_ammunition(extra), "A full pouch can still buy; the round waits in town")
+	data.shop_stock.erase(extra)
 	var screen: RewardScreen = await reward_screen()
 	check(screen != null, "Reward screen opens")
 	if not screen:

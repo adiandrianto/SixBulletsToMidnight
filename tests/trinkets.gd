@@ -20,11 +20,14 @@ func run() -> void:
 	town.select_service(TownHub.Service.GUNSMITH)
 	var shop := town.services.get_child(0) as Gunsmith
 	var offer := data.shop_trinket
-	shop.trinket_requested.emit()
-	check(data.owned_trinkets.is_empty(), "insufficient funds")
+	var item: ShelfItem = shop.items.filter(func(i: ShelfItem) -> bool: return i.trinket != null).front()
+	item.button.pressed.emit()
+	shop.buy.pressed.emit()
+	check(data.owned_trinkets.is_empty() and shop.buy.disabled, "insufficient funds")
 	manager.earn_money(20)
-	shop.trinket_requested.emit()
-	shop.trinket_requested.emit()
+	shop.refresh()
+	shop.buy.pressed.emit()
+	shop.buy.pressed.emit()
 	check(data.money == 20 - manager.economy.trinket_price and data.owned_trinkets == [offer.id] and data.shop_trinket_sold, "one trinket transaction")
 	town.select_service(TownHub.Service.LOADOUT)
 	var inventory := town.services.get_child(0) as TownHub.Loadout

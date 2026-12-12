@@ -58,27 +58,6 @@ func run() -> void:
 		colors[frame.border_color] = true
 	check(colors.size() == 3, "Three rarities, three different colours")
 	card.setup(bullet)
-	# The Gunsmith's inherited shop card applies the same colors to real offers.
-	var shop_colors := {}
-	for rarity in [0, 1, 2]:
-		var offer := AmmunitionOffer.new()
-		offer.bullet = bullet_of(rarity)
-		offer.price = 4
-		var shop_card := preload("uid://d4jpbds5eufwn").instantiate() as BulletShopCard  # res://run/town/gunsmith/bullet_shop_card.tscn
-		add_child(shop_card)
-		shop_card.display(offer)
-		shop_card.refresh(true)
-		check(shop_card.get_node("%MoneyLabel").text == "4",
-			"Shop card shows the Money price")
-		var shop_color := shop_card.get_theme_color(BulletDefinition.Rarity.keys()[rarity].to_lower(), &"Bullet")
-		var shop_frame := shop_card.get_theme_stylebox(&"panel") as StyleBoxFlat
-		var shop_badge := (shop_card.get_node("%RarityBadge") as PanelContainer).get_theme_stylebox(&"panel") as StyleBoxFlat
-		check(shop_frame.border_color == shop_color and shop_badge.bg_color == shop_color and
-			(shop_card.get_node("%RarityLabel") as Label).text == BulletDefinition.Rarity.keys()[rarity],
-			"Shop rarity %d shows its colored frame and badge" % rarity)
-		shop_colors[shop_frame.border_color] = true
-		shop_card.free()
-	check(shop_colors.size() == 3, "Gunsmith cards have three distinct rarity colors")
 
 	# Clicks.
 	var presses := [0]

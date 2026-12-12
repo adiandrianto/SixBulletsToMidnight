@@ -132,9 +132,7 @@ func new_campaign_from_hideout(screen: HuntersHideout) -> void:
 
 
 func show_town() -> void:
-	# A starting or legacy pouch can own more rounds than this revolver can carry.
-	for bullet in data.loadout_rounds().slice(data.pouch_capacity):
-		data.set_packed_quantity(bullet, data.packed_quantity(bullet) - 1)
+	fit_bandolier()
 	Music.stop_music()
 	if not data.offers_generated:
 		generate_offers()
@@ -730,11 +728,16 @@ func refresh_shop_stock() -> void:
 			data.shop_stock.append(offer)
 
 
+## Rounds packed past the revolver's capacity wait in town instead (a starting
+## or legacy pouch, a reward or a purchase can own more than it carries).
+func fit_bandolier() -> void:
+	for bullet in data.loadout_rounds().slice(data.pouch_capacity):
+		data.set_packed_quantity(bullet, data.packed_quantity(bullet) - 1)
+
+
 func open_gunsmith(shop: Gunsmith) -> void:
-	shop.trinket_requested.connect(buy_trinket.bind(shop))
-	shop.display(data, can_buy_ammunition, can_remove_ammunition, can_buy_trinket)
-	shop.purchase_requested.connect(try_buy_ammunition.bind(shop))
-	shop.removal_requested.connect(try_remove_ammunition.bind(shop))
+	shop.display(data, selection_allowed)
+	shop.purchase_requested.connect(try_buy_selection.bind(shop))
 
 
 ## The gunsmith only acts while it is the open service of the town currently shown.
@@ -743,43 +746,65 @@ func active_shop(shop: Gunsmith) -> bool:
 	return town != null and shop != null and town.services.get_child_count() > 0 and town.services.get_child(0) == shop
 
 
+## Whether these items may be bought together, money aside: each round is in
+## today's stock and unsold, listed once, and within its copy limit counting the
+## rest of the selection; the trinket is on the shelf and not owned yet.
+func selection_allowed(offers: Array[AmmunitionOffer], trinket: bool) -> bool:
+	if trinket and (data.shop_trinket == null or data.shop_trinket_sold or data.shop_trinket.id in data.owned_trinkets):
+		return false
+	var copies := {}
+	for i in offers.size():
+		var offer := offers[i]
+		if offer == null or offer not in data.shop_stock or offer.sold or offers.find(offer) != i:
+			return false
+		copies[offer.bullet.id] = copies.get(offer.bullet.id, 0) + 1
+		var limit: int = RunData.COPY_LIMITS.get(offer.bullet.rarity, -1)
+		if limit >= 0 and data.copies_of(offer.bullet) + copies[offer.bullet.id] > limit:
+			return false
+	return true
+
+
+func selection_price(offers: Array[AmmunitionOffer], trinket: bool) -> int:
+	var price := economy.trinket_price if trinket else 0
+	for offer in offers:
+		price += offer.price
+	return price
+
+
+func can_buy_selection(offers: Array[AmmunitionOffer], trinket: bool) -> bool:
+	return (trinket or not offers.is_empty()) and selection_allowed(offers, trinket) and can_pay(selection_price(offers, trinket))
+
+
+## Buys the whole selection in one payment, or nothing. Rounds join the master
+## pouch and are packed while the bandolier has room; the rest wait in town.
+func try_buy_selection(offers: Array[AmmunitionOffer], trinket: bool, shop: Gunsmith) -> bool:
+	if not active_shop(shop) or not can_buy_selection(offers, trinket) or not pay(selection_price(offers, trinket)):
+		return sound(false)
+	for offer in offers:
+		offer.sold = true
+		data.pouch.append(offer.bullet)
+	if trinket:
+		data.owned_trinkets.append(data.shop_trinket.id)
+		data.shop_trinket_sold = true
+	fit_bandolier()
+	refresh_town()
+	return sound(true, &"trinket_purchase" if trinket and offers.is_empty() else &"purchase")
+
+
 func can_buy_trinket() -> bool:
-	var item := data.shop_trinket
-	return item != null and not data.shop_trinket_sold and item.id not in data.owned_trinkets and can_pay(economy.trinket_price)
+	return can_buy_selection([], true)
 
 
 func buy_trinket(shop: Gunsmith) -> bool:
-	if not active_shop(shop) or not can_buy_trinket() or not pay(economy.trinket_price):
-		return sound(false)
-	data.owned_trinkets.append(data.shop_trinket.id)
-	data.shop_trinket_sold = true
-	refresh_town()
-	return sound(true, &"trinket_purchase")
+	return try_buy_selection([], true, shop)
 
 
 func can_buy_ammunition(offer: AmmunitionOffer) -> bool:
-	return offer in data.shop_stock and not offer.sold and not data.pouch_full and not data.copy_limit_reached(offer.bullet) and can_pay(offer.price)
+	return can_buy_selection([offer], false)
 
 
 func try_buy_ammunition(offer: AmmunitionOffer, shop: Gunsmith) -> bool:
-	if not active_shop(shop) or not can_buy_ammunition(offer) or not pay(offer.price):
-		return sound(false)
-	offer.sold = true
-	data.pouch.append(offer.bullet)
-	refresh_town()
-	return sound(true, &"purchase")
-
-
-func can_remove_ammunition(bullet: BulletDefinition) -> bool:
-	return data.pouch.size() > BountyRun.MIN_POUCH and bullet in data.pouch and can_pay(economy.removal_price)
-
-
-func try_remove_ammunition(bullet: BulletDefinition, shop: Gunsmith) -> bool:
-	if not active_shop(shop) or not can_remove_ammunition(bullet) or not pay(economy.removal_price):
-		return sound(false)
-	data.remove_owned_round(data.pouch.find(bullet))
-	refresh_town()
-	return sound(true, &"round_removed")
+	return try_buy_selection([offer], false, shop)
 
 
 func can_buy_treatment(treatment: TreatmentData) -> bool:

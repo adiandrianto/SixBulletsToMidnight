@@ -231,3 +231,19 @@ Only Chapter I uses its boss today; II-VI are ready for their chapters.
 - `EnemyAction.Type.BURN` adds Burn stacks to the hunter (`data/enemy_actions/burn_3.tres`).
 - `EnemyDefinition.opening_action` forces the turn-1 slot without changing later rolls.
   Quickdraw opens with Burn 3; his actions are Burn 3, Attack 3x2, Attack 6.
+
+## Gunsmith shelf
+- `run/town/gunsmith.tscn`: item details at top left, a cabinet on the right with
+  three shelves (Common rounds; Uncommon and Rare rounds; trinkets) and a checkout
+  bar (selection count, money after, total, Buy selected).
+- Cabinet art: set `cabinet_texture` (237×219) on the Gunsmith node. Until then a
+  placeholder and plank guides show where the shelves sit.
+- Items are `run/town/gunsmith/shelf_item.tscn`: click to select, click again to
+  deselect. Nothing is selected when the shop opens.
+- `RunManager.try_buy_selection(offers, trinket, shop)` charges the whole selection
+  in one payment or nothing; `selection_allowed` checks stock, copy limits (counting
+  the rest of the selection) and trinket ownership. Single-item helpers
+  (`try_buy_ammunition`, `buy_trinket`) go through it.
+- The Remove tab and paid round removal are gone. A full bandolier no longer blocks
+  the shop: bought rounds are packed while there is room and otherwise wait in
+  town for the Loadout, like rewards.
