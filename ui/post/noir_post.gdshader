@@ -28,7 +28,10 @@ uniform float contrast : hint_range(0.5, 2.0) = 1.08;
 // The one colour that survives the grade untouched.
 uniform vec4 accent_color : source_color = vec4(0.722, 0.227, 0.180, 1.0);
 uniform float accent_keep : hint_range(0.0, 1.0) = 1.0;
-// How much other saturated colour (gold, status icons) survives.
+// Gold: the golden chamber and gold UI keep this much of their colour.
+uniform vec4 gold_color : source_color = vec4(1.0, 0.8, 0.38, 1.0);
+uniform float gold_keep : hint_range(0.0, 1.0) = 1.0;
+// How much other saturated colour (status icons and the rest) survives.
 uniform float color_keep : hint_range(0.0, 1.0) = 0.6;
 
 group_uniforms Film;
@@ -118,10 +121,12 @@ void fragment() {
 	vec3 accent_dir = normalize(accent_color.rgb - vec3(luma(accent_color.rgb)) + 1e-4);
 	vec3 src_dir = normalize(src - vec3(luma(src)) + 1e-4);
 	float accentness = smoothstep(0.80, 0.95, dot(src_dir, accent_dir)) * smoothstep(0.12, 0.30, chroma);
+	vec3 gold_dir = normalize(gold_color.rgb - vec3(luma(gold_color.rgb)) + 1e-4);
+	float goldness = smoothstep(0.90, 0.98, dot(src_dir, gold_dir)) * smoothstep(0.12, 0.30, chroma);
 	float colorful = smoothstep(0.08, 0.30, chroma);
 	// Critical HP drains everything but the blood.
 	float keep_other = color_keep * (1.0 - 0.75 * critical);
-	float keep = max(accentness * accent_keep, colorful * keep_other);
+	float keep = max(max(accentness * accent_keep, goldness * gold_keep * (1.0 - 0.75 * critical)), colorful * keep_other);
 	// Kept colour still sits on the ramp's brightness so it belongs in the frame.
 	vec3 tinted = src * (ramp(l) / max(luma(src), 0.04)) * 0.5 + src * 0.5;
 	vec3 col = mix(graded, mix(src, tinted, 0.35), keep);

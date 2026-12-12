@@ -4,6 +4,7 @@
 [ext_resource type="Resource" uid="uid://kyqb458xljy1" path="res://data/bullets/burn.tres" id="3_3qsjt"]
 [ext_resource type="Texture2D" uid="uid://cdbxovovfdcep" path="res://assets/bullets_topdown/jammed_topdown.png" id="3_jam"]
 [ext_resource type="Shader" uid="uid://dhpd4s1dru4wa" path="res://prefabs/reserve_hover_outline.gdshader" id="4_outline"]
+[ext_resource type="Shader" path="res://prefabs/golden_chamber.gdshader" id="5_golden"]
 
 [sub_resource type="Gradient" id="Gradient_a2on0"]
 interpolation_mode = 1
@@ -17,6 +18,36 @@ height = 32
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
+[sub_resource type="ShaderMaterial" id="GoldenRing"]
+shader = ExtResource("5_golden")
+shader_parameter/glow = false
+shader_parameter/center = Vector2(15, 15)
+
+[sub_resource type="ShaderMaterial" id="GoldenGlowMaterial"]
+shader = ExtResource("5_golden")
+shader_parameter/glow = true
+
+[sub_resource type="Gradient" id="GoldenGlowGradient"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 0.82, 0.4, 0.95, 1, 0.76, 0.32, 0.5, 1, 0.7, 0.25, 0)
+
+[sub_resource type="GradientTexture2D" id="GoldenGlowTexture"]
+gradient = SubResource("GoldenGlowGradient")
+width = 44
+height = 44
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StyleBoxFlat" id="GoldenBadgeBox"]
+content_margin_left = 1.0
+content_margin_right = 1.0
+bg_color = Color(1, 0.8, 0.38, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
 [sub_resource type="StyleBoxFlat" id="GoldenFrame"]
 bg_color = Color(0, 0, 0, 0)
 draw_center = false
@@ -24,7 +55,7 @@ border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.8398386, 0.641214, 0.30847314, 1)
+border_color = Color(1, 0.8, 0.38, 1)
 corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
@@ -66,6 +97,24 @@ texture_normal = SubResource("GradientTexture2D_kv1cf")
 ignore_texture_size = true
 stretch_mode = 5
 
+[node name="GoldenGlow" type="TextureRect" parent="."]
+visible = false
+material = SubResource("GoldenGlowMaterial")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_top = -22.0
+offset_right = 22.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GoldenGlowTexture")
+
 [node name="GoldenFrame" type="Panel" parent="." unique_id=258585372]
 visible = false
 layout_mode = 1
@@ -80,8 +129,26 @@ offset_right = 15.0
 offset_bottom = 15.0
 grow_horizontal = 2
 grow_vertical = 2
+material = SubResource("GoldenRing")
 mouse_filter = 2
 theme_override_styles/panel = SubResource("GoldenFrame")
+
+[node name="GoldenBadge" type="Label" parent="GoldenFrame"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -8.0
+offset_top = -5.0
+offset_right = 8.0
+offset_bottom = 5.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.16, 0.11, 0.05, 1)
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("GoldenBadgeBox")
+text = "×2"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="TargetFrame" type="Panel" parent="." unique_id=1549045642]
 visible = false

@@ -27,6 +27,7 @@ SUITES = {
     "foundation": "Foundation check true",
     "targeting": "Targeting check true",
     "chamber_clicks": "checks, 0 failures",
+    "golden_chamber": "checks, 0 failures",
     "combos": "Combo check true",
     "volley_ui": "checks, 0 failures",
     "volley_tracker": "checks, 0 failures",

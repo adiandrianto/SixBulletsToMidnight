@@ -24,6 +24,18 @@ const CATEGORY_ART := {
 			refresh()
 
 @export var limit_hover_to_parent := false
+## Multiplies the amount shown (the golden chamber shows its doubled value).
+## Above 1 the amount turns gold.
+var amount_scale := 1.0:
+	set(value):
+		if amount_scale != value:
+			amount_scale = value
+			refresh()
+
+## The golden amount: brighter, a size up, with a dark outline, so it reads
+## apart from the amber amounts on other chambers.
+var _plain_settings: LabelSettings
+var _golden_settings: LabelSettings
 
 @onready var amount_label: Label = %AmountLabel
 
@@ -57,7 +69,19 @@ func refresh() -> void:
 		BulletDefinition.Category.DISRUPTION,
 	]
 
-	amount_label.text = str(def.amount) if amount_label.visible else ""
+	amount_label.text = str(roundi(def.amount * amount_scale)) if amount_label.visible else ""
+	if _plain_settings == null:
+		_plain_settings = amount_label.label_settings
+	if amount_scale > 1.0 and _plain_settings:
+		if _golden_settings == null:
+			_golden_settings = _plain_settings.duplicate() as LabelSettings
+			_golden_settings.font_color = Color(1.0, 0.96, 0.78)
+			_golden_settings.font_size = _plain_settings.font_size + 2
+			_golden_settings.outline_size = 3
+			_golden_settings.outline_color = Color(0.36, 0.2, 0.02)
+		amount_label.label_settings = _golden_settings
+	else:
+		amount_label.label_settings = _plain_settings
 	tooltip_text = TooltipHelper.colorize(describe(def)) if def != null else ""
 
 func _has_point(point: Vector2) -> bool:

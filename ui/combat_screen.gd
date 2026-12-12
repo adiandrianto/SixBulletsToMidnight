@@ -122,6 +122,8 @@ var dialogs := CombatDialogs.new(self)
 @onready var preview: Label = %Preview
 @onready var volley_hud: VolleyHud = %VolleyHud
 @onready var combo_list_button: Button = %ComboList
+## Pops, bursts and rings when the golden chamber fires.
+var golden_feedback: GoldenShotFeedback
 @onready var hint: Label = %Hint
 @onready var banner: Label = %Banner
 @onready var pointer: Label = %Pointer
@@ -288,6 +290,10 @@ func _ready() -> void:
 	duel.state_changed.connect(volley.update_attack_presentation)
 	duel.shot_selected.connect(volley.animate_spin)
 	duel.shot_resolved.connect(volley.show_shot)
+	golden_feedback = GoldenShotFeedback.new()
+	golden_feedback.name = "GoldenShotFeedback"
+	add_child(golden_feedback)
+	golden_feedback.setup(self)
 	duel.damage_resolved.connect(hit_feedback.show_damage)
 	duel.damage_resolved.connect(flash_post_fx)
 	duel.status_damage_resolved.connect(flash_post_fx_status)
@@ -614,6 +620,9 @@ func refresh_chambers(ammo_busy: bool) -> Dictionary:
 		var jam_overlay: TextureRect = b.get_node("JamOverlay")
 		b.get_node("TargetFrame").visible = valid or chosen
 		b.get_node("GoldenFrame").visible = golden
+		b.get_node("GoldenGlow").visible = golden and slot.bullet != null and not slot.jammed
+		b.get_node("GoldenFrame/GoldenBadge").text = GoldenShotFeedback.times(duel.golden_multiplier)
+		bullet_art.amount_scale = duel.golden_multiplier if golden else 1.0
 		b.disabled = ammo_busy or not valid
 		caption.text = "Jammed" if slot.jammed else "Empty"
 		bullet_art.setup(slot.bullet.definition if slot.bullet else null)
