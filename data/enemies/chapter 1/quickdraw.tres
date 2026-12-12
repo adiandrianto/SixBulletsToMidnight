@@ -4,24 +4,24 @@
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
 [ext_resource type="Resource" path="res://data/enemy_actions/attack_3x2.tres" id="attack_3x2"]
 [ext_resource type="Resource" path="res://data/enemy_actions/attack_6.tres" id="attack_6"]
-[ext_resource type="Resource" path="res://data/enemy_actions/block_4.tres" id="block_4"]
+[ext_resource type="Resource" path="res://data/enemy_actions/burn_3.tres" id="burn_3"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 
 [sub_resource type="Resource" id="Slot_1"]
 resource_name = "Slot 1"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("attack_3x2")])
+options = Array[ExtResource("action_script")]([ExtResource("burn_3")])
 
 [sub_resource type="Resource" id="Slot_2"]
 resource_name = "Slot 2"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("attack_6")])
+options = Array[ExtResource("action_script")]([ExtResource("attack_3x2")])
 
 [sub_resource type="Resource" id="Slot_3"]
 resource_name = "Slot 3"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("block_4")])
+options = Array[ExtResource("action_script")]([ExtResource("attack_6")])
 
 [resource]
 script = ExtResource("def_script")
@@ -31,3 +31,4 @@ title = "Quickdraw"
 max_hp = 26
 bounty = 8
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])
+opening_action = 0

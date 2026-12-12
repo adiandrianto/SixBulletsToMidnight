@@ -121,9 +121,9 @@ def main() -> None:
     run("new_tricks", ["res://tests/new_tricks.tscn"], "New tricks:")
     if "checks, 0 failures" not in (logs / "new_tricks.log").read_text(errors="replace"):
         raise SystemExit("new_tricks reported failures")
-    run("tutorial", ["res://tests/tutorial.tscn", "--quit-after", "1800"], "Tutorial checks:")
-    if "0 failures" not in (logs / "tutorial.log").read_text(errors="replace"):
-        raise SystemExit("tutorial reported failures")
+    run("campaign_tutorial", ["res://tests/campaign_tutorial.tscn", "--fixed-fps", "60", "--quit-after", "6000"], "Campaign tutorial:")
+    if "checks, 0 failures" not in (logs / "campaign_tutorial.log").read_text(errors="replace"):
+        raise SystemExit("campaign_tutorial reported failures")
     run("combo_discovery", ["res://tests/combo_discovery.tscn"], "Combo discovery checks:")
     if "0 failures" not in (logs / "combo_discovery.log").read_text(errors="replace"):
         raise SystemExit("combo discovery reported failures")

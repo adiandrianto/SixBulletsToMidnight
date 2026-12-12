@@ -36,6 +36,7 @@ static func category_for(action: int, hit_count: int) -> Category:
 		EnemyDefinition.Action.COUNTER: return Category.COUNTER
 		EnemyDefinition.Action.HEAL: return Category.HEAL
 		EnemyDefinition.Action.POISON: return Category.POISON
+		EnemyDefinition.Action.BURN: return Category.BURN
 		EnemyDefinition.Action.JAM: return Category.JAM
 	return Category.DISRUPTION
 
@@ -91,6 +92,8 @@ static func from_enemy(duel: Duel, foe: EnemyCombatant, executed: Dictionary[Str
 				primary.details = "Heals up to %d enemy HP, capped at %d HP. Currently missing %d HP." % [amount, definition.max_hp, definition.max_hp - foe.hp]
 			EnemyDefinition.Action.POISON:
 				primary.details = "Adds %d Poison to the hunter. It ticks at the start of the hunter's turn. %s" % [amount, DuelStatuses.POISON_RULE]
+			EnemyDefinition.Action.BURN:
+				primary.details = "Adds %d Burn to the hunter. It ticks at the start of the hunter's turn, %d damage in all unless Block soaks it. %s" % [amount, DuelStatuses.burn_potential(amount), DuelStatuses.BURN_RULE]
 		primary.details += " Executes after player firing and enemy status ticks, if both combatants survive."
 	items.append(primary)
 	# Counter's block and starting boss block share the same live block pool.

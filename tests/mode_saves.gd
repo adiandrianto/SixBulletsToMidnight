@@ -16,7 +16,10 @@ func _ready() -> void:
 func launch() -> void:
 	var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
 	var game := scene.instantiate()
-	game.get_node("CampaignManager").save_path = save_path
+	var campaign: CampaignManager = game.get_node("CampaignManager")
+	campaign.save_path = save_path
+	# Saves here are about modes, not the Chapter 1 tutorial.
+	campaign.ready.connect(func() -> void: CampaignTutorial.mark_complete(campaign.data.profile), CONNECT_ONE_SHOT)
 	add_child(game)
 	runs = game.get_node("RunManager")
 

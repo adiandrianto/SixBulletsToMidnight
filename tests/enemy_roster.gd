@@ -68,11 +68,12 @@ func exercise() -> void:
 			d.finish_shot_sequence(true)
 			if contract.id == &"duelist" and i == 0:
 				check(d.hp == hp_before - 4 and d.enemy_hp == 45, "Duelist shields and retaliates once")
-			else:
+			elif not (contract.id == &"quickdraw" and i == 0):  # Its Burn may already have ticked.
 				check(d.hp == hp_before, "Offense waits for full volley")
 			d.resolve_enemy_turn(true)
 			if contract.id == &"quickdraw" and i == 0:
-				check(d.hp == hp_before - move.amount * move.hits, "Quickdraw double attack")
+				# Burn 3 lands, then ticks once if the next turn has already begun: 3 damage, 1 stack left.
+				check((d.hp == hp_before and d.player_status.burn == 3) or (d.hp == hp_before - 3 and d.player_status.burn == 1), "Quickdraw opens with Burn 3")
 			if contract.id == &"snakebite" and i == 0:
 				check(d.player_status.poison == 3, "Snakebite applies poison after volley")
 			if contract.id == &"undertaker" and i == 1:

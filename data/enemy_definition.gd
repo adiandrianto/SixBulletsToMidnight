@@ -14,6 +14,9 @@ enum Tier { NORMAL, ELITE, BOSS }
 @export var bounty: int
 ## The enemy picks one slot, then picks one move from that slot?s Options.
 @export var actions: Array[EnemyActionSlot] = []
+## Slot this enemy always opens with on turn 1 (an intro move, such as
+## Quickdraw's Burn). -1 picks turn 1 at random like every other turn.
+@export var opening_action := -1
 ## Runtime Veteran bonuses by slot; shared EnemyAction resources stay reusable.
 var action_amount_bonuses: Array[int] = []
 @export var low_health_attack_bonus: int
@@ -81,6 +84,8 @@ func validate() -> PackedStringArray:
 			var move := slot.options[j]
 			if not move or move.hits < 1 or move.amount < 0 or move.action_type not in Action.values():
 				problems.append("invalid action in slot %d option %d" % [i, j])
+	if opening_action >= actions.size():
+		problems.append("opening_action %d has no slot" % opening_action)
 	if max_hp <= 0:
 		problems.append("max_hp %d" % max_hp)
 	var phase := next_phase

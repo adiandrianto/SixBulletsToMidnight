@@ -162,7 +162,7 @@ func action_bonus(type: EnemyAction.Type) -> int:
 	match type:
 		EnemyAction.Type.ATTACK, EnemyAction.Type.COUNTER:
 			return LastStandConfig.step_bonus(config.attack_growth, config.attack_bonus_cap, cycle)
-		EnemyAction.Type.POISON:
+		EnemyAction.Type.POISON, EnemyAction.Type.BURN:
 			return LastStandConfig.step_bonus(config.status_growth, config.status_bonus_cap, cycle)
 		EnemyAction.Type.BLOCK:
 			return LastStandConfig.step_bonus(config.block_growth, config.block_bonus_cap, cycle)

@@ -1,0 +1,208 @@
+extends Node
+## Chapter 1 tutorial in the real Campaign: tutorial bandolier, fixed first
+## bounties (Drifter, Rustler), lessons and their control lock, staged spins,
+## Quickdraw's opening Burn, rewards kept as picked, completion, skip, resume.
+
+
+var checks := 0
+var failures := 0
+var fixture: CampaignFixture
+var game: Node
+var runs: RunManager
+
+func check(ok: bool, message: String) -> void:
+	checks += 1
+	if not ok:
+		failures += 1
+		printerr(message)
+
+func _ready() -> void:
+	exercise.call_deferred()
+
+func wait_for(condition: Callable, frames := 600) -> bool:
+	for i in frames:
+		if condition.call():
+			return true
+		await get_tree().process_frame
+	return condition.call()
+
+func boot() -> void:
+	fixture = CampaignFixture.new()
+	fixture.tutorial = true
+	game = fixture.game()
+	add_child(game)
+	runs = game.get_node("RunManager")
+
+func shut() -> void:
+	game.free()
+	fixture.clean()
+
+func coach() -> CampaignTutorial:
+	return runs.tutorial_coach
+
+func lesson_id() -> StringName:
+	return coach().current.id if coach() and coach().current else &""
+
+func town() -> TownHub:
+	return runs.current as TownHub
+
+## Starts the offered contract and waits for the tutorial's first lesson.
+func fight(contract_id: StringName) -> CombatScreen:
+	check(runs.offered.size() == 1 and runs.offered[0].id == contract_id, "Board offers only %s (got %s)" % [contract_id, runs.offered.map(func(c: BountyData) -> StringName: return c.id)])
+	var contract: BountyData = runs.offered[0] if not runs.offered.is_empty() else null
+	if contract_id == &"quickdraw":
+		contract = runs.data.lieutenants.filter(func(c: BountyData) -> bool: return c.id == contract_id).front()
+	if not contract:
+		return null
+	runs.select_contract(contract, town())
+	var screen := runs.current as CombatScreen
+	check(screen != null, "%s fight opens" % contract_id)
+	return screen
+
+## Ends a fight as a win with HP to spare.
+func win(screen: CombatScreen) -> void:
+	screen.combat_finished.emit(true, 20, screen.duel.pouch)
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+func press_continue() -> void:
+	coach().continue_button.pressed.emit()
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+func exercise() -> void:
+	await full_tutorial()
+	await skip_and_resume()
+	print("Campaign tutorial: %d checks, %d failures" % [checks, failures])
+	get_tree().quit(int(failures > 0))
+
+func full_tutorial() -> void:
+	boot()
+	var profile := runs.campaign.data.profile
+	check(not CampaignTutorial.is_complete(profile), "A fresh profile has not done the tutorial")
+	(runs.current.get_node("%StartHunt") as Button).pressed.emit()
+	var data := runs.data
+	check(data and data.tutorial, "A first Campaign starts the tutorial")
+	if not data or not data.tutorial:
+		shut()
+		return
+
+	# Tutorial bandolier: Commons Chapter 1 allows, plus one Wild. Nothing is lost.
+	var packed := data.loadout_rounds()
+	var wilds := packed.filter(func(b: BulletDefinition) -> bool: return b.category == BulletDefinition.Category.WILD).size()
+	check(wilds == 1, "One Wild Round packed (got %d)" % wilds)
+	check(packed.all(func(b: BulletDefinition) -> bool: return b.category == BulletDefinition.Category.WILD or (b.rarity == BulletDefinition.Rarity.COMMON and data.chapter.allows_ammunition(b))), "Only Chapter 1 Commons and a Wild are packed")
+	check(packed.size() >= BountyRun.MIN_POUCH and data.has_valid_ammo_count(), "The tutorial bandolier is a valid loadout (%d rounds)" % packed.size())
+	check(data.pouch.size() == DuelCatalog.starting_pouch().size(), "Every starting round is still owned")
+	check(data.loadout_rounds(true).any(func(b: BulletDefinition) -> bool: return b.category == BulletDefinition.Category.BURN), "Fire Rounds wait in town")
+	check(coach() and coach().prompt.visible and lesson_id() == &"town", "Town note greets the first fight")
+	await press_continue()
+
+	# Fight 1: Drifter.
+	var screen := await fight(&"drifter")
+	if not screen:
+		shut()
+		return
+	check(await wait_for(func() -> bool: return lesson_id() == &"intent"), "Fight 1 opens on the intent lesson")
+	check(screen.fire.disabled, "A lesson waiting for Continue locks SPIN & FIRE")
+	var chambers := screen.duel.ammo.chambers
+	check(chambers[0].bullet.definition.category == BulletDefinition.Category.ATTACK and chambers[1].bullet.definition.category == BulletDefinition.Category.ATTACK, "First spin is staged on two Standard Rounds")
+	check(screen.duel.practice_next_chamber == 0, "First spin starts on chamber 1")
+	await press_continue()
+	check(lesson_id() == &"spin" and not screen.fire.disabled, "Continue unlocks the fight and points at SPIN & FIRE")
+	check(coach().focus.target == screen.fire, "Spin lesson points at SPIN & FIRE")
+	screen.fire.pressed.emit()
+	check(await wait_for(func() -> bool: return coach().combos_seen.has("Double Tap"), 900), "Staged spin fires Double Tap")
+	check(await wait_for(func() -> bool: return lesson_id() == &"double_tap", 300), "Double Tap lesson follows the combo")
+	await win(screen)
+
+	# Reward: picked as usual and packed for the next fight.
+	var reward := runs.current as RewardScreen
+	check(reward != null, "Reward screen after Drifter")
+	if reward:
+		check(lesson_id() == &"reward", "Reward note explains the pick")
+		await press_continue()
+		if reward.card_container.get_child_count() > 0:
+			var offered := (reward.card_container.get_child(0) as BulletCard).bullet
+			var packed_before := data.packed_quantity(offered)
+			reward.card_container.get_child(0).pressed.emit()
+			await get_tree().process_frame
+			check(data.packed_quantity(offered) == packed_before + 1, "The picked reward is packed as it is, not held back")
+		else:
+			reward.skip_button.pressed.emit()
+			await get_tree().process_frame
+	check(town() != null and lesson_id() == &"town_2", "Town note before the second fight")
+	await press_continue()
+
+	# Fight 2: Rustler, staged on Wild + Guard.
+	screen = await fight(&"rustler")
+	if not screen:
+		shut()
+		return
+	check(await wait_for(func() -> bool: return lesson_id() == &"wild"), "Fight 2 opens on the Wild lesson")
+	chambers = screen.duel.ammo.chambers
+	check(chambers[0].bullet.definition.category == BulletDefinition.Category.WILD and chambers[1].bullet.definition.category == BulletDefinition.Category.GUARD, "Fight 2 is staged on Wild + Guard")
+	await press_continue()
+	await win(screen)
+	var second := runs.current as RewardScreen
+	if second:
+		check(coach().current == null or not coach().prompt.visible, "No reward note after the second fight")
+		second.skip_button.pressed.emit()
+		await get_tree().process_frame
+	check(town() != null and lesson_id() == &"town_3", "Town points at the lieutenant")
+	check(runs.offered.is_empty(), "No regular bounties once both tutorial fights are won")
+	await press_continue()
+
+	# Fight 3: Quickdraw opens with Burn.
+	var lieutenant: BountyData = data.lieutenants.filter(func(c: BountyData) -> bool: return c.id == &"quickdraw").front()
+	check(lieutenant != null and data.can_hunt(lieutenant), "Quickdraw can be hunted after two wins")
+	runs.select_contract(lieutenant, town())
+	screen = runs.current as CombatScreen
+	check(screen != null, "Quickdraw fight opens")
+	if not screen:
+		shut()
+		return
+	check(await wait_for(func() -> bool: return lesson_id() == &"lieutenant"), "Fight 3 opens on the lieutenant lesson")
+	await press_continue()
+	check(lesson_id() == &"burn_intent", "Burn intent lesson follows")
+	check(coach()._intent() == EnemyIntentData.Category.BURN, "Quickdraw's first intent is Burn")
+	await press_continue()
+	await win(screen)
+	check(CampaignTutorial.is_complete(profile) and not data.tutorial, "Beating Quickdraw completes the tutorial")
+	var last := runs.current as RewardScreen
+	if last:
+		last.skip_button.pressed.emit()
+		await get_tree().process_frame
+	check(town() != null and lesson_id() == &"done", "Town says the tutorial is complete")
+	await press_continue()
+	check(not runs.offered.is_empty() or data.regular_bounty_wins >= data.chapter.regular_limit, "The board works normally after the tutorial")
+	var seen := Array(profile.completed_onboarding_milestones).filter(func(m: String) -> bool: return m.begins_with(CampaignTutorial.SEEN))
+	check(seen.size() >= 8, "Seen lessons are saved to the profile (%d)" % seen.size())
+
+	# A later Campaign has no tutorial and packs the full starting pouch.
+	runs.return_to_menu(town())
+	check(runs.new_campaign(true) == OK and not runs.data.tutorial, "A later Campaign skips the tutorial")
+	check(runs.data.loadout_rounds().size() == mini(DuelCatalog.starting_pouch().size(), runs.data.pouch_capacity), "A normal Campaign packs the usual bandolier")
+	shut()
+
+func skip_and_resume() -> void:
+	boot()
+	(runs.current.get_node("%StartHunt") as Button).pressed.emit()
+	var data := runs.data
+	check(data.tutorial and runs.offered.size() == 1, "Second profile starts the tutorial")
+	# Resume keeps the tutorial: back to the Hideout, then Continue.
+	runs.return_to_menu(town())
+	check(runs.continue_campaign() == OK and runs.data.tutorial, "Continue resumes the tutorial")
+	check(runs.data.loadout_rounds().size() == data.loadout_rounds().size(), "Resume keeps the tutorial bandolier")
+	data = runs.data
+	var packed_before := data.loadout_rounds().size()
+	# Skip asks twice, then the board offers every bounty again.
+	coach().skip_button.pressed.emit()
+	check(data.tutorial and coach().skip_button.text != "Skip tutorial", "Skip asks for a second click")
+	coach().skip_button.pressed.emit()
+	await get_tree().process_frame
+	check(not data.tutorial and CampaignTutorial.is_complete(runs.campaign.data.profile), "Skip ends the tutorial for good")
+	check(runs.offered.size() > 1, "After a skip the board offers every bounty (%d)" % runs.offered.size())
+	check(data.loadout_rounds().size() == packed_before, "Skipping leaves the bandolier as it was")
+	check(not coach().prompt.visible, "No prompt after skipping")
+	shut()

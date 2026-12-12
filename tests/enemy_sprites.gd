@@ -105,8 +105,8 @@ func run() -> void:
 	check(hurt_seen.keys() == [1] and flashed.keys() == [1], "Only the hit enemy shows hurt pose and flash: %s %s" % [hurt_seen.keys(), flashed.keys()])
 	check(shaken.has(1) and not shaken.has(0) and not shaken.has(2), "Only the hit enemy shakes: %s" % str(shaken.keys()))
 	check(numbers_on.has(1) and not numbers_on.has(0) and not numbers_on.has(2), "Damage numbers appear on the hit enemy: %s" % str(numbers_on.keys()))
-	# Turn 1 intents: Hangman and Quickdraw attack, Snakebite poisons.
-	check(attack_seen.has(0) and attack_seen.has(1) and not attack_seen.has(2), "Attacking enemies show their own attack pose: %s" % str(attack_seen.keys()))
+	# Turn 1 intents: Hangman attacks, Quickdraw opens with Burn, Snakebite poisons.
+	check(attack_seen.has(0) and not attack_seen.has(1) and not attack_seen.has(2), "Attacking enemies show their own attack pose: %s" % str(attack_seen.keys()))
 	check(d.state == Duel.State.PLAYER_PREPARATION and poses(screen, &"idle").size() == 3, "Every sprite returns to idle")
 	for i in 3:
 		check(screen.enemy_arts[i].position == screen.enemy_rests[i], "Sprite %d returns to rest" % i)

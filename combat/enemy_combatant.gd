@@ -36,6 +36,9 @@ func select_action(turn: int, rng: RandomNumberGenerator) -> void:
 	selected_turn = turn
 	var count := definition.actions.size()
 	intent = rng.randi_range(0, count - 1) if count > 1 else 0
+	# The draw above still happens, so an opening move leaves later turns' rolls unchanged.
+	if turn == 1 and definition.opening_action >= 0 and definition.opening_action < count:
+		intent = definition.opening_action
 	var slot := definition.actions[intent] if count > 0 else null
 	var option_count := slot.options.size() if slot else 0
 	intent_option = rng.randi_range(0, option_count - 1) if option_count > 1 else 0

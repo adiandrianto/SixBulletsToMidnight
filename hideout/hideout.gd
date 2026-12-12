@@ -7,7 +7,6 @@ signal hunt_requested
 signal new_campaign_requested
 ## Continue the suspended Last Stand, or start a new one.
 signal last_stand_requested
-signal practice_requested
 
 const MODULES: Array[PackedScene] = [
 	preload("uid://ca26ai0dns460"), preload("uid://bu5svlmuqbmr0"),  # res://hideout/modules/campaign.tscn, res://hideout/modules/armory.tscn
@@ -36,7 +35,6 @@ func _ready() -> void:
 	%StartHunt.pressed.connect(hunt_requested.emit)
 	add_new_campaign_controls()
 	add_last_stand_button()
-	%Practice.pressed.connect(practice_requested.emit)
 	campaign.campaign_changed.connect(refresh.unbind(1))
 	navigation.select(0)
 	open_module(0)

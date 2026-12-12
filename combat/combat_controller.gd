@@ -125,7 +125,7 @@ var resolved_combo: ComboDefinition
 var resolving_shot := false
 var previous: BulletDefinition
 var debug_next_chamber := -1
-## Set only by the practice tutorial. Consumed by the next spin.
+## Set only by the Campaign tutorial to stage a spin. Consumed by the next spin.
 var practice_next_chamber := -1
 ## Fan the Hammer is active this turn: one extra shot, block lost before enemies act.
 var fan_the_hammer := false
@@ -753,7 +753,7 @@ func resolve_enemy_intent(foe: EnemyCombatant) -> void:
 		EnemyDefinition.Action.COUNTER:
 			foe.status.counter = amount
 			foe.block += foe.definition.counter_block
-		EnemyDefinition.Action.POISON, EnemyDefinition.Action.HEAL:
+		EnemyDefinition.Action.POISON, EnemyDefinition.Action.BURN, EnemyDefinition.Action.HEAL:
 			apply_enemy_support(action, amount, foe)
 		EnemyDefinition.Action.JAM:
 			jam_chambers(amount, foe)
@@ -774,10 +774,12 @@ func resolve_intent() -> void:
 	resolve_enemy_intent(focus)
 
 
-## Enemy Poison lands on the hunter; Heal restores the given enemy (focus if none).
+## Enemy Poison and Burn land on the hunter; Heal restores the given enemy (focus if none).
 func apply_enemy_support(action: EnemyDefinition.Action, amount: int, foe: EnemyCombatant = null) -> void:
 	if action == EnemyDefinition.Action.POISON:
 		player_status.poison += amount
+	elif action == EnemyDefinition.Action.BURN:
+		player_status.burn += amount
 	elif action == EnemyDefinition.Action.HEAL:
 		foe = foe if foe else focus
 		if foe:

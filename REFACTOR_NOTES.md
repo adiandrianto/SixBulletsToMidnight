@@ -207,3 +207,27 @@ Only Chapter I uses its boss today; II-VI are ready for their chapters.
 - Tune it on the Grade node's material in the editor, or set `PostFX.enabled = false`
   to turn the whole effect off (e.g. for a settings toggle or clean screenshots).
 - Embedded dialogs (Window nodes) draw above every CanvasLayer, so they are not graded.
+
+## Chapter 1 tutorial (replaces the practice screen)
+- A profile without the `tutorial_complete` onboarding milestone starts its first
+  Campaign as a tutorial run (`RunData.tutorial`, saved in checkpoints).
+- Bandolier: only Common rounds Chapter 1 allows, plus one Wild Round, are packed
+  (`CampaignTutorial.pack_starting_bandolier`). Everything else stays owned and
+  waits in town. Rewards are packed as usual; nothing is forced afterwards.
+- Board: the first two bounties are fixed, Drifter then Rustler. After two wins the
+  lieutenant Quickdraw is the third fight; beating him completes the tutorial.
+- Lessons live in `tutorial/campaign_tutorial.gd` (`_drifter_lessons`,
+  `_rustler_lessons`, `_quickdraw_lessons`, `town_note`, `reward_note`). Each is a
+  `TutorialLesson`: text, what it points at, when it shows, and whether it waits for
+  Continue. Only Continue lessons lock the fight, and only during preparation.
+  Seen lessons are saved as `tutorial/<id>` milestones, so a retried chapter skips them.
+- Staged spins use the player's own rounds: Fight 1 opens on two Standard Rounds
+  (Double Tap), Fight 2 on Wild + Guard (Iron Wall).
+- "Skip tutorial" (two clicks) ends it for the profile and restores the normal board.
+- Test fixtures mark the tutorial done (`CampaignFixture.tutorial = false`);
+  `tests/campaign_tutorial.gd` plays it.
+
+## Enemy Burn
+- `EnemyAction.Type.BURN` adds Burn stacks to the hunter (`data/enemy_actions/burn_3.tres`).
+- `EnemyDefinition.opening_action` forces the turn-1 slot without changing later rolls.
+  Quickdraw opens with Burn 3; his actions are Burn 3, Attack 3x2, Attack 6.

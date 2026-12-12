@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tutorial/campaign_tutorial.gd" id="1"]
+[ext_resource type="Theme" uid="uid://ctdwby4cs3rwd" path="res://ui/styles/frontier_theme.tres" id="2"]
+[ext_resource type="Script" uid="uid://u0yyudm7cilp" path="res://tutorial/tutorial_focus.gd" id="3"]
+
+[node name="CampaignTutorial" type="CanvasLayer"]
+layer = 50
+script = ExtResource("1")
+
+[node name="Root" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
+
+[node name="Focus" type="Control" parent="Root"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("3")
+
+[node name="Prompt" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -140.0
+offset_top = 6.0
+offset_right = 104.0
+offset_bottom = 6.0
+grow_horizontal = 2
+mouse_filter = 0
+
+[node name="Content" type="VBoxContainer" parent="Root/Prompt"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="PromptText" type="Label" parent="Root/Prompt/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(232, 0)
+layout_mode = 2
+autowrap_mode = 3
+text = "Tutorial"
+
+[node name="Actions" type="HBoxContainer" parent="Root/Prompt/Content"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Skip" type="Button" parent="Root/Prompt/Content/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Skip tutorial"
+flat = true
+
+[node name="Spacer" type="Control" parent="Root/Prompt/Content/Actions"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Continue" type="Button" parent="Root/Prompt/Content/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continue"

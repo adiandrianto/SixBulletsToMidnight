@@ -92,6 +92,8 @@ var defeated_enemies: Array[StringName] = []
 var max_hp := 25
 var hp := max_hp
 var pouch: Array[BulletDefinition] = DuelCatalog.starting_pouch()
+## A first Campaign teaching Chapter 1 (see CampaignTutorial). Saved with checkpoints.
+var tutorial := false
 ## Copies of one round a run's pouch may hold, by rarity. Common rounds are
 ## limited only by the pouch capacity.
 const COPY_LIMITS: Dictionary[BulletDefinition.Rarity, int] = {

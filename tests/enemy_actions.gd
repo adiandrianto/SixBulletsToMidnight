@@ -54,8 +54,47 @@ func check_slot_options() -> void:
 	check(objective.eligible(enemy, DuelCatalog.starting_pouch(), duel), "Objectives see secondary options")
 	duel.free()
 
+## Enemy Burn lands on the hunter and ticks like any Burn; Quickdraw opens with it.
+func check_burn_action() -> void:
+	var burn := preload("res://data/enemy_actions/burn_3.tres") as EnemyAction
+	check(burn.action_type == EnemyAction.Type.BURN and burn.amount == 3, "Burn 3 is a Burn action")
+	var enemy := EnemyDefinition.new()
+	enemy.max_hp = 30
+	enemy.actions = [EnemyActionSlot.new([burn])]
+	var duel := Duel.new()
+	duel.start(enemy, 30, 1)
+	var preview := EnemyIntentData.from_duel(duel, {})[0]
+	check(preview.category == EnemyIntentData.Category.BURN and preview.amount == 3 and "Burn" in preview.details, "Burn intent previews as Burn 3")
+	duel.phase(Duel.State.COMBO_RESOLUTION)
+	duel.resolve_enemy_turn(true)
+	check(duel.player_status.burn == 3 and duel.hp == 30, "Enemy Burn adds stacks without direct damage")
+	duel.free()
+	var quickdraw := preload("res://data/enemies/chapter 1/quickdraw.tres") as EnemyDefinition
+	check(quickdraw.opening_action == 0 and quickdraw.action_at(0) == EnemyAction.Type.BURN, "Quickdraw's first slot is Burn")
+	var opened := {}
+	var later := {}
+	for seed_value in 24:
+		var d := Duel.new()
+		d.start(quickdraw, 30, seed_value)
+		opened[d.focus.action()] = true
+		var plain := quickdraw.duplicate() as EnemyDefinition
+		plain.opening_action = -1
+		var reference := Duel.new()
+		reference.start(plain, 30, seed_value)
+		later[seed_value] = d.rng.state == reference.rng.state
+		d.free()
+		reference.free()
+	check(opened.keys() == [EnemyAction.Type.BURN], "Quickdraw always opens with Burn")
+	check(later.values().all(func(same: bool) -> bool: return same), "An opening move leaves later rolls unchanged")
+	var broken := EnemyDefinition.new()
+	broken.max_hp = 10
+	broken.actions = [EnemyActionSlot.new([burn])]
+	broken.opening_action = 3
+	check(not broken.validate().is_empty(), "An opening action past the slots is diagnosed")
+
 func _ready() -> void:
 	check_slot_options()
+	check_burn_action()
 	validate_enemies("res://data/enemies")
 	for folder in ResourceLoader.list_directory("res://data/bosses"):
 		var name := folder.trim_suffix("/")

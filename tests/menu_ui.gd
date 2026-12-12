@@ -89,7 +89,7 @@ func fresh_menu_and_collection() -> void:
 	check(home.get_node("%StartHunt").text == "New Campaign" and not home.new_campaign_button.visible, "Fresh menu: New Campaign, nothing to continue")
 	check(home.last_stand_button.visible and home.last_stand_button.disabled and "Complete Chapter 3" in home.last_stand_button.tooltip_text, "Last Stand shown locked with its requirement")
 	check("Complete Chapter 3" in home.module.get_node("%LastStandStatus").text and "Not started" in home.module.get_node("%CampaignStatus").text, "Hunts page states both modes")
-	check(home.get_node("%Quit").visible and home.get_node("%Practice").visible, "Exit and Tutorial stay available")
+	check(home.get_node("%Quit").visible and not home.has_node("%Practice"), "Exit stays available; the practice tutorial is gone")
 	check(home.get_node("%Career/%Rank").text == "Drifter" and "0 / 150 XP" in home.get_node("%Career/%ProgressText").text, "Hunt Rank and XP progress")
 	fits(home.get_node("Layout"), "Main menu")
 	check(not Array(texts(home)).any(func(t: String) -> bool: return "Favor" in t or "Savings" in t), "No Favor or savings UI")

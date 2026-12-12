@@ -17,7 +17,7 @@ extends Resource
 @export var unlocked_trinket_ids := PackedStringArray()
 @export var unlocked_revolver_ids := PackedStringArray()
 @export var unlocked_trick_ids := PackedStringArray()
-## Combo IDs first activated in a battle or the practice tutorial.
+## Combo IDs first activated in a battle.
 @export var discovered_combo_ids := PackedStringArray()
 @export var mastery_progress: Dictionary[String, int] = {}
 @export var completed_onboarding_milestones := PackedStringArray()

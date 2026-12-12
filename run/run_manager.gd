@@ -17,10 +17,10 @@ const UiSfxPlayer := preload("uid://mbu8saa7k4j3")  # res://sounds/ui_sfx.gd
 const HIDEOUT := preload("uid://cm52u13dnl680")  # res://hideout/hideout.tscn
 const TOWN := preload("uid://6y8pnvtsngoi")  # res://run/town/town_hub.tscn
 const COMBAT := preload("uid://7vp1qae610lr")  # res://ui/combat_screen.tscn
-const PRACTICE := preload("uid://gp3dc8adpep2")  # res://tutorial/tutorial_screen.tscn
 const RESULT := preload("uid://btjlli41hckxj")  # res://run/run_result.tscn
 const REWARD := preload("uid://fupkhf4gspp3")  # res://run/rewards/reward_screen.tscn
 const OBJECTIVE_TRACKER := preload("uid://c7qlxnqk6hvie")  # res://objectives/objective_tracker.tscn
+const TUTORIAL := preload("res://tutorial/campaign_tutorial.tscn")
 
 @export var objectives: Array[BountyObjectiveData] = [
 	preload("uid://x1oao5h58t4a"),  # res://objectives/combos.tres
@@ -46,6 +46,10 @@ var data: RunData
 var wallet: RunWallet
 var router: ScreenRouter
 var rng := RandomNumberGenerator.new()
+## Created on first use; teaches Chapter 1 while RunData.tutorial is set.
+var tutorial_coach: CampaignTutorial
+## Shows the "tutorial complete" note at the next town.
+var tutorial_done_note := false
 ## The screen currently shown (see ScreenRouter).
 var current: Node:
 	get: return router.current if router else null
@@ -83,6 +87,8 @@ func replace_scene(next: Node) -> void:
 func show_hideout() -> void:
 	if is_active():
 		return
+	if tutorial_coach:
+		tutorial_coach.detach()
 	data = null
 	wallet = null
 	Music.stop_music()
@@ -98,23 +104,6 @@ func bind_hideout(hideout: HuntersHideout) -> void:
 	hideout.hunt_requested.connect(start_from_hideout.bind(hideout))
 	hideout.new_campaign_requested.connect(new_campaign_from_hideout.bind(hideout))
 	hideout.last_stand_requested.connect(last_stand_from_hideout.bind(hideout))
-	hideout.practice_requested.connect(start_practice.bind(hideout))
-
-
-func start_practice(screen: HuntersHideout) -> void:
-	if not router.is_current(screen) or data != null:
-		return
-	router.open(PRACTICE, setup_practice)
-
-
-func setup_practice(practice: TutorialScreen) -> void:
-	practice.campaign = campaign
-	practice.exit_requested.connect(return_from_practice.bind(practice))
-
-
-func return_from_practice(practice: TutorialScreen) -> void:
-	if router.is_current(practice):
-		show_hideout()
 
 
 ## The Hideout's main button: Continue an unfinished Campaign, otherwise start
@@ -151,6 +140,13 @@ func show_town() -> void:
 		generate_offers()
 	router.open(TOWN, Callable(), bind_town)
 	checkpoint()
+	if data.tutorial:
+		tutorial().town_note(data.regular_bounty_wins, false)
+	elif tutorial_done_note:
+		tutorial_done_note = false
+		tutorial().town_note(0, true)
+	elif tutorial_coach:
+		tutorial_coach.detach()
 
 
 func bind_town(town: TownHub) -> void:
@@ -208,6 +204,8 @@ func open_reward(contract: BountyData, recovered: int, options: Array[BulletDefi
 	if data.loadout_rounds().size() >= data.pouch_capacity:
 		screen.note_full_bandolier(data.pouch_capacity)
 	screen.choice_requested.connect(claim_reward.bind(screen, options))
+	if data.tutorial:
+		tutorial().reward_note(data.regular_bounty_wins)
 
 
 func claim_reward(index: int, screen: RewardScreen, options: Array[BulletDefinition]) -> void:
@@ -638,6 +636,10 @@ func start_chapter(chapter: ChapterData) -> bool:
 	data.pouch = loadout.pouch
 	data.starting_tricks = loadout.tricks
 	data.total_hunt_stages = chapter.total_hunt_stages
+	# A first Campaign teaches Chapter 1 with a light bandolier: Commons and one Wild.
+	data.tutorial = chapter == campaign.chapters[0] and not CampaignTutorial.is_complete(campaign.data.profile)
+	if data.tutorial:
+		CampaignTutorial.pack_starting_bandolier(data)
 	rng.randomize()
 	data.run_seed = rng.seed
 	data.lieutenants = chapter.lieutenant_pool.duplicate()
@@ -800,6 +802,13 @@ func generate_offers() -> void:
 	data.offer_objectives.clear()
 	data.current_offers.clear()
 	data.offers_generated = true
+	# The tutorial's first two bounties are fixed: Drifter, then Rustler.
+	if data.tutorial and data.regular_bounty_wins < CampaignTutorial.FIGHTS.size() - 1:
+		var wanted := CampaignTutorial.FIGHTS[data.regular_bounty_wins]
+		for contract in data.chapter.contract_pool:
+			if contract.id == wanted:
+				data.current_offers.append(contract)
+				return
 	# Preparation ends after the configured hunts; only the showdown remains.
 	if data.regular_bounty_wins >= data.chapter.regular_limit:
 		return
@@ -893,6 +902,8 @@ func begin_encounter(contract: BountyData) -> void:
 	screen.configure_group(group, data.hp, data.max_hp, data.loadout_rounds(), seed_value)
 	bind_combat(screen, contract)
 	router.show(screen)
+	if data.tutorial:
+		tutorial().attach_combat(screen, contract.id)
 
 
 ## Configures the encounter's Duel before the screen enters the tree.
@@ -998,6 +1009,9 @@ func complete_hunt(contract: BountyData, health: int, payout: int, progress: Obj
 		data.defeated_lieutenant_ids.append(contract.id)
 	elif contract != data.chapter.gang_leader:
 		data.regular_bounty_wins += 1
+	if data.tutorial and contract.id == CampaignTutorial.FIGHTS[-1]:
+		complete_tutorial()
+		tutorial_done_note = true
 	data.hunt_stage += 1
 	data.current_offers.clear()
 	data.offer_objectives.clear()
@@ -1007,6 +1021,34 @@ func complete_hunt(contract: BountyData, health: int, payout: int, progress: Obj
 	recovery += duel.trinkets.trigger(&"flask", duel.turn)
 	set_hp(mini(health + recovery, data.max_hp))
 	show_reward(contract, data.hp - health, payout, progress)
+
+
+func tutorial() -> CampaignTutorial:
+	if not tutorial_coach:
+		tutorial_coach = TUTORIAL.instantiate() as CampaignTutorial
+		add_child(tutorial_coach)
+		tutorial_coach.skip_requested.connect(skip_tutorial)
+	tutorial_coach.profile = campaign.data.profile
+	return tutorial_coach
+
+
+## The tutorial was won (Quickdraw beaten): it never runs again for this profile.
+func complete_tutorial() -> void:
+	CampaignTutorial.mark_complete(campaign.data.profile)
+	if data:
+		data.tutorial = false
+	campaign.data.emit_changed()
+
+
+## Skip tutorial: lessons stop, the board offers every bounty again. The
+## bandolier and rewards stay exactly as they are.
+func skip_tutorial() -> void:
+	complete_tutorial()
+	if not data:
+		return
+	data.offers_generated = false
+	if current is TownHub:
+		show_town()
 
 
 ## Reward eligibility for this run: permanent unlocks as they stand now.
@@ -1059,7 +1101,7 @@ func checkpoint(pending := {}, encounter: StringName = &"") -> void:
 func run_snapshot(pending: Dictionary, encounter: StringName) -> Dictionary:
 	var state := {"chapter": data.chapter.id, "encounter": encounter, "max_hp": data.max_hp,
 		"seed": str(data.run_seed), "rng": str(rng.state), "pending": pending,
-		"pouch": data.pouch.map(func(b: BulletDefinition): return str(b.id)),
+		"pouch": data.pouch.map(func(b: BulletDefinition): return str(b.id)), "tutorial": data.tutorial,
 		"reserved_ammo": data.loadout_rounds(true).map(func(b: BulletDefinition): return str(b.id)),
 		"assigned_elites": true, "lieutenants": data.lieutenants.map(func(target: BountyData): return target.id),
 		"combos": data.combo_activations, "new_tricks": data.new_trick_ids, "new_ammo": data.new_ammunition_ids,
@@ -1176,6 +1218,7 @@ func restore_run(state: Dictionary, chapter: ChapterData, stand: LastStandRun = 
 			data.pouch.append(bullet)
 	if data.pouch.is_empty():
 		data.pouch = DuelCatalog.starting_pouch()
+	data.tutorial = bool(state.get("tutorial", false)) and not stand and not CampaignTutorial.is_complete(campaign.data.profile)
 	for id in state.get("reserved_ammo", []):
 		var bullet := DuelCatalog.bullet_by_id(str(id))
 		if bullet:
