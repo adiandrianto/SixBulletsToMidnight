@@ -1,10 +1,12 @@
-[gd_resource type="Resource" script_class="EnemyAction" format=3]
+[gd_resource type="Resource" script_class="EnemyAction" format=3 uid="uid://4xvo1bimcn84"]
 
-[ext_resource type="Script" path="res://data/enemy_actions/enemy_action.gd" id="1"]
+[ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3f378ajbb1b4" path="res://data/enemy_actions/enemy_action_effect.gd" id="1_r4svr"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_4.tres" id="2_28rlo"]
 
 [resource]
 resource_name = "Heal 6"
 script = ExtResource("1")
+additional_effects = Array[ExtResource("1_r4svr")]([ExtResource("2_28rlo")])
 action_type = 3
 amount = 6
-hits = 1

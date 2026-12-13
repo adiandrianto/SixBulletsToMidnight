@@ -1,0 +1,40 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: hangman · Seed: 1935945146 · Result: LOSS (attack: Veteran The Hangman) in 3 turns · HP 0/30
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters hangman --replay-seed 1935945146
+
+== Turn snapshots and bot actions ==
+T1 | HP 22/30 TP 3 blk 0 psn 0 | Veteran The Hangman 70/70 blk 0 · ATTACK 0×1 | [Heavy* Lucky Standard Fortified Fortified Standard]
+  · Quick Load [(1, 0), (0, 4)]
+T2 | HP 17/30 TP 3 blk 0 psn 0 | Veteran The Hangman 59/70 blk 0 · ATTACK 13×1 | [Heavy* Recovery Guard Standard Wild Standard]
+  · Quick Load [(1, 0), (0, 3)]
+  · Chamber Reroll [(0, 1)]
+T3 | HP 7/30 TP 2 blk 0 psn 0 | Veteran The Hangman 38/70 blk 0 · ATTACK 8×1 | [Standard* Heavy Heavy Fortified Wild Standard]
+  · Switcheroo [(0, 0), (0, 1)]
+
+== Combat log ==
+Duel begins against Veteran The Hangman.
+Used Quick Load for 1 TP.
+T1 · #2 Lucky Round — damage 5
+T1 · #3 Standard Round — damage 3
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T1 · #4 Fortified Round — block 8
+T1 | Volley [Attack -> Attack -> Guard] | Double Tap
+Veteran The Hangman · Attack 13 × 1
+Auto reload · 3 chambers refilled.
+Used Quick Load for 1 TP.
+Used Chamber Reroll for 1 TP.
+T2 · #1 Heavy Round — damage 12
+T2 · #2 Lucky Round — damage 6
+T2 shot 5 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T2 · #3 Guard Round — block 3
+T2 | Volley [Attack -> Attack -> Guard] | Double Tap
+Veteran The Hangman · Attack 13 × 1
+Auto reload · 3 chambers refilled.
+Used Switcheroo for 1 TP.
+T3 · #6 Standard Round — damage 3
+T3 · #1 Heavy Round — damage 12
+T3 shot 8 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T3 · #2 Standard Round — damage 3
+T3 shot 9 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T3 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Veteran The Hangman · Attack 8 × 1

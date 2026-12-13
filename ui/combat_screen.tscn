@@ -926,7 +926,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.8509804, 0.68235296, 0.37254903, 1)
 theme_override_font_sizes/font_size = 12
-text_overrun_behavior = 3
 
 [node name="BurnIcon" type="TextureRect" parent="MarginContainer/EnemyStatus/MarginContainer/VBoxContainer/NameHboxContainer" unique_id=1199515169]
 visible = false
@@ -976,11 +975,15 @@ layout_mode = 2
 
 [node name="EnemyBar" type="TextureProgressBar" parent="MarginContainer/EnemyStatus/MarginContainer/VBoxContainer/HBoxContainer" unique_id=485362545]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(102, 9)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 2
 value = 68.0
+nine_patch_stretch = true
+stretch_margin_left = 4
+stretch_margin_right = 4
 texture_over = ExtResource("36_ey8bv")
 texture_progress = ExtResource("37_5ujqd")
 

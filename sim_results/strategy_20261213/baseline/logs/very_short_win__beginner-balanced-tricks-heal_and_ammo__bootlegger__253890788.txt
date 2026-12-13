@@ -1,0 +1,28 @@
+Reason: very_short_win
+Profile: beginner/balanced/tricks/heal_and_ammo · Encounter: bootlegger · Seed: 253890788 · Result: WIN in 2 turns · HP 30/30
+Replay: --mode duel --profiles beginner/balanced/tricks/heal_and_ammo --encounters bootlegger --replay-seed 253890788
+
+== Turn snapshots and bot actions ==
+T1 | HP 30/30 TP 3 blk 0 psn 0 | Bootlegger 48/48 blk 0 · ATTACK 0×1 | [Standard* Focus Focus Guard Wild Heavy]
+  · Chamber Reroll [(0, 2)]
+T2 | HP 30/30 TP 3 blk 0 psn 0 | Bootlegger 22/48 blk 0 · HEAL 4×1 | [Recovery* Focus Heavy Guard Standard Guard]
+  · Quick Load [(1, 0), (0, 3)]
+
+== Combat log ==
+Duel begins against Bootlegger.
+Used Chamber Reroll for 1 TP.
+T1 · #5 Wild Round — damage 3
+T1 · #6 Heavy Round — damage 6
+T1 shot 2 | Double Tap | Wild -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T1 · #1 Standard Round — damage 6
+T1 shot 3 | Critical Shot | Wild -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Wild -> Attack -> Attack] | Double Tap, Critical Shot
+Bootlegger · Heal 4 × 1
+Auto reload · 3 chambers refilled.
+Used Quick Load for 1 TP.
+T2 · #3 Heavy Round — damage 6
+T2 · #4 Heavy Round — damage 6
+T2 shot 5 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T2 · #5 Standard Round — damage 3
+T2 shot 6 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T2 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot

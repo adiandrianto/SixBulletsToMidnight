@@ -1,0 +1,15 @@
+profile,bullet_id,bullet,category,fired,golden,damage,block,healing,tp,status_stacks
+expert/balanced/tricks/expert_strategic,4,Guard Round,GUARD,512,50,0,1686,0,0,0
+expert/balanced/tricks/expert_strategic,10,Wild Round,WILD,692,103,1908,0,0,0,0
+expert/balanced/tricks/expert_strategic,1,Standard Round,ATTACK,2322,313,6384,0,0,0,0
+expert/balanced/tricks/expert_strategic,6,Focus Round,FOCUS,546,21,0,0,0,535,0
+expert/balanced/tricks/expert_strategic,2,Heavy Round,ATTACK,6772,1312,41324,0,0,0,0
+expert/balanced/tricks/expert_strategic,19,Lucky Round,ATTACK,561,110,2769,0,0,0,0
+expert/balanced/tricks/expert_strategic,5,Fortified Round,GUARD,440,33,0,3784,0,0,0
+expert/balanced/tricks/expert_strategic,8,Recovery Round,RECOVERY,407,31,0,0,1168,0,0
+expert/balanced/tricks/expert_strategic,20,Counter Round,GUARD,310,43,0,1059,0,0,0
+expert/balanced/tricks/expert_strategic,3,Deadeye Round,ATTACK,520,236,6313,0,0,0,0
+expert/balanced/tricks/expert_strategic,7,Gambler's Round,FOCUS,47,1,0,0,0,95,0
+expert/balanced/tricks/expert_strategic,9,Medic Round,RECOVERY,7,1,0,0,23,0,0
+expert/balanced/tricks/expert_strategic,14,Fire Round,BURN,193,23,0,0,0,0,1080
+expert/balanced/tricks/expert_strategic,11,Venom Round,POISON,17,8,0,0,0,0,75

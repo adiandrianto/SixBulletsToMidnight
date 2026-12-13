@@ -1,0 +1,31 @@
+Reason: very_short_win
+Profile: expert/balanced/tricks/expert_strategic · Encounter: bushwhacker · Seed: 253890785 · Result: WIN in 2 turns · HP 21/30
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters bushwhacker --replay-seed 253890785
+
+== Turn snapshots and bot actions ==
+T1 | HP 27/30 TP 5 blk 0 psn 0 | Bushwhacker 54/54 blk 0 · ATTACK 0×1 | [Fire* Fortified Counter Heavy Heavy Heavy]
+  · Quick Load [(1, 2), (0, 0)]
+T2 | HP 21/30 TP 5 blk 0 psn 0 | Bushwhacker 28/54 blk 0 · POISON 3×1 | [Deadeye* Fortified Recovery Heavy Heavy Heavy]
+  · Quick Load [(1, 1), (0, 1)]
+  · Speed Loader []
+  · Quick Load [(1, 0), (0, 2)]
+
+== Combat log ==
+Pocket Watch activated.
+Duel begins against Bushwhacker.
+Used Quick Load for 1 TP.
+T1 · #3 Counter Round — block 3, counter 4
+Vulture's Tooth activated.
+T1 · #4 Heavy Round — damage 8
+T1 · #5 Heavy Round — damage 6
+T1 shot 3 | Counter Draw | Guard -> Attack -> Attack. Deal 8 bonus damage.
+T1 | Volley [Guard -> Attack -> Attack] | Counter Draw
+Bushwhacker · Attack 12 × 1
+Auto reload · 3 chambers refilled.
+Used Quick Load for 1 TP.
+Used Speed Loader for 2 TP.
+Used Quick Load for 0 TP.
+T2 · #6 Heavy Round — damage 6
+T2 · #1 Deadeye Round — damage 20
+T2 shot 5 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T2 | Volley [Attack -> Attack] | Double Tap

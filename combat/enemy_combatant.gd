@@ -14,6 +14,8 @@ var intent := 0
 var intent_option := 0
 var selected_turn := -1
 var resolved_intent_turn := 0
+var selected_effects: Array[EnemyActionEffect] = []
+var resolved_effects: Dictionary[int, bool] = {}
 
 var alive: bool:
 	get: return hp > 0
@@ -34,6 +36,7 @@ func select_action(turn: int, rng: RandomNumberGenerator) -> void:
 	if selected_turn == turn:
 		return
 	selected_turn = turn
+	resolved_effects.clear()
 	var count := definition.actions.size()
 	intent = rng.randi_range(0, count - 1) if count > 1 else 0
 	# The draw above still happens, so an opening move leaves later turns' rolls unchanged.
@@ -42,19 +45,24 @@ func select_action(turn: int, rng: RandomNumberGenerator) -> void:
 	var slot := definition.actions[intent] if count > 0 else null
 	var option_count := slot.options.size() if slot else 0
 	intent_option = rng.randi_range(0, option_count - 1) if option_count > 1 else 0
+	var move := definition.move_at(intent, intent_option)
+	selected_effects = move.effects() if move else []
 
 
-func action() -> int:
-	return definition.action_at(intent, intent_option)
+func action(effect_index: int = 0) -> int:
+	return selected_effects[effect_index].action_type if not selected_effects.is_empty() else EnemyAction.Type.ATTACK
 
 
-func base_amount() -> int:
-	return definition.amount_at(intent, intent_option)
+func base_amount(effect_index: int = 0) -> int:
+	if selected_effects.is_empty():
+		return 0
+	var bonuses := definition.action_amount_bonuses
+	return maxi(0, selected_effects[effect_index].amount + (bonuses[intent] if intent < bonuses.size() else 0))
 
 
-func hit_count() -> int:
-	return definition.hits_at(intent, intent_option)
+func hit_count(effect_index: int = 0) -> int:
+	return selected_effects[effect_index].hits if not selected_effects.is_empty() else 1
 
 
-func acts_in_preparation() -> bool:
-	return action() in [EnemyDefinition.Action.BLOCK, EnemyDefinition.Action.COUNTER, EnemyDefinition.Action.JAM]
+func acts_in_preparation(effect_index: int = 0) -> bool:
+	return action(effect_index) in [EnemyDefinition.Action.BLOCK, EnemyDefinition.Action.COUNTER, EnemyDefinition.Action.JAM]

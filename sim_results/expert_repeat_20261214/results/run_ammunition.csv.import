@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://do2ao7la30sg2"
+
+[deps]
+
+files=["res://sim_results/expert_repeat_20261214/results/run_ammunition.bullet.translation", "res://sim_results/expert_repeat_20261214/results/run_ammunition.bullet.translation", "res://sim_results/expert_repeat_20261214/results/run_ammunition.category.translation", "res://sim_results/expert_repeat_20261214/results/run_ammunition.fired.translation", "res://sim_results/expert_repeat_20261214/results/run_ammunition.golden.translation", "res://sim_results/expert_repeat_20261214/results/run_ammunition.damage.translation", "res://sim_results/expert_repeat_20261214/results/run_ammunition.block.translation", "res://sim_results/expert_repeat_20261214/results/run_ammunition.healing.translation", "res://sim_results/expert_repeat_20261214/results/run_ammunition.tp.translation", "res://sim_results/expert_repeat_20261214/results/run_ammunition.status.translation"]
+
+source_file="res://sim_results/expert_repeat_20261214/results/run_ammunition.csv"
+dest_files=["res://sim_results/expert_repeat_20261214/results/run_ammunition.bullet.translation", "res://sim_results/expert_repeat_20261214/results/run_ammunition.bullet.translation", "res://sim_results/expert_repeat_20261214/results/run_ammunition.category.translation", "res://sim_results/expert_repeat_20261214/results/run_ammunition.fired.translation", "res://sim_results/expert_repeat_20261214/results/run_ammunition.golden.translation", "res://sim_results/expert_repeat_20261214/results/run_ammunition.damage.translation", "res://sim_results/expert_repeat_20261214/results/run_ammunition.block.translation", "res://sim_results/expert_repeat_20261214/results/run_ammunition.healing.translation", "res://sim_results/expert_repeat_20261214/results/run_ammunition.tp.translation", "res://sim_results/expert_repeat_20261214/results/run_ammunition.status.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

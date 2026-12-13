@@ -89,7 +89,7 @@ var total_hunt_stages := 6
 var current_offers: Array[BountyData] = []
 var offers_generated := false
 var defeated_enemies: Array[StringName] = []
-var max_hp := 25
+var max_hp := 30
 var hp := max_hp
 var pouch: Array[BulletDefinition] = DuelCatalog.starting_pouch()
 ## A first Campaign teaching Chapter 1 (see CampaignTutorial). Saved with checkpoints.

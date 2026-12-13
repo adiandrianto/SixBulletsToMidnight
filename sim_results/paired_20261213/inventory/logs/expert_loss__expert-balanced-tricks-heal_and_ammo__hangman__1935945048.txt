@@ -1,0 +1,27 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/heal_and_ammo · Encounter: hangman · Seed: 1935945048 · Result: LOSS (attack: Veteran The Hangman) in 2 turns · HP 0/30
+Replay: --mode duel --profiles expert/balanced/tricks/heal_and_ammo --encounters hangman --replay-seed 1935945048
+
+== Turn snapshots and bot actions ==
+T1 | HP 21/30 TP 3 blk 0 psn 0 | Veteran The Hangman 70/70 blk 0 · ATTACK 0×1 | [Focus* Heavy Standard Lucky Heavy Heavy]
+  · Quick Load [(1, 1), (0, 0)]
+T2 | HP 8/30 TP 3 blk 0 psn 0 | Veteran The Hangman 40/70 blk 0 · ATTACK 13×1 | [Heavy* Heavy Heavy Lucky Heavy Heavy]
+
+== Combat log ==
+Duel begins against Veteran The Hangman.
+Used Quick Load for 1 TP.
+T1 · #1 Heavy Round — damage 12
+T1 · #2 Heavy Round — damage 6
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T1 · #3 Standard Round — damage 3
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Veteran The Hangman · Attack 13 × 1
+Auto reload · 3 chambers refilled.
+T2 · #6 Heavy Round — damage 6
+T2 · #1 Heavy Round — damage 12
+T2 shot 5 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T2 · #2 Heavy Round — damage 6
+T2 shot 6 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T2 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Veteran The Hangman · Attack 13 × 1

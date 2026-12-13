@@ -1,0 +1,46 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: gravekeeper · Seed: 1935945051 · Result: LOSS (counter: Gravekeeper) in 3 turns · HP 0/30
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters gravekeeper --replay-seed 1935945051
+
+== Turn snapshots and bot actions ==
+T1 | HP 26/30 TP 5 blk 0 psn 0 | Gravekeeper 68/68 blk 0 · ATTACK 0×1 | [Heavy* Heavy Heavy Counter Heavy Heavy]
+  · Quick Load [(1, 0), (0, 3)]
+  · Speed Loader []
+  · Quick Load [(1, 0), (0, 0)]
+T2 | HP 6/30 TP 4 blk 0 psn 0 | Gravekeeper 35/68 blk 12 · BLOCK 12×1 | [Deadeye* Heavy Heavy Deadeye Fortified Heavy]
+  · Quick Load [(1, 0), (0, 4)]
+T3 | HP 6/30 TP 5 blk 0 psn 0 | Gravekeeper 10/68 blk 5 · COUNTER 8×1 | [Deadeye* Heavy Heavy Fortified Fortified Heavy]
+  · Quick Load [(1, 1), (0, 4)]
+  · Quick Load [(1, 2), (0, 3)]
+
+== Combat log ==
+Pocket Watch activated.
+Duel begins against Gravekeeper.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+Used Speed Loader for 2 TP.
+Used Quick Load for 0 TP.
+T1 · #3 Heavy Round — damage 6
+T1 · #4 Heavy Round — damage 6
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T1 · #5 Heavy Round — damage 6
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Gravekeeper · Attack 10 × 2
+Auto reload · 3 chambers refilled.
+Gravekeeper · Block 12 × 1
+Copper Casing activated.
+Used Quick Load for 0 TP.
+T2 · #4 Deadeye Round — damage 0
+T2 · #5 Heavy Round — damage 4
+T2 shot 5 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T2 · #6 Heavy Round — damage 6
+T2 shot 6 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T2 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Auto reload · 3 chambers refilled.
+Gravekeeper · Counter 8 × 1
+Copper Casing activated.
+Used Quick Load for 0 TP.
+Used Quick Load for 1 TP.
+T3 · #5 Heavy Round — damage 1
+T3 | Volley [Attack] | No combo

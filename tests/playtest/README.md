@@ -33,7 +33,7 @@ Profile labels look like `expert/aggressive/tricks` or
 | Skill | random, beginner, intermediate, expert | How much visible information is used and how often the bot errs |
 | Personality | aggressive, defensive, combo, balanced | What the bot values: damage, block/healing, combos, or an even mix |
 | Tricks | tricks, no_tricks | Whether any Trick is ever used |
-| Shop (runs) | heal_and_ammo, ammo_only, heal_only, none | Town purchases only; contract choice and reward picks are identical |
+| Shop (runs) | heal_and_ammo, ammo_only, heal_only, none | Baseline shopping policies share contract and reward choices |
 
 - **Random** picks uniformly among legal actions (50% chance of a random Trick, up to 3 per turn).
 - **Beginner** ignores the golden chamber, enemy intents and combos (unless combo personality),
@@ -72,3 +72,35 @@ Trick availability/costs. They never see draw order, RNG state or the next spin.
 duration percentiles), `<mode>_ammunition.csv`, `run_runs.csv` (run mode) and
 `logs/` transcripts for invariant breaks, timeouts, invalid actions, expert
 losses, random wins, very long and very short battles.
+
+
+## Matched campaign comparison
+
+Run from the project root using a fresh output directory. The strategic shop is
+opt-in. The default matrix and original expert remain available as controls.
+
+```sh
+godot --headless --path . res://tests/playtest/playtest_runner.tscn -- --mode run --paired --chapter chapter_01 --runs 50 --max-duels 120 --retries 0 --profiles beginner/balanced/tricks/heal_and_ammo,expert/balanced/tricks/heal_and_ammo,expert/balanced/tricks/expert_strategic --out sim_results/comparison/all
+python tests/playtest/analysis/compare_strategy.py sim_results/comparison
+```
+
+In run mode, `--paired` replaces the profile in the seed hash with the literal
+`paired`. Later draws may differ as decisions change. The analysis accepts
+one or more batch subdirectories containing the three profiles in total.
+To select batches, append subdirectory names after the root argument.
+Use Python 3.10+ with assertions enabled. It checks no-retry runs against
+battle and visit records and writes `comparison.csv` with one row per run.
+
+The strategic expert scores rounds greedily, checks trinket subsets against
+the current loadout, and ranks affordable improvements by gain per dollar.
+It heals below 70% HP (90% before a boss), then reserves the cost of a
+12 HP treatment until the final showdown. Scores are heuristics.
+Only the active shop, owned inventory and visible reward cards are considered.
+
+`visits.jsonl` logs each pre-duel shop visit. The before/packed arrays contain
+round IDs including duplicates. Worn arrays contain trinket IDs. The difference
+between owned and packed count is ammunition in town. Strategic purchases
+include immediate changes in packed quantity and score. The comparison counts
+each purchase when equipped, even if superseded later. Ammo removals are net
+changes during shopping, excluding reward swaps between visits. Money after
+a loss is captured at duel resolution.

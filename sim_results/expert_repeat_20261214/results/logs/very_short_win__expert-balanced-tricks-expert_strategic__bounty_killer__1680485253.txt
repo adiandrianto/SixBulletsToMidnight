@@ -1,0 +1,39 @@
+Reason: very_short_win
+Profile: expert/balanced/tricks/expert_strategic · Encounter: bounty_killer · Seed: 1680485253 · Result: WIN in 2 turns · HP 30/30
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters bounty_killer --replay-seed 1680485253
+
+== Turn snapshots and bot actions ==
+T1 | HP 30/30 TP 5 blk 0 psn 0 | Veteran Bounty Killer 70/70 blk 0 · ATTACK 0×1 | [Fortified* Fortified Recovery Heavy Heavy Heavy]
+  · Quick Load [(1, 0), (0, 0)]
+  · Quick Load [(1, 1), (0, 2)]
+  · Quick Load [(1, 2), (0, 1)]
+T2 | HP 30/30 TP 4 blk 0 psn 0 | Veteran Bounty Killer 39/70 blk 0 · ATTACK 6×2 | [Heavy* Counter Heavy Heavy Heavy Fortified]
+  · Speed Loader []
+  · Quick Load [(1, 2), (0, 5)]
+  · Chamber Reroll [(0, 1)]
+
+== Combat log ==
+Pocket Watch activated.
+Duel begins against Veteran Bounty Killer.
+Veteran Bounty Killer · Block 8 × 1
+Copper Casing activated.
+Used Quick Load for 0 TP.
+Used Quick Load for 1 TP.
+Used Quick Load for 1 TP.
+T1 · #6 Heavy Round — damage 0
+T1 · #1 Heavy Round — damage 10
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T1 · #2 Heavy Round — damage 6
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Auto reload · 3 chambers refilled.
+Used Speed Loader for 2 TP.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+Used Chamber Reroll for 1 TP.
+T2 · #6 Deadeye Round — damage 10
+T2 · #1 Heavy Round — damage 12
+T2 shot 5 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T2 · #2 Heavy Round — damage 6
+T2 shot 6 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T2 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot

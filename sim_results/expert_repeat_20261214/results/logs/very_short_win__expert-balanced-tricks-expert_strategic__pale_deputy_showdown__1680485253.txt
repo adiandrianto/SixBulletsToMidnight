@@ -1,0 +1,34 @@
+Reason: very_short_win
+Profile: expert/balanced/tricks/expert_strategic · Encounter: pale_deputy_showdown · Seed: 1680485253 · Result: WIN in 2 turns · HP 27/30
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters pale_deputy_showdown --replay-seed 1680485253
+
+== Turn snapshots and bot actions ==
+T1 | HP 30/30 TP 5 blk 0 psn 0 | Abel Crowe, The Firstborn 80/80 blk 0 · ATTACK 0×1 | [Heavy* Heavy Heavy Heavy Heavy Heavy]
+  · Speed Loader []
+T2 | HP 27/30 TP 4 blk 0 psn 2 | Abel Crowe, The Firstborn 47/80 blk 0 · ATTACK 12×1 | [Heavy* Fortified Heavy Recovery Heavy Heavy]
+  · Quick Load [(1, 0), (0, 3)]
+  · Speed Loader []
+  · Quick Load [(1, 1), (0, 1)]
+
+== Combat log ==
+Pocket Watch activated.
+Duel begins against Abel Crowe, The Firstborn.
+Used Speed Loader for 2 TP.
+T1 · #2 Heavy Round — damage 6
+T1 · #3 Heavy Round — damage 6
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T1 · #4 Heavy Round — damage 6
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Abel Crowe, The Firstborn · Poison 3 × 1
+Auto reload · 3 chambers refilled.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+Used Speed Loader for 2 TP.
+Used Quick Load for 0 TP.
+T2 · #5 Heavy Round — damage 6
+T2 · #6 Heavy Round — damage 6
+T2 shot 5 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T2 · #1 Heavy Round — damage 12
+T2 shot 6 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T2 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot

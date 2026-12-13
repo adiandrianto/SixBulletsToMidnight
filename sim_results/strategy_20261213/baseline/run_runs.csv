@@ -1,0 +1,101 @@
+profile,skill,personality,tricks,shop,seed,result,stage_reached,duels,reached_showdown,defeat_by,death_cause,hp_entering_mean,hp_entering_min,money_earned,heals_bought,hp_bought,money_on_healing,ammo_bought,money_on_ammo,pouch_end,trinkets,chapter_reached,retries
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,253890785,defeat,5,28,1,berserker,attack: Berserker,28.11,21,333,15,238,250,14,70,47,1,chapter_05,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,253890786,defeat,6,16,1,laughing_jackal,attack: Jack Callahan; The Cardsharp,26.25,21,150,9,120,105,6,30,31,0,chapter_03,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,253890787,defeat,6,16,1,laughing_jackal,counter: Jack Callahan; The Cardsharp,25.00,16,147,10,122,110,7,35,31,0,chapter_03,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,253890788,defeat,6,16,1,laughing_jackal,counter: Jack Callahan; The Cardsharp,26.56,21,151,6,100,90,10,50,35,0,chapter_03,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,253890789,defeat,3,26,1,hellfire_preacher,counter: Hellfire Preacher,25.85,14,299,19,255,220,10,50,42,1,chapter_05,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,253890790,defeat,6,16,1,laughing_jackal,counter: Jack Callahan; The Cardsharp,27.50,21,157,10,121,120,7,35,31,0,chapter_03,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,253890791,defeat,5,9,1,hangman,attack: Veteran The Hangman,27.56,21,64,3,36,40,3,15,22,0,chapter_02,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,253890792,defeat,2,6,1,bootlegger,poison: Bootlegger,26.50,18,41,3,43,40,0,0,16,0,chapter_02,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,253890793,defeat,6,22,1,saboteur,attack: Veteran Saboteur,27.64,21,220,12,170,170,10,50,39,1,chapter_04,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,253890794,defeat,7,30,1,hex_gunner,attack: Hex Gunner,25.53,14,352,24,303,285,11,55,44,1,chapter_05,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945042,defeat,7,23,1,marshal_of_ash,counter: Marshal Ezekiel Ash,26.87,21,237,17,206,180,9,45,40,1,chapter_04,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945043,defeat,6,10,1,sister_mercy,poison: Sister Mercy,24.70,18,76,6,59,60,3,15,23,0,chapter_02,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945044,defeat,7,23,1,marshal_of_ash,attack: Marshal Ezekiel Ash,26.83,17,231,15,201,190,7,35,37,1,chapter_04,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945045,defeat,5,37,1,final_undertaker,counter: Tobias Vane · Open Grave,28.27,21,467,22,364,330,21,105,59,1,chapter_06,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945046,defeat,8,31,1,bounty_killer,attack: Veteran Bounty Killer,27.06,20,375,15,255,260,15,75,49,1,chapter_05,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945047,defeat,6,22,1,saboteur,attack: Veteran Saboteur,25.91,14,222,11,165,170,10,50,39,1,chapter_04,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945048,defeat,7,23,1,marshal_of_ash,attack: Marshal Ezekiel Ash,25.70,17,239,14,196,175,12,60,41,1,chapter_04,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945049,defeat,5,9,1,hangman,attack: Veteran The Hangman,24.22,15,66,4,48,45,4,20,23,0,chapter_02,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945050,defeat,6,16,1,laughing_jackal,attack: Jack Callahan; The Cardsharp,27.63,21,151,9,127,115,6,30,31,0,chapter_03,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945051,defeat,6,10,1,sister_mercy,poison: Sister Mercy,25.20,20,72,5,53,50,3,15,23,0,chapter_02,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945075,defeat,4,4,1,grave_rider,attack: Silas Rook; The Gravedigger,25.00,21,16,1,5,5,0,0,15,0,chapter_01,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945076,defeat,4,8,1,snakebite,poison: Snakebite,21.13,9,51,5,46,45,1,5,19,0,chapter_02,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945077,defeat,5,9,1,hangman,attack: Veteran The Hangman,26.11,14,66,4,54,55,2,10,21,0,chapter_02,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945078,defeat,5,9,1,hangman,attack: Veteran The Hangman,25.78,19,75,2,33,40,4,20,23,0,chapter_02,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945079,defeat,4,8,1,snakebite,poison: Snakebite,26.50,21,51,2,39,30,3,15,21,0,chapter_02,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945080,defeat,5,9,1,hangman,attack: Veteran The Hangman,23.44,14,70,7,78,70,0,0,19,0,chapter_02,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945081,defeat,7,23,1,marshal_of_ash,counter: Marshal Ezekiel Ash,24.83,13,231,15,194,180,9,45,40,1,chapter_04,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945082,defeat,5,9,1,hangman,attack: Veteran The Hangman,28.67,24,65,3,42,50,3,15,22,0,chapter_02,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945083,defeat,5,15,1,silver_tongue,counter: Veteran Silver Tongue,26.20,21,134,6,85,90,7,35,31,0,chapter_03,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945084,defeat,6,10,1,sister_mercy,attack: Sister Mercy,26.60,20,80,6,72,60,4,20,24,0,chapter_02,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945108,defeat,7,23,1,marshal_of_ash,attack: Marshal Ezekiel Ash,27.96,22,249,11,153,155,13,65,44,1,chapter_04,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945109,defeat,6,16,1,laughing_jackal,attack: Jack Callahan; The Cardsharp,26.31,16,147,8,111,110,6,30,31,0,chapter_03,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945110,defeat,5,15,1,silver_tongue,counter: Veteran Silver Tongue,26.93,21,149,5,93,90,8,40,32,0,chapter_03,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945111,defeat,4,4,1,grave_rider,attack: Silas Rook; The Gravedigger,25.75,21,26,0,0,0,2,10,17,0,chapter_01,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945112,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,25.73,12,468,27,356,345,13,65,50,1,chapter_06,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945113,defeat,6,10,1,sister_mercy,attack: Sister Mercy,24.90,14,87,5,67,75,2,10,22,0,chapter_02,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945114,defeat,6,16,1,laughing_jackal,attack: Jack Callahan; The Cardsharp,26.13,20,157,11,130,130,5,25,30,0,chapter_03,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945115,defeat,3,35,1,gravekeeper,counter: Gravekeeper,28.31,21,427,20,278,260,14,70,49,1,chapter_06,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945116,defeat,9,32,1,pale_deputy,attack: Abel Crowe; The Firstborn,26.78,21,365,20,291,270,15,75,50,1,chapter_05,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945117,defeat,6,16,1,laughing_jackal,attack: Jack Callahan; The Cardsharp,26.31,21,142,9,102,95,9,45,34,0,chapter_03,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945141,defeat,1,24,1,powder_monkey,attack: Powder Monkey,26.88,21,274,12,160,150,14,70,45,1,chapter_05,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945142,defeat,5,15,1,silver_tongue,counter: Veteran Silver Tongue,26.20,14,129,9,113,100,5,25,29,0,chapter_03,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945143,victory,5,37,1,,,26.89,21,509,13,221,220,19,95,56,1,chapter_06,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945144,defeat,5,21,1,sheriff,counter: Iron Sheriff,28.29,22,213,12,163,160,9,45,38,0,chapter_04,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945145,defeat,5,9,1,hangman,attack: Veteran The Hangman,21.11,10,64,7,73,60,0,0,19,0,chapter_02,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945146,defeat,4,4,1,grave_rider,attack: Silas Rook; The Gravedigger,21.25,13,16,2,17,15,0,0,15,0,chapter_01,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945147,defeat,5,9,1,hangman,attack: Veteran The Hangman,27.11,21,69,3,42,40,5,25,24,0,chapter_02,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945148,defeat,6,16,1,laughing_jackal,attack: Jack Callahan; The Cardsharp,26.06,21,156,12,138,135,4,20,29,0,chapter_03,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945149,defeat,5,21,1,sheriff,attack: Iron Sheriff,26.81,9,209,13,168,165,8,40,37,0,chapter_04,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,1935945150,defeat,6,16,1,laughing_jackal,attack: Jack Callahan; The Cardsharp,26.75,21,140,9,111,105,7,35,32,0,chapter_03,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,253890785,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,28.19,22,477,16,265,290,20,100,59,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,253890786,defeat,5,21,1,sheriff,counter: Iron Sheriff,28.00,21,214,10,148,145,13,65,41,0,chapter_04,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,253890787,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,28.38,21,452,20,324,310,20,100,59,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,253890788,victory,5,37,1,,,26.84,21,506,18,264,260,20,100,57,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,253890789,defeat,8,31,1,bounty_killer,attack: Veteran Bounty Killer,27.29,21,362,13,217,205,17,85,51,1,chapter_05,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,253890790,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,27.59,21,455,20,291,290,18,90,53,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,253890791,defeat,6,16,1,laughing_jackal,counter: Jack Callahan; The Cardsharp,27.38,20,146,10,126,120,5,25,29,0,chapter_03,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,253890792,victory,5,37,1,,,26.49,16,489,23,332,320,17,85,55,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,253890793,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,28.73,21,461,19,254,280,19,95,57,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,253890794,victory,5,37,1,,,27.95,21,531,20,285,315,17,85,51,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945042,defeat,7,23,1,marshal_of_ash,counter: Marshal Ezekiel Ash,26.61,21,237,14,190,175,9,45,39,1,chapter_04,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945043,defeat,1,24,1,berserker,attack: Berserker,28.29,22,269,12,154,165,12,60,43,1,chapter_05,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945044,victory,5,37,1,,,27.68,15,492,16,281,275,17,85,54,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945045,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,28.19,21,463,15,236,250,23,115,61,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945046,victory,5,37,1,,,27.81,21,557,19,310,310,18,90,53,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945047,victory,5,37,1,,,26.95,21,488,18,276,270,18,90,52,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945048,defeat,5,9,1,hangman,attack: Veteran The Hangman,24.56,21,72,3,35,30,6,30,25,0,chapter_02,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945049,defeat,5,37,1,final_undertaker,poison: Tobias Vane · Last Rites,28.43,21,463,17,281,300,22,110,62,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945050,victory,5,37,1,,,28.11,22,496,17,260,280,22,110,62,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945051,defeat,3,35,1,gravekeeper,counter: Gravekeeper,25.91,14,430,22,285,315,19,95,57,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945075,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,27.57,21,445,22,326,335,21,105,58,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945076,defeat,9,32,1,pale_deputy,attack: Abel Crowe; The Firstborn,27.38,21,349,20,284,275,11,55,47,1,chapter_05,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945077,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,26.92,17,521,19,265,280,15,75,54,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945078,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Open Grave,26.89,17,477,24,318,335,19,95,57,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945079,victory,5,37,1,,,27.49,21,516,23,334,335,16,80,55,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945080,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Open Grave,27.86,21,444,24,343,330,15,75,53,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945081,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,26.70,21,449,19,302,285,19,95,55,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945082,defeat,7,23,1,marshal_of_ash,attack: Marshal Ezekiel Ash,26.30,18,240,15,208,195,8,40,39,1,chapter_04,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945083,defeat,5,9,1,hangman,attack: Veteran The Hangman,26.67,21,60,3,36,30,4,20,23,0,chapter_02,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945084,defeat,5,21,1,sheriff,counter: Iron Sheriff,28.29,21,215,10,150,140,12,60,41,0,chapter_04,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945108,victory,5,37,1,,,28.38,22,507,21,331,330,23,115,62,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945109,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,27.81,21,488,20,301,305,20,100,58,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945110,victory,5,37,1,,,28.68,21,512,18,295,300,18,90,57,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945111,defeat,3,35,1,gravekeeper,counter: Gravekeeper,27.43,15,487,21,353,325,15,75,55,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945112,victory,5,37,1,,,26.57,16,520,23,302,345,13,65,50,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945113,victory,5,37,1,,,27.70,21,512,21,323,340,16,80,53,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945114,victory,5,37,1,,,28.08,21,525,20,319,330,22,110,58,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945115,victory,5,37,1,,,28.14,21,497,16,253,260,16,80,52,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945116,defeat,7,23,1,marshal_of_ash,attack: Marshal Ezekiel Ash,26.87,21,249,9,127,140,13,65,43,1,chapter_04,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945117,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,27.89,21,458,19,318,320,22,110,61,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945141,defeat,5,15,1,silver_tongue,attack: Veteran Silver Tongue,27.40,21,135,4,59,60,9,45,33,0,chapter_03,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945142,victory,5,37,1,,,27.54,19,504,22,336,350,16,80,54,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945143,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,27.73,20,458,19,286,305,18,90,55,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945144,victory,5,37,1,,,27.49,19,496,21,322,340,20,100,61,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945145,defeat,4,36,1,coroner,attack: Veteran The Coroner,27.06,21,443,19,276,300,18,90,56,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945146,defeat,4,36,1,coroner,attack: Veteran The Coroner,27.22,21,435,19,286,300,14,70,51,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945147,defeat,5,21,1,sheriff,counter: Iron Sheriff,23.29,14,213,18,187,180,6,30,34,0,chapter_04,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945148,victory,5,37,1,,,28.05,21,499,21,292,290,17,85,54,1,chapter_06,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945149,defeat,8,31,1,bounty_killer,attack: Veteran Bounty Killer,27.35,20,344,19,234,230,17,85,52,1,chapter_05,0
+expert/balanced/tricks/heal_and_ammo,expert,balanced,true,heal_and_ammo,1935945150,defeat,3,35,1,gravekeeper,counter: Gravekeeper,27.17,21,443,16,234,245,24,120,60,1,chapter_06,0

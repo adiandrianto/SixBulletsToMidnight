@@ -1,0 +1,32 @@
+Reason: very_short_win
+Profile: expert/balanced/tricks/expert_strategic · Encounter: hangman · Seed: 1935945110 · Result: WIN in 2 turns · HP 25/30
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters hangman --replay-seed 1935945110
+
+== Turn snapshots and bot actions ==
+T1 | HP 25/30 TP 3 blk 0 psn 0 | Veteran The Hangman 70/70 blk 0 · ATTACK 0×1 | [Standard* Heavy Wild Standard Heavy Heavy]
+  · Quick Load [(1, 0), (0, 0)]
+  · Quick Load [(1, 1), (0, 2)]
+T2 | HP 25/30 TP 2 blk 0 psn 0 | Veteran The Hangman 45/70 blk 0 · HEAL 5×1 | [Heavy* Heavy Guard Recovery Guard Heavy]
+  · Quick Load [(1, 1), (0, 4)]
+  · Quick Load [(1, 0), (0, 2)]
+
+== Combat log ==
+Duel begins against Veteran The Hangman.
+Used Quick Load for 1 TP.
+Used Quick Load for 1 TP.
+T1 · #3 Heavy Round — damage 6
+T1 · #4 Standard Round — damage 3
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T1 · #5 Heavy Round — damage 6
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Veteran The Hangman · Heal 5 × 1
+Auto reload · 3 chambers refilled.
+Used Quick Load for 1 TP.
+Used Quick Load for 1 TP.
+T2 · #5 Wild Round — damage 3
+T2 · #6 Heavy Round — damage 6
+T2 shot 5 | Double Tap | Wild -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T2 · #1 Heavy Round — damage 12
+T2 shot 6 | Critical Shot | Wild -> Attack -> Attack. Triple the damage of the last bullet
+T2 | Volley [Wild -> Attack -> Attack] | Double Tap, Critical Shot

@@ -1,0 +1,45 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: pale_deputy_showdown · Seed: 1935945082 · Result: LOSS (attack: Abel Crowe, The Firstborn) in 3 turns · HP 0/30
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters pale_deputy_showdown --replay-seed 1935945082
+
+== Turn snapshots and bot actions ==
+T1 | HP 30/30 TP 5 blk 0 psn 0 | Abel Crowe, The Firstborn 80/80 blk 0 · ATTACK 0×1 | [Fortified* Counter Recovery Counter Heavy Heavy]
+  · Quick Load [(1, 0), (0, 0)]
+  · Chamber Reroll [(0, 1)]
+  · Chamber Reroll [(0, 2)]
+T2 | HP 30/30 TP 4 blk 0 psn 0 | Abel Crowe, The Firstborn 68/80 blk 0 · ATTACK 12×1 | [Heavy* Heavy Heavy Heavy Recovery Heavy]
+  · Switcheroo [(0, 4), (0, 5)]
+T3 | HP 14/30 TP 4 blk 0 psn 0 | Abel Crowe, The Firstborn 35/80 blk 0 · ATTACK 11×2 | [Heavy* Heavy Heavy Fire Fortified Recovery]
+  · Quick Load [(1, 0), (0, 3)]
+
+== Combat log ==
+Pocket Watch activated.
+Duel begins against Abel Crowe, The Firstborn.
+Abel Crowe, The Firstborn · Jam 1 × 1
+Abel Crowe, The Firstborn jams chamber #6.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+Used Chamber Reroll for 1 TP.
+Used Chamber Reroll for 1 TP.
+T1 · #3 Heavy Round — damage 6
+T1 · #4 Counter Round — block 3, counter 4
+T1 · #5 Heavy Round — damage 6
+T1 | Volley [Attack -> Guard -> Attack] | No combo
+Auto reload · 3 chambers refilled.
+Used Switcheroo for 1 TP.
+T2 · #3 Heavy Round — damage 6
+T2 · #4 Heavy Round — damage 6
+T2 shot 5 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T2 · #5 Heavy Round — damage 6
+T2 shot 6 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T2 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Abel Crowe, The Firstborn · Attack 16 × 1
+Auto reload · 3 chambers refilled.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+Turn 3 · #6 jammed!
+T3 · #1 Heavy Round — damage 12
+T3 · #2 Heavy Round — damage 6
+T3 shot 9 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T3 | Volley [Jam -> Attack -> Attack] | Double Tap
+Abel Crowe, The Firstborn · Attack 11 × 2

@@ -1,0 +1,45 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: final_undertaker_showdown · Seed: 253890785 · Result: LOSS (counter: Tobias Vane · Open Grave) in 3 turns · HP 0/30
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters final_undertaker_showdown --replay-seed 253890785
+
+== Turn snapshots and bot actions ==
+T1 | HP 30/30 TP 5 blk 0 psn 0 | Tobias Vane, The Undertaker 48/48 blk 0 · ATTACK 0×1 | [Heavy* Counter Heavy Heavy Heavy Deadeye]
+  · Quick Load [(1, 0), (0, 1)]
+  · Switcheroo [(0, 5), (0, 0)]
+T2 | HP 20/30 TP 5 blk 0 psn 0 | Tobias Vane, The Undertaker 15/48 blk 0 · ATTACK 12×1 | [Deadeye* Deadeye Heavy Fire Heavy Heavy]
+  · Quick Load [(1, 1), (0, 3)]
+T3 | HP 4/30 TP 5 blk 0 psn 0 | Tobias Vane · Open Grave 30/48 blk 4 · COUNTER 7×1 | [Deadeye* Deadeye Heavy Heavy Fortified Heavy]
+  · Speed Loader []
+  · Quick Load [(1, 1), (0, 4)]
+
+== Combat log ==
+Pocket Watch activated.
+Duel begins against Tobias Vane, The Undertaker.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+Used Switcheroo for 1 TP.
+T1 · #2 Heavy Round — damage 6
+T1 · #3 Heavy Round — damage 6
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T1 · #4 Heavy Round — damage 6
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Tobias Vane, The Undertaker · Attack 10 × 1
+Auto reload · 3 chambers refilled.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+T2 · #4 Heavy Round — damage 6
+T2 · #5 Heavy Round — damage 6
+The Undertaker climbs out of the grave he dug for you.
+T2 shot 5 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T2 · #6 Heavy Round — damage 6
+T2 shot 6 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T2 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Tobias Vane · Open Grave · Attack 8 × 2
+Auto reload · 3 chambers refilled.
+Tobias Vane · Open Grave · Counter 7 × 1
+Used Speed Loader for 2 TP.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+T3 · #3 Heavy Round — damage 2
+T3 | Volley [Attack] | No combo

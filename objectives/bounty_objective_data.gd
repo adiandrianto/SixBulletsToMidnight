@@ -44,6 +44,8 @@ func eligible_for(enemy: EnemyDefinition, pouch: Array[BulletDefinition], revolv
 	for slot in enemy.actions:
 		if slot:
 			for move in slot.options:
-				if move and move.action_type in required_enemy_actions:
-					return true
+				if move:
+					for effect in move.effects():
+						if effect.action_type in required_enemy_actions:
+							return true
 	return required_enemy_actions.is_empty()

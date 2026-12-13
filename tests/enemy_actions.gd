@@ -92,7 +92,46 @@ func check_burn_action() -> void:
 	broken.opening_action = 3
 	check(not broken.validate().is_empty(), "An opening action past the slots is diagnosed")
 
+func check_combined_slot() -> void:
+	var attack := EnemyAction.new()
+	attack.amount = 5
+	var heal := EnemyAction.new()
+	heal.action_type = EnemyAction.Type.HEAL
+	heal.amount = 4
+	var jam := EnemyAction.new()
+	jam.action_type = EnemyAction.Type.JAM
+	jam.amount = 1
+	attack.additional_effects = [heal, jam]
+	var slot := EnemyActionSlot.new([attack, SINGLE])
+	var enemy := EnemyDefinition.new()
+	enemy.max_hp = 30
+	enemy.actions = [slot]
+	var duel := Duel.new()
+	duel.start(enemy, 30, 1)
+	var seen := {}
+	for seed_value in 32:
+		duel.start(enemy, 30, seed_value)
+		seen[duel.focus.intent_option] = true
+		if duel.focus.intent_option == 1:
+			check(EnemyIntentData.from_duel(duel, {}).size() == 1, "Single move excludes combo effects")
+	check(seen.size() == 2, "The slot rolls both single and combined actions")
+	while duel.focus.intent_option != 0:
+		duel.start(enemy, 30, duel.rng.randi())
+	var preview := EnemyIntentData.from_duel(duel, {})
+	check(preview.size() == 3, "Combined slot previews all three moves")
+	check(preview[0].amount == 5 and preview[1].amount == 4 and preview[2].amount == 1, "Combined amounts match")
+	check(preview[2].timing == EnemyIntentData.Timing.RESOLVED and preview[0].timing == EnemyIntentData.Timing.PENDING, "Jam resolves before attack and heal")
+	check(duel.focus.resolved_effects.size() == 1 and duel.focus.resolved_effects.has(2), "Only Jam resolves in preparation")
+	duel.focus.hp = 20
+	duel.phase(Duel.State.COMBO_RESOLUTION)
+	duel.resolve_enemy_turn(true)
+	check(duel.hp == 25 and duel.enemy_hp == 24, "Combined slot attacks and heals in the same turn")
+	duel.resolve_enemy_actions(duel.focus, false)
+	check(duel.hp == 25 and duel.enemy_hp == 24, "Combined actions cannot resolve twice")
+	duel.free()
+
 func _ready() -> void:
+	check_combined_slot()
 	check_slot_options()
 	check_burn_action()
 	validate_enemies("res://data/enemies")

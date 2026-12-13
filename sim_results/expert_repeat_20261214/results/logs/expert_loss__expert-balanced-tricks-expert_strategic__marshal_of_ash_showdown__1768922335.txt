@@ -1,0 +1,44 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: marshal_of_ash_showdown · Seed: 1768922335 · Result: LOSS (attack: Marshal Ezekiel Ash) in 3 turns · HP 0/30
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters marshal_of_ash_showdown --replay-seed 1768922335
+
+== Turn snapshots and bot actions ==
+T1 | HP 30/30 TP 3 blk 0 psn 0 | Marshal Ezekiel Ash 74/74 blk 0 · ATTACK 0×1 | [Heavy* Counter Recovery Heavy Fortified Recovery]
+  · Quick Load [(1, 0), (0, 2)]
+  · Switcheroo [(0, 0), (0, 1)]
+  · Quick Load [(1, 1), (0, 5)]
+T2 | HP 30/30 TP 1 blk 0 psn 0 | Marshal Ezekiel Ash 57/74 blk 0 · ATTACK 8×2 | [Counter* Heavy Heavy Heavy Fortified Heavy]
+  · Quick Load [(1, 2), (0, 4)]
+T3 | HP 14/30 TP 1 blk 0 psn 0 | Marshal Ezekiel Ash 42/74 blk 0 · ATTACK 8×2 | [Counter* Heavy Heavy Heavy Heavy Recovery]
+  · Chamber Reroll [(0, 5)]
+
+== Combat log ==
+Duel begins against Marshal Ezekiel Ash.
+Marshal Ezekiel Ash · Jam 2 × 1
+Marshal Ezekiel Ash jams chambers #1, #5.
+Used Quick Load for 1 TP.
+Used Switcheroo for 1 TP.
+Used Quick Load for 1 TP.
+Vulture's Tooth activated.
+T1 · #3 Heavy Round — damage 8
+T1 · #4 Heavy Round — damage 6
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+Turn 1 · #5 jammed!
+T1 | Volley [Attack -> Attack -> Jam] | Double Tap
+Auto reload · 2 chambers refilled.
+Used Quick Load for 1 TP.
+T2 · #5 Heavy Round — damage 6
+T2 · #6 Heavy Round — damage 6
+T2 shot 5 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+Turn 2 · #1 jammed!
+T2 | Volley [Attack -> Attack -> Jam] | Double Tap
+Marshal Ezekiel Ash · Attack 8 × 2
+Auto reload · 2 chambers refilled.
+Used Chamber Reroll for 1 TP.
+T3 · #4 Heavy Round — damage 6
+T3 · #5 Heavy Round — damage 6
+T3 shot 8 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T3 · #6 Heavy Round — damage 6
+T3 shot 9 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T3 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Marshal Ezekiel Ash · Attack 11 × 2

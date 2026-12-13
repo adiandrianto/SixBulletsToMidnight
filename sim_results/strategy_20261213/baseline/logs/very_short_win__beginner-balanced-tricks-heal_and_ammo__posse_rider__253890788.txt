@@ -1,0 +1,26 @@
+Reason: very_short_win
+Profile: beginner/balanced/tricks/heal_and_ammo · Encounter: posse_rider · Seed: 253890788 · Result: WIN in 2 turns · HP 12/30
+Replay: --mode duel --profiles beginner/balanced/tricks/heal_and_ammo --encounters posse_rider --replay-seed 253890788
+
+== Turn snapshots and bot actions ==
+T1 | HP 22/30 TP 3 blk 0 psn 0 | Posse Rider 50/50 blk 0 · ATTACK 0×1 | [Standard* Heavy Standard Fortified Heavy Standard]
+  · Quick Load [(1, 2), (0, 2)]
+T2 | HP 12/30 TP 3 blk 0 psn 0 | Posse Rider 17/50 blk 0 · ATTACK 9×1 | [Heavy* Wild Lucky Fortified Heavy Standard]
+  · Chamber Reroll [(0, 4)]
+
+== Combat log ==
+Duel begins against Posse Rider.
+Used Quick Load for 1 TP.
+T1 · #1 Standard Round — damage 6
+T1 · #2 Heavy Round — damage 6
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T1 · #3 Heavy Round — damage 6
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Posse Rider · Attack 5 × 2
+Auto reload · 3 chambers refilled.
+Used Chamber Reroll for 1 TP.
+T2 · #6 Standard Round — damage 3
+T2 · #1 Heavy Round — damage 12
+T2 shot 5 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T2 | Volley [Attack -> Attack] | Double Tap

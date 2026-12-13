@@ -1,0 +1,51 @@
+profile,skill,personality,tricks,shop,seed,result,stage_reached,duels,reached_showdown,defeat_by,death_cause,hp_entering_mean,hp_entering_min,money_earned,heals_bought,hp_bought,money_on_healing,ammo_bought,money_on_ammo,pouch_end,trinkets,chapter_reached,retries
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1680485253,victory,5,37,1,,,27.38,21,501,17,230,230,7,39,36,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1680485254,victory,5,37,1,,,28.43,21,520,14,189,220,11,59,40,7,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1680485255,defeat,6,29,1,iron_widow,attack: Iron Widow,28.62,21,344,15,178,190,9,53,38,5,chapter_05,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1680485256,victory,5,37,1,,,27.41,21,491,19,264,265,9,49,39,4,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1680485257,victory,5,37,1,,,27.95,21,495,16,210,230,7,43,36,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1680485258,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Open Grave,27.43,21,464,21,282,320,10,58,36,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1680485259,victory,5,37,1,,,27.35,21,506,18,245,295,8,48,36,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1680485260,victory,5,37,1,,,27.81,21,516,17,227,235,7,39,35,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1680485261,defeat,3,35,1,gravekeeper,counter: Gravekeeper,27.11,21,439,11,141,170,10,54,37,6,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1680485262,victory,5,37,1,,,28.03,21,520,20,280,310,8,40,34,6,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922230,victory,5,37,1,,,27.57,21,521,15,189,225,12,76,40,6,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922231,defeat,9,32,1,pale_deputy,attack: Abel Crowe; The Firstborn,28.06,21,364,14,189,205,10,58,33,6,chapter_05,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922232,defeat,5,37,1,final_undertaker,counter: Tobias Vane · Open Grave,27.92,21,473,19,232,245,6,42,33,6,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922233,victory,5,37,1,,,28.24,21,495,17,241,275,11,63,38,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922234,victory,5,37,1,,,28.32,21,505,19,257,290,7,39,34,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922235,victory,5,37,1,,,28.35,21,560,22,298,315,6,34,35,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922236,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,27.38,15,455,21,237,255,9,53,41,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922237,victory,5,37,1,,,28.08,21,522,14,181,195,9,57,37,6,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922238,victory,5,37,1,,,28.97,21,504,23,320,335,8,48,35,4,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922239,victory,5,37,1,,,28.27,23,513,19,248,285,8,48,33,7,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922263,victory,5,37,1,,,27.41,21,509,15,189,200,7,39,36,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922264,victory,5,37,1,,,28.03,21,495,18,250,275,10,54,38,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922265,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,27.86,21,504,22,326,340,10,58,38,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922266,defeat,3,35,1,gravekeeper,counter: Gravekeeper,28.26,22,431,18,232,255,9,53,36,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922267,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,29.19,21,474,21,277,315,9,57,36,4,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922268,victory,5,37,1,,,27.54,21,525,16,188,220,11,59,37,6,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922269,defeat,5,21,1,sheriff,counter: Iron Sheriff,26.62,18,210,11,153,155,7,51,32,0,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922270,defeat,5,9,1,hangman,attack: Veteran The Hangman,27.56,22,64,3,33,35,3,15,22,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922271,victory,5,37,1,,,28.11,22,537,16,214,225,10,58,37,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922272,victory,5,37,1,,,27.43,21,508,19,281,315,8,44,37,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922296,victory,5,37,1,,,28.54,21,540,23,325,360,9,61,41,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922297,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,27.38,21,462,14,195,225,10,58,39,6,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922298,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,28.16,19,470,24,369,360,9,49,40,4,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922299,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,28.68,22,473,17,212,245,10,66,37,6,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922300,defeat,3,35,1,gravekeeper,attack: Gravekeeper,27.26,21,427,19,247,270,4,20,32,4,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922301,defeat,4,4,1,grave_rider,attack: Silas Rook; The Gravedigger,25.00,16,16,2,17,15,0,0,15,0,chapter_01,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922302,victory,5,37,1,,,28.97,21,507,19,237,265,8,48,39,6,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922303,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,28.62,21,489,15,212,215,9,53,38,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922304,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,27.68,21,457,20,287,280,8,52,36,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922305,defeat,3,35,1,gravekeeper,counter: Gravekeeper,27.97,21,422,15,190,210,7,39,30,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922329,victory,5,37,1,,,28.46,21,539,19,232,275,7,35,39,6,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922330,victory,5,37,1,,,28.11,21,495,15,216,225,9,57,35,4,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922331,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,28.32,21,484,20,245,270,12,64,39,6,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922332,defeat,8,31,1,bounty_killer,attack: Veteran Bounty Killer,27.61,21,367,16,219,245,10,62,40,3,chapter_05,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922333,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,28.32,21,457,23,292,330,6,34,35,6,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922334,defeat,7,30,1,hex_gunner,counter: Hex Gunner,28.37,21,343,15,199,200,10,58,33,5,chapter_05,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922335,defeat,7,23,1,marshal_of_ash,attack: Marshal Ezekiel Ash,28.00,21,238,13,147,155,7,39,33,2,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922336,defeat,3,35,1,gravekeeper,counter: Gravekeeper,27.89,21,428,16,236,250,10,62,41,6,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922337,victory,5,37,1,,,28.59,21,508,21,294,305,6,30,36,6,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1768922338,defeat,5,37,1,final_undertaker,attack: Tobias Vane · Last Rites,27.14,21,455,17,258,270,8,52,36,5,chapter_06,0

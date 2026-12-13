@@ -5,7 +5,7 @@ extends RefCounted
 
 enum Skill { RANDOM, BEGINNER, INTERMEDIATE, EXPERT }
 enum Personality { NONE, AGGRESSIVE, DEFENSIVE, COMBO, BALANCED }
-enum ShopPolicy { NONE, HEAL_AND_AMMO, AMMO_ONLY, HEAL_ONLY }
+enum ShopPolicy { NONE, HEAL_AND_AMMO, AMMO_ONLY, HEAL_ONLY, EXPERT_STRATEGIC }
 
 var skill := Skill.BEGINNER
 var personality := Personality.BALANCED

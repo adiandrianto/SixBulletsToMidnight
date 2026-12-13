@@ -1,0 +1,30 @@
+Reason: very_short_win
+Profile: expert/balanced/tricks/expert_strategic · Encounter: hollow_gunman · Seed: 1680485254 · Result: WIN in 2 turns · HP 30/30
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters hollow_gunman --replay-seed 1680485254
+
+== Turn snapshots and bot actions ==
+T1 | HP 30/30 TP 5 blk 0 psn 0 | Hollow Gunman 58/58 blk 0 · ATTACK 0×1 | [Heavy* Heavy Heavy Fortified Deadeye Heavy]
+  · Quick Load [(1, 1), (0, 3)]
+T2 | HP 30/30 TP 5 blk 0 psn 0 | Hollow Gunman 36/58 blk 0 · ATTACK 13×1 | [Fire* Heavy Heavy Deadeye Heavy Heavy]
+  · Quick Load [(1, 2), (0, 0)]
+
+== Combat log ==
+Pocket Watch activated.
+Duel begins against Hollow Gunman.
+Hollow Gunman · Jam 1 × 1
+Hollow Gunman jams chamber #6.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+T1 · #5 Deadeye Round — damage 10
+Turn 1 · #6 jammed!
+T1 · #1 Heavy Round — damage 12
+T1 | Volley [Attack -> Jam -> Attack] | No combo
+Auto reload · 2 chambers refilled.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+T2 · #1 Heavy Round — damage 12
+T2 · #2 Heavy Round — damage 6
+T2 shot 5 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T2 · #3 Heavy Round — damage 6
+T2 shot 6 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T2 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot

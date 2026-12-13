@@ -1,0 +1,46 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: laughing_jackal_showdown · Seed: 1935945117 · Result: LOSS (counter: Jack Callahan, The Cardsharp) in 4 turns · HP 0/30
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters laughing_jackal_showdown --replay-seed 1935945117
+
+== Turn snapshots and bot actions ==
+T1 | HP 30/30 TP 3 blk 0 psn 0 | Jack Callahan, The Cardsharp 72/72 blk 0 · ATTACK 0×1 | [Heavy* Recovery Venom Guard Heavy Fire]
+  · Quick Load [(1, 2), (0, 5)]
+  · Chamber Reroll [(0, 1)]
+T2 | HP 18/30 TP 2 blk 0 psn 0 | Jack Callahan, The Cardsharp 48/72 blk 0 · ATTACK 6×2 | [Guard* Lucky Heavy Guard Heavy Heavy]
+  · Speed Loader []
+  · Quick Load [(1, 2), (0, 0)]
+T3 | HP 5/30 TP 1 blk 0 psn 0 | Jack Callahan, The Cardsharp 34/72 blk 4 · COUNTER 5×1 | [Heavy* Lucky Heavy Recovery Fire Heavy]
+T4 | HP 3/30 TP 2 blk 0 psn 0 | Jack Callahan, The Cardsharp 26/72 blk 4 · COUNTER 5×1 | [Heavy* Lucky Heavy Guard Venom Heavy]
+  · Chamber Reroll [(0, 3)]
+  · Chamber Reroll [(0, 4)]
+
+== Combat log ==
+Duel begins against Jack Callahan, The Cardsharp.
+Used Quick Load for 1 TP.
+Used Chamber Reroll for 1 TP.
+T1 · #1 Heavy Round — damage 12
+T1 · #2 Heavy Round — damage 6
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T1 · #3 Venom Round — poison 3
+T1 | Volley [Attack -> Attack -> Poison] | Double Tap
+Jack Callahan, The Cardsharp · Attack 6 × 2
+Auto reload · 3 chambers refilled.
+Used Speed Loader for 2 TP.
+Used Quick Load for 0 TP.
+T2 · #3 Heavy Round — damage 6
+T2 · #4 Guard Round — block 3
+T2 · #5 Heavy Round — damage 6
+T2 | Volley [Attack -> Guard -> Attack] | No combo
+Jack Callahan, The Cardsharp · Attack 8 × 2
+Auto reload · 3 chambers refilled.
+Jack Callahan, The Cardsharp · Counter 5 × 1
+T3 · #4 Recovery Round — healing 3
+T3 · #5 Fire Round — burn 5
+T3 · #6 Heavy Round — damage 2
+T3 | Volley [Recovery -> Burn -> Attack] | No combo
+Auto reload · 3 chambers refilled.
+Jack Callahan, The Cardsharp · Counter 5 × 1
+Used Chamber Reroll for 1 TP.
+Used Chamber Reroll for 1 TP.
+T4 · #3 Heavy Round — damage 2
+T4 | Volley [Attack] | No combo

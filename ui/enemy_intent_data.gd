@@ -61,52 +61,53 @@ static func from_enemy(duel: Duel, foe: EnemyCombatant, executed: Dictionary[Str
 	if foe == null or duel.state in [Duel.State.COMBAT_START, Duel.State.TURN_START]:
 		return items
 	var definition := foe.definition
-	var action := foe.action()
-	var amount := duel.intent_amount_for(foe)
-	var hit_count := foe.hit_count()
-	var primary := entry(&"primary", category_for(action, hit_count), amount, "")
-	primary.hits = hit_count
-	var resolved := foe.resolved_intent_turn == duel.turn
-	if action == EnemyDefinition.Action.BLOCK:
-		primary.amount = foe.block
-		primary.timing = Timing.ACTIVE if primary.amount > 0 else Timing.SPENT
-		primary.details = "Already raised %d block during preparation. %d block remains; absorbs damage during this firing window." % [amount, foe.block]
-	elif action == EnemyDefinition.Action.JAM:
-		primary.timing = Timing.RESOLVED if resolved else Timing.PENDING
-		primary.details = "Jams %d loaded chamber%s at the start of your turn. The round remains beneath the jam. Firing that chamber clears the jam but wastes the shot and breaks the combo. Eject, loading, swapping, and rerolling leave the jam in place; Grease clears one jam for 1 TP. A plain empty chamber counts as E in combos." % [amount, "" if amount == 1 else "s"]
-	elif action == EnemyDefinition.Action.COUNTER:
-		primary.amount = foe.status.counter
-		primary.timing = Timing.ACTIVE if primary.amount > 0 else Timing.SPENT
-		primary.details = "Already armed during preparation. Retaliates once for %d damage when damaged and still alive. %d damage remains ready; expires after the firing window." % [amount, primary.amount]
-	else:
-		primary.timing = Timing.RESOLVED if resolved else Timing.PENDING
-		match action:
-			EnemyDefinition.Action.ATTACK:
-				primary.details = "%d damage per hit, %d hit(s), %d total before player block. Base %d, active bonuses +%d per hit." % [amount, hit_count, amount * hit_count, foe.base_amount(), duel.attack_bonus_for(foe)]
-				if definition.low_health_attack_bonus > 0:
-					primary.details += " Low-health bonus +%d applies strictly below half HP (%s)." % [definition.low_health_attack_bonus, "active" if foe.hp * 2 < definition.max_hp else "inactive"]
-				for modifier in duel.boss_modifiers:
-					if modifier.effect == BossModifierData.Effect.ATTACK_BONUS:
-						primary.details += " %s: +%d per hit." % [modifier.title, modifier.amount]
-			EnemyDefinition.Action.HEAL:
-				primary.details = "Heals up to %d enemy HP, capped at %d HP. Currently missing %d HP." % [amount, definition.max_hp, definition.max_hp - foe.hp]
-			EnemyDefinition.Action.POISON:
-				primary.details = "Adds %d Poison to the hunter. It ticks at the start of the hunter's turn. %s" % [amount, DuelStatuses.POISON_RULE]
-			EnemyDefinition.Action.BURN:
-				primary.details = "Adds %d Burn to the hunter. It ticks at the start of the hunter's turn, %d damage in all unless Block soaks it. %s" % [amount, DuelStatuses.burn_potential(amount), DuelStatuses.BURN_RULE]
-		primary.details += " Executes after player firing and enemy status ticks, if both combatants survive."
-	items.append(primary)
-	# Counter's block and starting boss block share the same live block pool.
-	var counter_block := action == EnemyDefinition.Action.COUNTER and definition.counter_block > 0
-	var starting_block := duel.turn == 1 and duel.modifier_amount(BossModifierData.Effect.START_BLOCK) > 0
-	if action != EnemyDefinition.Action.BLOCK and (counter_block or starting_block):
-		var guard := entry(&"guard", Category.BLOCK, foe.block, "Already granted defensive block. %d total block remains in the shared enemy block pool; expires after the firing window." % foe.block)
-		guard.timing = Timing.ACTIVE if guard.amount > 0 else Timing.SPENT
-		items.append(guard)
-	if starting_block:
-		for item in items:
-			if item.category == Category.BLOCK:
-				item.details += " Includes %d starting block from active boss modifiers." % duel.modifier_amount(BossModifierData.Effect.START_BLOCK)
+	for effect_index in foe.selected_effects.size():
+		var action := foe.action(effect_index)
+		var amount := duel.intent_amount_for(foe, effect_index)
+		var hit_count := foe.hit_count(effect_index)
+		var primary := entry(&"primary" if effect_index == 0 else StringName("primary:%d" % effect_index), category_for(action, hit_count), amount, "")
+		primary.hits = hit_count
+		var resolved := foe.resolved_effects.has(effect_index)
+		if action == EnemyDefinition.Action.BLOCK:
+			primary.amount = foe.block
+			primary.timing = Timing.ACTIVE if primary.amount > 0 else Timing.SPENT
+			primary.details = "Already raised %d block during preparation. %d block remains; absorbs damage during this firing window." % [amount, foe.block]
+		elif action == EnemyDefinition.Action.JAM:
+			primary.timing = Timing.RESOLVED if resolved else Timing.PENDING
+			primary.details = "Jams %d loaded chamber%s at the start of your turn. The round remains beneath the jam. Firing that chamber clears the jam but wastes the shot and breaks the combo. Eject, loading, swapping, and rerolling leave the jam in place; Grease clears one jam for 1 TP. A plain empty chamber counts as E in combos." % [amount, "" if amount == 1 else "s"]
+		elif action == EnemyDefinition.Action.COUNTER:
+			primary.amount = foe.status.counter
+			primary.timing = Timing.ACTIVE if primary.amount > 0 else Timing.SPENT
+			primary.details = "Already armed during preparation. Retaliates once for %d damage when damaged and still alive. %d damage remains ready; expires after the firing window." % [amount, primary.amount]
+		else:
+			primary.timing = Timing.RESOLVED if resolved else Timing.PENDING
+			match action:
+				EnemyDefinition.Action.ATTACK:
+					primary.details = "%d damage per hit, %d hit(s), %d total before player block. Base %d, active bonuses +%d per hit." % [amount, hit_count, amount * hit_count, foe.base_amount(effect_index), duel.attack_bonus_for(foe, effect_index)]
+					if definition.low_health_attack_bonus > 0:
+						primary.details += " Low-health bonus +%d applies strictly below half HP (%s)." % [definition.low_health_attack_bonus, "active" if foe.hp * 2 < definition.max_hp else "inactive"]
+					for modifier in duel.boss_modifiers:
+						if modifier.effect == BossModifierData.Effect.ATTACK_BONUS:
+							primary.details += " %s: +%d per hit." % [modifier.title, modifier.amount]
+				EnemyDefinition.Action.HEAL:
+					primary.details = "Heals up to %d enemy HP, capped at %d HP. Currently missing %d HP." % [amount, definition.max_hp, definition.max_hp - foe.hp]
+				EnemyDefinition.Action.POISON:
+					primary.details = "Adds %d Poison to the hunter. It ticks at the start of the hunter's turn. %s" % [amount, DuelStatuses.POISON_RULE]
+				EnemyDefinition.Action.BURN:
+					primary.details = "Adds %d Burn to the hunter. It ticks at the start of the hunter's turn, %d damage in all unless Block soaks it. %s" % [amount, DuelStatuses.burn_potential(amount), DuelStatuses.BURN_RULE]
+			primary.details += " Executes after player firing and enemy status ticks, if both combatants survive."
+		items.append(primary)
+		# Counter's block and starting boss block share the same live block pool.
+		var counter_block := action == EnemyDefinition.Action.COUNTER and definition.counter_block > 0
+		var starting_block := duel.turn == 1 and duel.modifier_amount(BossModifierData.Effect.START_BLOCK) > 0
+		if action != EnemyDefinition.Action.BLOCK and (counter_block or starting_block):
+			var guard := entry(&"guard", Category.BLOCK, foe.block, "Already granted defensive block. %d total block remains in the shared enemy block pool; expires after the firing window." % foe.block)
+			guard.timing = Timing.ACTIVE if guard.amount > 0 else Timing.SPENT
+			items.append(guard)
+		if starting_block:
+			for item in items:
+				if item.category == Category.BLOCK:
+					item.details += " Includes %d starting block from active boss modifiers." % duel.modifier_amount(BossModifierData.Effect.START_BLOCK)
 	# Periodic boss modifiers act through the first living enemy only.
 	var modifiers: Array[BossModifierData] = []
 	if foe.index == duel.first_living_index():

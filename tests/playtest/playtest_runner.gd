@@ -7,6 +7,7 @@ extends Node
 ## Options (after "--"):
 ##   --mode duel|run|smoke     duel: single encounters; run: full bounty runs; smoke: CI checks
 ##   --count N                 battles per profile × encounter (duel, default 200)
+##   --paired                  share starting seeds across run profiles
 ##   --runs N                  runs per profile (run, default 100)
 ##   --seed N                  master seed (default 20261201)
 ##   --profiles matrix|a,b     profile labels like expert/aggressive/tricks[/heal_and_ammo]
@@ -178,6 +179,9 @@ class RunRecord:
 	var retries := 0
 	var ledger := PlaytestShopper.Ledger.new()
 
+const StrategicShop := preload("res://tests/playtest/strategic_shop.gd")
+var visits: FileAccess
+
 func run_runs() -> void:
 	var directory := out_dir()
 	stats = PlaytestStats.new(directory, "run")
@@ -185,6 +189,7 @@ func run_runs() -> void:
 	var master := int(option("seed", str(DEFAULT_SEED)))
 	var count := int(option("runs", "100"))
 	var players := profiles(PlaytestProfile.run_matrix())
+	visits = FileAccess.open(directory.path_join("visits.jsonl"), FileAccess.WRITE)
 	var file := FileAccess.open(directory.path_join("run_runs.csv"), FileAccess.WRITE)
 	file.store_line("profile,skill,personality,tricks,shop,seed,result,stage_reached,duels,reached_showdown,defeat_by,death_cause,hp_entering_mean,hp_entering_min,money_earned,heals_bought,hp_bought,money_on_healing,ammo_bought,money_on_ammo,pouch_end,trinkets,chapter_reached,retries")
 	var started := Time.get_ticks_msec()
@@ -192,7 +197,7 @@ func run_runs() -> void:
 	for profile in players:
 		var wins := 0
 		for i in count:
-			var record: RunRecord = await simulate_run(profile, battle_seed(master, profile.label(), "run", i))
+			var record: RunRecord = await simulate_run(profile, battle_seed(master, "paired" if options.has("paired") else profile.label(), "run", i))
 			wins += int(record.result == "victory")
 			var hp_sum := 0
 			var hp_min := 999
@@ -209,6 +214,7 @@ func run_runs() -> void:
 				str(record.pouch_end), str(record.trinkets), record.chapter_reached, str(record.retries)])))
 		print("  %s · %d/%d runs won · %.0fs" % [profile.label(), wins, count, (Time.get_ticks_msec() - started) / 1000.0])
 	file.close()
+	visits.close()
 	finish_stats("run", directory, started)
 
 ## Plays one complete hunt through the real RunManager, town and rewards,
@@ -246,9 +252,34 @@ func simulate_run(profile: PlaytestProfile, seed_value: int) -> RunRecord:
 		if town == null:
 			push_error("Run %d: expected the town, found %s" % [seed_value, runs.current])
 			break
-		PlaytestShopper.visit(runs, town, profile, record.ledger)
+		var state := runs.data
+		var ledger := record.ledger
+		var visit := {
+			"profile": profile.label(), "seed": seed_value, "duel": record.duels + 1,
+			"chapter": state.chapter.id, "before": round_ids(state), "worn_before": state.equipped_trinkets.duplicate(),
+			"offer": state.shop_trinket.id if state.shop_trinket else &"",
+			"money_before": state.money, "owned_before": state.pouch.size()
+		}
+		var ammo_start := ledger.ammo_bought.size()
+		var heal_start := ledger.money_on_healing
+		var cost_start := ledger.money_on_ammo
+		var items_start := state.owned_trinkets.size()
+		var strategy: StrategicShop
+		if profile.shop_policy == PlaytestProfile.ShopPolicy.EXPERT_STRATEGIC:
+			strategy = StrategicShop.new(state, profile)
+			strategy.visit(runs, town, ledger, visit)
+		else:
+			PlaytestShopper.visit(runs, town, profile, record.ledger)
 		var data := runs.data
 		var contract := PlaytestShopper.choose_contract(runs)
+		visit.merge({
+			"hp": data.hp, "money": data.money, "ammo": ledger.ammo_bought.slice(ammo_start),
+			"ammo_cost": ledger.money_on_ammo - cost_start, "heal_cost": ledger.money_on_healing - heal_start,
+			"items": data.owned_trinkets.slice(items_start), "worn": data.equipped_trinkets.duplicate(),
+			"packed": round_ids(data), "owned": data.pouch.size(), "capacity": data.pouch_capacity,
+			"slots": data.max_trinket, "contract": contract.id
+		})
+		visit["item_cost"] = visit.money_before - data.money - visit.ammo_cost - visit.heal_cost
 		record.hp_entering.append(data.hp)
 		var money_before := data.money_earned
 		town.contract_selected.emit(contract)
@@ -274,6 +305,10 @@ func simulate_run(profile: PlaytestProfile, seed_value: int) -> RunRecord:
 		var bot := PlaytestBot.new(profile, seed_value ^ (record.duels * 7919))
 		PlaytestDriver.play(duel, bot, battle)
 		bot.dispose()
+		visit["won"] = battle.won
+		visit["money_after"] = data.money
+		if visits:
+			visits.store_line(JSON.stringify(visit))
 		stats.record(battle)
 		keep_interesting_log(battle)
 		for frame in 10:
@@ -295,7 +330,9 @@ func simulate_run(profile: PlaytestProfile, seed_value: int) -> RunRecord:
 			var pick := PlaytestShopper.pick_reward(reward, profile)
 			var cards := reward.get_node("%Cards").get_children()
 			var packed := runs.data.loadout_rounds()
-			if packed.size() >= runs.data.pouch_capacity and pick != AmmunitionRewards.SKIP:
+			if strategy:
+				reward.choice_requested.emit(strategy.reward_pick(cards))
+			elif packed.size() >= runs.data.pouch_capacity and pick != AmmunitionRewards.SKIP:
 				# A full bandolier: take the reward, then pack it over the weakest
 				# packed round, as a player would in the Loadout.
 				var discard := PlaytestShopper.pick_discard(packed, profile)
@@ -363,6 +400,19 @@ func smoke() -> int:
 	stats = PlaytestStats.new(directory, "smoke")
 	var record: RunRecord = await simulate_run(PlaytestProfile.new(PlaytestProfile.Skill.EXPERT, PlaytestProfile.Personality.BALANCED, true, PlaytestProfile.ShopPolicy.HEAL_AND_AMMO), 11)
 	check.call(record.duels > 0 and record.result in ["victory", "defeat"], "A full run finishes (%s after %d duels)" % [record.result, record.duels])
+	var strategic := PlaytestProfile.parse("expert/balanced/tricks/expert_strategic")
+	check.call(strategic.shop_policy == PlaytestProfile.ShopPolicy.EXPERT_STRATEGIC, "Strategic policy parses")
+	var trial := RunData.new()
+	var shop := StrategicShop.new(trial, strategic)
+	var layout := shop.plan()
+	shop.pack(layout)
+	check.call(trial.loadout_rounds().size() == mini(trial.pouch.size(), trial.pouch_capacity), "Packs legal inventory")
+	trial.max_trinket = 1
+	trial.owned_trinkets.assign([&"horseshoe", &"tooth", &"watch"])
+	shop.wear(shop.best_items(trial.owned_trinkets).ids)
+	check.call(trial.equipped_trinkets == [&"watch"], "Best active trinket under slot limit")
+	var strategic_record: RunRecord = await simulate_run(strategic, 11)
+	check.call(strategic_record.duels > 0 and strategic_record.result in ["victory", "defeat"], "Strategic run completes")
 	stats.close()
 	for file in DirAccess.get_files_at(directory.path_join("logs")):
 		DirAccess.remove_absolute(directory.path_join("logs").path_join(file))
@@ -372,3 +422,7 @@ func smoke() -> int:
 	DirAccess.remove_absolute(directory)
 	print("Playtest smoke: %d checks, %d failures" % [checks[0], checks[1]])
 	return int(checks[1] > 0)
+
+
+static func round_ids(data: RunData) -> Array:
+	return data.loadout_rounds().map(func(b: BulletDefinition): return b.id)

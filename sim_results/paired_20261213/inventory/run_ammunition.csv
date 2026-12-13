@@ -1,0 +1,15 @@
+profile,bullet_id,bullet,category,fired,golden,damage,block,healing,tp,status_stacks
+expert/balanced/tricks/heal_and_ammo,4,Guard Round,GUARD,247,23,0,810,0,0,0
+expert/balanced/tricks/heal_and_ammo,10,Wild Round,WILD,649,57,1738,0,0,0,0
+expert/balanced/tricks/heal_and_ammo,1,Standard Round,ATTACK,2552,220,6670,0,0,0,0
+expert/balanced/tricks/heal_and_ammo,6,Focus Round,FOCUS,336,12,0,0,0,333,0
+expert/balanced/tricks/heal_and_ammo,2,Heavy Round,ATTACK,6176,1356,38604,0,0,0,0
+expert/balanced/tricks/heal_and_ammo,19,Lucky Round,ATTACK,1143,172,5517,0,0,0,0
+expert/balanced/tricks/heal_and_ammo,20,Counter Round,GUARD,89,13,0,306,0,0,0
+expert/balanced/tricks/heal_and_ammo,5,Fortified Round,GUARD,217,14,0,1848,0,0,0
+expert/balanced/tricks/heal_and_ammo,3,Deadeye Round,ATTACK,417,186,5329,0,0,0,0
+expert/balanced/tricks/heal_and_ammo,14,Fire Round,BURN,151,17,0,0,0,0,840
+expert/balanced/tricks/heal_and_ammo,8,Recovery Round,RECOVERY,99,9,0,0,298,0,0
+expert/balanced/tricks/heal_and_ammo,7,Gambler's Round,FOCUS,72,0,0,0,0,143,0
+expert/balanced/tricks/heal_and_ammo,11,Venom Round,POISON,49,17,0,0,0,0,198
+expert/balanced/tricks/heal_and_ammo,9,Medic Round,RECOVERY,3,0,0,0,6,0,0

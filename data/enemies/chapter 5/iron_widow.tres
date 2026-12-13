@@ -5,7 +5,7 @@
 [ext_resource type="Resource" path="res://data/enemy_actions/attack_13.tres" id="attack_13"]
 [ext_resource type="Resource" path="res://data/enemy_actions/block_10.tres" id="block_10"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/heal_6.tres" id="heal_6"]
+[ext_resource type="Resource" uid="uid://4xvo1bimcn84" path="res://data/enemy_actions/heal_6.tres" id="heal_6"]
 [ext_resource type="Resource" path="res://data/enemy_actions/poison_3.tres" id="poison_3"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 

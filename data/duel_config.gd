@@ -7,7 +7,7 @@ extends Resource
 const DEFAULT_PATH := "uid://csy4s1lqxpawu"  # res://data/default_duel_config.tres
 static var _default: DuelConfig
 
-@export var max_hp := 40
+@export var max_hp := 30
 @export var starting_tp := 3
 @export var tp_regen := 1
 @export var victory_recovery := 5

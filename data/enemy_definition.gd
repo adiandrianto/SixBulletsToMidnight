@@ -14,7 +14,7 @@ enum Tier { NORMAL, ELITE, BOSS }
 @export_multiline var description: String
 @export var max_hp: int
 @export var bounty: int
-## The enemy picks one slot, then picks one move from that slot?s Options.
+## Picks one slot each turn. The slot chooses one action with all its effects.
 @export var actions: Array[EnemyActionSlot] = []
 ## Slot this enemy always opens with on turn 1 (an intro move, such as
 ## Snakebite's Poison). -1 picks turn 1 at random like every other turn.
@@ -84,8 +84,12 @@ func validate() -> PackedStringArray:
 			continue
 		for j in slot.options.size():
 			var move := slot.options[j]
-			if not move or move.hits < 1 or move.amount < 0 or move.action_type not in Action.values():
+			if not move:
 				problems.append("invalid action in slot %d option %d" % [i, j])
+				continue
+			for effect in move.effects():
+				if not effect or effect.hits < 1 or effect.amount < 0 or effect.action_type not in Action.values():
+					problems.append("invalid effect in slot %d option %d" % [i, j])
 	if opening_action >= actions.size():
 		problems.append("opening_action %d has no slot" % opening_action)
 	if max_hp <= 0:

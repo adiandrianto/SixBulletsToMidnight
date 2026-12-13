@@ -1,0 +1,20 @@
+Reason: very_short_win
+Profile: expert/balanced/tricks/expert_strategic · Encounter: dynamiter · Seed: 253890785 · Result: WIN in 1 turns · HP 27/30
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters dynamiter --replay-seed 253890785
+
+== Turn snapshots and bot actions ==
+T1 | HP 27/30 TP 3 blk 0 psn 0 | Dynamiter 52/52 blk 0 · ATTACK 0×1 | [Heavy* Heavy Fortified Heavy Fortified Heavy]
+  · Quick Load [(1, 0), (0, 4)]
+  · Quick Load [(1, 2), (0, 2)]
+
+== Combat log ==
+Duel begins against Dynamiter.
+Used Quick Load for 1 TP.
+Used Quick Load for 1 TP.
+Vulture's Tooth activated.
+T1 · #5 Heavy Round — damage 8
+T1 · #6 Heavy Round — damage 6
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T1 · #1 Heavy Round — damage 12
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot

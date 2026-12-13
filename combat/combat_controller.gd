@@ -74,7 +74,7 @@ static var _wild_variants: Dictionary[BulletDefinition, BulletDefinition] = {}
 		if ammo != null:
 			changed.emit()
 
-var max_hp := 40
+var max_hp := 30
 var starting_tp := 3
 var tp_regen := 1
 var victory_recovery := 5
@@ -370,8 +370,7 @@ func prepare_turn() -> void:
 		# Keep the chosen intent until the next turn or a phase change.
 		foe.select_action(turn, rng)
 		acting_index = foe.index
-		if foe.acts_in_preparation():
-			resolve_enemy_intent(foe)
+		resolve_enemy_actions(foe, true)
 		acting_index = -1
 	# Boss modifiers that jam or arm a Counter act now, before the volley.
 	var leader := first_living_enemy()
@@ -710,8 +709,7 @@ func resolve_enemy_turn(defer_next_turn := false) -> void:
 		if hp == 0:
 			break
 		acting_index = foe.index
-		if not foe.acts_in_preparation():
-			resolve_enemy_intent(foe)
+		resolve_enemy_actions(foe, false)
 		# Boss modifiers act once per turn, through the first living enemy.
 		if foe.hp > 0 and hp > 0 and foe.index == first_living_index():
 			for modifier in boss_modifiers:
@@ -737,13 +735,25 @@ func finish_if_decided() -> bool:
 	return false
 
 
-func resolve_enemy_intent(foe: EnemyCombatant) -> void:
-	if foe == null or foe.resolved_intent_turn == turn:
+func resolve_enemy_actions(foe: EnemyCombatant, preparation: bool) -> void:
+	for effect_index in foe.selected_effects.size():
+		if hp <= 0 or foe.hp <= 0:
+			break
+		if foe.acts_in_preparation(effect_index) == preparation:
+			resolve_enemy_intent(foe, effect_index)
+
+
+func resolve_enemy_intent(foe: EnemyCombatant, effect_index: int = 0) -> void:
+	if foe == null:
 		return
-	foe.resolved_intent_turn = turn
-	var action := foe.action()
-	var amount := intent_amount_for(foe)
-	var hits := foe.hit_count()
+	if foe.resolved_effects.has(effect_index):
+		return
+	foe.resolved_effects[effect_index] = true
+	if foe.resolved_effects.size() == foe.selected_effects.size():
+		foe.resolved_intent_turn = turn
+	var action := foe.action(effect_index)
+	var amount := intent_amount_for(foe, effect_index)
+	var hits := foe.hit_count(effect_index)
 	log_event("%s · %s %d × %d" % [foe.definition.title, EnemyDefinition.Action.keys()[action].capitalize(), amount, hits])
 	match action:
 		EnemyDefinition.Action.BLOCK:
@@ -819,15 +829,15 @@ func advance_phase(foe: EnemyCombatant) -> void:
 	enemy_phase_changed.emit(foe.index)
 
 
-func attack_bonus_for(foe: EnemyCombatant) -> int:
-	if foe == null or foe.action() != EnemyDefinition.Action.ATTACK:
+func attack_bonus_for(foe: EnemyCombatant, effect_index: int = 0) -> int:
+	if foe == null or foe.action(effect_index) != EnemyDefinition.Action.ATTACK:
 		return 0
 	var bonus := modifier_amount(BossModifierData.Effect.ATTACK_BONUS)
 	return bonus + (foe.definition.low_health_attack_bonus if foe.hp * 2 < foe.definition.max_hp else 0)
 
 
-func intent_amount_for(foe: EnemyCombatant) -> int:
-	return foe.base_amount() + attack_bonus_for(foe) if foe else 0
+func intent_amount_for(foe: EnemyCombatant, effect_index: int = 0) -> int:
+	return foe.base_amount(effect_index) + attack_bonus_for(foe, effect_index) if foe else 0
 
 
 # --- Tricks ------------------------------------------------------------------------------

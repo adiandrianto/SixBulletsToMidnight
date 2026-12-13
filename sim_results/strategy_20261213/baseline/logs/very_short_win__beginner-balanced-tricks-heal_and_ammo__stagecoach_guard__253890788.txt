@@ -1,0 +1,29 @@
+Reason: very_short_win
+Profile: beginner/balanced/tricks/heal_and_ammo · Encounter: stagecoach_guard · Seed: 253890788 · Result: WIN in 2 turns · HP 22/30
+Replay: --mode duel --profiles beginner/balanced/tricks/heal_and_ammo --encounters stagecoach_guard --replay-seed 253890788
+
+== Turn snapshots and bot actions ==
+T1 | HP 30/30 TP 3 blk 0 psn 0 | Stagecoach Guard 58/58 blk 0 · ATTACK 0×1 | [Heavy* Standard Standard Heavy Standard Heavy]
+  · Chamber Reroll [(0, 0)]
+T2 | HP 26/30 TP 3 blk 0 psn 0 | Stagecoach Guard 41/58 blk 4 · COUNTER 4×1 | [Heavy* Recovery Heavy Heavy Standard Heavy]
+  · Chamber Reroll [(0, 4)]
+
+== Combat log ==
+Duel begins against Stagecoach Guard.
+Stagecoach Guard · Counter 4 × 1
+Used Chamber Reroll for 1 TP.
+T1 · #1 Standard Round — damage 2
+T1 · #2 Standard Round — damage 3
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T1 · #3 Standard Round — damage 3
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Auto reload · 3 chambers refilled.
+Stagecoach Guard · Counter 4 × 1
+Used Chamber Reroll for 1 TP.
+T2 · #5 Wild Round — damage 0
+T2 · #6 Heavy Round — damage 5
+T2 shot 5 | Double Tap | Wild -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T2 · #1 Heavy Round — damage 12
+T2 shot 6 | Critical Shot | Wild -> Attack -> Attack. Triple the damage of the last bullet
+T2 | Volley [Wild -> Attack -> Attack] | Double Tap, Critical Shot

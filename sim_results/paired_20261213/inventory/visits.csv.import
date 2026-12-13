@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://v13151y43qxp"
+
+[deps]
+
+files=["res://sim_results/paired_20261213/inventory/visits.duel.translation", "res://sim_results/paired_20261213/inventory/visits.bought.translation", "res://sim_results/paired_20261213/inventory/visits.packed.translation", "res://sim_results/paired_20261213/inventory/visits.packed.translation", "res://sim_results/paired_20261213/inventory/visits.owned.translation", "res://sim_results/paired_20261213/inventory/visits.worn.translation", "res://sim_results/paired_20261213/inventory/visits.newly.translation"]
+
+source_file="res://sim_results/paired_20261213/inventory/visits.csv"
+dest_files=["res://sim_results/paired_20261213/inventory/visits.duel.translation", "res://sim_results/paired_20261213/inventory/visits.bought.translation", "res://sim_results/paired_20261213/inventory/visits.packed.translation", "res://sim_results/paired_20261213/inventory/visits.packed.translation", "res://sim_results/paired_20261213/inventory/visits.owned.translation", "res://sim_results/paired_20261213/inventory/visits.worn.translation", "res://sim_results/paired_20261213/inventory/visits.newly.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

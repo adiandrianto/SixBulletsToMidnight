@@ -1,0 +1,33 @@
+Reason: very_short_win
+Profile: expert/balanced/tricks/expert_strategic · Encounter: grave_rider_showdown · Seed: 1680485257 · Result: WIN in 2 turns · HP 30/30
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters grave_rider_showdown --replay-seed 1680485257
+
+== Turn snapshots and bot actions ==
+T1 | HP 30/30 TP 3 blk 0 psn 0 | Silas Rook, The Gravedigger 48/48 blk 0 · ATTACK 0×1 | [Heavy* Focus Recovery Heavy Guard Wild]
+  · Quick Load [(1, 0), (0, 4)]
+  · Chamber Reroll [(0, 2)]
+T2 | HP 30/30 TP 2 blk 0 psn 0 | Silas Rook, The Gravedigger 32/48 blk 6 · BLOCK 6×1 | [Heavy* Focus Guard Focus Recovery Wild]
+  · Chamber Reroll [(0, 4)]
+  · Chamber Reroll [(0, 2)]
+
+== Combat log ==
+Duel begins against Silas Rook, The Gravedigger.
+Silas Rook, The Gravedigger · Block 5 × 1
+Used Quick Load for 1 TP.
+Used Chamber Reroll for 1 TP.
+T1 · #3 Standard Round — damage 0
+T1 · #4 Heavy Round — damage 4
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T1 · #5 Standard Round — damage 3
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Auto reload · 3 chambers refilled.
+Silas Rook, The Gravedigger · Block 6 × 1
+Used Chamber Reroll for 1 TP.
+Used Chamber Reroll for 1 TP.
+T2 · #5 Standard Round — damage 0
+T2 · #6 Wild Round — damage 0
+T2 shot 5 | Double Tap | Attack -> Wild. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T2 · #1 Heavy Round — damage 12
+T2 shot 6 | Critical Shot | Attack -> Wild -> Attack. Triple the damage of the last bullet
+T2 | Volley [Attack -> Wild -> Attack] | Double Tap, Critical Shot

@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bhdf7cg8qoyps"
+valid=false
+
+[deps]
+
+source_file="res://sim_results/paired_20261213/inventory/run_runs.csv"
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

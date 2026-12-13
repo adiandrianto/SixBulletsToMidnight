@@ -1,0 +1,30 @@
+Reason: very_short_win
+Profile: expert/balanced/tricks/expert_strategic · Encounter: silver_tongue · Seed: 253890790 · Result: WIN in 2 turns · HP 19/30
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters silver_tongue --replay-seed 253890790
+
+== Turn snapshots and bot actions ==
+T1 | HP 30/30 TP 3 blk 0 psn 0 | Veteran Silver Tongue 63/63 blk 0 · ATTACK 0×1 | [Recovery* Wild Heavy Fortified Lucky Recovery]
+  · Quick Load [(1, 1), (0, 0)]
+  · Chamber Reroll [(0, 5)]
+T2 | HP 19/30 TP 2 blk 0 psn 0 | Veteran Silver Tongue 36/63 blk 0 · ATTACK 5×2 | [Heavy* Wild Heavy Fortified Lucky Guard]
+  · Chamber Reroll [(0, 5)]
+
+== Combat log ==
+Duel begins against Veteran Silver Tongue.
+Used Quick Load for 1 TP.
+Used Chamber Reroll for 1 TP.
+T1 · #6 Standard Round — damage 3
+T1 · #1 Heavy Round — damage 12
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T1 · #2 Wild Round — damage 3
+T1 shot 3 | Critical Shot | Attack -> Attack -> Wild. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Wild] | Double Tap, Critical Shot
+Veteran Silver Tongue · Attack 11 × 1
+Auto reload · 3 chambers refilled.
+Used Chamber Reroll for 1 TP.
+T2 · #1 Heavy Round — damage 12
+T2 · #2 Wild Round — damage 3
+T2 shot 5 | Double Tap | Attack -> Wild. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T2 · #3 Heavy Round — damage 6
+T2 shot 6 | Critical Shot | Attack -> Wild -> Attack. Triple the damage of the last bullet
+T2 | Volley [Attack -> Wild -> Attack] | Double Tap, Critical Shot

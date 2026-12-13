@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://b5tl1c4gd2w77"]
+
+[ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="1_w3sc0"]
+[ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="2_v5dj3"]
+[ext_resource type="Resource" path="res://data/enemy_actions/counter_3.tres" id="3_iq4ek"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_8.tres" id="4_gxwop"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_10.tres" id="5_egkhb"]
+[ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="6_c8eug"]
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="7_e5x00"]
+
+[sub_resource type="Resource" id="Slot_1"]
+resource_name = "Slot 1"
+script = ExtResource("1_w3sc0")
+options = Array[ExtResource("2_v5dj3")]([ExtResource("3_iq4ek")])
+
+[sub_resource type="Resource" id="Slot_2"]
+resource_name = "Slot 2"
+script = ExtResource("1_w3sc0")
+options = Array[ExtResource("2_v5dj3")]([ExtResource("4_gxwop")])
+
+[sub_resource type="Resource" id="Slot_3"]
+resource_name = "Slot 3"
+script = ExtResource("1_w3sc0")
+options = Array[ExtResource("2_v5dj3")]([ExtResource("5_egkhb")])
+
+[resource]
+script = ExtResource("7_e5x00")
+title = "Black Jack"
+description = "Fires single shots and counters hits."
+max_hp = 54
+bounty = 6
+actions = Array[ExtResource("1_w3sc0")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])
+counter_block = 4

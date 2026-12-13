@@ -1,0 +1,151 @@
+profile,seed,result,wins,chapter,defeated_by,ammo,ammo_packed,ammo_removed,offers,items,equipped,removed,fights_with_items,item_cost,ammo_cost,heal_cost,hp_mean,money,owned,reserve,packed,worn
+beginner/balanced/tricks/heal_and_ammo,253890785,defeat,27,chapter_05,berserker,14,1,0,28,0,1,0,7,0,70,250,28.11,13,47,29,"[19, 19, 14, 14, 14, 3, 14, 3, 14, 5, 5, 2, 2, 2, 2, 2, 2, 2]",['badge']
+beginner/balanced/tricks/heal_and_ammo,253890786,defeat,15,chapter_03,laughing_jackal,6,3,0,16,0,0,0,0,0,30,105,26.25,15,31,13,"[5, 1, 5, 5, 14, 7, 9, 1, 2, 2, 2, 14, 1, 1, 2, 2, 2, 11]",[]
+beginner/balanced/tricks/heal_and_ammo,253890787,defeat,15,chapter_03,laughing_jackal,7,3,0,16,0,0,0,0,0,35,110,25.00,2,31,13,"[1, 10, 5, 19, 1, 5, 5, 7, 2, 2, 2, 14, 1, 2, 2, 2, 19, 2]",[]
+beginner/balanced/tricks/heal_and_ammo,253890788,defeat,15,chapter_03,laughing_jackal,10,2,0,16,0,0,0,0,0,50,90,26.56,11,35,17,"[1, 10, 1, 5, 1, 19, 9, 14, 1, 2, 2, 2, 2, 2, 2, 2, 7, 2]",[]
+beginner/balanced/tricks/heal_and_ammo,253890789,defeat,25,chapter_05,hellfire_preacher,10,3,0,26,0,1,0,5,0,50,220,25.85,29,42,24,"[5, 5, 14, 14, 19, 11, 19, 19, 2, 2, 2, 2, 2, 2, 2, 2, 5, 2]",['watch']
+beginner/balanced/tricks/heal_and_ammo,253890790,defeat,15,chapter_03,laughing_jackal,7,2,0,16,0,0,0,0,0,35,120,27.50,2,31,13,"[1, 1, 1, 10, 5, 19, 19, 19, 5, 20, 2, 20, 2, 2, 2, 2, 14, 2]",[]
+beginner/balanced/tricks/heal_and_ammo,253890791,defeat,8,chapter_02,hangman,3,3,0,9,0,0,0,0,0,15,40,27.56,9,22,4,"[8, 8, 6, 1, 1, 1, 1, 10, 1, 8, 2, 2, 2, 2, 19, 20, 20, 1]",[]
+beginner/balanced/tricks/heal_and_ammo,253890792,defeat,5,chapter_02,bootlegger,0,0,0,6,0,0,0,0,0,0,40,26.50,1,16,0,"[8, 4, 4, 4, 8, 6, 6, 1, 1, 1, 1, 10, 2, 2, 2, 20]",[]
+beginner/balanced/tricks/heal_and_ammo,253890793,defeat,21,chapter_04,saboteur,10,3,0,22,0,1,0,1,0,50,170,27.64,0,39,21,"[5, 5, 5, 20, 14, 19, 14, 14, 9, 3, 2, 2, 2, 2, 2, 2, 2, 19]",['flask']
+beginner/balanced/tricks/heal_and_ammo,253890794,defeat,29,chapter_05,hex_gunner,11,2,0,30,0,1,0,9,0,55,285,25.53,12,44,26,"[14, 14, 3, 14, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 14, 2]",['badge']
+beginner/balanced/tricks/heal_and_ammo,1935945042,defeat,22,chapter_04,marshal_of_ash,9,1,0,23,0,1,0,2,0,45,180,26.87,12,40,22,"[19, 19, 5, 19, 5, 3, 7, 3, 7, 1, 2, 2, 2, 2, 1, 2, 9, 2]",['cylinder']
+beginner/balanced/tricks/heal_and_ammo,1935945043,defeat,9,chapter_02,sister_mercy,3,1,0,10,0,0,0,0,0,15,60,24.70,1,23,5,"[8, 8, 6, 6, 1, 1, 1, 1, 10, 1, 1, 5, 19, 20, 19, 2, 2, 2]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945044,defeat,22,chapter_04,marshal_of_ash,7,2,0,23,0,1,0,2,0,35,190,26.83,6,37,19,"[5, 19, 5, 5, 7, 11, 14, 14, 3, 9, 11, 11, 2, 2, 2, 2, 2, 1]",['fang']
+beginner/balanced/tricks/heal_and_ammo,1935945045,defeat,36,chapter_06,final_undertaker,21,3,0,37,0,1,0,16,0,105,330,28.27,32,59,41,"[14, 14, 14, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 19, 2, 2, 2, 2]",['cylinder']
+beginner/balanced/tricks/heal_and_ammo,1935945046,defeat,30,chapter_05,bounty_killer,15,2,0,31,0,1,0,10,0,75,260,27.06,40,49,31,"[14, 14, 3, 14, 14, 14, 3, 14, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['blood_money']
+beginner/balanced/tricks/heal_and_ammo,1935945047,defeat,21,chapter_04,saboteur,10,2,0,22,0,1,0,1,0,50,170,25.91,2,39,21,"[19, 11, 19, 19, 14, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 14]",['spur']
+beginner/balanced/tricks/heal_and_ammo,1935945048,defeat,22,chapter_04,marshal_of_ash,12,3,0,23,0,1,0,2,0,60,175,25.70,4,41,23,"[19, 19, 19, 5, 2, 2, 2, 2, 5, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['watch']
+beginner/balanced/tricks/heal_and_ammo,1935945049,defeat,8,chapter_02,hangman,4,2,0,9,0,0,0,0,0,20,45,24.22,1,23,5,"[8, 8, 6, 6, 1, 1, 1, 1, 10, 1, 19, 2, 2, 2, 2, 2, 2, 2]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945050,defeat,15,chapter_03,laughing_jackal,6,2,0,16,0,0,0,0,0,30,115,27.63,6,31,13,"[1, 1, 1, 10, 1, 10, 10, 5, 14, 11, 5, 2, 5, 2, 2, 2, 2, 2]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945051,defeat,9,chapter_02,sister_mercy,3,2,0,10,0,0,0,0,0,15,50,25.20,7,23,5,"[8, 8, 6, 1, 1, 1, 1, 10, 1, 1, 1, 2, 2, 2, 19, 5, 5, 2]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945075,defeat,3,chapter_01,grave_rider,0,0,0,4,0,0,0,0,0,0,5,25.00,11,15,0,"[8, 4, 4, 4, 8, 6, 6, 1, 1, 1, 1, 10, 2, 2, 2]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945076,defeat,7,chapter_02,snakebite,1,1,0,8,0,0,0,0,0,5,45,21.13,1,19,1,"[8, 4, 4, 8, 6, 6, 1, 1, 1, 1, 10, 1, 1, 2, 1, 2, 5, 5]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945077,defeat,8,chapter_02,hangman,2,1,0,9,0,0,0,0,0,10,55,26.11,1,21,3,"[8, 8, 6, 6, 1, 1, 1, 1, 10, 2, 2, 19, 2, 10, 19, 4, 20, 2]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945078,defeat,8,chapter_02,hangman,4,2,0,9,0,0,0,0,0,20,40,25.78,15,23,5,"[8, 8, 6, 6, 1, 1, 1, 1, 10, 8, 1, 19, 19, 2, 5, 2, 20, 2]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945079,defeat,7,chapter_02,snakebite,3,2,0,8,0,0,0,0,0,15,30,26.50,6,21,3,"[8, 8, 6, 6, 1, 1, 1, 1, 10, 2, 2, 20, 2, 2, 20, 4, 2, 5]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945080,defeat,8,chapter_02,hangman,0,0,0,9,0,0,0,0,0,0,70,23.44,0,19,1,"[8, 4, 4, 8, 6, 6, 1, 1, 1, 1, 10, 2, 1, 2, 2, 10, 10, 5]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945081,defeat,22,chapter_04,marshal_of_ash,9,2,0,23,0,1,0,2,0,45,180,24.83,6,40,22,"[5, 19, 14, 20, 14, 14, 14, 3, 19, 2, 2, 2, 2, 2, 2, 2, 1, 3]",['tooth']
+beginner/balanced/tricks/heal_and_ammo,1935945082,defeat,8,chapter_02,hangman,3,1,0,9,0,0,0,0,0,15,50,28.67,0,22,4,"[8, 8, 6, 6, 1, 1, 1, 1, 10, 1, 1, 2, 19, 2, 4, 2, 10, 2]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945083,defeat,14,chapter_03,silver_tongue,7,2,0,15,0,0,0,0,0,35,90,26.20,9,31,13,"[1, 1, 1, 1, 10, 5, 10, 19, 19, 19, 2, 11, 2, 2, 2, 2, 11, 2]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945084,defeat,9,chapter_02,sister_mercy,4,1,0,10,0,0,0,0,0,20,60,26.60,0,24,6,"[8, 8, 6, 6, 1, 1, 1, 1, 10, 8, 19, 2, 19, 2, 2, 2, 2, 2]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945108,defeat,22,chapter_04,marshal_of_ash,13,2,0,23,0,1,0,2,0,65,155,27.96,29,44,26,"[5, 19, 5, 19, 14, 19, 14, 7, 2, 2, 2, 2, 2, 2, 2, 2, 11, 2]",['cylinder']
+beginner/balanced/tricks/heal_and_ammo,1935945109,defeat,15,chapter_03,laughing_jackal,6,2,0,16,0,0,0,0,0,30,110,26.31,7,31,13,"[1, 10, 1, 1, 20, 5, 19, 19, 5, 14, 19, 14, 1, 2, 2, 2, 11, 2]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945110,defeat,14,chapter_03,silver_tongue,8,2,0,15,0,0,0,0,0,40,90,26.93,19,32,14,"[1, 1, 1, 1, 10, 1, 1, 19, 19, 14, 2, 2, 2, 2, 2, 2, 14, 2]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945111,defeat,3,chapter_01,grave_rider,2,2,0,4,0,0,0,0,0,10,0,25.75,16,17,0,"[8, 4, 4, 4, 8, 6, 6, 1, 1, 1, 1, 10, 8, 2, 1, 2, 1]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945112,defeat,36,chapter_06,final_undertaker,13,2,0,37,0,1,0,16,0,65,345,25.73,58,50,32,"[19, 14, 14, 14, 14, 19, 3, 19, 2, 2, 2, 2, 2, 2, 2, 5, 2, 2]",['medal']
+beginner/balanced/tricks/heal_and_ammo,1935945113,defeat,9,chapter_02,sister_mercy,2,1,0,10,0,0,0,0,0,10,75,24.90,2,22,4,"[8, 8, 6, 6, 1, 1, 1, 1, 10, 1, 5, 19, 2, 20, 2, 2, 2, 2]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945114,defeat,15,chapter_03,laughing_jackal,5,1,0,16,0,0,0,0,0,25,130,26.13,2,30,12,"[1, 1, 1, 10, 19, 19, 20, 19, 10, 5, 7, 7, 20, 2, 2, 2, 2, 14]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945115,defeat,34,chapter_06,gravekeeper,14,2,0,35,0,1,0,14,0,70,260,28.31,97,49,31,"[14, 19, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['flask']
+beginner/balanced/tricks/heal_and_ammo,1935945116,defeat,31,chapter_05,pale_deputy,15,3,0,32,0,1,0,11,0,75,270,26.78,20,50,32,"[3, 3, 19, 2, 2, 19, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['watch']
+beginner/balanced/tricks/heal_and_ammo,1935945117,defeat,15,chapter_03,laughing_jackal,9,2,0,16,0,0,0,0,0,45,95,26.31,2,34,16,"[1, 1, 1, 10, 1, 10, 10, 5, 14, 19, 11, 2, 2, 2, 2, 2, 11, 2]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945141,defeat,23,chapter_05,powder_monkey,14,2,0,24,0,1,0,3,0,70,150,26.88,54,45,27,"[5, 19, 5, 7, 7, 14, 14, 14, 3, 19, 11, 2, 2, 2, 2, 2, 2, 2]",['fang']
+beginner/balanced/tricks/heal_and_ammo,1935945142,defeat,14,chapter_03,silver_tongue,5,1,0,15,0,0,0,0,0,25,100,26.20,4,29,11,"[1, 1, 1, 1, 10, 1, 1, 10, 1, 1, 11, 2, 5, 2, 2, 2, 2, 14]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945143,victory,37,chapter_06,,19,2,0,37,0,1,0,16,0,95,220,26.89,149,56,38,"[3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 14, 2]",['resolve']
+beginner/balanced/tricks/heal_and_ammo,1935945144,defeat,20,chapter_04,sheriff,9,2,0,21,0,0,0,0,0,45,160,28.29,8,38,20,"[19, 19, 5, 20, 5, 19, 11, 7, 14, 5, 2, 2, 2, 2, 2, 2, 2, 7]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945145,defeat,8,chapter_02,hangman,0,0,0,9,0,0,0,0,0,0,60,21.11,4,19,1,"[8, 4, 4, 8, 6, 6, 1, 1, 1, 1, 10, 2, 8, 1, 20, 10, 2, 5]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945146,defeat,3,chapter_01,grave_rider,0,0,0,4,0,0,0,0,0,0,15,21.25,1,15,0,"[8, 4, 4, 4, 8, 6, 6, 1, 1, 1, 1, 10, 2, 2, 1]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945147,defeat,8,chapter_02,hangman,5,2,0,9,0,0,0,0,0,25,40,27.11,4,24,6,"[8, 8, 6, 6, 1, 1, 1, 1, 10, 1, 8, 10, 19, 1, 2, 2, 19, 2]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945148,defeat,15,chapter_03,laughing_jackal,4,2,0,16,0,0,0,0,0,20,135,26.06,1,29,11,"[1, 10, 1, 1, 19, 19, 19, 2, 2, 2, 2, 2, 2, 5, 1, 2, 2, 11]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945149,defeat,20,chapter_04,sheriff,8,2,0,21,0,0,0,0,0,40,165,26.81,4,37,19,"[5, 20, 19, 11, 11, 5, 5, 2, 3, 2, 1, 2, 2, 2, 2, 2, 10, 2]",[]
+beginner/balanced/tricks/heal_and_ammo,1935945150,defeat,15,chapter_03,laughing_jackal,7,2,0,16,0,0,0,0,0,35,105,26.75,0,32,14,"[1, 10, 1, 19, 19, 1, 20, 20, 14, 19, 11, 1, 2, 2, 2, 2, 2, 14]",[]
+expert/balanced/tricks/heal_and_ammo,253890785,defeat,36,chapter_06,final_undertaker,20,1,0,37,0,1,0,16,0,100,290,28.19,87,59,41,"[14, 14, 3, 14, 3, 14, 14, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['badge']
+expert/balanced/tricks/heal_and_ammo,253890786,defeat,20,chapter_04,sheriff,13,3,0,21,0,0,0,0,0,65,145,28.00,4,41,23,"[5, 5, 5, 14, 7, 9, 14, 11, 11, 2, 2, 2, 1, 2, 2, 2, 2, 19]",[]
+expert/balanced/tricks/heal_and_ammo,253890787,defeat,36,chapter_06,final_undertaker,20,2,0,37,0,1,0,16,0,100,310,28.38,42,59,41,"[19, 14, 19, 3, 14, 19, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['fang']
+expert/balanced/tricks/heal_and_ammo,253890788,victory,37,chapter_06,,20,2,0,37,0,1,0,16,0,100,260,26.84,101,57,39,"[14, 3, 3, 14, 14, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['cylinder']
+expert/balanced/tricks/heal_and_ammo,253890789,defeat,30,chapter_05,bounty_killer,17,3,0,31,0,1,0,10,0,85,205,27.29,72,51,33,"[14, 14, 19, 19, 19, 5, 14, 5, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['watch']
+expert/balanced/tricks/heal_and_ammo,253890790,defeat,36,chapter_06,final_undertaker,18,2,0,37,0,1,0,16,0,90,290,27.59,75,53,35,"[19, 19, 19, 14, 3, 14, 14, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['bandolier']
+expert/balanced/tricks/heal_and_ammo,253890791,defeat,15,chapter_03,laughing_jackal,5,3,0,16,0,0,0,0,0,25,120,27.38,1,29,11,"[1, 1, 1, 10, 1, 19, 20, 20, 1, 19, 14, 11, 14, 2, 2, 2, 2, 7]",[]
+expert/balanced/tricks/heal_and_ammo,253890792,victory,37,chapter_06,,17,1,0,37,0,1,0,16,0,85,320,26.49,39,55,37,"[19, 19, 14, 14, 14, 14, 14, 14, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['watch']
+expert/balanced/tricks/heal_and_ammo,253890793,defeat,36,chapter_06,final_undertaker,19,3,0,37,0,1,0,16,0,95,280,28.73,86,57,39,"[3, 3, 14, 14, 14, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['flask']
+expert/balanced/tricks/heal_and_ammo,253890794,victory,37,chapter_06,,17,3,0,37,0,1,0,16,0,85,315,27.95,85,51,33,"[3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['badge']
+expert/balanced/tricks/heal_and_ammo,1935945042,defeat,22,chapter_04,marshal_of_ash,9,3,0,23,0,1,0,2,0,45,175,26.61,17,39,21,"[19, 19, 5, 19, 5, 3, 7, 3, 2, 7, 2, 2, 2, 2, 2, 2, 9, 2]",['cylinder']
+expert/balanced/tricks/heal_and_ammo,1935945043,defeat,23,chapter_05,berserker,12,2,0,24,0,1,0,3,0,60,165,28.29,44,43,25,"[5, 19, 19, 5, 19, 14, 11, 5, 14, 14, 2, 2, 2, 2, 2, 2, 2, 2]",['medal']
+expert/balanced/tricks/heal_and_ammo,1935945044,victory,37,chapter_06,,17,1,0,37,0,1,0,16,0,85,275,27.68,87,54,36,"[5, 19, 5, 5, 14, 14, 3, 3, 14, 19, 14, 19, 14, 2, 2, 2, 2, 2]",['fang']
+expert/balanced/tricks/heal_and_ammo,1935945045,defeat,36,chapter_06,final_undertaker,23,3,0,37,0,1,0,16,0,115,250,28.19,98,61,43,"[14, 14, 14, 2, 2, 2, 2, 2, 2, 2, 2, 19, 2, 2, 2, 2, 2, 2]",['cylinder']
+expert/balanced/tricks/heal_and_ammo,1935945046,victory,37,chapter_06,,18,2,0,37,0,1,0,16,0,90,310,27.81,109,53,35,"[3, 3, 14, 14, 14, 14, 14, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['blood_money']
+expert/balanced/tricks/heal_and_ammo,1935945047,victory,37,chapter_06,,18,2,0,37,0,1,0,16,0,90,270,26.95,83,52,34,"[3, 14, 14, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['spur']
+expert/balanced/tricks/heal_and_ammo,1935945048,defeat,8,chapter_02,hangman,6,3,0,9,0,0,0,0,0,30,30,24.56,12,25,7,"[8, 8, 6, 1, 1, 1, 1, 10, 2, 2, 2, 2, 19, 2, 2, 2, 2, 5]",[]
+expert/balanced/tricks/heal_and_ammo,1935945049,defeat,36,chapter_06,final_undertaker,22,2,0,37,0,1,0,16,0,110,300,28.43,53,62,44,"[3, 3, 14, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['fang']
+expert/balanced/tricks/heal_and_ammo,1935945050,victory,37,chapter_06,,22,2,0,37,0,1,0,16,0,110,280,28.11,61,62,44,"[14, 3, 14, 14, 14, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['casing']
+expert/balanced/tricks/heal_and_ammo,1935945051,defeat,34,chapter_06,gravekeeper,19,1,0,35,0,1,0,14,0,95,315,25.91,20,57,39,"[19, 19, 14, 14, 3, 19, 14, 3, 14, 5, 2, 2, 2, 2, 2, 2, 14, 2]",['watch']
+expert/balanced/tricks/heal_and_ammo,1935945075,defeat,36,chapter_06,final_undertaker,21,2,0,37,0,1,0,16,0,105,335,27.57,5,58,40,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['flask']
+expert/balanced/tricks/heal_and_ammo,1935945076,defeat,31,chapter_05,pale_deputy,11,2,0,32,0,1,0,11,0,55,275,27.38,19,47,29,"[14, 14, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['tooth']
+expert/balanced/tricks/heal_and_ammo,1935945077,defeat,36,chapter_06,final_undertaker,15,2,0,37,0,1,0,16,0,75,280,26.92,166,54,36,"[3, 14, 14, 14, 14, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['blood_money']
+expert/balanced/tricks/heal_and_ammo,1935945078,defeat,36,chapter_06,final_undertaker,19,2,0,37,0,1,0,16,0,95,335,26.89,47,57,39,"[14, 14, 14, 14, 14, 3, 14, 14, 19, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['spur']
+expert/balanced/tricks/heal_and_ammo,1935945079,victory,37,chapter_06,,16,2,0,37,0,1,0,16,0,80,335,27.49,55,55,37,"[14, 14, 3, 14, 14, 14, 19, 2, 2, 2, 2, 2, 2, 2, 2, 2, 14, 2]",['badge']
+expert/balanced/tricks/heal_and_ammo,1935945080,defeat,36,chapter_06,final_undertaker,15,2,0,37,0,1,0,16,0,75,330,27.86,39,53,35,"[14, 14, 14, 3, 19, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['resolve']
+expert/balanced/tricks/heal_and_ammo,1935945081,defeat,36,chapter_06,final_undertaker,19,3,0,37,0,1,0,16,0,95,285,26.70,69,55,37,"[14, 14, 3, 3, 14, 14, 14, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['tooth']
+expert/balanced/tricks/heal_and_ammo,1935945082,defeat,22,chapter_04,marshal_of_ash,8,1,0,23,0,1,0,2,0,40,195,26.30,5,39,21,"[19, 11, 11, 14, 11, 11, 14, 19, 2, 2, 2, 2, 2, 2, 2, 1, 10, 7]",['casing']
+expert/balanced/tricks/heal_and_ammo,1935945083,defeat,8,chapter_02,hangman,4,2,0,9,0,0,0,0,0,20,30,26.67,10,23,5,"[8, 8, 6, 6, 1, 1, 1, 1, 10, 2, 2, 5, 2, 2, 10, 2, 19, 2]",[]
+expert/balanced/tricks/heal_and_ammo,1935945084,defeat,20,chapter_04,sheriff,12,2,0,21,0,0,0,0,0,60,140,28.29,15,41,23,"[19, 19, 7, 7, 14, 11, 14, 5, 14, 3, 2, 2, 2, 2, 2, 2, 2, 11]",[]
+expert/balanced/tricks/heal_and_ammo,1935945108,victory,37,chapter_06,,23,2,0,37,0,1,0,16,0,115,330,28.38,17,62,44,"[14, 14, 14, 14, 14, 14, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['cylinder']
+expert/balanced/tricks/heal_and_ammo,1935945109,defeat,36,chapter_06,final_undertaker,20,2,0,37,0,1,0,16,0,100,305,27.81,83,58,40,"[14, 14, 14, 14, 3, 14, 14, 3, 14, 19, 2, 2, 2, 2, 2, 2, 2, 2]",['blood_money']
+expert/balanced/tricks/heal_and_ammo,1935945110,victory,37,chapter_06,,18,2,0,37,0,1,0,16,0,90,300,28.68,77,57,39,"[14, 14, 3, 3, 14, 14, 14, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['medal']
+expert/balanced/tricks/heal_and_ammo,1935945111,defeat,34,chapter_06,gravekeeper,15,2,0,35,0,1,0,14,0,75,325,27.43,87,55,37,"[19, 14, 19, 14, 14, 14, 14, 3, 2, 2, 2, 2, 2, 2, 2, 2, 14, 2]",['blood_money']
+expert/balanced/tricks/heal_and_ammo,1935945112,victory,37,chapter_06,,13,2,0,37,0,1,0,16,0,65,345,26.57,65,50,32,"[19, 14, 14, 14, 14, 19, 3, 19, 2, 2, 2, 2, 2, 2, 2, 5, 2, 2]",['medal']
+expert/balanced/tricks/heal_and_ammo,1935945113,victory,37,chapter_06,,16,1,0,37,0,1,0,16,0,80,340,27.70,47,53,35,"[19, 19, 3, 14, 3, 14, 14, 5, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['cylinder']
+expert/balanced/tricks/heal_and_ammo,1935945114,victory,37,chapter_06,,22,1,0,37,0,1,0,16,0,110,330,28.08,40,58,40,"[19, 19, 19, 5, 14, 5, 14, 14, 5, 14, 2, 2, 2, 2, 2, 2, 2, 2]",['resolve']
+expert/balanced/tricks/heal_and_ammo,1935945115,victory,37,chapter_06,,16,2,0,37,0,1,0,16,0,80,260,28.14,112,52,34,"[14, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['flask']
+expert/balanced/tricks/heal_and_ammo,1935945116,defeat,22,chapter_04,marshal_of_ash,13,3,0,23,0,1,0,2,0,65,140,26.87,44,43,25,"[19, 11, 11, 3, 19, 11, 19, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['watch']
+expert/balanced/tricks/heal_and_ammo,1935945117,defeat,36,chapter_06,final_undertaker,22,2,0,37,0,1,0,16,0,110,320,27.89,28,61,43,"[14, 19, 14, 14, 14, 14, 14, 14, 14, 2, 2, 2, 2, 2, 2, 2, 2, 14]",['badge']
+expert/balanced/tricks/heal_and_ammo,1935945141,defeat,14,chapter_03,silver_tongue,9,2,0,15,0,0,0,0,0,45,60,27.40,30,33,15,"[1, 1, 1, 10, 1, 5, 19, 10, 5, 7, 7, 2, 2, 2, 2, 2, 2, 2]",[]
+expert/balanced/tricks/heal_and_ammo,1935945142,victory,37,chapter_06,,16,2,0,37,0,1,0,16,0,80,350,27.54,29,54,36,"[14, 3, 14, 19, 14, 14, 14, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 19]",['resolve']
+expert/balanced/tricks/heal_and_ammo,1935945143,defeat,36,chapter_06,final_undertaker,18,1,0,37,0,1,0,16,0,90,305,27.73,63,55,37,"[3, 3, 19, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 14, 2]",['resolve']
+expert/balanced/tricks/heal_and_ammo,1935945144,victory,37,chapter_06,,20,2,0,37,0,1,0,16,0,100,340,27.49,11,61,43,"[3, 14, 14, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['medal']
+expert/balanced/tricks/heal_and_ammo,1935945145,defeat,35,chapter_06,coroner,18,3,0,36,0,1,0,15,0,90,300,27.06,53,56,38,"[3, 3, 14, 14, 14, 14, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['ace']
+expert/balanced/tricks/heal_and_ammo,1935945146,defeat,35,chapter_06,coroner,14,1,0,36,0,1,0,15,0,70,300,27.22,65,51,33,"[3, 2, 2, 14, 14, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['resolve']
+expert/balanced/tricks/heal_and_ammo,1935945147,defeat,20,chapter_04,sheriff,6,2,0,21,0,0,0,0,0,30,180,23.29,3,34,16,"[19, 19, 14, 5, 19, 9, 20, 9, 1, 2, 10, 1, 1, 2, 2, 2, 2, 7]",[]
+expert/balanced/tricks/heal_and_ammo,1935945148,victory,37,chapter_06,,17,2,0,37,0,1,0,16,0,85,290,28.05,79,54,36,"[14, 3, 14, 14, 14, 19, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['tooth']
+expert/balanced/tricks/heal_and_ammo,1935945149,defeat,30,chapter_05,bounty_killer,17,2,0,31,0,1,0,10,0,85,230,27.35,29,52,34,"[19, 5, 5, 3, 3, 19, 14, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 14]",['resolve']
+expert/balanced/tricks/heal_and_ammo,1935945150,defeat,34,chapter_06,gravekeeper,24,3,0,35,0,1,0,14,0,120,245,27.17,78,60,42,"[14, 14, 3, 3, 14, 14, 14, 19, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",['tooth']
+expert/balanced/tricks/expert_strategic,253890785,defeat,36,chapter_06,final_undertaker,10,10,16,37,4,8,5,21,72,58,265,28.54,88,34,16,"[2, 2, 2, 2, 5, 2, 20, 2, 5, 2, 2, 5, 2, 14, 2, 3, 3, 14]","['watch', 'casing', 'resolve']"
+expert/balanced/tricks/expert_strategic,253890786,victory,37,chapter_06,,10,10,20,37,4,7,4,21,72,58,245,27.89,79,38,20,"[2, 2, 5, 2, 5, 5, 2, 2, 20, 14, 14, 2, 2, 2, 2, 3, 3, 2]","['casing', 'watch', 'resolve']"
+expert/balanced/tricks/expert_strategic,253890787,victory,37,chapter_06,,8,8,14,37,5,7,4,21,90,40,260,28.70,62,32,14,"[2, 2, 2, 2, 5, 2, 2, 2, 5, 2, 5, 2, 14, 20, 2, 14, 3, 2]","['casing', 'cylinder', 'watch']"
+expert/balanced/tricks/expert_strategic,253890788,victory,37,chapter_06,,11,11,22,37,3,6,3,16,54,59,230,27.46,123,40,22,"[2, 2, 5, 5, 2, 2, 2, 2, 2, 2, 2, 2, 3, 2, 5, 3, 2, 20]","['cylinder', 'casing', 'watch']"
+expert/balanced/tricks/expert_strategic,253890789,defeat,35,chapter_06,coroner,5,5,16,36,4,7,4,15,72,33,285,28.06,71,34,16,"[2, 2, 5, 2, 5, 14, 20, 5, 2, 2, 2, 3, 2, 2, 14, 14, 8, 8]","['watch', 'flask', 'casing']"
+expert/balanced/tricks/expert_strategic,253890790,defeat,36,chapter_06,final_undertaker,6,6,21,37,4,5,2,16,72,34,320,28.30,33,39,21,"[2, 2, 5, 5, 2, 5, 2, 20, 14, 2, 2, 2, 2, 2, 2, 3, 14, 14]","['casing', 'resolve', 'watch']"
+expert/balanced/tricks/expert_strategic,253890791,victory,37,chapter_06,,9,9,23,37,4,5,2,21,72,49,265,28.43,65,41,23,"[8, 8, 8, 2, 2, 2, 5, 2, 2, 2, 2, 2, 5, 3, 5, 3, 2, 20]","['medal', 'casing', 'watch']"
+expert/balanced/tricks/expert_strategic,253890792,defeat,35,chapter_06,coroner,4,4,18,36,2,3,0,15,36,24,375,28.11,11,36,18,"[8, 8, 8, 2, 2, 2, 5, 14, 5, 2, 2, 2, 2, 14, 2, 14, 5, 20]","['watch', 'resolve', 'tooth']"
+expert/balanced/tricks/expert_strategic,253890793,victory,37,chapter_06,,9,9,18,37,4,8,5,16,72,53,320,28.16,10,36,18,"[2, 2, 2, 2, 2, 5, 5, 2, 5, 2, 14, 14, 14, 2, 3, 3, 2, 20]","['casing', 'watch', 'resolve']"
+expert/balanced/tricks/expert_strategic,253890794,victory,37,chapter_06,,7,7,19,37,3,6,3,27,54,47,305,27.51,66,37,19,"[2, 2, 5, 2, 2, 2, 2, 2, 2, 3, 2, 5, 3, 2, 5, 2, 2, 20]","['casing', 'cylinder', 'watch']"
+expert/balanced/tricks/expert_strategic,1935945042,victory,37,chapter_06,,5,5,16,37,4,10,7,16,72,33,250,26.76,107,34,16,"[8, 8, 2, 8, 2, 5, 2, 5, 20, 5, 2, 3, 2, 2, 3, 2, 2, 2]","['cylinder', 'casing', 'watch']"
+expert/balanced/tricks/expert_strategic,1935945043,defeat,36,chapter_06,final_undertaker,5,5,16,37,4,7,4,21,72,29,225,27.76,136,34,16,"[8, 8, 2, 8, 5, 2, 2, 5, 2, 14, 5, 2, 14, 14, 2, 2, 2, 20]","['watch', 'casing', 'resolve']"
+expert/balanced/tricks/expert_strategic,1935945044,victory,37,chapter_06,,8,8,20,37,4,6,3,17,72,48,260,27.16,81,38,20,"[2, 2, 2, 5, 2, 2, 5, 5, 2, 14, 2, 14, 3, 2, 3, 14, 2, 20]","['watch', 'casing', 'resolve']"
+expert/balanced/tricks/expert_strategic,1935945045,victory,37,chapter_06,,7,7,18,37,5,6,3,21,90,39,265,27.97,61,36,18,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 5, 2, 2, 5, 3, 5, 8, 8, 20]","['casing', 'watch', 'resolve']"
+expert/balanced/tricks/expert_strategic,1935945046,victory,37,chapter_06,,10,10,19,34,5,7,4,25,90,66,260,28.68,50,38,20,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 14, 5, 5, 14, 5, 3, 3, 2, 20]","['watch', 'casing', 'resolve']"
+expert/balanced/tricks/expert_strategic,1935945047,defeat,36,chapter_06,final_undertaker,4,4,17,37,5,7,4,27,90,24,270,28.22,69,34,16,"[8, 8, 2, 2, 8, 2, 2, 2, 2, 5, 2, 2, 3, 2, 2, 5, 20, 20]","['casing', 'cylinder', 'watch']"
+expert/balanced/tricks/expert_strategic,1935945048,victory,37,chapter_06,,9,9,14,37,4,8,5,21,72,57,240,28.00,93,32,14,"[2, 2, 2, 2, 2, 2, 5, 2, 5, 20, 2, 2, 5, 2, 2, 3, 8, 8]","['casing', 'watch', 'resolve']"
+expert/balanced/tricks/expert_strategic,1935945049,victory,37,chapter_06,,11,11,18,37,4,7,4,21,72,67,275,28.89,65,36,18,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 5, 5, 2, 3, 5, 3, 2, 20]","['watch', 'casing', 'resolve']"
+expert/balanced/tricks/expert_strategic,1935945050,defeat,36,chapter_06,final_undertaker,7,7,17,37,4,6,3,16,72,47,330,28.03,15,35,17,"[8, 8, 2, 2, 8, 2, 2, 20, 5, 2, 14, 5, 5, 2, 14, 2, 14, 3]","['casing', 'resolve', 'tooth']"
+expert/balanced/tricks/expert_strategic,1935945051,defeat,34,chapter_06,gravekeeper,9,9,19,35,4,5,2,15,72,53,295,27.17,10,37,19,"[2, 2, 2, 2, 5, 2, 5, 5, 2, 2, 2, 2, 2, 2, 3, 3, 2, 20]","['watch', 'casing', 'flask']"
+expert/balanced/tricks/expert_strategic,1935945075,defeat,22,chapter_04,marshal_of_ash,4,4,15,23,1,2,0,7,18,24,170,27.83,22,33,15,"[8, 2, 2, 2, 20, 2, 2, 14, 20, 2, 2, 2, 20, 2, 14, 2, 14, 8]","['casing', 'cylinder']"
+expert/balanced/tricks/expert_strategic,1935945076,defeat,29,chapter_05,hex_gunner,9,9,20,30,4,5,2,12,72,57,185,27.53,13,38,20,"[2, 2, 5, 2, 5, 2, 2, 5, 20, 2, 2, 14, 14, 2, 2, 14, 3, 2]","['casing', 'flask', 'watch']"
+expert/balanced/tricks/expert_strategic,1935945077,victory,37,chapter_06,,7,7,16,26,5,7,4,22,90,43,220,27.76,121,34,16,"[2, 2, 2, 5, 2, 5, 2, 5, 2, 2, 2, 2, 2, 2, 3, 8, 8, 20]","['watch', 'casing', 'resolve']"
+expert/balanced/tricks/expert_strategic,1935945078,defeat,14,chapter_03,silver_tongue,1,1,7,15,0,0,0,0,0,5,120,27.80,6,25,7,"[8, 8, 1, 10, 8, 2, 19, 1, 19, 5, 20, 19, 11, 5, 14, 1, 4, 14]",[]
+expert/balanced/tricks/expert_strategic,1935945079,defeat,20,chapter_04,sheriff,3,3,13,21,1,1,0,2,18,23,165,26.62,7,31,13,"[8, 8, 2, 2, 8, 5, 19, 5, 14, 5, 2, 14, 2, 19, 14, 19, 20, 7]",['flask']
+expert/balanced/tricks/expert_strategic,1935945080,defeat,9,chapter_02,sister_mercy,0,0,2,10,0,0,0,0,0,0,70,26.60,2,20,2,"[8, 4, 8, 6, 1, 1, 1, 1, 10, 2, 8, 2, 2, 4, 10, 5, 4, 2]",[]
+expert/balanced/tricks/expert_strategic,1935945081,defeat,36,chapter_06,final_undertaker,14,14,22,37,4,6,3,18,72,82,270,27.84,32,40,22,"[2, 2, 2, 2, 5, 2, 5, 2, 2, 2, 2, 2, 2, 3, 5, 3, 2, 20]","['casing', 'watch', 'resolve']"
+expert/balanced/tricks/expert_strategic,1935945082,defeat,31,chapter_05,pale_deputy,8,8,21,32,3,5,2,22,54,48,265,28.03,6,39,21,"[2, 2, 2, 2, 2, 2, 14, 14, 2, 2, 14, 2, 5, 5, 8, 20, 20, 8]","['watch', 'casing', 'badge']"
+expert/balanced/tricks/expert_strategic,1935945083,defeat,14,chapter_03,silver_tongue,3,3,7,15,0,0,0,0,0,15,105,26.33,9,25,7,"[8, 8, 2, 2, 2, 2, 2, 2, 5, 8, 19, 19, 19, 20, 4, 1, 1, 20]",[]
+expert/balanced/tricks/expert_strategic,1935945084,defeat,35,chapter_06,coroner,3,3,17,35,6,8,5,26,108,19,310,28.25,63,34,16,"[2, 2, 2, 2, 2, 2, 2, 14, 14, 5, 14, 3, 5, 3, 5, 8, 8, 20]","['watch', 'casing', 'flask']"
+expert/balanced/tricks/expert_strategic,1935945108,defeat,36,chapter_06,final_undertaker,7,7,14,33,5,8,5,21,90,39,310,28.41,28,33,15,"[8, 8, 2, 8, 2, 2, 2, 5, 5, 2, 2, 2, 5, 2, 20, 2, 2, 2]","['casing', 'watch', 'resolve']"
+expert/balanced/tricks/expert_strategic,1935945109,victory,37,chapter_06,,8,8,21,37,6,9,6,16,108,44,315,28.03,7,39,21,"[2, 2, 2, 5, 2, 5, 5, 2, 14, 14, 2, 2, 2, 3, 14, 3, 2, 20]","['watch', 'casing', 'resolve']"
+expert/balanced/tricks/expert_strategic,1935945110,victory,37,chapter_06,,9,9,20,37,4,9,6,21,72,57,245,28.22,99,38,20,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 5, 2, 3, 3, 2, 2, 5, 5, 20]","['watch', 'casing', 'resolve']"
+expert/balanced/tricks/expert_strategic,1935945111,defeat,29,chapter_05,hex_gunner,8,8,17,30,4,5,2,13,72,44,230,27.53,13,35,17,"[2, 5, 2, 5, 2, 2, 20, 5, 2, 2, 2, 2, 14, 14, 2, 14, 8, 3]","['resolve', 'tooth', 'casing']"
+expert/balanced/tricks/expert_strategic,1935945112,defeat,36,chapter_06,final_undertaker,6,6,16,37,4,8,5,19,72,34,280,27.54,75,34,16,"[2, 2, 2, 5, 5, 20, 5, 2, 14, 2, 14, 2, 2, 14, 2, 3, 8, 8]","['casing', 'watch', 'resolve']"
+expert/balanced/tricks/expert_strategic,1935945113,victory,37,chapter_06,,12,12,22,37,2,3,0,16,36,72,280,28.19,73,40,22,"[2, 2, 5, 2, 2, 2, 2, 5, 2, 2, 2, 2, 3, 5, 3, 2, 2, 20]","['cylinder', 'watch', 'casing']"
+expert/balanced/tricks/expert_strategic,1935945114,victory,37,chapter_06,,10,10,20,32,6,9,6,21,108,58,260,28.19,59,39,21,"[2, 2, 2, 2, 5, 2, 2, 14, 2, 2, 5, 2, 2, 5, 14, 3, 2, 20]","['watch', 'casing', 'resolve']"
+expert/balanced/tricks/expert_strategic,1935945115,victory,37,chapter_06,,10,10,17,37,4,8,5,21,72,58,210,27.95,116,36,18,"[2, 2, 2, 5, 2, 2, 2, 2, 2, 2, 5, 2, 2, 3, 5, 3, 2, 20]","['watch', 'casing', 'resolve']"
+expert/balanced/tricks/expert_strategic,1935945116,defeat,36,chapter_06,final_undertaker,10,10,21,37,4,6,3,21,72,58,245,28.30,105,39,21,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 5, 3, 2, 5, 5, 20]","['casing', 'watch', 'resolve']"
+expert/balanced/tricks/expert_strategic,1935945117,defeat,15,chapter_03,laughing_jackal,6,6,13,16,0,0,0,0,0,30,105,28.38,7,31,13,"[8, 8, 8, 2, 2, 2, 2, 5, 2, 14, 2, 19, 2, 4, 11, 4, 4, 11]",[]
+expert/balanced/tricks/expert_strategic,1935945141,defeat,36,chapter_06,final_undertaker,8,8,18,37,5,8,5,23,90,44,250,27.86,95,36,18,"[2, 2, 2, 5, 5, 2, 2, 2, 5, 2, 2, 20, 2, 2, 3, 3, 14, 14]","['watch', 'casing', 'resolve']"
+expert/balanced/tricks/expert_strategic,1935945142,defeat,36,chapter_06,final_undertaker,10,10,21,37,5,9,6,21,90,58,200,28.24,110,40,22,"[2, 2, 2, 2, 2, 2, 2, 2, 2, 5, 2, 2, 3, 5, 3, 2, 5, 20]","['casing', 'watch', 'resolve']"
+expert/balanced/tricks/expert_strategic,1935945143,defeat,7,chapter_02,snakebite,0,0,0,8,0,0,0,0,0,0,55,23.75,2,18,0,"[8, 4, 4, 4, 8, 6, 6, 1, 1, 1, 1, 10, 8, 2, 2, 19, 2, 20]",[]
+expert/balanced/tricks/expert_strategic,1935945144,defeat,15,chapter_03,laughing_jackal,4,4,11,16,1,1,0,6,18,28,100,26.56,0,29,11,"[8, 8, 2, 2, 2, 8, 20, 20, 2, 19, 19, 5, 20, 19, 2, 7, 2, 7]",['casing']
+expert/balanced/tricks/expert_strategic,1935945145,victory,37,chapter_06,,4,4,18,37,4,8,5,24,72,28,280,27.81,104,36,18,"[2, 2, 5, 5, 5, 2, 2, 2, 14, 14, 14, 2, 3, 2, 3, 8, 8, 20]","['casing', 'watch', 'tooth']"
+expert/balanced/tricks/expert_strategic,1935945146,defeat,8,chapter_02,hangman,4,4,5,9,0,0,0,0,0,24,35,26.56,12,23,5,"[8, 8, 1, 1, 1, 1, 10, 2, 8, 1, 5, 19, 2, 4, 2, 4, 5, 19]",[]
+expert/balanced/tricks/expert_strategic,1935945147,defeat,36,chapter_06,final_undertaker,9,9,24,37,3,5,2,16,54,53,320,27.65,37,42,24,"[2, 2, 5, 2, 5, 2, 2, 2, 2, 2, 2, 2, 3, 3, 5, 14, 14, 20]","['watch', 'casing', 'tooth']"
+expert/balanced/tricks/expert_strategic,1935945148,victory,37,chapter_06,,9,9,19,37,3,4,1,16,54,53,350,28.92,7,38,20,"[5, 3, 5, 2, 2, 5, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 20]","['tooth', 'watch', 'resolve']"
+expert/balanced/tricks/expert_strategic,1935945149,defeat,13,chapter_03,undertaker,7,7,11,14,0,0,0,0,0,39,75,27.57,10,29,11,"[8, 8, 10, 8, 2, 2, 5, 20, 20, 2, 10, 2, 19, 2, 2, 2, 7, 4]",[]
+expert/balanced/tricks/expert_strategic,1935945150,defeat,30,chapter_05,bounty_killer,8,8,19,31,2,3,0,10,36,48,245,27.97,25,37,19,"[2, 2, 2, 5, 14, 2, 2, 2, 14, 14, 2, 3, 5, 3, 5, 8, 8, 20]","['tooth', 'casing', 'resolve']"

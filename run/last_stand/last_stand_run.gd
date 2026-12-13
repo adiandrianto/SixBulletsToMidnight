@@ -51,8 +51,10 @@ func source_chapters() -> Array[ChapterData]:
 static func uses_jam(enemy: EnemyDefinition) -> bool:
 	for slot in enemy.actions:
 		for option in slot.options:
-			if option and option.action_type == EnemyAction.Type.JAM:
-				return true
+			if option:
+				for effect in option.effects():
+					if effect.action_type == EnemyAction.Type.JAM:
+						return true
 	return false
 
 ## Unique base contracts by role from the cycle's source chapters.
@@ -149,7 +151,9 @@ func scaled_enemy(base: EnemyDefinition, required_wins := 0) -> EnemyDefinition:
 	for slot in base.actions:
 		var bonus := GameLimits.MAX_SAFE_INT
 		for option in slot.options:
-			bonus = mini(bonus, action_bonus(option.action_type) if option else 0)
+			if option:
+				for effect in option.effects():
+					bonus = mini(bonus, action_bonus(effect.action_type))
 		bonuses.append(0 if bonus == GameLimits.MAX_SAFE_INT else bonus)
 	copy.action_amount_bonuses = bonuses
 	if base.next_phase:

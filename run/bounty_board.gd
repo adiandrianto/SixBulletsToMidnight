@@ -48,7 +48,11 @@ func add_row(target: BountyData, slot: Container) -> void:
 	row.get_node("Line/Summary/Name").text = enemy.title
 	var rewards := str(_data.contract_reward(target))
 	row.get_node("Line/Summary/Stats/Rewards").text = rewards
-	row.get_node("Line/Summary/Stats/Difficulty").text = _data.encounter_difficulty(target)
+	var difficulty: Label = row.get_node("Line/Summary/Stats/Difficulty")
+	difficulty.text = _data.encounter_difficulty(target)
+	match difficulty.text:
+		"Hard": difficulty.add_theme_color_override("font_color", Color("#8f2929"))
+		"Easy": difficulty.add_theme_color_override("font_color", Color("#58bba7"))
 	var progress: Label = row.get_node("Line/Summary/Stats/Progress")
 	progress.visible = target in _data.lieutenants
 	if progress.visible:

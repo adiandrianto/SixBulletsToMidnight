@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dhb3xngmfu5k6"
+
+[deps]
+
+files=["res://sim_results/strategy_20261213/baseline/run_runs.skill.translation", "res://sim_results/strategy_20261213/baseline/run_runs.personality.translation", "res://sim_results/strategy_20261213/baseline/run_runs.tricks.translation", "res://sim_results/strategy_20261213/baseline/run_runs.shop.translation", "res://sim_results/strategy_20261213/baseline/run_runs.seed.translation", "res://sim_results/strategy_20261213/baseline/run_runs.result.translation", "res://sim_results/strategy_20261213/baseline/run_runs.stage.translation", "res://sim_results/strategy_20261213/baseline/run_runs.duels.translation", "res://sim_results/strategy_20261213/baseline/run_runs.reached.translation", "res://sim_results/strategy_20261213/baseline/run_runs.defeat.translation", "res://sim_results/strategy_20261213/baseline/run_runs.death.translation", "res://sim_results/strategy_20261213/baseline/run_runs.hp.translation", "res://sim_results/strategy_20261213/baseline/run_runs.hp.translation", "res://sim_results/strategy_20261213/baseline/run_runs.money.translation", "res://sim_results/strategy_20261213/baseline/run_runs.heals.translation", "res://sim_results/strategy_20261213/baseline/run_runs.hp.translation", "res://sim_results/strategy_20261213/baseline/run_runs.money.translation", "res://sim_results/strategy_20261213/baseline/run_runs.ammo.translation", "res://sim_results/strategy_20261213/baseline/run_runs.money.translation", "res://sim_results/strategy_20261213/baseline/run_runs.pouch.translation", "res://sim_results/strategy_20261213/baseline/run_runs.trinkets.translation", "res://sim_results/strategy_20261213/baseline/run_runs.chapter.translation", "res://sim_results/strategy_20261213/baseline/run_runs.retries.translation"]
+
+source_file="res://sim_results/strategy_20261213/baseline/run_runs.csv"
+dest_files=["res://sim_results/strategy_20261213/baseline/run_runs.skill.translation", "res://sim_results/strategy_20261213/baseline/run_runs.personality.translation", "res://sim_results/strategy_20261213/baseline/run_runs.tricks.translation", "res://sim_results/strategy_20261213/baseline/run_runs.shop.translation", "res://sim_results/strategy_20261213/baseline/run_runs.seed.translation", "res://sim_results/strategy_20261213/baseline/run_runs.result.translation", "res://sim_results/strategy_20261213/baseline/run_runs.stage.translation", "res://sim_results/strategy_20261213/baseline/run_runs.duels.translation", "res://sim_results/strategy_20261213/baseline/run_runs.reached.translation", "res://sim_results/strategy_20261213/baseline/run_runs.defeat.translation", "res://sim_results/strategy_20261213/baseline/run_runs.death.translation", "res://sim_results/strategy_20261213/baseline/run_runs.hp.translation", "res://sim_results/strategy_20261213/baseline/run_runs.hp.translation", "res://sim_results/strategy_20261213/baseline/run_runs.money.translation", "res://sim_results/strategy_20261213/baseline/run_runs.heals.translation", "res://sim_results/strategy_20261213/baseline/run_runs.hp.translation", "res://sim_results/strategy_20261213/baseline/run_runs.money.translation", "res://sim_results/strategy_20261213/baseline/run_runs.ammo.translation", "res://sim_results/strategy_20261213/baseline/run_runs.money.translation", "res://sim_results/strategy_20261213/baseline/run_runs.pouch.translation", "res://sim_results/strategy_20261213/baseline/run_runs.trinkets.translation", "res://sim_results/strategy_20261213/baseline/run_runs.chapter.translation", "res://sim_results/strategy_20261213/baseline/run_runs.retries.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

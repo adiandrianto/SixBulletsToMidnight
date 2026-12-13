@@ -1,0 +1,28 @@
+Reason: very_short_win
+Profile: beginner/balanced/tricks/heal_and_ammo · Encounter: silver_tongue · Seed: 1935945117 · Result: WIN in 2 turns · HP 14/30
+Replay: --mode duel --profiles beginner/balanced/tricks/heal_and_ammo --encounters silver_tongue --replay-seed 1935945117
+
+== Turn snapshots and bot actions ==
+T1 | HP 24/30 TP 3 blk 0 psn 0 | Veteran Silver Tongue 63/63 blk 0 · ATTACK 0×1 | [Heavy* Heavy Standard Wild Heavy Standard]
+  · Quick Load [(1, 0), (0, 3)]
+T2 | HP 14/30 TP 3 blk 0 psn 0 | Veteran Silver Tongue 15/63 blk 0 · ATTACK 11×1 | [Venom* Heavy Standard Heavy Heavy Wild]
+  · Quick Load [(1, 2), (0, 5)]
+
+== Combat log ==
+Duel begins against Veteran Silver Tongue.
+Used Quick Load for 1 TP.
+T1 · #5 Heavy Round — damage 6
+T1 · #6 Standard Round — damage 3
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T1 · #1 Heavy Round — damage 12
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Veteran Silver Tongue · Attack 5 × 2
+Auto reload · 3 chambers refilled.
+Used Quick Load for 1 TP.
+T2 · #3 Standard Round — damage 3
+T2 · #4 Heavy Round — damage 6
+T2 shot 5 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T2 · #5 Heavy Round — damage 3
+T2 shot 6 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T2 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot

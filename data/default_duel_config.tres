@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_config")
-max_hp = 40
+max_hp = 30
 starting_tp = 3
 tp_regen = 1
 victory_recovery = 5

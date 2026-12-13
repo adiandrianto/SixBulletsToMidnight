@@ -1,0 +1,29 @@
+Reason: very_short_win
+Profile: beginner/balanced/tricks/heal_and_ammo · Encounter: marshal_of_ash_showdown · Seed: 253890794 · Result: WIN in 2 turns · HP 3/30
+Replay: --mode duel --profiles beginner/balanced/tricks/heal_and_ammo --encounters marshal_of_ash_showdown --replay-seed 253890794
+
+== Turn snapshots and bot actions ==
+T1 | HP 21/30 TP 3 blk 0 psn 0 | Marshal Ezekiel Ash 74/74 blk 0 · ATTACK 0×1 | [Fire* Heavy Heavy Heavy Deadeye Heavy]
+  · Quick Load [(1, 1), (0, 0)]
+T2 | HP 9/30 TP 3 blk 0 psn 0 | Marshal Ezekiel Ash 29/74 blk 3 · COUNTER 6×1 | [Heavy* Heavy Heavy Heavy Heavy Heavy]
+  · Chamber Reroll [(0, 3)]
+
+== Combat log ==
+Duel begins against Marshal Ezekiel Ash.
+Used Quick Load for 1 TP.
+T1 · #3 Heavy Round — damage 6
+T1 · #4 Heavy Round — damage 6
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T1 · #5 Deadeye Round — damage 10
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Marshal Ezekiel Ash · Attack 12 × 1
+Auto reload · 3 chambers refilled.
+Marshal Ezekiel Ash · Counter 6 × 1
+Used Chamber Reroll for 1 TP.
+T2 · #5 Heavy Round — damage 3
+T2 · #6 Heavy Round — damage 6
+T2 shot 5 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T2 · #1 Heavy Round — damage 12
+T2 shot 6 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T2 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot

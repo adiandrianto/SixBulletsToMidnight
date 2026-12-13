@@ -1,0 +1,31 @@
+Reason: very_short_win
+Profile: expert/balanced/tricks/heal_and_ammo · Encounter: rustler · Seed: 253890785 · Result: WIN in 2 turns · HP 30/30
+Replay: --mode duel --profiles expert/balanced/tricks/heal_and_ammo --encounters rustler --replay-seed 253890785
+
+== Turn snapshots and bot actions ==
+T1 | HP 30/30 TP 3 blk 0 psn 0 | Rustler 32/32 blk 0 · ATTACK 0×1 | [Focus* Guard Standard Heavy Guard Focus]
+  · Quick Load [(1, 1), (0, 1)]
+  · Chamber Reroll [(0, 4)]
+  · Chamber Reroll [(0, 4)]
+T2 | HP 30/30 TP 1 blk 0 psn 0 | Rustler 8/32 blk 0 · ATTACK 8×1 | [Focus* Wild Standard Heavy Standard Focus]
+  · Switcheroo [(0, 0), (0, 1)]
+
+== Combat log ==
+Duel begins against Rustler.
+Rustler · Block 3 × 1
+Used Quick Load for 1 TP.
+Used Chamber Reroll for 1 TP.
+Used Chamber Reroll for 1 TP.
+T1 · #2 Standard Round — damage 0
+T1 · #3 Standard Round — damage 3
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T1 · #4 Heavy Round — damage 6
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Auto reload · 3 chambers refilled.
+Used Switcheroo for 1 TP.
+T2 · #5 Standard Round — damage 3
+T2 · #6 Focus Round — tp 1
+T2 · #1 Wild Round — damage 5
+T2 shot 6 | Concentration | Focus -> Wild. Gain +1 TP
+T2 | Volley [Attack -> Focus -> Wild] | Concentration

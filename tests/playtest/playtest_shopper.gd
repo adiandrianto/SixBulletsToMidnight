@@ -34,12 +34,12 @@ static func equip_trinkets(data: RunData) -> void:
 		if id not in data.equipped_trinkets and data.equipped_trinkets.size() < data.max_trinket:
 			TrinketManager.equip(data, id, data.equipped_trinkets.size())
 
-static func heal(runs: RunManager, town: TownHub, ledger: Ledger) -> void:
+static func heal(runs: RunManager, town: TownHub, ledger: Ledger, threshold := HEAL_BELOW) -> void:
 	town.select_service(TownHub.Service.DOCTOR)
 	for attempt in 4:
 		var data := runs.data
 		var missing := data.max_hp - data.hp
-		if data.hp >= data.max_hp * HEAL_BELOW:
+		if data.hp >= data.max_hp * threshold:
 			return
 		var choice: TreatmentData
 		# Cheapest treatment that covers the wound, else the biggest affordable one.

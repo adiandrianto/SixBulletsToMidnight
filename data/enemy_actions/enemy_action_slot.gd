@@ -1,7 +1,7 @@
 class_name EnemyActionSlot
 extends Resource
 
-## When this slot is selected, one of these moves is chosen with equal probability.
+## One move is chosen with equal probability. All its effects are used.
 @export var options: Array[EnemyAction] = []
 
 func _init(moves: Array[EnemyAction] = []) -> void:

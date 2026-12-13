@@ -1,0 +1,32 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: iron_widow · Seed: 1680485255 · Result: LOSS (attack: Iron Widow) in 2 turns · HP 0/30
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters iron_widow --replay-seed 1680485255
+
+== Turn snapshots and bot actions ==
+T1 | HP 24/30 TP 5 blk 0 psn 0 | Iron Widow 68/68 blk 0 · ATTACK 0×1 | [Heavy* Heavy Heavy Heavy Heavy Deadeye]
+  · Quick Load [(1, 1), (0, 0)]
+T2 | HP 11/30 TP 5 blk 0 psn 0 | Iron Widow 35/68 blk 0 · ATTACK 13×1 | [Deadeye* Heavy Fortified Heavy Heavy Deadeye]
+  · Quick Load [(1, 1), (0, 2)]
+
+== Combat log ==
+Pocket Watch activated.
+Duel begins against Iron Widow.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+T1 · #3 Heavy Round — damage 6
+T1 · #4 Heavy Round — damage 6
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T1 · #5 Heavy Round — damage 6
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Iron Widow · Attack 13 × 1
+Auto reload · 3 chambers refilled.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+T2 · #2 Heavy Round — damage 6
+T2 · #3 Heavy Round — damage 6
+T2 shot 5 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T2 · #4 Heavy Round — damage 6
+T2 shot 6 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T2 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Iron Widow · Attack 13 × 1

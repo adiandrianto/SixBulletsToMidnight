@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BulletDefinition" format=3 uid="uid://yetaosw3gb8s"]
+
+[ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="1_txe1m"]
+
+[resource]
+script = ExtResource("1_txe1m")
+id = 21
+title = "wilder"
+category = 4
+rarity = 2
+amount = 5
+description = "Deal 5 damage. Matches any combo category."
+metadata/_custom_type_script = "uid://ci2rjaljlffhf"

@@ -1,0 +1,27 @@
+Reason: very_short_win
+Profile: beginner/balanced/tricks/heal_and_ammo · Encounter: revenant · Seed: 1935945045 · Result: WIN in 2 turns · HP 24/30
+Replay: --mode duel --profiles beginner/balanced/tricks/heal_and_ammo --encounters revenant --replay-seed 1935945045
+
+== Turn snapshots and bot actions ==
+T1 | HP 30/30 TP 3 blk 0 psn 0 | Revenant 56/56 blk 0 · ATTACK 0×1 | [Heavy* Heavy Heavy Heavy* Lucky Lucky]
+  · Chamber Reroll [(0, 1)]
+T2 | HP 24/30 TP 3 blk 0 psn 0 | Revenant 21/56 blk 0 · HEAL 6×1 | [Heavy* Heavy Heavy Heavy* Lucky Heavy]
+  · Chamber Reroll [(0, 1)]
+
+== Combat log ==
+Polished Cylinder activated.
+Duel begins against Revenant.
+Revenant · Counter 6 × 1
+Used Chamber Reroll for 1 TP.
+T1 · #6 Lucky Round — damage 2
+T1 · #1 Heavy Round — damage 12
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T1 · #2 Heavy Round — damage 6
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Auto reload · 3 chambers refilled.
+Used Chamber Reroll for 1 TP.
+T2 · #3 Heavy Round — damage 6
+T2 · #4 Heavy Round — damage 12
+T2 shot 5 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T2 | Volley [Attack -> Attack] | Double Tap

@@ -1,0 +1,30 @@
+Reason: very_short_win
+Profile: expert/balanced/tricks/expert_strategic · Encounter: dynamiter · Seed: 1680485253 · Result: WIN in 2 turns · HP 19/30
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters dynamiter --replay-seed 1680485253
+
+== Turn snapshots and bot actions ==
+T1 | HP 30/30 TP 3 blk 0 psn 0 | Dynamiter 52/52 blk 0 · ATTACK 0×1 | [Recovery* Heavy Lucky Heavy Heavy Heavy]
+  · Quick Load [(1, 0), (0, 0)]
+T2 | HP 19/30 TP 3 blk 0 psn 0 | Dynamiter 19/52 blk 0 · POISON 3×1 | [Heavy* Heavy Heavy Fortified Heavy Heavy]
+  · Speed Loader []
+  · Quick Load [(1, 0), (0, 3)]
+
+== Combat log ==
+Duel begins against Dynamiter.
+Used Quick Load for 1 TP.
+T1 · #2 Heavy Round — damage 6
+T1 · #3 Lucky Round — damage 6
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T1 · #4 Heavy Round — damage 6
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Dynamiter · Attack 11 × 1
+Auto reload · 3 chambers refilled.
+Used Speed Loader for 2 TP.
+Used Quick Load for 0 TP.
+T2 · #2 Heavy Round — damage 6
+T2 · #3 Heavy Round — damage 6
+T2 shot 5 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T2 · #4 Heavy Round — damage 4
+T2 shot 6 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T2 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot

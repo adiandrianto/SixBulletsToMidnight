@@ -55,7 +55,6 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 8
-text_overrun_behavior = 3
 
 [node name="BurnIcon" type="TextureRect" parent="VBoxContainer/PanelContainer/MarginContainer/Rows/Header" unique_id=1565250989]
 visible = false

@@ -1,11 +1,10 @@
 class_name EnemyAction
-extends Resource
+extends EnemyActionEffect
 
-# New types go at the end: saved resources store the number.
-enum Type { ATTACK, BLOCK, POISON, HEAL, COUNTER, JAM, BURN }
+## These effects accompany the primary effect whenever the slot chooses this action.
+@export var additional_effects: Array[EnemyActionEffect] = []
 
-@export var action_type := Type.ATTACK
-## Attack damage per hit, Block gained, Poison stacks, HP restored,
-## Counter damage, chambers jammed, or Burn stacks, according to the action type.
-@export_range(0, 100, 1, "or_greater") var amount := 0
-@export_range(1, 20, 1, "or_greater") var hits := 1
+func effects() -> Array[EnemyActionEffect]:
+	var result: Array[EnemyActionEffect] = [self]
+	result.append_array(additional_effects)
+	return result

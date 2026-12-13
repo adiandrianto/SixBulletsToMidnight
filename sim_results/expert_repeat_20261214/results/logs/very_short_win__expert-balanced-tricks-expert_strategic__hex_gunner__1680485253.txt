@@ -1,0 +1,38 @@
+Reason: very_short_win
+Profile: expert/balanced/tricks/expert_strategic · Encounter: hex_gunner · Seed: 1680485253 · Result: WIN in 2 turns · HP 30/30
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters hex_gunner --replay-seed 1680485253
+
+== Turn snapshots and bot actions ==
+T1 | HP 30/30 TP 5 blk 0 psn 0 | Hex Gunner 60/60 blk 0 · ATTACK 0×1 | [Fortified* Deadeye Heavy Heavy Counter Heavy]
+  · Quick Load [(1, 2), (0, 0)]
+  · Switcheroo [(0, 4), (0, 5)]
+  · Switcheroo [(0, 0), (0, 1)]
+T2 | HP 30/30 TP 4 blk 0 psn 0 | Hex Gunner 13/60 blk 0 · JAM 1×1 | [Heavy* Heavy Recovery Heavy Heavy Counter]
+  · Speed Loader []
+  · Quick Load [(1, 1), (0, 2)]
+
+== Combat log ==
+Pocket Watch activated.
+Duel begins against Hex Gunner.
+Hex Gunner · Jam 1 × 1
+Hex Gunner jams chamber #6.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+Used Switcheroo for 1 TP.
+Used Switcheroo for 1 TP.
+T1 · #1 Deadeye Round — damage 20
+T1 · #2 Heavy Round — damage 6
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T1 · #3 Heavy Round — damage 6
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Auto reload · 3 chambers refilled.
+Hex Gunner · Jam 1 × 1
+Hex Gunner jams chamber #1.
+Used Speed Loader for 2 TP.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+T2 · #2 Heavy Round — damage 6
+T2 · #3 Heavy Round — damage 6
+T2 shot 5 | Double Tap | Attack -> Attack. Deal 3 bonus damage.l to the final matching shot's direct damage before block.
+T2 | Volley [Attack -> Attack] | Double Tap

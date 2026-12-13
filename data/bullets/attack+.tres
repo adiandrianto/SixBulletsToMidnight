@@ -16,6 +16,7 @@ conditions = Array[ExtResource("3_oj5e7")]([SubResource("Resource_bl6tf")])
 script = ExtResource("1")
 id = 2
 title = "Heavy Round"
+rarity = 1
 amount = 6
 description = "Deal 6 damage."
 minimum_hunter_rank = ExtResource("rank")
