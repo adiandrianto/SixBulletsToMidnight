@@ -50,15 +50,32 @@ func regular(runs: RunManager, index := 0) -> BountyData:
 	var regulars := runs.data.chapter.contract_pool.filter(func(c: BountyData) -> bool: return c.contract_type == BountyData.ContractType.REGULAR)
 	return regulars[index % regulars.size()]
 
+func finish_story(runs: RunManager, expected: ChapterIntro) -> void:
+	var screen := runs.current as ChapterIntroScreen
+	if expected.kind == ChapterIntro.Kind.SHOWDOWN:
+		check(runs.current is CombatScreen and not runs.current.can_process(), "Boss dialogue suspends the duel in place")
+		screen = runs.current.get_node_or_null("ChapterIntroScreen") as ChapterIntroScreen
+		check(screen != null and screen.can_process() and not screen.get_node("%Frame").visible and screen.get_node("%DialoguePanel").visible, "Only the dialogue panel covers combat")
+	check(screen != null and screen.intro == expected, "Story plays in order: " + expected.resource_path)
+	if screen:
+		screen.skip_to_end()
+		check(screen.clock.display_hour == expected.clock_hour, "Story clock matches the scene")
+		screen.advance()
+
+
 func fight(runs: RunManager, contract: BountyData, won: bool) -> CombatScreen:
 	if contract != runs.data.chapter.gang_leader and contract not in runs.data.lieutenants:
 		runs.data.current_offers.assign([contract])
 	runs.data.offer_objectives.clear()
+	var chapter := runs.data.chapter
 	runs.current.contract_selected.emit(contract)
+	if contract == chapter.gang_leader and chapter.before_boss:
+		finish_story(runs, chapter.before_boss)
 	var combat := runs.current as CombatScreen
 	check(combat != null, "%s fight opens in %s" % [contract.id, runs.data.chapter.id])
 	if combat:
-		last_volley = combat.duel.shots_per_turn
+		check(combat.can_process(), "Combat resumes after dialogue")
+		last_volley = combat.duel.shots_this_turn()
 		combat.combat_finished.emit(won, 9 if won else 0, combat.duel.pouch)
 		await get_tree().process_frame
 	return combat
@@ -80,6 +97,10 @@ func clear_chapter(runs: RunManager) -> void:
 		skip_reward(runs)
 	check(run.can_hunt(chapter.gang_leader), "%s boss opens once every elite is down" % chapter.id)
 	await fight(runs, chapter.gang_leader, true)
+	if chapter.after_boss:
+		finish_story(runs, chapter.after_boss)
+	if run.chapter != chapter:
+		finish_story(runs, run.chapter.intro)
 
 func enemy_actions(chapter: ChapterData) -> Array:
 	var kinds := []
@@ -111,7 +132,6 @@ func chapter_data() -> void:
 		var ordered := thresholds.duplicate()
 		ordered.sort()
 		check(thresholds == ordered and chapter.regular_limit == ordered.back(), "%s elite thresholds are cumulative" % chapter.id)
-	check(chapters.map(func(c: ChapterData) -> int: return c.volley_length) == [2, 3, 3, 3, 3, 3], "Two-shot volleys in Chapter 1, three after")
 	var C := BulletDefinition.Rarity
 	check(chapters.map(func(c: ChapterData) -> int: return c.max_ammunition_rarity) == [C.COMMON, C.UNCOMMON, C.UNCOMMON, C.RARE, C.RARE, C.RARE], "Rarity ceilings by chapter")
 	var status := [BulletDefinition.Category.POISON, BulletDefinition.Category.BURN]
@@ -141,7 +161,7 @@ func story_flow() -> void:
 	check(run.chapter.id == &"chapter_01" and run.money == 0 and run.hp == run.max_hp and run.pouch == loadout.pouch, "New Campaign: Chapter 1, 0 Money, starting loadout")
 	check(career.data.campaign.chapter_checkpoint.get("chapter") == "chapter_01" and int(career.data.campaign.chapter_checkpoint.money) == 0, "Checkpoint at the start of Chapter 1")
 	var combat := await fight(runs, regular(runs), true)
-	check(last_volley == 2, "Chapter 1 fights use two-shot volleys")
+	check(last_volley == 3, "Chapter 1 fights use three-shot volleys")
 	skip_reward(runs)
 	check(xp(runs) == 10, "First win pays XP")
 	runs.earn_money(7)
@@ -167,7 +187,9 @@ func story_flow() -> void:
 	hideout = runs.current as HuntersHideout
 	hideout.new_campaign_button.pressed.emit()
 	check(hideout.confirm_new_campaign.visible and runs.data == null, "New Campaign asks first")
+	runs.play_story = true
 	hideout.confirm_new_campaign.confirmed.emit()
+	finish_story(runs, runs.data.chapter.intro)
 	run = runs.data
 	check(run and run.chapter.id == &"chapter_01" and run.money == 0 and run.contracts_completed == 0 and xp(runs) == 10, "Confirmed New Campaign starts over; Hunt XP kept")
 	check(career.data.campaign.xp_claimed_encounters.is_empty(), "A new Campaign can pay encounter XP again")
@@ -191,6 +213,7 @@ func story_flow() -> void:
 	var xp_after_first := xp(runs)
 	var unlocks_before := career.data.profile.unlocked_ammunition_ids.duplicate()
 	run.pouch.append(DuelCatalog.BULLETS[0])
+	runs.fit_bandolier()
 	runs.earn_money(50)
 	await fight(runs, regular(runs, 1), false)
 	check(runs.current is RunResult and runs.current.get_node("%Retry").text == "Retry Chapter", "Defeat offers Retry Chapter")
@@ -208,6 +231,7 @@ func story_flow() -> void:
 	await fight(runs, regular(runs, 1), true)
 	skip_reward(runs)
 	check(xp(runs) == xp_after_first + 10, "A new encounter after the retry still pays")
+	fixture.intros = true
 	# Defeat, then relaunch: Continue retries from the chapter checkpoint.
 	await fight(runs, regular(runs, 2), false)
 	await close(runs)
@@ -217,6 +241,8 @@ func story_flow() -> void:
 	(runs.current.get_node("%StartHunt") as Button).pressed.emit()
 	run = runs.data
 	check(run and run.chapter.id == &"chapter_02" and run.money == entry_money and run.hp == entry_hp, "Continue after defeat restores the chapter checkpoint")
+	var completions := [0]
+	runs.campaign.campaign_completed.connect(func(_run: RunData) -> void: completions[0] += 1)
 	# Chapters 2 -> 6, Last Stand at Chapter 3.
 	for number in range(2, 7):
 		check(runs.data.chapter.id == StringName("chapter_%02d" % number), "Playing chapter %d" % number)
@@ -224,6 +250,7 @@ func story_flow() -> void:
 		await clear_chapter(runs)
 		if number == 3:
 			check("last_stand" in on_disk().profile.unlock_flags, "Completing Chapter 3 unlocks Last Stand permanently")
+	check(completions[0] == 1, "One completion through the epilogue")
 	var result := runs.current as RunResult
 	check(result != null and result.get_node("%Subtitle").text == "CAMPAIGN COMPLETE" and result.get_node("%Retry").text == "Hunt Again", "Chapter 6 triggers Campaign victory")
 	var disk := on_disk()

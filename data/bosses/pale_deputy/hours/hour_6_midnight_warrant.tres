@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1")
 id = &"midnight_warrant"
-title = "Midnight Warrant"
+title = "Forty Years"
 description = "Every 2 turns 1 chamber is jammed before you fire."
 icon = ExtResource("2")
 effect = 5

@@ -2,9 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="1_w8gy0"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_4.tres" id="attack_4"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_5.tres" id="attack_5"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_6.tres" id="attack_6"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_7.tres" id="attack_7"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_8.tres" id="attack_8"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_9.tres" id="attack_9"]
 [ext_resource type="Resource" path="res://data/enemy_actions/block_5.tres" id="block_5"]
 [ext_resource type="Resource" path="res://data/enemy_actions/block_6.tres" id="block_6"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
@@ -18,12 +18,12 @@ options = Array[ExtResource("action_script")]([ExtResource("block_5")])
 [sub_resource type="Resource" id="Slot_2"]
 resource_name = "Slot 2"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("attack_4")])
+options = Array[ExtResource("action_script")]([ExtResource("attack_7")])
 
 [sub_resource type="Resource" id="Slot_3"]
 resource_name = "Slot 3"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("attack_5")])
+options = Array[ExtResource("action_script")]([ExtResource("attack_8")])
 
 [sub_resource type="Resource" id="Slot_4"]
 resource_name = "Slot 4"
@@ -33,13 +33,14 @@ options = Array[ExtResource("action_script")]([ExtResource("block_6")])
 [sub_resource type="Resource" id="Slot_5"]
 resource_name = "Slot 5"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("attack_6")])
+options = Array[ExtResource("action_script")]([ExtResource("attack_9")])
 
 [resource]
 script = ExtResource("def_script")
 tier = 2
-title = "The Grave Rider"
-max_hp = 34
+title = "Silas Rook, The Gravedigger"
+description = "Blocks and hits harder at low HP."
+max_hp = 48
 bounty = 20
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4"), SubResource("Slot_5")])
 low_health_attack_bonus = 2

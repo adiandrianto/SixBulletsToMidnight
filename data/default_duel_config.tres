@@ -7,7 +7,6 @@ script = ExtResource("1_config")
 max_hp = 40
 starting_tp = 3
 tp_regen = 1
-shots_per_turn = 3
 victory_recovery = 5
 max_trinket = 3
 max_trick = 4

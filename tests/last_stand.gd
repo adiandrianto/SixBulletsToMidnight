@@ -59,6 +59,7 @@ func xp(runs: RunManager) -> int:
 ## Fights the next encounter of the cycle and returns its type.
 func play_step(runs: RunManager, won := true) -> E:
 	var run := runs.data
+	runs.play_story = true
 	var stand := run.stand
 	var step := stand.next_step(run)
 	var contract: BountyData
@@ -89,7 +90,7 @@ func play_step(runs: RunManager, won := true) -> E:
 	check(combat != null, "Fight opens for %s" % contract.id)
 	if not combat:
 		return step
-	last_volley = combat.duel.shots_per_turn
+	last_volley = combat.duel.shots_this_turn()
 	fought.append(String(contract.enemy.get_id()))
 	combat.combat_finished.emit(won, 20 if won else 0, combat.duel.pouch)
 	await get_tree().process_frame

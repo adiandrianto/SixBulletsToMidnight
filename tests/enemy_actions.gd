@@ -54,7 +54,7 @@ func check_slot_options() -> void:
 	check(objective.eligible(enemy, DuelCatalog.starting_pouch(), duel), "Objectives see secondary options")
 	duel.free()
 
-## Enemy Burn lands on the hunter and ticks like any Burn; Quickdraw opens with it.
+## Enemy Burn lands on the hunter and ticks like any Burn; Quickdraw now opens with a normal hit.
 func check_burn_action() -> void:
 	var burn := preload("res://data/enemy_actions/burn_3.tres") as EnemyAction
 	check(burn.action_type == EnemyAction.Type.BURN and burn.amount == 3, "Burn 3 is a Burn action")
@@ -70,7 +70,7 @@ func check_burn_action() -> void:
 	check(duel.player_status.burn == 3 and duel.hp == 30, "Enemy Burn adds stacks without direct damage")
 	duel.free()
 	var quickdraw := preload("res://data/enemies/chapter 1/quickdraw.tres") as EnemyDefinition
-	check(quickdraw.opening_action == 0 and quickdraw.action_at(0) == EnemyAction.Type.BURN, "Quickdraw's first slot is Burn")
+	check(quickdraw.opening_action == 0 and quickdraw.action_at(0) == EnemyAction.Type.ATTACK, "Quickdraw's first slot is Attack")
 	var opened := {}
 	var later := {}
 	for seed_value in 24:
@@ -84,7 +84,7 @@ func check_burn_action() -> void:
 		later[seed_value] = d.rng.state == reference.rng.state
 		d.free()
 		reference.free()
-	check(opened.keys() == [EnemyAction.Type.BURN], "Quickdraw always opens with Burn")
+	check(opened.keys() == [EnemyAction.Type.ATTACK], "Quickdraw always opens with Attack")
 	check(later.values().all(func(same: bool) -> bool: return same), "An opening move leaves later rolls unchanged")
 	var broken := EnemyDefinition.new()
 	broken.max_hp = 10

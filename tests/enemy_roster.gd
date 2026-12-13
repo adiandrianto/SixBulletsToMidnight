@@ -32,7 +32,7 @@ func exercise() -> void:
 	screen.spin_seconds = 0
 	root.add_child(screen)
 	var d := screen.duel
-	d.shot_selected.disconnect(screen.animate_spin)
+	d.shot_selected.disconnect(screen.volley.animate_spin)
 	d.max_hp = 100
 	var tested := 0
 	for contract in all_contracts:
@@ -58,7 +58,7 @@ func exercise() -> void:
 			for slot in 3:
 				d.ammo.eject(slot)
 			if contract.id == &"duelist" and i == 0:
-				screen.debug.set_slot(d.ammo, 1, DuelCatalog.BULLETS[0])
+				screen.debug.set_slot(d.ammo, 1, preload("res://data/bullets/attack.tres"))
 			d.debug_next_chamber = 0
 			var hp_before := d.hp
 			d.spin()
@@ -67,17 +67,18 @@ func exercise() -> void:
 				d.fire_next_shot()
 			d.finish_shot_sequence(true)
 			if contract.id == &"duelist" and i == 0:
-				check(d.hp == hp_before - 4 and d.enemy_hp == 45, "Duelist shields and retaliates once")
-			elif not (contract.id == &"quickdraw" and i == 0):  # Its Burn may already have ticked.
+				check(d.hp == hp_before - 4 and d.enemy_hp == definition.max_hp - 1, "Duelist blocks five of six damage and retaliates once")
+			else:
 				check(d.hp == hp_before, "Offense waits for full volley")
 			d.resolve_enemy_turn(true)
 			if contract.id == &"quickdraw" and i == 0:
-				# Burn 3 lands, then ticks once if the next turn has already begun: 3 damage, 1 stack left.
-				check((d.hp == hp_before and d.player_status.burn == 3) or (d.hp == hp_before - 3 and d.player_status.burn == 1), "Quickdraw opens with Burn 3")
+				check(d.hp == hp_before - 4 and d.player_status.burn == 0, "Quickdraw deals direct damage")
+			if contract.id == &"snakebite" and i == 2:
+				check(d.player_status.burn in [1, 3], "Snakebite applies Burn")
 			if contract.id == &"snakebite" and i == 0:
 				check(d.player_status.poison == 3, "Snakebite applies poison after volley")
 			if contract.id == &"undertaker" and i == 1:
-				check(d.enemy_hp == 40, "Healing respects maximum")
+				check(d.enemy_hp == definition.max_hp, "Healing respects maximum")
 			if contract.id == &"berserker" and i == 2:
 				check(d.hp == hp_before - (move.amount + contract.enemy.low_health_attack_bonus), "Modified damage matches intent")
 				d.enemy_hp = contract.enemy.max_hp

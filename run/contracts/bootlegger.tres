@@ -9,5 +9,3 @@ script = ExtResource("1")
 id = &"bootlegger"
 enemy = ExtResource("2")
 difficulty = "Easy"
-reward_profile = ExtResource("reward")
-fighting_style = "Poison and a swig to recover"

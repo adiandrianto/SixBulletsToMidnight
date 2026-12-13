@@ -2,11 +2,10 @@
 
 [ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
 [ext_resource type="Resource" uid="uid://ce6lav3dhckyf" path="res://data/bosses/pale_deputy/pale_deputy.tres" id="2"]
+[ext_resource type="Resource" uid="uid://c0w6legynksv8" path="res://run/rewards/balanced.tres" id="2_fp27a"]
 
 [resource]
 script = ExtResource("1")
 id = &"pale_deputy"
 enemy = ExtResource("2")
 difficulty = "Hard"
-contract_type = 3
-fighting_style = "Patient, then deadly"

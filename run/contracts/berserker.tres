@@ -10,4 +10,3 @@ id = &"berserker"
 enemy = ExtResource("2")
 difficulty = "Medium"
 reward_profile = ExtResource("reward")
-fighting_style = "Stronger below half HP"

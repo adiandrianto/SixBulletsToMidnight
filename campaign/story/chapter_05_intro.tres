@@ -1,8 +1,7 @@
-[gd_resource type="Resource" script_class="ChapterIntro" format=3]
+[gd_resource type="Resource" script_class="ChapterIntro" format=3 uid="uid://diq0dro2swdvg"]
 
-[ext_resource type="Script" path="res://campaign/story/chapter_intro.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/story/chapter_05.svg" id="2"]
-
+[ext_resource type="Script" uid="uid://dxib11kpduab8" path="res://campaign/story/chapter_intro.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://ccb3a2tqh1sg2" path="res://assets/story/chapter_05.svg" id="2"]
 [ext_resource type="PackedScene" path="res://campaign/story/creek.tscn" id="scene"]
 
 [resource]
@@ -10,10 +9,20 @@ script = ExtResource("1")
 chapter_number = 5
 hour = "Ten O'Clock"
 clock_hour = 10
-place = "Hollow Creek · by moonlight"
+place = "Hollow Creek · The Abandoned Cemetery"
 layout = 1
 illustration = ExtResource("2")
 animated_art = ExtResource("scene")
-accent = Color(0.937, 0.882, 0.78, 1)
-start_label = "Start the hunt"
-lines = "Tommy was nineteen. Lucille's little brother.\nHe wanted to be a lawman so bad, she sewed him a star out of tin before he ever earned one.\nVane bit him an hour after her. He'll make a good deputy, Vane said. Loyal. Pale as the moon.\nI found his tin star in the creek. He threw it there himself.\nSomewhere inside him, he still knows what he's become.\nHe'll come at me with his old revolver. It jams; he never could keep it clean. I taught him to shoot on this creek.\nTwo hours left. If I can't save Tommy, I can still save his sister.\nI'm sorry, kid."
+start_label = "Enter the Cemetery"
+lines = "There used to be a bounty hunter named Abel Crowe.
+They say he was the finest gunslinger in the territory.
+Forty years ago, he went after Tobias Vane.
+He never came home.
+His wife waited until her hair turned grey. His children grew old and died.
+Crowe hasn't aged a day.
+Vane calls him the Firstborn.
+Forty years of borrowed time. Forty years watching the world forget him.
+I found his family's graves beneath an old cottonwood tree.
+Someone had left fresh flowers on every one.
+Two hours left.
+I wonder if he still remembers their names."

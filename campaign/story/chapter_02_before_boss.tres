@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ChapterIntro" format=3 uid="uid://dqjmmm5pgae08"]
+
+[ext_resource type="Script" uid="uid://dxib11kpduab8" path="res://campaign/story/chapter_intro.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+kind = 1
+chapter_number = 2
+hour = "Seven O'Clock"
+clock_hour = 7
+place = "Mercy Springs · The Abandoned Mission"
+start_label = "Start Showdown"
+lines = "MERCY: I watched children die begging God for another morning.
+GAMBLER: And Vane answered?
+MERCY: Someone finally did."

@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1")
 id = &"deputized"
-title = "Deputized"
-description = "Every 3 turns the Deputy arms a 6-damage Counter before you fire."
+title = "Firstborn"
+description = "Every 3 turns Crowe arms a 6-damage Counter before you fire."
 icon = ExtResource("2")
 effect = 6
 amount = 6

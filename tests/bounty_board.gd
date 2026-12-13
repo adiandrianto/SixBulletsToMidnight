@@ -25,6 +25,8 @@ func exercise_run() -> void:
 	manager.generate_offers()
 	check(manager.offered == seeded, "seeded offers")
 	var town := manager.current as TownHub
+	# The seeded offers replace the initial random selection.
+	town.chosen_contract = null
 	var board := town.services.get_child(0) as BountyBoard
 	for service in [TownHub.Service.DOCTOR, TownHub.Service.GUNSMITH, TownHub.Service.LOADOUT, TownHub.Service.BOARD]:
 		town.select_service(service)
@@ -39,9 +41,8 @@ func exercise_run() -> void:
 	board.get_node("%BossRows").get_child(0).pressed.emit()
 	check(board.card.bounty == data.chapter.gang_leader and town.chosen_contract == null and town.start_hunt.disabled, "Clicking the locked boss previews it and clears the choice")
 	town.start_hunt.pressed.emit()
-	board.card.accept_button.pressed.emit()
 	check(manager.current == town, "locked preview cannot start combat")
-	check(not board.card.accept_button.visible, "No separate Take Contract button")
+	check(not board.card.has_node("%AcceptButton"), "No separate Take Contract button")
 	board.get_node("%NormalRows").get_child(1).pressed.emit()
 	check(town.chosen_contract == seeded[1] and not town.start_hunt.disabled, "Clicking a row takes that contract")
 	board.display(data, manager.offered, data.chapter.gang_leader)
@@ -58,14 +59,9 @@ func exercise_run() -> void:
 	var prefab := preload("uid://ctec7cyga7aum").instantiate() as BountyCard
 	prefab.display(seeded[0], 2)
 	get_tree().root.add_child(prefab)
-	check(prefab.name_label.text == seeded[0].display_name and prefab.accept_button.disabled, "prefab configured before ready")
-	var selections: Array[BountyData] = []
-	prefab.selected.connect(func(contract: BountyData) -> void: selections.append(contract))
-	prefab.accept_button.pressed.emit()
-	check(selections.is_empty(), "locked card cannot select")
+	check(prefab.name_label.text == seeded[0].display_name and prefab.description_label.text == seeded[0].enemy.description, "prefab configured before ready")
 	prefab.display(seeded[1])
-	prefab.accept_button.pressed.emit()
-	check(selections == [seeded[1]], "reused card selects current contract once")
+	check(prefab.description_label.text == seeded[1].enemy.description, "Reused card shows current style")
 	prefab.free()
 	var chapter := data.chapter.duplicate() as ChapterData
 	chapter.contract_pool.assign([chapter.contract_pool[0], chapter.contract_pool[0]])
@@ -80,9 +76,8 @@ func exercise_run() -> void:
 	var accepted: Array[BountyData] = []
 	board.contract_selected.connect(func(contract: BountyData) -> void: accepted.append(contract))
 	var expected := board.card.bounty
-	var already_chosen := town.chosen_contract == expected
-	board.card.accept_button.pressed.emit()
-	check(accepted == ([] if already_chosen else [expected]), "Only a new choice emits selection")
+	board.select(expected)
+	check(accepted == [expected], "A row selection emits the chosen contract once")
 	check(manager.current == town and town.chosen_contract == expected, "Taking a replacement stays in town")
 	while data.pouch.size() < data.pouch_capacity:
 		data.pouch.append(data.pouch[0])
@@ -104,10 +99,11 @@ func exercise_run() -> void:
 	for row in loadout.ammo_rows.values():
 		check(row.get_node("%Increase").disabled, "Every plus button disables at capacity")
 	var packed_before := data.packed_quantity(round_type)
+	var checkpoint_ammo = manager.campaign.data.campaign.checkpoint.reserved_ammo.duplicate()
 	var controls := loadout.ammo_rows[round_type.id]
 	(controls.get_node("%Decrease") as Button).pressed.emit()
 	check(data.packed_quantity(round_type) == packed_before - 1, "Unpack one copy")
-	check(manager.campaign.data.campaign.checkpoint.reserved_ammo == data.loadout_rounds(true).map(func(b: BulletDefinition): return str(b.id)), "Loadout edit checkpointed")
+	check(manager.campaign.data.campaign.checkpoint.reserved_ammo == checkpoint_ammo, "Loadout edits preserve the chapter checkpoint")
 	town.start_hunt.pressed.emit()
 	check(data.active_contract == expected, "Start Hunt launches the chosen bounty from another tab")
 	var combat := manager.current as CombatScreen
@@ -143,19 +139,23 @@ func check_layout(data: RunData, offers: Array[BountyData]) -> void:
 	var long_offer := offers[0].duplicate() as BountyData
 	long_offer.enemy = offers[0].enemy.duplicate() as EnemyDefinition
 	long_offer.enemy.title = "The Notorious Stranger from the Far Side of Midnight"
-	long_offer.fighting_style = "Keeps a loaded chamber in reserve. ".repeat(80)
+	long_offer.enemy.description = "Keeps a loaded chamber in reserve. ".repeat(80)
 	board.display(data, [long_offer], data.chapter.gang_leader)
+	board.preview(data.chapter.gang_leader)
+	var hint := data.chapter.gang_leader.enemy.description
+	check(not hint.is_empty() and board.card.description_label.text == hint and board.card.tooltip_text.count(hint) == 1, "Boss card shows its fighting style once")
 	board.preview(long_offer)
+	check(board.card.description_label.text == long_offer.enemy.description, "Preview replaces the boss hint")
 	for dimensions in [Vector2i(480, 270), Vector2i(640, 360)]:
 		viewport.size = dimensions
 		await get_tree().process_frame
 		await get_tree().process_frame
 		var list: Rect2 = board.get_node("%Roster").get_global_rect()
 		var card := board.card.get_global_rect()
-		var button := board.card.accept_button.get_global_rect()
+		var scroll := board.card.get_node("%DetailScroll").get_global_rect() as Rect2
 		check(list.end.x <= card.position.x and card.end.x <= dimensions.x, "Both panels fit at %s" % dimensions)
-		check(list.position.y >= hub.hud.get_global_rect().end.y and button.end.y <= hub.navigation_row.position.y, "HUD and navigation clear the board at %s" % dimensions)
-		check(card.encloses(button), "Accept stays inside detail card")
+		check(list.position.y >= hub.hud.get_global_rect().end.y and card.end.y <= hub.navigation_row.position.y, "HUD and navigation clear the board at %s" % dimensions)
+		check(card.encloses(scroll), "Description stays inside detail card")
 		check(board.card.get_node("%DetailScroll").get_v_scroll_bar().visible, "Long details scroll at %s" % dimensions)
 	var boss_row := board.get_node("%BossRows").get_child(0) as Button
 	var motion := InputEventMouseMotion.new()
@@ -180,7 +180,7 @@ func check_layout(data: RunData, offers: Array[BountyData]) -> void:
 			await get_tree().process_frame
 			await get_tree().process_frame
 			var tabs: Rect2 = loadout.get_node("%Tabs").get_global_rect()
-			var dashboard: Rect2 = loadout.get_node("MarginContainer/Columns/Dashboard").get_global_rect()
+			var dashboard: Rect2 = loadout.get_node("MarginContainer/Columns/MarginContainer/Dashboard").get_global_rect()
 			check(tabs.end.x <= dashboard.position.x and dashboard.end.x <= dimensions.x, "Loadout columns fit at %s" % dimensions)
 			check(tabs.position.y >= hub.hud.get_global_rect().end.y and tabs.end.y <= hub.navigation_row.position.y, "Loadout at %s: tabs %s, HUD ends %s, nav starts %s" % [dimensions, tabs, hub.hud.get_global_rect().end.y, hub.navigation_row.position.y])
 	viewport.free()

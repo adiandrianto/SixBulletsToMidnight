@@ -44,7 +44,8 @@ options = Array[ExtResource("action_script")]([ExtResource("jam_2")])
 [resource]
 script = ExtResource("def_script")
 tier = 2
-title = "Marshal of Ash"
+title = "Marshal Ezekiel Ash"
+description = "Jams up to two chambers and counters. Hits harder at low HP."
 max_hp = 74
 bounty = 35
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4"), SubResource("Slot_5"), SubResource("Slot_6")])

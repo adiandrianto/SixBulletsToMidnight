@@ -34,12 +34,13 @@ const CHAPTER_INTRO := preload("res://campaign/story/chapter_intro_screen.tscn")
 ]
 ## Run rewards and service prices.
 @export var economy: EconomyData = preload("uid://cwqhm18bsmpaj")  # res://run/economy/default_economy.tres
-## Combat rules shared with every Duel (slots, volley length).
+## Combat rules shared with every Duel (slots, HP, TP).
 @export var duel_config: DuelConfig = DuelConfig.default_config()
 ## Last Stand cycles, enemy pools, scaling and rewards.
 @export var last_stand_config: LastStandConfig = preload("uid://bmhvwntlttpm1")  # res://run/last_stand/last_stand_config.tres
 
 const GameMode := CampaignData.GameMode
+var play_story := true
 var active_mode: GameMode = GameMode.CAMPAIGN
 ## Editable only during a Last Stand session. Saved slots never alias runtime data.
 var last_stand: LastStandState
@@ -557,8 +558,7 @@ func new_campaign(confirmed := false) -> Error:
 	return OK if start_chapter(campaign.chapters[0], true) else FAILED
 
 
-## Continue Campaign: the live checkpoint (town, fight or pending reward), or
-## after a defeat the current chapter's checkpoint.
+## Continue Campaign from the current chapter entry checkpoint.
 func continue_campaign() -> Error:
 	if active_mode == GameMode.CAMPAIGN and is_active():
 		return OK
@@ -653,10 +653,8 @@ func start_chapter(chapter: ChapterData, replay_intros := false) -> bool:
 	campaign.begin_attempt(data)
 	UiSfxPlayer.cue(self, &"ride_out")
 	refresh_shop_stock()
-	if chapter.intro and not ChapterIntroScreen.has_seen(campaign.data.profile, chapter):
-		show_chapter_intro(chapter)
-	else:
-		show_town()
+	checkpoint()
+	enter_chapter()
 	if previous and previous.hp != data.hp:
 		hp_changed.emit(data.hp)
 	return true
@@ -710,15 +708,6 @@ func sound(ok: bool, cue: StringName = &"") -> bool:
 
 
 # --- Town services -------------------------------------------------------------------
-
-## Combat rules for a chapter: the shared DuelConfig with the chapter's volley length.
-func chapter_config(chapter: ChapterData) -> DuelConfig:
-	if not chapter or chapter.volley_length == duel_config.shots_per_turn:
-		return duel_config
-	var config := duel_config.duplicate() as DuelConfig
-	config.shots_per_turn = chapter.volley_length
-	return config
-
 
 func refresh_shop_stock() -> void:
 	# The Gunsmith sells unlocked items only: buying never unlocks anything.
@@ -938,15 +927,22 @@ func begin_encounter(contract: BountyData) -> void:
 	screen.cylinder_spin_count = campaign.current_spin_count
 	screen.configure_group(group, data.hp, data.max_hp, data.loadout_rounds(), seed_value)
 	bind_combat(screen, contract)
+	if showdown and not data.stand and play_story:
+		screen.opening_dialogue = data.chapter.before_boss
 	router.show(screen)
-	if data.tutorial:
+	if data.tutorial or status_tutorial_due(contract):
 		tutorial().attach_combat(screen, contract.id)
+
+
+func status_tutorial_due(contract: BountyData) -> bool:
+	return not data.stand and data.chapter.id == &"chapter_02" and contract.id == CampaignTutorial.STATUS_FIGHT \
+		and CampaignTutorial.STATUS_COMPLETE not in campaign.data.profile.completed_onboarding_milestones
 
 
 ## Configures the encounter's Duel before the screen enters the tree.
 func bind_combat(screen: CombatScreen, contract: BountyData) -> void:
 	var duel: Duel = screen.get_node("Duel")
-	duel.config = chapter_config(data.chapter)
+	duel.config = duel_config
 	duel.revolver = data.revolver
 	duel.tricks = data.starting_tricks
 	duel.trick_loadout_locked = true
@@ -1010,6 +1006,7 @@ func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition],
 			data.boss_completed = true
 			var next := campaign.find_chapter(data.chapter.next_chapter_id)
 			if next:
+				var farewell := data.chapter.after_boss
 				campaign.complete_chapter(data.chapter, data)
 				data.chapter = next
 				campaign.setup_chapter_spin_count(next)
@@ -1025,7 +1022,14 @@ func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition],
 				data.offers_generated = false
 				set_hp(health)
 				refresh_shop_stock()
-				show_town()
+				fit_bandolier()
+				generate_offers()
+				# Commit the win before the player can leave during a story scene.
+				checkpoint()
+				if play_story and farewell:
+					screen.show_boss_dialogue(farewell).finished.connect(enter_chapter, CONNECT_ONE_SHOT)
+				else:
+					enter_chapter()
 				return
 		else:
 			complete_hunt(contract, health, payout, progress, duel)
@@ -1035,8 +1039,11 @@ func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition],
 	close_run(not won)
 	campaign.resolving_encounter = false
 	run_finished.emit(data)
-	screen.handoff_music_to_result = true
-	show_result(won)
+	if won and play_story and data.chapter.after_boss:
+		show_story(data.chapter.after_boss, show_result.bind(true))
+	else:
+		screen.handoff_music_to_result = true
+		show_result(won)
 
 
 ## A regular or lieutenant hunt was won: advance the stage and show its reward.
@@ -1046,6 +1053,8 @@ func complete_hunt(contract: BountyData, health: int, payout: int, progress: Obj
 		data.defeated_lieutenant_ids.append(contract.id)
 	elif contract != data.chapter.gang_leader:
 		data.regular_bounty_wins += 1
+	if status_tutorial_due(contract):
+		campaign.data.profile.completed_onboarding_milestones.append(CampaignTutorial.STATUS_COMPLETE)
 	if data.tutorial and contract.id == CampaignTutorial.FIGHTS[-1]:
 		complete_tutorial()
 		tutorial_done_note = true
@@ -1060,15 +1069,24 @@ func complete_hunt(contract: BountyData, health: int, payout: int, progress: Obj
 	show_reward(contract, data.hp - health, payout, progress)
 
 
-## A chapter's story scene, the first time it starts; then the town.
-func show_chapter_intro(chapter: ChapterData) -> void:
-	router.open(CHAPTER_INTRO, func(screen: ChapterIntroScreen) -> void: screen.intro = chapter.intro,
-		func(screen: ChapterIntroScreen) -> void: screen.finished.connect(finish_chapter_intro.bind(screen, chapter), CONNECT_ONE_SHOT))
+func enter_chapter() -> void:
+	var chapter := data.chapter
+	if play_story and chapter.intro and not ChapterIntroScreen.has_seen(campaign.data.profile, chapter):
+		show_story(chapter.intro, finish_chapter_intro.bind(chapter))
+	else:
+		show_town()
 
 
-func finish_chapter_intro(screen: ChapterIntroScreen, chapter: ChapterData) -> void:
-	if not router.is_current(screen) or data == null:
-		return
+func show_story(story: ChapterIntro, continuation: Callable) -> void:
+	var screen := CHAPTER_INTRO.instantiate() as ChapterIntroScreen
+	screen.intro = story
+	screen.finished.connect(func() -> void:
+		if router.is_current(screen) and data:
+			continuation.call(), CONNECT_ONE_SHOT)
+	router.show(screen)
+
+
+func finish_chapter_intro(chapter: ChapterData) -> void:
 	ChapterIntroScreen.mark_seen(campaign.data.profile, chapter)
 	campaign.data.emit_changed()
 	show_town()
@@ -1094,6 +1112,12 @@ func complete_tutorial() -> void:
 ## Skip tutorial: lessons stop, the board offers every bounty again. The
 ## bandolier and rewards stay exactly as they are.
 func skip_tutorial() -> void:
+	var milestones := campaign.data.profile.completed_onboarding_milestones
+	if CampaignTutorial.STATUS_COMPLETE not in milestones:
+		campaign.data.profile.completed_onboarding_milestones.append(CampaignTutorial.STATUS_COMPLETE)
+	if data and not data.tutorial:
+		campaign.data.emit_changed()
+		return
 	complete_tutorial()
 	if not data:
 		return
@@ -1141,9 +1165,14 @@ func checkpoint(pending := {}, encounter: StringName = &"") -> void:
 		return
 	if active_mode != GameMode.CAMPAIGN:
 		return
+	# Campaign progress is committed only once, when entering a chapter.
+	# Keep permanent progression saves independent from the run snapshot.
+	if campaign.data.campaign.chapter_checkpoint.get("chapter", "") == data.chapter.id:
+		campaign.resolving_encounter = false
+		return
+	state = run_snapshot({}, &"")
 	campaign.data.campaign.checkpoint = state.duplicate(true)
-	if campaign.data.campaign.chapter_checkpoint.get("chapter", "") != data.chapter.id:
-		campaign.data.campaign.chapter_checkpoint = state.duplicate(true)
+	campaign.data.campaign.chapter_checkpoint = state.duplicate(true)
 	campaign.resolving_encounter = false
 	campaign.data.emit_changed()
 
@@ -1195,6 +1224,9 @@ func open_campaign() -> void:
 func resume_campaign() -> void:
 	if active_mode != GameMode.CAMPAIGN:
 		return
+	var entry := campaign.data.campaign.chapter_checkpoint
+	if not entry.is_empty():
+		campaign.data.campaign.checkpoint = entry.duplicate(true)
 	var state := campaign.data.campaign.checkpoint
 	if state.is_empty():
 		show_hideout()
@@ -1331,4 +1363,7 @@ func restore_run(state: Dictionary, chapter: ChapterData, stand: LastStandRun = 
 			if contract.id == encounter_id and data.can_hunt(contract):
 				begin_encounter(contract)
 				return
-	show_town()
+	if not stand and data.hunt_stage == 1:
+		enter_chapter()
+	else:
+		show_town()

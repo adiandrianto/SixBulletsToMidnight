@@ -382,7 +382,7 @@ func context(view: PlaytestView) -> Context:
 	ctx.golden_multiplier = view.golden_multiplier
 	ctx.loaded = view.loaded
 	ctx.previous = view.previous
-	ctx.shots = view.shots_per_turn
+	ctx.shots = view.volley_size
 	var target := view.enemies[view.target_index] if view.target_index in range(view.enemies.size()) else null
 	ctx.target_effective = target.hp + target.block if target and target.alive else 1
 	ctx.total_effective = 0

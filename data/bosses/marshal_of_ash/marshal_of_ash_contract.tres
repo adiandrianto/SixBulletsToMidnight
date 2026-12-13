@@ -2,11 +2,10 @@
 
 [ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
 [ext_resource type="Resource" uid="uid://da00leqjoi3lo" path="res://data/bosses/marshal_of_ash/marshal_of_ash.tres" id="2"]
+[ext_resource type="Resource" uid="uid://c0w6legynksv8" path="res://run/rewards/balanced.tres" id="2_yw1ub"]
 
 [resource]
 script = ExtResource("1")
 id = &"marshal_of_ash"
 enemy = ExtResource("2")
 difficulty = "Hard"
-contract_type = 3
-fighting_style = "Jams, counters and fire"

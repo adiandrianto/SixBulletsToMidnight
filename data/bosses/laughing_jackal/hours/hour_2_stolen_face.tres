@@ -7,7 +7,7 @@
 script = ExtResource("1")
 id = &"stolen_face"
 title = "Stolen Face"
-description = "The Jackal starts the showdown with 6 Block."
+description = "Callahan starts the showdown with 6 Block."
 icon = ExtResource("2")
 effect = 0
 amount = 6

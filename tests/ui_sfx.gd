@@ -53,7 +53,6 @@ func exercise() -> void:
 	board.get_node("%NormalRows").get_child(0).pressed.emit()
 	check(manager.current == town and not sfx.last_played.has(&"contract_accepted"), "Browsing keeps the player in town")
 	sfx.last_played.clear()
-	board.card.accept_button.pressed.emit()
 	check(manager.current == town and town.chosen_contract == board.card.bounty, "Taking a contract stays in town")
 	sfx.last_played.clear()
 	town.start_hunt.pressed.emit()

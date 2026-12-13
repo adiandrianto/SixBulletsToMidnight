@@ -1,7 +1,7 @@
 extends Node
 ## Chapter 1 tutorial in the real Campaign: tutorial bandolier, fixed first
 ## bounties (Drifter, Rustler), lessons and their control lock, staged spins,
-## Quickdraw's opening Burn, rewards kept as picked, completion, skip, resume.
+## Quickdraw's opening attack, rewards kept as picked, completion, skip, resume.
 
 
 var checks := 0
@@ -94,7 +94,7 @@ func full_tutorial() -> void:
 	check(packed.all(func(b: BulletDefinition) -> bool: return b.category == BulletDefinition.Category.WILD or (b.rarity == BulletDefinition.Rarity.COMMON and data.chapter.allows_ammunition(b))), "Only Chapter 1 Commons and a Wild are packed")
 	check(packed.size() >= BountyRun.MIN_POUCH and data.has_valid_ammo_count(), "The tutorial bandolier is a valid loadout (%d rounds)" % packed.size())
 	check(data.pouch.size() == DuelCatalog.starting_pouch().size(), "Every starting round is still owned")
-	check(data.loadout_rounds(true).any(func(b: BulletDefinition) -> bool: return b.category == BulletDefinition.Category.BURN), "Fire Rounds wait in town")
+	check(not packed.any(func(b: BulletDefinition) -> bool: return b.category in [BulletDefinition.Category.BURN, BulletDefinition.Category.POISON]), "Chapter 1 starts without status rounds")
 	check(coach() and coach().prompt.visible and lesson_id() == &"town", "Town note greets the first fight")
 	await press_continue()
 
@@ -161,7 +161,7 @@ func full_tutorial() -> void:
 	check(runs.offered.is_empty(), "No regular bounties once both tutorial fights are won")
 	await press_continue()
 
-	# Fight 3: Quickdraw opens with Burn.
+	# Fight 3: Quickdraw opens with a normal attack.
 	var lieutenant: BountyData = data.lieutenants.filter(func(c: BountyData) -> bool: return c.id == &"quickdraw").front()
 	check(lieutenant != null and data.can_hunt(lieutenant), "Quickdraw can be hunted after two wins")
 	runs.select_contract(lieutenant, town())
@@ -172,9 +172,7 @@ func full_tutorial() -> void:
 		return
 	check(await wait_for(func() -> bool: return lesson_id() == &"lieutenant"), "Fight 3 opens on the lieutenant lesson")
 	await press_continue()
-	check(lesson_id() == &"burn_intent", "Burn intent lesson follows")
-	check(coach()._intent() == EnemyIntentData.Category.BURN, "Quickdraw's first intent is Burn")
-	await press_continue()
+	check(lesson_id() == &"" and coach()._intent() == EnemyIntentData.Category.ATTACK, "Quickdraw opens with a normal attack and no status lesson")
 	await win(screen)
 	check(CampaignTutorial.is_complete(profile) and not data.tutorial, "Beating Quickdraw completes the tutorial")
 	var last := runs.current as RewardScreen
@@ -183,9 +181,27 @@ func full_tutorial() -> void:
 		await get_tree().process_frame
 	check(town() != null and lesson_id() == &"done", "Town says the tutorial is complete")
 	await press_continue()
+	check(CampaignTutorial.STATUS_COMPLETE not in profile.completed_onboarding_milestones, "Chapter 2 lesson remains available")
 	check(not runs.offered.is_empty() or data.regular_bounty_wins >= data.chapter.regular_limit, "The board works normally after the tutorial")
 	var seen := Array(profile.completed_onboarding_milestones).filter(func(m: String) -> bool: return m.begins_with(CampaignTutorial.SEEN))
 	check(seen.size() >= 8, "Seen lessons are saved to the profile (%d)" % seen.size())
+
+	runs.select_contract(data.chapter.gang_leader, town())
+	await win(runs.current as CombatScreen)
+	var snake := preload("res://run/contracts/snakebite.tres") as BountyData
+	data.regular_bounty_wins = snake.enemy.required_bounty_wins
+	runs.select_contract(snake, town())
+	screen = runs.current as CombatScreen
+	check(await wait_for(func() -> bool: return lesson_id() == &"poison_intent"), "Snakebite teaches Poison in Chapter 2")
+	check(coach()._intent() == EnemyIntentData.Category.POISON and screen.fire.disabled, "Poison is the opening intent")
+	await press_continue()
+	check(lesson_id() == &"burn_intent" and screen.fire.disabled, "Burn follows Poison")
+	await press_continue()
+	await win(screen)
+	check(CampaignTutorial.STATUS_COMPLETE in profile.completed_onboarding_milestones, "Status lesson completion persists")
+	if runs.current is RewardScreen:
+		runs.current.skip_button.pressed.emit()
+		await get_tree().process_frame
 
 	# A later Campaign has no tutorial and packs the full starting pouch.
 	runs.return_to_menu(town())
@@ -209,6 +225,7 @@ func skip_and_resume() -> void:
 	check(data.tutorial and coach().skip_button.text != "Skip tutorial", "Skip asks for a second click")
 	coach().skip_button.pressed.emit()
 	await get_tree().process_frame
+	check(CampaignTutorial.STATUS_COMPLETE in runs.campaign.data.profile.completed_onboarding_milestones, "Skip also disables Chapter 2 lessons")
 	check(not data.tutorial and CampaignTutorial.is_complete(runs.campaign.data.profile), "Skip ends the tutorial for good")
 	check(runs.offered.size() > 1, "After a skip the board offers every bounty (%d)" % runs.offered.size())
 	check(data.loadout_rounds().size() == packed_before, "Skipping leaves the bandolier as it was")

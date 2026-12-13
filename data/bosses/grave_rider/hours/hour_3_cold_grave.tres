@@ -7,7 +7,7 @@
 script = ExtResource("1")
 id = &"cold_grave"
 title = "Cold Grave"
-description = "Every 3 turns the Grave Rider heals 3 HP."
+description = "Every 3 turns the Gravedigger heals 3 HP."
 icon = ExtResource("2")
 effect = 3
 amount = 3

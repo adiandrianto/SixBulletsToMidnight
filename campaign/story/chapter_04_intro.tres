@@ -1,8 +1,7 @@
-[gd_resource type="Resource" script_class="ChapterIntro" format=3]
+[gd_resource type="Resource" script_class="ChapterIntro" format=3 uid="uid://booywh0x6ibto"]
 
-[ext_resource type="Script" path="res://campaign/story/chapter_intro.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/story/chapter_04.svg" id="2"]
-
+[ext_resource type="Script" uid="uid://dxib11kpduab8" path="res://campaign/story/chapter_intro.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://digulknrxxifg" path="res://assets/story/chapter_04.svg" id="2"]
 [ext_resource type="PackedScene" path="res://campaign/story/ashes.tscn" id="scene"]
 
 [resource]
@@ -10,10 +9,21 @@ script = ExtResource("1")
 chapter_number = 4
 hour = "Nine O'Clock"
 clock_hour = 9
-place = "Cinder Gulch · what's left of it"
-layout = 0
+place = "Cinder Gulch · The Burned Settlement"
 illustration = ExtResource("2")
 animated_art = ExtResource("scene")
-accent = Color(0.937, 0.882, 0.78, 1)
-start_label = "Start the hunt"
-lines = "> Ash falls like snow. A boy sits on a charred porch with a lantern.\nELI: You're not from the Marshal?\nGAMBLER: No. What happened here?\nELI: The miners found the Old Vein: Vane's coffins, all lined up deep in the rock. The Marshal called it a cave-in.\nELI: Then he set the whole town on fire so nobody could say otherwise. My pa's still down there.\nGAMBLER: The Marshal's a thrall?\nELI: He's the law. Same thing, round here. Says Vane's the only judge in the territory.\nGAMBLER: How many coffins?\nELI: Six. One of 'em had a lady's name on it, fresh painted. Lucille.\nGAMBLER: Then I'll be needing that lantern."
+start_label = "Bring Down the Marshal"
+lines = "> A boy sits beside a ruined porch, holding a lantern.
+ELI: You with the Marshal?
+GAMBLER: No.
+ELI: He burned everything. Said we were harboring criminals.
+GAMBLER: Were you?
+ELI: My pa found coffins in the mine. People who were supposed to be dead.
+> The boy hands the Gambler a scorched notebook.
+ELI: A lady left this with him. Said somebody needed to know.
+GAMBLER: Lucille.
+> Inside the notebook are the names of Vane's servants and the location of his chapel.
+ELI: Can you make the Marshal go away?
+GAMBLER: Yes.
+ELI: Are you a lawman?
+GAMBLER: Not tonight."

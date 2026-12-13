@@ -16,6 +16,9 @@ enum Layout {
 	MONOLOGUE,
 }
 
+enum Kind { INTRO, SHOWDOWN, EPILOGUE }
+@export var kind := Kind.INTRO
+
 ## Shown as "CHAPTER 1" above the hour.
 @export_range(1, 6) var chapter_number := 1
 ## "Six O'Clock", "Midnight": the chapter's hour, shown large.

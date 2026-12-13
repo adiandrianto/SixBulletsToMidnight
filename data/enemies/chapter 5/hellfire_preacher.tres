@@ -26,6 +26,7 @@ options = Array[ExtResource("action_script")]([ExtResource("attack_12")])
 [resource]
 script = ExtResource("def_script")
 title = "Hellfire Preacher"
+description = "Heals and counters hits."
 max_hp = 58
 bounty = 10
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])

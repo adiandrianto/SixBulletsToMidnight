@@ -13,7 +13,6 @@ signal finished
 
 const GOLD := Color(0.91, 0.76, 0.48)
 const CHAPTER_NUMERALS := ["I", "II", "III", "IV", "V", "VI"]
-const PREVIOUS_HOURS := [6, 6, 7, 8, 9, 10]
 const DOT_DONE := Color(0.44, 0.4, 0.34)
 const DOT_LATER := Color(0.18, 0.16, 0.13)
 
@@ -74,6 +73,9 @@ func show_intro(scene: ChapterIntro) -> void:
 	%Hour.text = scene.hour
 	%Hour.add_theme_color_override(&"font_color", scene.accent)
 	%Place.text = "Chapter %s   ·   %s" % [CHAPTER_NUMERALS[scene.chapter_number - 1], scene.place]
+	if scene.kind == ChapterIntro.Kind.EPILOGUE:
+		%Place.text = "Epilogue   ·   " + scene.place
+	skip_button.text = "Skip intro" if scene.kind == ChapterIntro.Kind.INTRO else "Skip scene"
 	clock.hour = scene.clock_hour
 	clock.hand_color = scene.accent
 	clock.size = Vector2.ONE * (37 if scene.full_screen else 30)
@@ -91,7 +93,18 @@ func show_intro(scene: ChapterIntro) -> void:
 		band.add_child(tableau)
 	_finished = false
 	_build_dots()
-	_start_opening()
+	if scene.kind == ChapterIntro.Kind.SHOWDOWN:
+		%Background.hide()
+		%Frame.hide()
+		clock.hide()
+		%Titles.hide()
+		%DialoguePanel.show()
+		skip_button.position = Vector2(193, 244)
+		skip_button.text = "Skip"
+		_begin_reading()
+		continue_button.grab_focus()
+	else:
+		_start_opening()
 
 
 func _start_opening() -> void:
@@ -100,7 +113,7 @@ func _start_opening() -> void:
 	if _typing:
 		_typing.kill()
 	opening = true
-	clock.display_hour = PREVIOUS_HOURS[intro.chapter_number - 1]
+	clock.display_hour = maxi(6, intro.clock_hour - 1)
 	clock.modulate.a = 0
 	%Titles.modulate.a = 0
 	band.modulate.a = 0
@@ -150,7 +163,8 @@ func advance() -> void:
 func skip_to_end() -> void:
 	if _finished:
 		return
-	_opening.kill()
+	if _opening:
+		_opening.kill()
 	index = maxi(0, beats.size() - 1)
 	_begin_reading(true)
 

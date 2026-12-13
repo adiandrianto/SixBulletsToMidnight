@@ -25,6 +25,7 @@ func exercise() -> void:
 	runs.rng.seed = 63
 	runs.generate_offers()
 	check(runs.data.offer_objectives == offers, "Objective rolls are seeded")
+	runs.current.chosen_contract = null
 	runs.current.select_service(TownHub.Service.DOCTOR)
 	runs.current.select_service(TownHub.Service.BOARD)
 	check(runs.data.offer_objectives == offers, "Navigation preserves objective rolls")

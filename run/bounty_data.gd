@@ -21,7 +21,6 @@ var contract_type := ContractType.REGULAR:
 	set(value):
 		contract_type = ContractType.REGULAR if int(value) == 1 else value
 @export var reward_profile: RewardProfile = preload("uid://c0w6legynksv8")  # res://run/rewards/balanced.tres
-@export var fighting_style: String
 ## Earliest stage where the bounty can appear
 @export var first_stage := 1
 ## Latest stage where the bounty can appear

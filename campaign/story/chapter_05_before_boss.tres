@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ChapterIntro" format=3 uid="uid://bne4d3w4sg8jt"]
+
+[ext_resource type="Script" uid="uid://dxib11kpduab8" path="res://campaign/story/chapter_intro.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+kind = 1
+chapter_number = 5
+hour = "Ten O'Clock"
+clock_hour = 10
+place = "Hollow Creek · The Abandoned Cemetery"
+start_label = "Start Showdown"
+lines = "CROWE: Another hunter. How many years has it been?
+GAMBLER: Abel Crowe?
+CROWE: Haven't heard that name in a long time.
+GAMBLER: Your family's buried here.
+CROWE: I know.
+GAMBLER: Was it worth it?
+CROWE: Ask me when you're dying.
+GAMBLER: I'll ask you again in a minute."

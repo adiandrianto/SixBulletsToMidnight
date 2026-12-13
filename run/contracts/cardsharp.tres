@@ -9,5 +9,3 @@ script = ExtResource("1")
 id = &"cardsharp"
 enemy = ExtResource("2")
 difficulty = "Easy"
-reward_profile = ExtResource("reward")
-fighting_style = "Opens with a counter"

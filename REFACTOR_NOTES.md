@@ -61,12 +61,12 @@ the intro before town unless the profile already has the `intro/<chapter id>` mi
 ## Bosses (data/bosses/<id>/: enemy, contract, clock, hours/)
 | Chapter | Boss | HP | Lesson | Hours 1-6 |
 |---|---|---|---|---|
-| I | The Grave Rider | 60 | Break Block with combos | +3 Block, attacks +1, heal 3/3t, +4 Block, attacks +1, heal 4/2t |
+| I | Silas Rook, The Gravedigger | 60 | Break Block with combos | +3 Block, attacks +1, heal 3/3t, +4 Block, attacks +1, heal 4/2t |
 | II | Sister Mercy | 70 | Burst through healing and Poison | heal 4/3t, Poison 1/2t, +5 Block, heal 5/2t, Poison 2/3t, attacks +2 |
-| III | The Laughing Jackal | 75 | Status damage dodges Counter | Counter 4/2t, +6 Block, Counter 5/3t, attacks +1, Burn 3/3t, attacks +2 |
-| IV | Marshal of Ash | 85 | Adapt when chambers jam | Jam 1/3t, Burn 2/3t, +8 Block, Jam 1/2t, Burn 3/2t, attacks +2 |
-| V | The Pale Deputy | 95 | Manage HP, TP and Block | +8 Block, Poison 2/3t, Counter 6/3t, heal 6/3t, attacks +2, Jam 1/2t |
-| VI | The Undertaker | 60+55+50 | Every lesson, in three phases | +8 Block, heal 6/3t, Counter 6/3t, Jam 1/3t, Poison 3/3t, attacks +3 |
+| III | Jack Callahan, The Cardsharp | 75 | Status damage dodges Counter | Counter 4/2t, +6 Block, Counter 5/3t, attacks +1, Burn 3/3t, attacks +2 |
+| IV | Marshal Ezekiel Ash | 85 | Adapt when chambers jam | Jam 1/3t, Burn 2/3t, +8 Block, Jam 1/2t, Burn 3/2t, attacks +2 |
+| V | Abel Crowe, The Firstborn | 95 | Manage HP, TP and Block | +8 Block, Poison 2/3t, Counter 6/3t, heal 6/3t, attacks +2, Jam 1/2t |
+| VI | Tobias Vane, The Undertaker | 60+55+50 | Every lesson, in three phases | +8 Block, heal 6/3t, Counter 6/3t, Jam 1/3t, Poison 3/3t, attacks +3 |
 
 Early bonus per hour left: $15 (I) rising by 5 per chapter to $40 (VI). The clock's XP
 values are no longer paid; Hunt XP comes from `HuntProgressionData` only.
@@ -132,8 +132,7 @@ Only Chapter I uses its boss today; II-VI are ready for their chapters.
 - The Campaign is one persistent story run, Chapter 1 to Chapter 6. Chapters,
   bounty pools, elite thresholds, regular limits, the elites-before-boss rule and
   the Phase 5 reward pools are unchanged.
-- `ChapterData` story fields: `progression_focus`, `volley_length` (Chapter 1: 2,
-  others 3; applied through `RunManager.chapter_config`), `max_ammunition_rarity`,
+- `ChapterData` story fields: `progression_focus`, `max_ammunition_rarity`,
   `restricted_ammunition_categories` (Poison/Burn held back in Chapters 1-2) and
   `rarity_weight_multipliers` (Chapter 2-3 Uncommon x2). The limits filter reward
   offers and the Gunsmith even when rarer rounds are permanently unlocked.
@@ -154,7 +153,7 @@ Only Chapter I uses its boss today; II-VI are ready for their chapters.
   Replay Campaign. Last Stand still unlocks permanently on completing Chapter 3.
 - Content audit (tests/story_campaign prints it): Chapter 1 already contains a
   Poison enemy (Gambler), and enemy Jam first appears in Chapter 5 (Saboteur,
-  Marshal of Ash). Content was kept as is.
+  Marshal Ezekiel Ash). Content was kept as is.
 
 ## Last Stand (Phase 7, December 2026)
 - Unlocked by completing Campaign Chapter 3. Hideout button "Last Stand" /
@@ -228,7 +227,9 @@ Only Chapter I uses its boss today; II-VI are ready for their chapters.
   (`CampaignTutorial.pack_starting_bandolier`). Everything else stays owned and
   waits in town. Rewards are packed as usual; nothing is forced afterwards.
 - Board: the first two bounties are fixed, Drifter then Rustler. After two wins the
-  lieutenant Quickdraw is the third fight; beating him completes the tutorial.
+  lieutenant Quickdraw is the third fight. Beating him completes the basic tutorial.
+  Snakebite opens with Poison in Chapter 2 and teaches both statuses once per profile.
+  Defeating Snakebite or skipping the tutorial records `tutorial_status_complete`.
 - Lessons live in `tutorial/campaign_tutorial.gd` (`_drifter_lessons`,
   `_rustler_lessons`, `_quickdraw_lessons`, `town_note`, `reward_note`). Each is a
   `TutorialLesson`: text, what it points at, when it shows, and whether it waits for
@@ -243,7 +244,7 @@ Only Chapter I uses its boss today; II-VI are ready for their chapters.
 ## Enemy Burn
 - `EnemyAction.Type.BURN` adds Burn stacks to the hunter (`data/enemy_actions/burn_3.tres`).
 - `EnemyDefinition.opening_action` forces the turn-1 slot without changing later rolls.
-  Quickdraw opens with Burn 3; his actions are Burn 3, Attack 3x2, Attack 6.
+  Quickdraw opens with Attack 4, followed by a pool including Attack 4x2 and Attack 8. Snakebite teaches Poison and Burn in Chapter 2.
 
 ## Gunsmith shelf
 - `run/town/gunsmith.tscn`: item details at top left, a cabinet on the right with

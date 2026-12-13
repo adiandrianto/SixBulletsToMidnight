@@ -70,7 +70,6 @@ func combat_checks() -> void:
 	# Spin moves preparation controls aside without shifting the status panels.
 	screen.launch(preload("uid://hvtcumjavjmm"), 40, 12)  # res://data/enemies/chapter 2/hangman.tres
 	d.prepare_turn()
-	d.shots_per_turn = 3
 	for i in 3:
 		screen.debug.set_slot(d.ammo, i, bullet("Standard Round"))
 	d.debug_next_chamber = 0

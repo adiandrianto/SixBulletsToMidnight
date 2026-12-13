@@ -66,7 +66,7 @@ of the failures below come from Phases 4-9.
 ## Manual playtest checklist
 Campaign
 - [ ] Fresh profile: menu shows New Campaign; Last Stand locked with "Complete Chapter 3".
-- [ ] Chapter 1 uses two-shot volleys; rewards and Gunsmith offer Common, non-status rounds only.
+- [ ] Chapter 1 uses three-shot volleys; rewards and Gunsmith offer Common, non-status rounds only.
 - [ ] Money starts at 0; buy at the Gunsmith and Doctor; the header updates.
 - [ ] Elites unlock at their bounty counts; the boss stays locked until every elite falls.
 - [ ] Rank bar fills; promotion unlocks appear (Wild Card at Bounty Hunter).

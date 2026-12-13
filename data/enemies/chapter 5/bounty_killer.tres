@@ -28,6 +28,7 @@ script = ExtResource("def_script")
 tier = 1
 required_bounty_wins = 5
 title = "Bounty Killer"
+description = "Blocks and fires double shots. Hits harder at low HP."
 max_hp = 56
 bounty = 12
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])

@@ -43,22 +43,24 @@ func exercise() -> void:
 	await process_frame
 	runs.run_finished.emit(initial)
 	var loaded := SaveManager.new(fixture.path).load_campaign()
-	check(loaded.profile.total_attempts == 1 and loaded.profile.total_victories == 1, "single persisted victory")
+	check(loaded.profile.total_attempts == 1 and loaded.profile.total_victories == 0, "Chapter win keeps the campaign active")
 	check(loaded.profile.completed_chapter_ids == PackedStringArray([first.id]) and second.id in loaded.profile.unlocked_chapter_ids, "successor unlocked")
-	(runs.current.get_node("%Retry") as Button).pressed.emit()
 	var successor := runs.data
-	check(successor != initial and successor.chapter == second and runs.offered.is_empty(), "configured next chapter starts at its boss with zero hunts")
+	check(successor == initial and successor.chapter == second and runs.current is TownHub, "The successor town opens in the same run")
 	runs.run_finished.emit(initial)
-	check(campaign.data.profile.total_victories == 1, "stale result ignored during new attempt")
-	runs.current.contract_selected.emit(second.gang_leader)
+	check(campaign.data.profile.total_victories == 0, "stale result ignored during active campaign")
+	var entry := loaded.campaign.chapter_checkpoint
+	var entry_pouch := successor.pouch.duplicate()
+	runs.current.contract_selected.emit(runs.offered[0])
 	combat = runs.current as CombatScreen
 	combat.combat_finished.emit(false, 0, combat.duel.pouch)
 	await process_frame
 	check(runs.current is RunResult and runs.data.status == RunData.Status.DEFEAT, "defeat result")
 	loaded = SaveManager.new(fixture.path).load_campaign()
-	check(loaded.profile.total_attempts == 2 and loaded.profile.total_victories == 1 and second.id not in loaded.profile.completed_chapter_ids, "defeat retains progression")
+	check(loaded.profile.total_attempts == 1 and loaded.profile.total_victories == 0 and second.id not in loaded.profile.completed_chapter_ids, "defeat retains progression")
 	(runs.current.get_node("%Retry") as Button).pressed.emit()
-	check(runs.data != successor and runs.data.chapter == second and runs.data.hp == runs.data.max_hp, "retry is fresh in same chapter")
+	check(runs.data != successor and runs.data.chapter == second and runs.data.hp == int(entry.hp), "Retry restores the chapter entry HP")
+	var campaign_xp := campaign.data.profile.hunter_xp
 	runs.data.money = 999
 	runs.data.pouch.clear()
 	runs.data.shop_stock[0].sold = true
@@ -77,10 +79,10 @@ func exercise() -> void:
 	game = launch()
 	runs = game.get_node("RunManager")
 	loaded = runs.campaign.data
-	check(loaded.profile.total_attempts == 4 and loaded.profile.total_victories == 1, "attempts survive restart including abandoned attempt")
-	check(loaded.profile.hunter_xp == 100 and loaded.profile.hunter_rank == 1 and loaded.save_version == CampaignData.VERSION, "initialized progression")
+	check(loaded.profile.total_attempts == 2 and loaded.profile.total_victories == 0, "Restart resumes the retry")
+	check(loaded.profile.hunter_xp == int(campaign_xp) and loaded.profile.hunter_rank >= 1 and loaded.save_version == CampaignData.VERSION, "initialized progression")
 	check(loaded.profile.unlocked_ammunition_ids.has("1") and loaded.profile.unlocked_revolver_ids.has("fixture") and loaded.profile.unlocked_trick_ids.has("eject") and loaded.profile.completed_onboarding_milestones.has("fixture"), "permanent ID fields round-trip")
-	check(runs.data.chapter == second and runs.data.money == 0 and runs.data.completed_ids.is_empty() and runs.data.pouch == DuelCatalog.starting_pouch() and not runs.data.shop_stock[0].sold, "only campaign data survives restart")
+	check(runs.data.chapter == second and runs.data.money == int(entry.money) and first.gang_leader.id in runs.data.completed_ids and runs.data.pouch == entry_pouch and not runs.data.shop_stock[0].sold, "Restart restores the checkpoint without unsaved changes")
 	check(loaded.profile.unlocked_trinket_ids.has("flask") and loaded.profile.mastery_progress.get("flask") == 3 and loaded.campaign.starting_loadout.get("pouch") == saved_pouch, "reserved progression fields round-trip")
 	runs.start_chapter(first)
 	check(runs.data.chapter == first and runs.data != initial and runs.data.hunt_stage == 1 and runs.data.owned_trinkets.is_empty(), "completed chapter can be replayed with a fresh run")

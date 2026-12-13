@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://d0dknevwph0e2" path="res://assets/BG/hub_bounty_board.png" id="2_hg1cr"]
 [ext_resource type="Resource" uid="uid://b6bg3e8xyl8fs" path="res://run/contracts/gambler.tres" id="4_5xupd"]
 [ext_resource type="PackedScene" uid="uid://ctec7cyga7aum" path="res://run/bounty_card.tscn" id="card"]
-
 [ext_resource type="StyleBox" path="res://ui/styles/run_panel.tres" id="run_panel"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gnmpg"]
@@ -91,6 +90,6 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_gnmpg")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 6
-size_flags_vertical = 4
+size_flags_vertical = 6
 size_flags_stretch_ratio = 0.55
 bounty = ExtResource("4_5xupd")

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="BountyData" format=3 uid="uid://jqhup2tl3awai"]
+[gd_resource type="Resource" script_class="BountyData" format=3 uid="uid://b0n4jxy3xu5qy"]
 
 [ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
 [ext_resource type="Resource" uid="uid://bcdsjwoysd7vo" path="res://data/enemies/chapter 4/saboteur.tres" id="2"]
@@ -9,7 +9,5 @@ script = ExtResource("1")
 id = &"saboteur"
 enemy = ExtResource("2")
 difficulty = "Hard"
-reward_profile = ExtResource("reward")
-fighting_style = "Jams, poison and a hard hit"
 threat_rating = 3
 veteran_amount_bonus = Array[int]([0, 1, 0, 1])

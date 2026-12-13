@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1")
 id = &"pale_star"
-title = "Pale Star"
-description = "The Pale Deputy starts the showdown with 8 Block."
+title = "Borrowed Time"
+description = "Crowe starts the showdown with 8 Block."
 icon = ExtResource("2")
 effect = 0
 amount = 8

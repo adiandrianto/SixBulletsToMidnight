@@ -49,10 +49,10 @@ var regular_limit: int:
 @export_group("Story progression")
 ## Scene shown once, the first time this chapter starts in the Campaign.
 @export var intro: ChapterIntro
+@export var before_boss: ChapterIntro
+@export var after_boss: ChapterIntro
 ## What this chapter teaches, shown in the Hideout's Campaign list.
 @export_multiline var progression_focus := ""
-## Shots per volley in this chapter's fights (overrides DuelConfig.shots_per_turn).
-@export_range(1, 3) var volley_length := 3
 ## Highest ammunition rarity offered by rewards and the Gunsmith here, even when
 ## rarer rounds are permanently unlocked.
 @export var max_ammunition_rarity := BulletDefinition.Rarity.RARE

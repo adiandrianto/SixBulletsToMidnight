@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ChapterIntro" format=3 uid="uid://d1ukwotanf4lg"]
+
+[ext_resource type="Script" uid="uid://dxib11kpduab8" path="res://campaign/story/chapter_intro.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+kind = 1
+chapter_number = 3
+hour = "Eight O'Clock"
+clock_hour = 8
+place = "Coyote Crossing · The Saloon"
+start_label = "Start Showdown"
+lines = "CALLAHAN: Remember what you used to say? There's always another hand.
+GAMBLER: You wagered Lucille.
+CALLAHAN: I was out of chips.
+GAMBLER: Then this is your last hand."

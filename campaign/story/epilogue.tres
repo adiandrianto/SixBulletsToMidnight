@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ChapterIntro" format=3]
+
+[ext_resource type="Script" path="res://campaign/story/chapter_intro.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/story/chapter_06.svg" id="2"]
+
+[resource]
+script = ExtResource("1")
+kind = 2
+chapter_number = 6
+hour = "Midnight"
+clock_hour = 12
+place = "Dustwater · The Chapel on the Hill"
+layout = 0
+illustration = ExtResource("2")
+full_screen = true
+accent = Color(0.85, 0.3, 0.29, 1)
+start_label = "Finish Campaign"
+lines = "> The midnight bell begins to ring. Vane collapses. His shadow disappears beneath him.\n> Lucille takes the Gambler's hand. The red fades from her eyes.\nLUCILLE: You're late.\nGAMBLER: Still got a few seconds.\nLUCILLE: Is that my cross?\n> She notices the golden chamber in his revolver.\nGAMBLER: Had to make a few alterations.\nLUCILLE: You owe me a new one.\nGAMBLER: Put it on my tab.\n> Outside the chapel, the midnight bell falls silent.\n> For the first time that night, the Gambler stops counting."

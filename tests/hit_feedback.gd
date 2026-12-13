@@ -14,7 +14,6 @@ func run() -> void:
 	var screen := preload("uid://ooj15esij3i").create(root, false)  # res://tests/combat_fixture.gd
 	await create_timer(0.05, true, false, true).timeout
 	var d := screen.duel
-	d.shots_per_turn = 3
 	check(not screen.enemy_hit_material.shader.get_shader_uniform_list().is_empty(), "Enemy flash shader compiles")
 	var rest := screen.enemy_art.position
 	d.hurt(false, 1)

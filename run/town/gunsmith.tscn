@@ -19,14 +19,7 @@ border_color = Color(0.227, 0.192, 0.153, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_612qp"]
 
-[sub_resource type="StyleBoxFlat" id="Checkout"]
-content_margin_left = 6.0
-content_margin_top = 3.0
-content_margin_right = 4.0
-content_margin_bottom = 3.0
-bg_color = Color(0.047, 0.039, 0.031, 0.88)
-border_width_top = 1
-border_color = Color(0.435, 0.396, 0.337, 1)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hbkla"]
 
 [node name="Gunsmith" type="PanelContainer" unique_id=735323195]
 custom_minimum_size = Vector2(480, 270)
@@ -46,7 +39,7 @@ mouse_filter = 2
 
 [node name="Details" type="PanelContainer" parent="MarginContainer/HboxContainer" unique_id=623140772]
 unique_name_in_owner = true
-custom_maximum_size = Vector2(200, -1)
+custom_maximum_size = Vector2(220, -1)
 layout_mode = 2
 size_flags_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_gnmpg")
@@ -111,8 +104,8 @@ autowrap_mode = 3
 
 [node name="Cabinet" type="Control" parent="MarginContainer/HboxContainer" unique_id=1303731575]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(250, 0)
-custom_maximum_size = Vector2(250, -1)
+custom_minimum_size = Vector2(240, 0)
+custom_maximum_size = Vector2(240, -1)
 layout_mode = 2
 size_flags_horizontal = 10
 mouse_filter = 2
@@ -182,7 +175,8 @@ mouse_filter = 2
 
 [node name="Checkout" type="PanelContainer" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves" unique_id=1922289989]
 layout_mode = 2
-theme_override_styles/panel = SubResource("Checkout")
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxEmpty_hbkla")
 
 [node name="Row" type="HBoxContainer" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves/Checkout" unique_id=958145617]
 layout_mode = 2

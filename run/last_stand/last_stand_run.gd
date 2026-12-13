@@ -110,7 +110,6 @@ func build_chapter() -> ChapterData:
 	chapter.id = RUNTIME_ID
 	chapter.display_name = "Last Stand"
 	chapter.town_name = "Last Stand  -  Cycle %d" % cycle
-	chapter.volley_length = 3
 	chapter.max_ammunition_rarity = BulletDefinition.Rarity.RARE
 	var regulars: Array[BountyData] = []
 	for contract in base_contracts(Encounter.REGULAR):

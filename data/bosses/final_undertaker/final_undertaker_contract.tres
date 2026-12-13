@@ -2,11 +2,10 @@
 
 [ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
 [ext_resource type="Resource" uid="uid://cpp3ntj04xlgn" path="res://data/bosses/final_undertaker/final_undertaker.tres" id="2"]
+[ext_resource type="Resource" uid="uid://c0w6legynksv8" path="res://run/rewards/balanced.tres" id="2_rspqv"]
 
 [resource]
 script = ExtResource("1")
 id = &"final_undertaker"
 enemy = ExtResource("2")
 difficulty = "Hard"
-contract_type = 3
-fighting_style = "Three phases, every lesson"

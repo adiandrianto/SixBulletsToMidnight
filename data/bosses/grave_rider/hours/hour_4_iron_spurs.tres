@@ -7,7 +7,7 @@
 script = ExtResource("1")
 id = &"iron_spurs"
 title = "Iron Spurs"
-description = "The Grave Rider starts with 4 more Block."
+description = "The Gravedigger starts with 4 more Block."
 icon = ExtResource("2")
 effect = 0
 amount = 4

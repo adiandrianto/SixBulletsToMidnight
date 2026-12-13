@@ -7,7 +7,7 @@
 script = ExtResource("1")
 id = &"mocking_grin"
 title = "Mocking Grin"
-description = "Every 2 turns the Jackal arms a 4-damage Counter before you fire."
+description = "Every 2 turns Callahan arms a 4-damage Counter before you fire."
 icon = ExtResource("2")
 effect = 6
 amount = 4

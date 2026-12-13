@@ -57,7 +57,7 @@ static var JAMMED_ROUND: BulletDefinition = _jammed_round()
 ## Cleared at every encounter start so edited definitions never go stale.
 static var _wild_variants: Dictionary[BulletDefinition, BulletDefinition] = {}
 
-## Shared rules (HP, TP, volley length, slots). Assigning a config copies its
+## Shared rules (HP, TP, slots). Assigning a config copies its
 ## values into the fields below; tests and the workbench may still override them.
 @export var config: DuelConfig = DuelConfig.default_config():
 	set(value):
@@ -77,7 +77,6 @@ static var _wild_variants: Dictionary[BulletDefinition, BulletDefinition] = {}
 var max_hp := 40
 var starting_tp := 3
 var tp_regen := 1
-var shots_per_turn := 3
 var victory_recovery := 5
 var max_trinket := TrinketManager.MAX_EQUIPPED
 var max_trick := 4:
@@ -216,7 +215,6 @@ func apply_config() -> void:
 	max_hp = config.max_hp
 	starting_tp = config.starting_tp
 	tp_regen = config.tp_regen
-	shots_per_turn = config.shots_per_turn
 	victory_recovery = config.victory_recovery
 	max_trinket = config.max_trinket
 	max_trick = config.max_trick
@@ -240,9 +238,9 @@ func preview_definition(chamber: Chamber) -> BulletDefinition:
 	return wild_variant(chamber.bullet.definition) if chamber.bullet.wild_card else chamber.bullet.definition
 
 
-## Shots fired this turn: the revolver's count, plus one with Fan the Hammer.
+## Each spin fires three chambers. Fan the Hammer adds one for this turn.
 func shots_this_turn() -> int:
-	return mini(clampi(shots_per_turn, 1, 3) + int(fan_the_hammer), revolver.chamber_count)
+	return mini(3 + int(fan_the_hammer), revolver.chamber_count)
 
 
 func is_finished() -> bool:

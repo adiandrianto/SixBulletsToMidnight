@@ -1,198 +1,264 @@
-# Six Bullets to Midnight — Story & Chapter Scripts
+# Six Bullets to Midnight
 
-Dec 12, 2026 · @Arthia Yustisi
+Everything has a price. Tobias Vane, a high vampire, believes anyone will trade their humanity for the right offer. The Gambler has six hours to prove him wrong.
 
-## Premise
+Vane has bitten Lucille, the woman the Gambler loves, and taken her to the chapel above Dustwater. The hunter can break the curse by killing the vampire who bit her before midnight. The clock advances with the story. Players can take their time in town and in combat.
 
-The Gambler, a vampire hunter, has six hours to kill the high vampire Tobias Vane before midnight turns Lucille, the woman he loves, into one of Vane's brood.
+Lucille gave the Gambler her silver cross that morning. The Gunsmith works it into the blessed golden chamber, doubling direct damage against every enemy. As the Gambler rides, he uncovers Lucille's own investigation through her warning at the mission, the address on the queen of hearts and the scorched notebook Eli saved.
 
-Vane bit Lucille this evening and took her to the chapel on the hill above Dustwater. Under the old rule, the bitten can be saved only if the vampire who made them dies before the midnight bell. Five of Vane's lieutenants stand in the way, one per hour, and Vane himself waits at midnight.
+| Hour | Location | Boss | Temptation |
+|---|---|---|---|
+| 6 PM | Dustwater | Silas Rook, The Gravedigger | Fear |
+| 7 PM | Mercy Springs | Sister Mercy | Compassion |
+| 8 PM | Coyote Crossing | Jack Callahan, The Cardsharp | Greed |
+| 9 PM | Cinder Gulch | Marshal Ezekiel Ash | Power |
+| 10 PM | Hollow Creek | Abel Crowe, The Firstborn | Immortality |
+| 11 PM | Dustwater Chapel | Tobias Vane, The Undertaker | Temptation |
 
-The golden chamber is Lucille's silver cross. She gave it to the Gambler that morning; the Gunsmith melts it into one chamber of his revolver, and every shot from it hits twice as hard. The game's central mechanic is her gift.
+Crowe is the hunter the Gambler could become. He bought forty years with a single decision and spent them burying everyone he loved. His warning leads straight into Vane's offer. The chapel confrontation plays once, at the start of Chapter 6. Midnight comes only after Vane falls.
 
-## Cast and places
+## Future encounter designs
 
-| Character | Who they are | Appears |
-| --- | --- | --- |
-| The Gambler | Vampire hunter, the player. Speaks plainly, counts in hours and chambers. | All chapters |
-| Lucille | The Gambler's love. Bitten by Vane; turns at midnight unless he dies. Always drew the queen of hearts. | Ch 1 (her cross), 3 (her card), 4 (her coffin), 6 |
-| Tobias Vane, "the Undertaker" | The high vampire. Dresses as an undertaker; polite, patient, cruel. | Ch 6 (final boss) |
-| The Gunsmith | Dustwater's smith. Melts Lucille's cross into the golden chamber. | Ch 1 |
-| The Grave Rider | Vane's road thrall, digging graves for anyone who hunts him. | Ch 1 boss |
-| Sister Mercy | Ran the mission's sick ward; now gives Vane's bite to the frightened and calls it mercy. | Ch 2 boss |
-| The Laughing Jackal | The Gambler's old cardsharp partner, still human. Sold Lucille to Vane for a seat at his table. | Ch 3 boss |
-| The Marshal of Ash | The law in Cinder Gulch, Vane's thrall. Burned the town to hide Vane's coffins. | Ch 4 boss |
-| The Pale Deputy (Tommy) | Lucille's 19-year-old brother, bitten an hour after her. The Gambler taught him to shoot. | Ch 5 boss |
-| The Bartender | Coyote Crossing's saloon keeper. Gives the Gambler the Jackal's card. | Ch 3 |
-| Eli | A miner's boy in Cinder Gulch whose father is still under the rock. | Ch 4 |
+These proposals are separate from the current encounter balance.
 
-The towns, in order: Dustwater, Mercy Springs, Coyote Crossing, Cinder Gulch, Hollow Creek, then back to Dustwater's chapel on the hill.
+| Boss | Combat identity | Intended encounter |
+|---|---|---|
+| Gravedigger | Heavy guard and telegraphed attacks | Solo |
+| Sister Mercy | Healing, ally support and poison | Two patients |
+| Jack Callahan | Randomized intentions revealed before the player acts, with risks and rewards | Two enforcers |
+| Marshal Ash | Marks targets, commands and protects allies | Two deputies |
+| Abel Crowe | Regeneration followed by an aggressive vampire phase | Solo |
+| Tobias Vane | Life drain, summoning and escalating aggression | Summoned thralls |
 
-## Six chapters at a glance
+Above 50% HP, Crowe regenerates, guards and attacks deliberately. Below 50% HP, he loses passive regeneration and attacks more aggressively.
 
-Each chapter is one hour on the clock, from 6 PM to midnight; four open with a dialogue and two with the Gambler's monologue.
+## Scripts
 
-| Ch | Hour | Place | Intro form | Boss | Story beat |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Six O'Clock | Dustwater · the Gunsmith's back room | Dialogue | Grave Rider | The cross becomes the golden chamber. Also the tutorial chapter. |
-| 2 | Seven O'Clock | Mercy Springs · the mission | Monologue | Sister Mercy | Vane's bite spreads as "mercy": the poison chapter. |
-| 3 | Eight O'Clock | Coyote Crossing · the saloon | Dialogue | Laughing Jackal | The human traitor who sold Lucille. Lead, not silver. |
-| 4 | Nine O'Clock | Cinder Gulch · what's left of it | Dialogue | Marshal of Ash | Vane's coffins found; a fresh one bears Lucille's name. |
-| 5 | Ten O'Clock | Hollow Creek · by moonlight | Monologue | Pale Deputy | Tommy, Lucille's brother, already lost. |
-| 6 | Midnight | Dustwater · the chapel on the hill | Dialogue | Tobias Vane | Vane offers a deal; Lucille wakes. "Then let's play." |
+### Chapter 1 | Six O'Clock
 
-## Chapter intro scripts
+[Dustwater · The Gunsmith's Workshop](campaign/story/chapter_01_intro.tres)
 
-These are the scripts as they play in the game. Speaker names are in bold, stage directions are in italics, and monologue lines are the Gambler's voice.
+~~~text
+> The Gambler places a small silver cross on the anvil.
+GUNSMITH: Lucille's?
+GAMBLER: She gave it to me this morning.
+GUNSMITH: Vane took her to the chapel. The bite won't claim her until midnight.
+GAMBLER: Then he's got six hours left.
+GUNSMITH: Not with ordinary iron.
+> The Gunsmith works the silver into a single chamber of the revolver. It glows gold in the firelight.
+GUNSMITH: Anything fired through that chamber carries her blessing. Twice the strength.
+GAMBLER: Six chambers. Six hours.
+GUNSMITH: Vane's got five servants between you and that chapel. Start with the Gravedigger.
+GAMBLER: Tell him to leave a hole for his master.
+~~~
+
+**Start the Hunt**
 
-### Chapter 1 — Six O'Clock
+### Before the showdown | Six O'Clock
 
-*Dustwater · the Gunsmith's back room · Dialogue · last button: “Start the hunt”*
+[Dustwater · The Gunsmith's Workshop](campaign/story/chapter_01_before_boss.tres)
 
-*The forge glows. The Gambler sets a small silver cross on the anvil.*
+~~~text
+ROOK: Dug yours this morning. Finest work I've done in years.
+GAMBLER: Keep digging. You'll need another.
+~~~
 
-**GUNSMITH:** That's Lucille's.
+**Start Showdown**
 
-**GAMBLER:** She gave it to me this morning. Said I needed it more than she did.
+### Chapter 2 | Seven O'Clock
 
-**GUNSMITH:** And tonight Vane took her up to the chapel on the hill. You know what happens at midnight.
+[Mercy Springs · The Abandoned Mission](campaign/story/chapter_02_intro.tres)
 
-**GAMBLER:** She stops being Lucille. Unless the one who bit her is in the ground first.
+~~~text
+The bells rang seven times.
+Nobody was pulling the rope.
+Sister Mercy spent twenty years watching people die.
+When the fever came, she prayed for a miracle.
+Vane gave her one.
+Now the patients never leave their beds, and the graves behind the mission are empty.
+Lucille used to bring bread here.
+She told me something was wrong.
+I should have listened.
+Five hours left.
+~~~
+
+**Enter the Mission**
+
+### Before the showdown | Seven O'Clock
+
+[Mercy Springs · The Abandoned Mission](campaign/story/chapter_02_before_boss.tres)
+
+~~~text
+MERCY: I watched children die begging God for another morning.
+GAMBLER: And Vane answered?
+MERCY: Someone finally did.
+~~~
 
-**GUNSMITH:** Then you'll want this melted into your iron.
-
-*He pours. The silver runs into one chamber of the cylinder and cools gold in the firelight.*
-
-**GUNSMITH:** One chamber. Whatever leaves it hits twice as hard. Holy things don't like to be wasted.
-
-**GAMBLER:** Six chambers. Six hours.
-
-**GUNSMITH:** Five of his stand between you and him. His Grave Rider's on the road tonight, digging holes for anyone who comes looking.
-
-**GUNSMITH:** Start there. And learn to aim, boy.
-
-### Chapter 2 — Seven O'Clock
-
-*Mercy Springs · the mission · Monologue · last button: “Start the hunt”*
-
-The mission bell rang seven times. Nobody was pulling the rope.
-
-Sister Mercy ran the sick ward here for twenty years. Folks came in coughing and went out cured.
-
-The ones who didn't, she held their hands at the end. She never let anybody die alone.
-
-Turns out she never let them die at all.
-
-Vane gave her the bite, and she gives it to whoever is frightened enough to ask. She calls it mercy.
-
-The rest of us call it poison.
-
-Lucille used to bring her bread on Sundays.
-
-Five hours left. Mercy can pray for me if she likes. She'll need it for herself.
-
-### Chapter 3 — Eight O'Clock
-
-*Coyote Crossing · the saloon · Dialogue · last button: “Start the hunt”*
-
-*Cards on every table, nobody playing. The bartender polishes the same glass over and over.*
-
-**BARTENDER:** You're the one asking about the Jackal.
-
-**GAMBLER:** He was my partner, once. Best cardsharp south of the river.
-
-**BARTENDER:** Still is. Only now he deals for Vane. Brings him whoever loses big.
-
-*He sets down a card: the queen of hearts, a bloody thumbprint on it.*
-
-**BARTENDER:** He left that for you. Said you'd know it.
-
-**GAMBLER:** Lucille's card. She always drew the queen.
-
-**BARTENDER:** He's the one who told Vane where she'd be last night. Sold her for a seat at the high table.
-
-**GAMBLER:** He's human?
-
-**BARTENDER:** Just about. Silver won't do much. Lead will.
-
-**GAMBLER:** Then it's lead tonight.
-
-### Chapter 4 — Nine O'Clock
-
-*Cinder Gulch · what's left of it · Dialogue · last button: “Start the hunt”*
-
-*Ash falls like snow. A boy sits on a charred porch with a lantern.*
-
-**ELI:** You're not from the Marshal?
-
-**GAMBLER:** No. What happened here?
-
-**ELI:** The miners found the Old Vein: Vane's coffins, all lined up deep in the rock. The Marshal called it a cave-in.
-
-**ELI:** Then he set the whole town on fire so nobody could say otherwise. My pa's still down there.
-
-**GAMBLER:** The Marshal's a thrall?
-
-**ELI:** He's the law. Same thing, round here. Says Vane's the only judge in the territory.
-
-**GAMBLER:** How many coffins?
-
-**ELI:** Six. One of 'em had a lady's name on it, fresh painted. Lucille.
-
-**GAMBLER:** Then I'll be needing that lantern.
-
-### Chapter 5 — Ten O'Clock
-
-*Hollow Creek · by moonlight · Monologue · last button: “Start the hunt”*
-
-Tommy was nineteen. Lucille's little brother.
-
-He wanted to be a lawman so bad, she sewed him a star out of tin before he ever earned one.
-
-Vane bit him an hour after her. He'll make a good deputy, Vane said. Loyal. Pale as the moon.
-
-I found his tin star in the creek. He threw it there himself.
-
-Somewhere inside him, he still knows what he's become.
-
-He'll come at me with his old revolver. It jams; he never could keep it clean. I taught him to shoot on this creek.
-
-Two hours left. If I can't save Tommy, I can still save his sister.
-
-I'm sorry, kid.
-
-### Chapter 6 — Midnight
-
-*Dustwater · the chapel on the hill · Dialogue · last button: “Face Vane”*
-
-*Candles. A coffin before the altar. Tobias Vane waits in an undertaker's coat, gloves folded.*
-
-**VANE:** You're punctual. I like that in a man about to be buried.
-
-**GAMBLER:** Where is she?
-
-**VANE:** Resting. In a few minutes she'll wake, and she'll be hungry, and she'll be mine. Unless.
-
-**GAMBLER:** Unless I put you in the ground.
-
-**VANE:** Unless you make me an offer. Her life for yours. You have one bullet in that pretty gold chamber. Choose where it goes.
-
-*The coffin lid creaks. Lucille sits up, pale, her eyes half-red.*
-
-**LUCILLE:** Don't… don't listen to him.
-
-**VANE:** The clock is striking, Mr. Gambler.
-
-**GAMBLER:** Then let's play.
-
-## Editing the scripts in the game
-
-Each script lives in `campaign/story/chapter_0N_intro.tres`, in the `lines` field, one beat per line.
-
-| Line starts with | Shown as | Example |
-| --- | --- | --- |
-| `NAME:` (capitals) | Spoken line with the speaker's name | `VANE: You're punctual.` |
-| `>` | Stage direction, in italics | `> The coffin lid creaks.` |
-| Anything else | Narration (monologue chapters) | `Lucille used to bring her bread on Sundays.` |
-
-The same file holds the hour, the clock hand position (`clock_hour`), the place line, the layout (0 = dialogue strip, 1 = full-screen monologue), the accent colour and the last button's label. Gambler lines show in gold and Vane's in red; other speakers use the default colour.
+**Start Showdown**
+
+### Chapter 3 | Eight O'Clock
+
+[Coyote Crossing · The Saloon](campaign/story/chapter_03_intro.tres)
+
+~~~text
+> The bartender places a queen of hearts on the counter.
+BARTENDER: Callahan left this for you.
+GAMBLER: Where'd he get it?
+BARTENDER: Your lady was asking questions about Vane. Found out who was bringing him fresh blood.
+GAMBLER: Jack.
+BARTENDER: He owed Vane more than money. Told him where to find her.
+> The Gambler turns the card over. An address is written on the back.
+GAMBLER: She knew.
+BARTENDER: Seems she was hunting him before you were.
+GAMBLER: Where's Jack?
+BARTENDER: Upstairs. Still playing cards.
+GAMBLER: Deal me in.
+~~~
+
+**Collect the Debt**
+
+### Before the showdown | Eight O'Clock
+
+[Coyote Crossing · The Saloon](campaign/story/chapter_03_before_boss.tres)
+
+~~~text
+CALLAHAN: Remember what you used to say? There's always another hand.
+GAMBLER: You wagered Lucille.
+CALLAHAN: I was out of chips.
+GAMBLER: Then this is your last hand.
+~~~
+
+**Start Showdown**
+
+### Chapter 4 | Nine O'Clock
+
+[Cinder Gulch · The Burned Settlement](campaign/story/chapter_04_intro.tres)
+
+~~~text
+> A boy sits beside a ruined porch, holding a lantern.
+ELI: You with the Marshal?
+GAMBLER: No.
+ELI: He burned everything. Said we were harboring criminals.
+GAMBLER: Were you?
+ELI: My pa found coffins in the mine. People who were supposed to be dead.
+> The boy hands the Gambler a scorched notebook.
+ELI: A lady left this with him. Said somebody needed to know.
+GAMBLER: Lucille.
+> Inside the notebook are the names of Vane's servants and the location of his chapel.
+ELI: Can you make the Marshal go away?
+GAMBLER: Yes.
+ELI: Are you a lawman?
+GAMBLER: Not tonight.
+~~~
+
+**Bring Down the Marshal**
+
+### Before the showdown | Nine O'Clock
+
+[Cinder Gulch · The Burned Settlement](campaign/story/chapter_04_before_boss.tres)
+
+~~~text
+MARSHAL: You know the penalty for murder in my town?
+GAMBLER: Depends. How many people were in those houses?
+MARSHAL: I kept order.
+GAMBLER: You kept the ashes.
+~~~
+
+**Start Showdown**
+
+### Chapter 5 | Ten O'Clock
+
+[Hollow Creek · The Abandoned Cemetery](campaign/story/chapter_05_intro.tres)
+
+~~~text
+There used to be a bounty hunter named Abel Crowe.
+They say he was the finest gunslinger in the territory.
+Forty years ago, he went after Tobias Vane.
+He never came home.
+His wife waited until her hair turned grey. His children grew old and died.
+Crowe hasn't aged a day.
+Vane calls him the Firstborn.
+Forty years of borrowed time. Forty years watching the world forget him.
+I found his family's graves beneath an old cottonwood tree.
+Someone had left fresh flowers on every one.
+Two hours left.
+I wonder if he still remembers their names.
+~~~
+
+**Enter the Cemetery**
+
+### Before the showdown | Ten O'Clock
+
+[Hollow Creek · The Abandoned Cemetery](campaign/story/chapter_05_before_boss.tres)
+
+~~~text
+CROWE: Another hunter. How many years has it been?
+GAMBLER: Abel Crowe?
+CROWE: Haven't heard that name in a long time.
+GAMBLER: Your family's buried here.
+CROWE: I know.
+GAMBLER: Was it worth it?
+CROWE: Ask me when you're dying.
+GAMBLER: I'll ask you again in a minute.
+~~~
+
+**Start Showdown**
+
+### After the showdown | Ten O'Clock
+
+[Hollow Creek · The Abandoned Cemetery](campaign/story/chapter_05_after_boss.tres)
+
+~~~text
+> Crowe falls to his knees. His wounds no longer close.
+CROWE: He'll offer you the same thing.
+GAMBLER: I won't take it.
+CROWE: Neither was I going to.
+> Crowe looks toward the gravestones beneath the cottonwood tree.
+CROWE: Forty years.
+> He closes his eyes.
+~~~
+
+**Ride to Dustwater**
+
+### Chapter 6 | Eleven O'Clock
+
+[Dustwater · The Chapel on the Hill](campaign/story/chapter_06_intro.tres)
+
+~~~text
+> Tobias Vane stands beside an open coffin. Lucille lies inside.
+VANE: Five of my servants dead. All for one woman.
+GAMBLER: Move.
+VANE: Your friend wanted fortune. The sister wanted salvation. The Marshal wanted power.
+VANE: Tell me, Gambler. What do you want?
+GAMBLER: You know what.
+VANE: Then take her. Give me your life, and she walks out of here.
+> Lucille opens her eyes.
+LUCILLE: Don't you dare.
+VANE: How disappointing. I thought you were a gambling man.
+> The Gambler opens his revolver. One chamber shines gold.
+GAMBLER: I am.
+VANE: And what are you wagering?
+GAMBLER: Your life.
+~~~
+
+**Face the Undertaker**
+
+### Epilogue | Midnight
+
+[Dustwater · The Chapel on the Hill](campaign/story/epilogue.tres)
+
+~~~text
+> The midnight bell begins to ring. Vane collapses. His shadow disappears beneath him.
+> Lucille takes the Gambler's hand. The red fades from her eyes.
+LUCILLE: You're late.
+GAMBLER: Still got a few seconds.
+LUCILLE: Is that my cross?
+> She notices the golden chamber in his revolver.
+GAMBLER: Had to make a few alterations.
+LUCILLE: You owe me a new one.
+GAMBLER: Put it on my tab.
+> Outside the chapel, the midnight bell falls silent.
+> For the first time that night, the Gambler stops counting.
+~~~
+
+**Finish Campaign**

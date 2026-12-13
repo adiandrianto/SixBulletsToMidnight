@@ -20,6 +20,7 @@ Music="*res://sounds/combat_music.tscn"
 UiSfx="*res://sounds/sfx.tscn"
 FeedbackManager="*res://ui/feedback_manager.tscn"
 PostFX="*res://ui/post/noir_post.tscn"
+_mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 
 [display]
 
@@ -32,6 +33,10 @@ window/stretch/scale_mode="integer"
 window/size/mode.web=3
 window/stretch/scale_mode.web="fractional"
 window/stretch/aspect.web="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg")
 
 [gui]
 

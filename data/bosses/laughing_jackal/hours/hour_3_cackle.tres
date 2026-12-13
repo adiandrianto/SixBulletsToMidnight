@@ -7,7 +7,7 @@
 script = ExtResource("1")
 id = &"cackle"
 title = "Cackle"
-description = "Every 3 turns the Jackal arms a 5-damage Counter before you fire."
+description = "Every 3 turns Callahan arms a 5-damage Counter before you fire."
 icon = ExtResource("2")
 effect = 6
 amount = 5

@@ -46,11 +46,6 @@ func populate(screen: CombatScreen, view: DuelDialog) -> void:
 		d.tp = int(tp.value)
 		screen.spin_seconds = 0 if skip.button_pressed else speed.value
 		d.changed.emit())
-	view.line("Shots per turn")
-	var shot_count := view.number(view.row(), d.shots_per_turn, 1, 3)
-	shot_count.value_changed.connect(func(value: float) -> void:
-		d.shots_per_turn = int(value)
-		d.changed.emit())
 	view.line("Next spin override   ·   Golden chamber")
 	line = view.row()
 	var options := PackedStringArray(["Random"])

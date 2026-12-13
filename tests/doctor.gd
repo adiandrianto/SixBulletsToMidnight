@@ -28,6 +28,7 @@ func exercise_doctor() -> void:
 	await get_tree().process_frame
 	var cards := doctor.get_node("%TreatmentList").get_children()
 	check(cards.size() == 3 and cards[0].get_node("%MoneyLabel").text == "$ %d" % Doctor.TREATMENTS[0].price, "treatment cards show Money prices")
+	check(Doctor.TREATMENTS.map(func(t: TreatmentData): return t.price) == [5, 10, 20], "Doctor prices")
 	var budget := Doctor.TREATMENTS[0].price + Doctor.TREATMENTS[1].price
 	get_viewport().notify_mouse_entered()
 	check(doctor.buy_button.disabled, "Buy requires a selection")

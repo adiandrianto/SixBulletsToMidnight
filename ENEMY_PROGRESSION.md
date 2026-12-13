@@ -4,7 +4,7 @@ Every chapter fights only the enemies in its own folder (`data/enemies/chapter N
 Bosses stay in `data/bosses/<boss>/` and are wired through each chapter's contract list.
 Contracts (difficulty, fighting style, elite threat and Veteran bonus) are in `run/contracts/`.
 
-Player context: 25 HP per run, two-shot volleys in Chapter 1 and three-shot volleys afterwards.
+Player context: 25 HP per run, three-shot base volleys throughout the campaign.
 Money, pouch, trinkets and HP carry from chapter to chapter within a Campaign run.
 
 ## Economy
@@ -32,9 +32,9 @@ Prices (`run/economy/economy_data.gd` defaults, Doctor in `run/town/doctor/`):
 | Rare round | $15 |
 | Remove a round | $4 |
 | Trinket | $18 |
-| Bandage (+5 HP) | $6 |
-| Treatment (+12 HP) | $13 |
-| Full Recovery | $28 |
+| Bandage (+5 HP) | $5 |
+| Treatment (+12 HP) | $10 |
+| Full Recovery | $20 |
 
 Optional objectives now pay $4–7 (they paid $25–50), and Blood Money pays +$3 per victory (it paid +$20), so a single bonus never outweighs a hunt's bounty.
 
@@ -48,16 +48,31 @@ Optional objectives now pay $4–7 (they paid $25–50), and Blood Money pays +$
 
 ## I The Dust of the Damned — Fundamentals
 
-Regular hunts before the showdown: 2. Boss: **The Grave Rider**.
+Regular hunts before the showdown: 2. Boss: **Silas Rook, The Gravedigger**.
 
 | Enemy | Tier | HP | Bounty | Actions | Notes |
 |---|---|---|---|---|---|
-| Drifter | Regular | 22 | $4 | Attack 4, Attack 5, Block 4 | Easy, moved from data/enemies |
-| Rustler | Regular | 22 | $4 | Attack 3x2, Attack 6, Block 3 | Easy, moved from data/enemies |
-| Dusty Pete | Regular | 24 | $6 | Block 4, Attack 3, Attack 8 | Medium |
-| Sodbuster Sam | Regular | 24 | $6 | Block 5, Attack 3x2, Attack 9 | Medium |
-| Quickdraw | Elite (after 2 wins) | 26 | $8 | Attack 3x2, Attack 6, Block 4 | Medium |
-| The Grave Rider | Boss | 34 | $20 | Block 5, Attack 4, Attack 5, Block 6, Attack 6 | +2 attack below half HP |
+| Drifter | Regular | 30 | $4 | Attack 5, Attack 6, Block 4 | Easy, moved from data/enemies |
+| Rustler | Regular | 32 | $4 | Attack 3x2, Attack 8, Block 3 | Easy, moved from data/enemies |
+| Dusty Pete | Regular | 34 | $6 | Block 4, Attack 5, Attack 8 | Medium |
+| Sodbuster Sam | Regular | 34 | $6 | Block 5, Attack 4x2, Attack 9 | Medium |
+| Quickdraw | Elite (after 2 wins) | 40 | $8 | Attack 4, Attack 4x2, Attack 8 | Medium |
+| Silas Rook, The Gravedigger | Boss | 48 | $20 | Block 5, Attack 7, Attack 8, Block 6, Attack 9 | +2 attack below half HP |
+
+### Three-shot balance check
+
+Each column uses 50 individual duels per enemy with the same seeds (20261212 through 20261261). The beginner balanced bot used Tricks, the default revolver and starting pouch, and started every fight at 25 HP. No purchases, tutorial staging or accumulated injuries were simulated. Each cell shows player wins out of 50 and mean turns including losses.
+
+| Enemy | Two shots, original | Three shots, original | Three shots, tuned |
+|---|---|---|---|
+| Drifter | 50 / 8.40 | 50 / 4.88 | 50 / 6.26 |
+| Rustler | 49 / 8.38 | 50 / 4.80 | 50 / 6.20 |
+| Dusty Pete | 47 / 8.60 | 50 / 5.28 | 50 / 6.82 |
+| Sodbuster Sam | 38 / 8.28 | 50 / 5.38 | 49 / 6.98 |
+| Quickdraw | 48 / 7.46 | 50 / 4.82 | 50 / 6.76 |
+| Silas Rook | 40 / 13.24 | 50 / 7.80 | 41 / 9.78 |
+
+The tuning keeps the early lessons forgiving and restores most of the boss pressure. Mean HP lost against Rook rose from 5.36 to 15.16 after tuning, compared with 16.92 under two shots.
 
 ## II Saints and Sinners — Attrition
 
@@ -69,13 +84,13 @@ Regular hunts before the showdown: 3. Boss: **Sister Mercy**.
 | Gravedigger | Regular | 52 | $5 | Block 6, Attack 9, Heal 4 | Easy, new |
 | Mad Gambler | Regular | 50 | $7 | Attack 6, Poison 2, Attack 10 | Medium, moved from data/enemies |
 | Snake Oil Peddler | Regular | 52 | $7 | Poison 3, Heal 5, Attack 10 | Medium, moved from data/enemies |
-| Snakebite | Elite (after 2 wins) | 60 | $9 | Poison 3, Attack 9, Attack 9 | Medium |
+| Snakebite | Elite (after 2 wins) | 60 | $9 | Poison 3, Attack 9, Burn 3 | Medium |
 | The Hangman | Elite (after 3 wins) | 56 | $9 | Attack 7, Block 10, Attack 12, Heal 5 | Hard |
 | Sister Mercy | Boss | 90 | $25 | Poison 2, Attack 8, Heal 6, Attack 5x2, Block 8 | +2 attack below half HP |
 
 ## III Ghosts That Wear My Name — Specialization
 
-Regular hunts before the showdown: 3. Boss: **The Laughing Jackal**.
+Regular hunts before the showdown: 3. Boss: **Jack Callahan, The Cardsharp**.
 
 | Enemy | Tier | HP | Bounty | Actions | Notes |
 |---|---|---|---|---|---|
@@ -85,11 +100,11 @@ Regular hunts before the showdown: 3. Boss: **The Laughing Jackal**.
 | Duelist | Regular | 58 | $10 | Counter 4, Attack 9, Attack 6 | Hard, moved from data/enemies, counter block 5 |
 | Undertaker | Elite (after 2 wins) | 66 | $10 | Attack 11, Heal 6, Block 8 | Easy |
 | Silver Tongue | Elite (after 3 wins) | 50 | $10 | Counter 5, Block 10, Attack 10, Attack 5x2 | Hard, new, counter block 4 |
-| The Laughing Jackal | Boss | 72 | $30 | Counter 5, Attack 6x2, Counter 5, Attack 11, Block 6 | +2 attack below half HP |
+| Jack Callahan, The Cardsharp | Boss | 72 | $30 | Counter 5, Attack 6x2, Counter 5, Attack 11, Block 6 | +2 attack below half HP |
 
 ## IV The Town That Burned Twice — Disruption
 
-Regular hunts before the showdown: 4. Boss: **Marshal of Ash**.
+Regular hunts before the showdown: 4. Boss: **Marshal Ezekiel Ash**.
 
 | Enemy | Tier | HP | Bounty | Actions | Notes |
 |---|---|---|---|---|---|
@@ -99,11 +114,11 @@ Regular hunts before the showdown: 4. Boss: **Marshal of Ash**.
 | Mule Skinner | Regular | 58 | $11 | Block 8, Attack 13, Poison 2 | Hard, new |
 | Iron Sheriff | Elite (after 2 wins) | 64 | $11 | Block 10, Attack 5x2, Counter 6, Attack 13 | Hard, counter block 5 |
 | Saboteur | Elite (after 4 wins) | 52 | $11 | Jam 1, Poison 2, Attack 10, Attack 6 | Hard, moved from chapter 5 |
-| Marshal of Ash | Boss | 74 | $35 | Jam 1, Attack 9, Counter 6, Attack 8x2, Block 10, Jam 2 | +3 attack below half HP |
+| Marshal Ezekiel Ash | Boss | 74 | $35 | Jam 1, Attack 9, Counter 6, Attack 8x2, Block 10, Jam 2 | +3 attack below half HP |
 
 ## V Midnight Nears — Mastery and endurance
 
-Regular hunts before the showdown: 5. Boss: **The Pale Deputy**.
+Regular hunts before the showdown: 5. Boss: **Abel Crowe, The Firstborn**.
 
 | Enemy | Tier | HP | Bounty | Actions | Notes |
 |---|---|---|---|---|---|
@@ -115,11 +130,11 @@ Regular hunts before the showdown: 5. Boss: **The Pale Deputy**.
 | Iron Widow | Elite (after 2 wins) | 68 | $12 | Poison 3, Block 10, Attack 13, Heal 6 | Medium, new |
 | Hex Gunner | Elite (after 4 wins) | 60 | $12 | Jam 1, Counter 5, Attack 9x2 | Hard, new, counter block 5 |
 | Bounty Killer | Elite (after 5 wins) | 56 | $12 | Attack 5x2, Attack 12, Block 8 | Hard, new, +2 attack below half HP |
-| The Pale Deputy | Boss | 80 | $40 | Block 14, Attack 12, Attack 7x2, Poison 3, Attack 12, Jam 1 | +4 attack below half HP |
+| Abel Crowe, The Firstborn | Boss | 80 | $40 | Block 14, Attack 12, Attack 7x2, Poison 3, Attack 12, Jam 1 | +4 attack below half HP |
 
 ## VI Six Bullets to Midnight — Final judgment
 
-Regular hunts before the showdown: 2. Boss: **The Undertaker**.
+Regular hunts before the showdown: 2. Boss: **Tobias Vane, The Undertaker**.
 
 | Enemy | Tier | HP | Bounty | Actions | Notes |
 |---|---|---|---|---|---|
@@ -128,9 +143,9 @@ Regular hunts before the showdown: 2. Boss: **The Undertaker**.
 | Plague Rider | Regular | 58 | $13 | Poison 3, Attack 14, Block 12 | Hard, new |
 | Gravekeeper | Elite (after 1 wins) | 68 | $13 | Block 12, Counter 8, Attack 10x2, Heal 8 | Hard, new, counter block 5 |
 | The Coroner | Elite (after 2 wins) | 58 | $13 | Poison 3, Jam 1, Attack 14, Attack 7x2 | Hard, new |
-| The Undertaker | Boss | 48 | $45 | Block 12, Attack 10, Heal 8, Attack 12 |  |
-| The Undertaker · Gravedigger | Boss | 48 | — | Counter 7, Poison 3, Attack 8x2, Counter 6 |  |
-| The Undertaker · Last Rites | Boss | 40 | — | Jam 1, Attack 12, Attack 8x2, Jam 1, Attack 13 | +3 attack below half HP |
+| Tobias Vane, The Undertaker | Boss | 48 | $45 | Block 12, Attack 10, Heal 8, Attack 12 |  |
+| Tobias Vane · Open Grave | Boss | 48 | — | Counter 7, Poison 3, Attack 8x2, Counter 6 |  |
+| Tobias Vane · Last Rites | Boss | 40 | — | Jam 1, Attack 12, Attack 8x2, Jam 1, Attack 13 | +3 attack below half HP |
 
 ## Simulation
 
@@ -140,7 +155,7 @@ Two bots (expert and intermediate, balanced style, Tricks on, buying healing and
 Targets (Standard curve, win rate per fight): regulars 90% → 80%, elites 75% → 65%, bosses 60% → 45% from Chapter 1 to Chapter 6.
 
 Final pass, with the economy and the 18-round pouch cap: 6 of 32 campaigns were completed.
-Boss win rates were roughly Grave Rider 74%, Sister Mercy 76%, Laughing Jackal 77%, Marshal of Ash 56%, Pale Deputy 67% and The Undertaker 46%.
+Boss win rates were roughly Silas Rook 74%, Sister Mercy 76%, Jack Callahan 77%, Marshal Ezekiel Ash 56%, Abel Crowe 67% and Tobias Vane, The Undertaker 46%.
 So the first three bosses are now somewhat easier than the target.
 The bots keep their pouch at 18 by swapping their weakest round, so a capped pouch is stronger than an unlimited one, not weaker.
 

@@ -7,7 +7,7 @@
 script = ExtResource("1")
 id = &"saddled_up"
 title = "Saddled Up"
-description = "The Grave Rider starts the showdown with 3 Block."
+description = "The Gravedigger starts the showdown with 3 Block."
 icon = ExtResource("2")
 effect = 0
 amount = 3

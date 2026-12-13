@@ -5,4 +5,4 @@
 
 [node name="chapel" instance=ExtResource("base")]
 script = ExtResource("art")
-reveal_beat = 6
+reveal_beat = 7

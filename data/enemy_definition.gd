@@ -10,12 +10,14 @@ enum Tier { NORMAL, ELITE, BOSS }
 ## Regular bounty victories in this chapter needed to hunt this Elite.
 @export_range(0, 100, 1, "or_greater") var required_bounty_wins := 1
 @export var title: String
+## Brief bounty card hint for loadout planning. Reuse wording for matching fighting styles.
+@export_multiline var description: String
 @export var max_hp: int
 @export var bounty: int
 ## The enemy picks one slot, then picks one move from that slot?s Options.
 @export var actions: Array[EnemyActionSlot] = []
 ## Slot this enemy always opens with on turn 1 (an intro move, such as
-## Quickdraw's Burn). -1 picks turn 1 at random like every other turn.
+## Snakebite's Poison). -1 picks turn 1 at random like every other turn.
 @export var opening_action := -1
 ## Runtime Veteran bonuses by slot; shared EnemyAction resources stay reusable.
 var action_amount_bonuses: Array[int] = []

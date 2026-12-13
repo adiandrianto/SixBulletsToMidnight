@@ -7,7 +7,7 @@
 script = ExtResource("1")
 id = &"stone_cold"
 title = "Stone Cold"
-description = "Every 3 turns the Pale Deputy heals 6 HP."
+description = "Every 3 turns Crowe heals 6 HP."
 icon = ExtResource("2")
 effect = 3
 amount = 6

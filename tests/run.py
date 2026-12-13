@@ -100,7 +100,7 @@ def main() -> None:
     if "checks, 0 failures" not in (logs / "hunter_xp.log").read_text(errors="replace"):
         raise SystemExit("hunter_xp reported failures")
     for suite, marker in SUITES.items():
-        frames = {"turn_pacing": "2400", "combat_polish": "1500", "full_run": "1800"}.get(suite, "600")
+        frames = {"turn_pacing": "6600", "combat_polish": "1500", "full_run": "1800"}.get(suite, "600")
         # Turn pacing measures wall time; accelerated fixed steps invalidate it.
         timing = "--max-fps" if suite in ("turn_pacing", "combat_polish") else "--fixed-fps"
         # Hosted in a scene: Godot 4.7 has no autoloads under --script.

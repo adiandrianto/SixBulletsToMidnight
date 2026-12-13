@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="2_ua20d"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
 [ext_resource type="Resource" path="res://data/enemy_actions/attack_9.tres" id="attack_9"]
+[ext_resource type="Resource" path="res://data/enemy_actions/burn_3.tres" id="burn_3"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Resource" path="res://data/enemy_actions/poison_3.tres" id="poison_3"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
@@ -20,13 +21,15 @@ options = Array[ExtResource("action_script")]([ExtResource("attack_9")])
 [sub_resource type="Resource" id="Slot_3"]
 resource_name = "Slot 3"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("attack_9")])
+options = Array[ExtResource("action_script")]([ExtResource("burn_3")])
 
 [resource]
 script = ExtResource("def_script")
 tier = 1
 required_bounty_wins = 2
 title = "Snakebite"
+description = "Opens with Poison. Can also inflict Burn."
 max_hp = 60
 bounty = 9
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])
+opening_action = 0

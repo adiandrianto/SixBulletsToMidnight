@@ -11,11 +11,6 @@ var _data: RunData
 var _rows: Dictionary[BountyData, Button] = {}
 var _group := ButtonGroup.new()
 
-func _ready() -> void:
-	card.selected.connect(_accept)
-	# The last huntable row clicked is the chosen contract; no separate button.
-	card.accept_button.hide()
-
 func display(data: RunData, offers: Array[BountyData], boss: BountyData) -> void:
 	_data = data
 	var previous := card.bounty
@@ -51,10 +46,7 @@ func add_row(target: BountyData, slot: Container) -> void:
 	row.button_group = _group
 	var enemy := _data.encounter_enemy(target)
 	row.get_node("Line/Summary/Name").text = enemy.title
-	var prizes := BountyCard.prizes_for(target, _data)
 	var rewards := str(_data.contract_reward(target))
-	for prize in prizes:
-		rewards += " " + prize.replace("Ammo Pack", "Ammo")
 	row.get_node("Line/Summary/Stats/Rewards").text = rewards
 	row.get_node("Line/Summary/Stats/Difficulty").text = _data.encounter_difficulty(target)
 	var progress: Label = row.get_node("Line/Summary/Stats/Progress")
@@ -66,42 +58,14 @@ func add_row(target: BountyData, slot: Container) -> void:
 	row.pressed.connect(select.bind(target))
 
 func elite_progress(target: BountyData) -> String:
-	if target.id in _data.defeated_lieutenant_ids:
-		return "Defeated"
-	if _data.stand:
-		return "Encounter %d" % (_data.stand.elite_position(_data.lieutenants.find(target)) + 1)
-	var required := target.enemy.required_bounty_wins
-	return "★ %d/%d" % [mini(_data.regular_bounty_wins, required), required]
+	return BountyCard.elite_progress(target, _data)
 
 func lock_reason(target: BountyData) -> String:
-	if _data.can_hunt(target):
-		return ""
-	if target in _data.lieutenants:
-		var progress := elite_progress(target)
-		if _data.stand or target.id in _data.defeated_lieutenant_ids:
-			return progress
-		return "Complete normal bounties · " + progress
-	if target == _data.chapter.gang_leader:
-		if _data.stand:
-			return "Encounter %d" % _data.stand.config.cycle.size()
-		return "Defeat all elites · %d/%d" % [_data.defeated_lieutenant_ids.size(), _data.lieutenants.size()]
-	return "Unavailable"
+	return BountyCard.lock_reason(target, _data)
 
 func preview(target: BountyData) -> void:
 	_rows[target].button_pressed = true
-	card.display(target, 0, true, _data.contract_reward(target), _data.encounter_enemy(target), _data.encounter_difficulty(target), _data)
-	var tier := "Normal"
-	if target == _data.chapter.gang_leader:
-		tier = "Boss"
-	elif target in _data.lieutenants:
-		tier = "Elite"
-	card.add_detail(tier if target.fighting_style.is_empty() else "%s · %s" % [tier, target.fighting_style])
-	var objective: BountyObjectiveData = _data.offer_objectives.get(target.id)
-	if objective:
-		card.add_detail("%s (+$%d)\n%s" % [objective.title, objective.bonus_money, objective.description])
-	card.set_status(lock_reason(target))
-	card.accept_button.text = "CONTRACT SELECTED" if target == _chosen else "TAKE CONTRACT"
-	card.accept_button.disabled = card.accept_button.disabled or target == _chosen
+	card.display_encounter(target, _data)
 
 ## A row click: show the contract and take it when it can be hunted. A locked
 ## contract clears the choice, so Start Hunt always matches the card on view.
@@ -115,9 +79,6 @@ func select(target: BountyData) -> void:
 
 func mark_chosen(target: BountyData) -> void:
 	_chosen = target
-	if card.bounty == target:
-		card.accept_button.text = "CONTRACT SELECTED"
-		card.accept_button.disabled = true
 
 func _accept(target: BountyData) -> void:
 	if _data.can_hunt(target):

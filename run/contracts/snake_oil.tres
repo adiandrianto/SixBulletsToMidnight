@@ -9,5 +9,3 @@ script = ExtResource("1")
 id = &"snake_oil"
 enemy = ExtResource("2")
 difficulty = "Medium"
-reward_profile = ExtResource("reward")
-fighting_style = "Poison and self-healing"

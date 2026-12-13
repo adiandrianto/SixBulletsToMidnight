@@ -7,7 +7,7 @@
 script = ExtResource("1")
 id = &"midnight_gallop"
 title = "Midnight Gallop"
-description = "Every 2 turns the Grave Rider heals 4 HP."
+description = "Every 2 turns the Gravedigger heals 4 HP."
 icon = ExtResource("2")
 effect = 3
 amount = 4

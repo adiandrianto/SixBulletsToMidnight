@@ -9,5 +9,3 @@ script = ExtResource("1")
 id = &"posse_rider"
 enemy = ExtResource("2")
 difficulty = "Medium"
-reward_profile = ExtResource("reward")
-fighting_style = "Heavy guard, then a volley"

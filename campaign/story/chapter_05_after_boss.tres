@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ChapterIntro" format=3 uid="uid://bcftwix6xcbd4"]
+
+[ext_resource type="Script" uid="uid://dxib11kpduab8" path="res://campaign/story/chapter_intro.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+kind = 1
+chapter_number = 5
+hour = "Ten O'Clock"
+clock_hour = 10
+place = "Hollow Creek · The Abandoned Cemetery"
+start_label = "Ride to Dustwater"
+lines = "> Crowe falls to his knees. His wounds no longer close.
+CROWE: He'll offer you the same thing.
+GAMBLER: I won't take it.
+CROWE: Neither was I going to.
+> Crowe looks toward the gravestones beneath the cottonwood tree.
+CROWE: Forty years.
+> He closes his eyes."

@@ -9,5 +9,3 @@ script = ExtResource("1")
 id = &"rustler"
 enemy = ExtResource("2")
 difficulty = "Easy"
-reward_profile = ExtResource("reward")
-fighting_style = "Quick double shots and guard"

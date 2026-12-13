@@ -10,7 +10,6 @@ static var _default: DuelConfig
 @export var max_hp := 40
 @export var starting_tp := 3
 @export var tp_regen := 1
-@export_range(1, 3) var shots_per_turn := 3
 @export var victory_recovery := 5
 @export_range(0, 16) var max_trinket := 3
 @export_range(0, 16) var max_trick := 4

@@ -99,6 +99,7 @@ var enemy_trail: HealthTrail
 
 var enemy_sprites := CombatEnemySprites.new(self)
 var hit_feedback := CombatHitFeedback.new(self)
+var opening_dialogue: ChapterIntro
 var volley := CombatVolleyPresenter.new(self)
 var dialogs := CombatDialogs.new(self)
 
@@ -314,6 +315,21 @@ func _ready() -> void:
 		initialize_run()
 
 
+## Keep the duel visible and suspend its controls while the exchange plays.
+func show_boss_dialogue(story: ChapterIntro) -> ChapterIntroScreen:
+	var overlay := preload("res://campaign/story/chapter_intro_screen.tscn").instantiate() as ChapterIntroScreen
+	overlay.intro = story
+	overlay.process_mode = Node.PROCESS_MODE_PAUSABLE
+	var previous_mode := process_mode
+	process_mode = Node.PROCESS_MODE_DISABLED
+	overlay.finished.connect(func() -> void:
+		remove_child(overlay)
+		overlay.queue_free()
+		process_mode = previous_mode, CONNECT_ONE_SHOT)
+	add_child(overlay)
+	return overlay
+
+
 func _exit_tree() -> void:
 	trick_feedback.clear()
 	if post_fx:
@@ -418,7 +434,12 @@ func launch_group(enemies: Array[EnemyDefinition], health: int, seed_value: int)
 	for foe in enemies:
 		names.append(foe.title)
 	duel.log_event("Duel begins against %s." % ", ".join(names))
-	volley.announce_player_turn()
+	if opening_dialogue:
+		var exchange := show_boss_dialogue(opening_dialogue)
+		opening_dialogue = null
+		exchange.finished.connect(volley.announce_player_turn, CONNECT_ONE_SHOT)
+	else:
+		volley.announce_player_turn()
 
 
 func request_restart() -> void:

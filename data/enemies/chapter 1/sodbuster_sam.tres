@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="2_iloyh"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_3x2.tres" id="attack_3x2"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_4x2.tres" id="attack_4x2"]
 [ext_resource type="Resource" path="res://data/enemy_actions/attack_9.tres" id="attack_9"]
 [ext_resource type="Resource" path="res://data/enemy_actions/block_5.tres" id="block_5"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
@@ -16,7 +16,7 @@ options = Array[ExtResource("action_script")]([ExtResource("block_5")])
 [sub_resource type="Resource" id="Slot_2"]
 resource_name = "Slot 2"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("attack_3x2")])
+options = Array[ExtResource("action_script")]([ExtResource("attack_4x2")])
 
 [sub_resource type="Resource" id="Slot_3"]
 resource_name = "Slot 3"
@@ -26,7 +26,8 @@ options = Array[ExtResource("action_script")]([ExtResource("attack_9")])
 [resource]
 script = ExtResource("def_script")
 title = "Sodbuster Sam"
-max_hp = 24
+description = "Blocks and mixes single shots with double hits."
+max_hp = 34
 bounty = 6
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])
 metadata/_custom_type_script = "uid://bfc7s1qlkhx3n"

@@ -78,7 +78,7 @@ func exercise() -> void:
 	var first := run.lieutenants[0]
 	var second := run.lieutenants[1]
 	board(manager).preview(chapter.gang_leader)
-	check(not run.can_hunt(first) and not run.can_hunt(second) and board(manager).card.accept_button.disabled, "Start locked")
+	check(not run.can_hunt(first) and not run.can_hunt(second) and board(manager).lock_reason(chapter.gang_leader) in board(manager).card.status_label.text, "Start locked")
 	for i in 4:
 		await win_hunt(manager, manager.offered[0])
 		check(run.regular_bounty_wins == i + 1, "Cumulative regular wins")
@@ -96,7 +96,11 @@ func exercise() -> void:
 	var xp := manager.campaign.data.profile.hunter_xp
 	var count := run.pouch.size()
 	# Simulate a pre-tier save where the defeated second elite was Snakebite.
-	var saved := manager.campaign.data.campaign.checkpoint
+	var options := (manager.current as RewardScreen)._options.map(func(b: BulletDefinition): return str(b.id))
+	var saved := manager.run_snapshot({"options": options, "objective": "", "objective_status": 0,
+		"recovered": 0, "money": 0, "item": ""}, &"")
+	manager.campaign.data.campaign.chapter_checkpoint.clear()
+	manager.campaign.data.campaign.checkpoint = saved
 	saved.erase("assigned_elites")
 	saved.lieutenants = ["undertaker", "snakebite"]
 	saved.defeated_lieutenant_ids = ["snakebite"]
@@ -114,6 +118,9 @@ func exercise() -> void:
 	(manager.current as RewardScreen).choice_requested.emit(0)
 	check(run.pouch.size() == count + 1, "Restored reward can be claimed")
 	check(not run.can_hunt(second) and not run.can_hunt(chapter.gang_leader), "Reverse order, boss stays locked")
+	# Explicitly build a legacy town save. Current campaigns only save at chapter start.
+	manager.campaign.data.campaign.checkpoint = manager.run_snapshot({}, &"")
+	manager.campaign.data.emit_changed()
 	game.free()
 	game = fixture.game()
 	get_tree().root.add_child(game)

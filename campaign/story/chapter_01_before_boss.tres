@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ChapterIntro" format=3 uid="uid://clsab7ga5u6i"]
+
+[ext_resource type="Script" uid="uid://dxib11kpduab8" path="res://campaign/story/chapter_intro.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+kind = 1
+hour = "Six O'Clock"
+place = "Dustwater · The Gunsmith's Workshop"
+start_label = "Start Showdown"
+lines = "ROOK: Dug yours this morning. Finest work I've done in years.
+GAMBLER: Keep digging. You'll need another."

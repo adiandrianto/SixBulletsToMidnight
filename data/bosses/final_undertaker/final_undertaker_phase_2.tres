@@ -33,7 +33,8 @@ options = Array[ExtResource("action_script")]([ExtResource("counter_6")])
 [resource]
 script = ExtResource("def_script")
 tier = 2
-title = "The Undertaker · Gravedigger"
+title = "Tobias Vane · Open Grave"
+description = "Counters, poisons and fires double shots."
 max_hp = 48
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])
 counter_block = 4

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BountyData" format=3 uid="uid://mh4rwgqj2bz41"]
+[gd_resource type="Resource" script_class="BountyData" format=3 uid="uid://vv55aysdpeuq"]
 
 [ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
-[ext_resource type="Resource" uid="uid://ayyu1r0uzcwyo" path="res://data/enemies/chapter 2/gravedigger.tres" id="2"]
+[ext_resource type="Resource" uid="uid://yyu1r0u0cwyo" path="res://data/enemies/chapter 2/gravedigger.tres" id="2"]
 [ext_resource type="Resource" uid="uid://c0w6legynksv8" path="res://run/rewards/balanced.tres" id="reward"]
 
 [resource]
@@ -9,5 +9,3 @@ script = ExtResource("1")
 id = &"gravedigger"
 enemy = ExtResource("2")
 difficulty = "Easy"
-reward_profile = ExtResource("reward")
-fighting_style = "Digs in and patches up"

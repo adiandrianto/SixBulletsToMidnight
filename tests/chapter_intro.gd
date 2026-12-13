@@ -35,16 +35,17 @@ func check_data() -> void:
 			continue
 		var beats := intro.beats()
 		check(intro.chapter_number == n + 1 and not intro.hour.is_empty() and intro.illustration != null, "Chapter %d intro has its number, hour and art" % (n + 1))
+		check(intro.clock_hour == n + 6, "Each chapter advances the hour")
 		check(beats.size() >= 6, "Chapter %d intro has a scene (%d beats)" % [n + 1, beats.size()])
 		check(not ("Clara" in intro.lines or "Lucien" in intro.lines), "Chapter %d uses Lucille and Tobias Vane" % (n + 1))
 		if intro.layout == ChapterIntro.Layout.MONOLOGUE:
 			check(beats.all(func(b: Dictionary) -> bool: return b.who == "" and not b.direction), "Chapter %d monologue is all narration" % (n + 1))
 		else:
 			check(beats.any(func(b: Dictionary) -> bool: return b.who == "GAMBLER"), "Chapter %d dialogue has the Gambler speaking" % (n + 1))
-	check(chapters[5].intro.hour == "Midnight" and chapters[5].intro.clock_hour == 12 and "Tobias Vane" in chapters[5].intro.lines, "The finale is at midnight with Tobias Vane")
+	check(chapters[5].intro.hour == "Eleven O'Clock" and chapters[5].intro.clock_hour == 11 and "Tobias Vane" in chapters[5].intro.lines, "The finale is at eleven with Tobias Vane")
 	check(chapters[1].town_name == "Mercy Springs" and chapters[0].town_name == "Dustwater", "Chapters carry their story towns")
 	var first := chapters[0].intro.beats()
-	check(first[0].direction and first[1].who == "GUNSMITH" and first[1].text == "That's Lucille's.", "Stage directions and speakers parse")
+	check(first[0].direction and first[1].who == "GUNSMITH" and first[1].text == "Lucille's?", "Stage directions and speakers parse")
 	var odd := ChapterIntro.new()
 	odd.lines = "Two hours left: then midnight.\n\n> A door creaks.\nVANE: Hello."
 	var parsed := odd.beats()
@@ -69,7 +70,7 @@ func check_screen() -> void:
 	check(screen.index == 1 and screen.get_node("%Speaker").text == "GUNSMITH" and screen._current_line().visible, "The next click shows the gunsmith's line")
 	check(screen.get_node("%Dots").get_child_count() == screen.beats.size(), "One progress dot per beat")
 	screen.skip_to_end()
-	check(screen.is_last() and screen.continue_button.text == "Start the hunt" and not screen.skip_button.visible, "Skip jumps to the last beat")
+	check(screen.is_last() and screen.continue_button.text == "Start the Hunt" and not screen.skip_button.visible, "Skip jumps to the last beat")
 	screen.advance()
 	check(done[0], "The last button finishes the scene")
 	screen.queue_free()
@@ -93,7 +94,7 @@ func check_reveals() -> void:
 		check(screen.index == 0 and screen.clock.display_hour == story.clock_hour and screen._current_line().visible_ratio == 1, "Click completes opening on first line")
 		var art := screen.tableau
 		check(art.ambient.is_playing() and art.reveal == 0, "Chapter %d starts with ambient motion only" % chapter)
-		var cue: int = [6, 3, 4, 3, 3, 6][chapter - 1]
+		var cue: int = [6, 3, 6, 3, 3, 7][chapter - 1]
 		for i in cue:
 			check(not art.reveal_player.is_playing(), "No early reveal")
 			screen.advance()
@@ -102,7 +103,7 @@ func check_reveals() -> void:
 		screen.skip_to_end()
 		check(art.reveal == 1 and not art.reveal_player.is_playing() and screen.is_last(), "Skipping completes the reveal")
 		if chapter == 6:
-			check(screen.band.size.y == 270 and screen.dialogue.visible and screen.continue_button.text == "Face Vane", "Midnight has full-screen dialogue")
+			check(screen.band.size.y == 270 and screen.dialogue.visible and screen.continue_button.text == "Face the Undertaker", "Chapter 6 has full-screen dialogue")
 	screen.free()
 
 func check_campaign() -> void:

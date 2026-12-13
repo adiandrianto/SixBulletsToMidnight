@@ -105,8 +105,8 @@ func run() -> void:
 	check(hurt_seen.keys() == [1] and flashed.keys() == [1], "Only the hit enemy shows hurt pose and flash: %s %s" % [hurt_seen.keys(), flashed.keys()])
 	check(shaken.has(1) and not shaken.has(0) and not shaken.has(2), "Only the hit enemy shakes: %s" % str(shaken.keys()))
 	check(numbers_on.has(1) and not numbers_on.has(0) and not numbers_on.has(2), "Damage numbers appear on the hit enemy: %s" % str(numbers_on.keys()))
-	# Turn 1 intents: Hangman attacks, Quickdraw opens with Burn, Snakebite poisons.
-	check(attack_seen.has(0) and not attack_seen.has(1) and not attack_seen.has(2), "Attacking enemies show their own attack pose: %s" % str(attack_seen.keys()))
+	# Turn 1 intents: Hangman attacks, Quickdraw attacks, Snakebite poisons.
+	check(attack_seen.has(0) and attack_seen.has(1) and not attack_seen.has(2), "Attacking enemies show their own attack pose: %s" % str(attack_seen.keys()))
 	check(d.state == Duel.State.PLAYER_PREPARATION and poses(screen, &"idle").size() == 3, "Every sprite returns to idle")
 	for i in 3:
 		check(screen.enemy_arts[i].position == screen.enemy_rests[i], "Sprite %d returns to rest" % i)
@@ -124,9 +124,9 @@ func run() -> void:
 	await create_timer(screen.defeated_fade_seconds + 0.1, true, false, true).timeout
 	check(not screen.enemy_arts[1].visible and screen.enemy_arts[0].visible and screen.enemy_arts[0].modulate == Color.WHITE, "Defeated sprite disappears")
 	var panel := screen.enemy_views[1]
-	check(panel.defeated_mark.visible and panel.frame.bg_color == EnemyView.DEFEATED_BACKGROUND and screen.enemy_views[0].defeated_mark.visible == false, "Defeated panel turns dark with a red X")
+	check(panel.defeated_mark.visible and panel.get_node("%Rows").modulate == EnemyView.DEFEATED_CONTENT and screen.enemy_views[0].defeated_mark.visible == false, "Defeated panel turns dark with a red X")
 	var custom := snakebite.duplicate() as EnemyDefinition
-	custom.pose_hurt = preload("uid://h4fplgfygyo7")  # res://icon.svg
+	custom.pose_hurt = preload("res://assets/icons/bounty_portrait_01.png")
 	screen.launch_group([hangman, custom] as Array[EnemyDefinition], 40, 5)
 	check(screen.enemy_arts.size() == 2 and screen.enemy_arts[1].visible and screen.enemy_art.visible and screen.enemy_art.modulate == Color.WHITE, "Relaunch rebuilds sprites")
 	screen.enemy_take_hit(3, 0, 1)

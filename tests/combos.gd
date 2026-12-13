@@ -19,7 +19,6 @@ func record(id: int, category: BulletDefinition.Category) -> ShotRecord:
 	return shot
 
 func fresh(ids: Array[int], golden := false) -> void:
-	duel.shots_per_turn = ids.size()
 	duel.pouch = DuelCatalog.starting_pouch()
 	duel.start(DuelCatalog.ENEMIES[0], 40, 1)
 	duel.enemy_hp = 100
@@ -27,7 +26,7 @@ func fresh(ids: Array[int], golden := false) -> void:
 	var debug := DuelDebugPanel.new()
 	for i in ids.size():
 		duel.ammo.chambers[i].modifier = Chamber.Modifier.GOLDEN if golden else Chamber.Modifier.NORMAL
-		debug.set_slot(duel.ammo, i, DuelCatalog.BULLETS[ids[i] - 1] if ids[i] else null)
+		debug.set_slot(duel.ammo, i, DuelCatalog.bullet_by_id(str(ids[i])) if ids[i] else null)
 	duel.debug_next_chamber = 0
 	duel.spin()
 	duel.begin_shot_sequence()
@@ -146,33 +145,33 @@ func empty_combo_rules() -> void:
 	check(final_shot.combo == breath_hold and duel.enemy_hp == hp_before - final_shot.direct_damage * 2, "Breath Hold doubles the Attack's direct damage")
 
 func examples() -> void:
-	# Bullet ids: 1 Standard (A), 3 Guard (G), 4 Recovery (R), 5 Focus (F),
-	# 8 Wild (W), 10 Venom (S), 0 empty chamber.
+	# Bullet ids: 1 Standard (A), 4 Guard (G), 8 Recovery (R), 6 Focus (F),
+	# 10 Wild (W), 11 Venom (P), 0 empty chamber.
 	var cases: Array[Array] = [
 		[[1, 1, 1], ["", "Double Tap", "Critical Shot"]],
-		[[5, 1, 1], ["", "Steady Aim", "Deadeye"]],
-		[[3, 3, 3], ["", "Iron Wall", "Iron Fortress"]],
-		[[4, 4, 4], ["", "Field Dressing", "Miracle Cure"]],
-		[[5, 5, 5], ["", "Concentration", "Perfect Focus"]],
-		[[3, 1, 1], ["", "", "Counter Draw"]],
+		[[6, 1, 1], ["", "Steady Aim", "Deadeye"]],
+		[[4, 4, 4], ["", "Iron Wall", "Iron Fortress"]],
+		[[8, 8, 8], ["", "Field Dressing", "Miracle Cure"]],
+		[[6, 6, 6], ["", "Concentration", "Perfect Focus"]],
+		[[4, 1, 1], ["", "", "Counter Draw"]],
 		# No combo for three different categories.
-		[[1, 3, 4], ["", "", ""]],
-		[[4, 3, 1], ["", "", ""]],
-		[[3, 1, 3], ["", "", ""]],
+		[[1, 4, 8], ["", "", ""]],
+		[[8, 4, 1], ["", "", ""]],
+		[[4, 1, 4], ["", "", ""]],
 		# An Empty takes its own slot; the final Attack can complete E → A.
 		[[1, 0, 1], ["", "", "Breath Hold"]],
 		[[0, 1, 1], ["", "Breath Hold", "Double Tap"]],
 		[[1, 1, 0], ["", "Double Tap", ""]],
 		# Wild counts toward any combo; real Wilds make Jackpot.
-		[[8, 8, 8], ["", "Double Tap", "Jackpot"]],
-		[[8, 1, 1], ["", "Double Tap", "Critical Shot"]],
-		[[1, 4, 8], ["", "", "Field Dressing"]],
-		[[4, 4, 8], ["", "Field Dressing", "Miracle Cure"]],
-		[[4, 8, 10], ["", "Field Dressing", ""]],
-		[[5, 8, 1], ["", "Concentration", "Deadeye"]],
+		[[10, 10, 10], ["", "Double Tap", "Jackpot"]],
+		[[10, 1, 1], ["", "Double Tap", "Critical Shot"]],
+		[[1, 8, 10], ["", "", "Field Dressing"]],
+		[[8, 8, 10], ["", "Field Dressing", "Miracle Cure"]],
+		[[8, 10, 11], ["", "Field Dressing", preload("res://data/combos/PP.tres").title]],
+		[[6, 10, 1], ["", "Concentration", "Deadeye"]],
 		# Higher priority wins a tie: Iron Fortress (400) over Counter Draw (300).
-		[[3, 8, 8], ["", "Iron Wall", "Iron Fortress"]],
-		[[1, 10, 1], ["", "", ""]],
+		[[4, 10, 10], ["", "Iron Wall", "Iron Fortress"]],
+		[[1, 11, 1], ["", "", ""]],
 	]
 	for test_case in cases:
 		var ids: Array[int] = []
@@ -240,7 +239,7 @@ func guards_and_integration() -> void:
 	var iron_wall: ComboDefinition = preload("uid://cslgilitgkaax")  # res://data/combos/GG.tres
 	var iron_fortress: ComboDefinition = preload("uid://smffciexp6j5")  # res://data/combos/GGG.tres
 	var resolve_bonus: int = preload("uid://d32scb8gvbw5i").amount  # res://trinkets/resolve.tres
-	fresh([3, 3, 3])
+	fresh([4, 4, 4])
 	duel.trinkets.equipped.assign([&"resolve"])
 	duel.fire_next_shot()
 	var block_before := duel.block
@@ -272,17 +271,16 @@ func guards_and_integration() -> void:
 	duel.state_changed.disconnect(on_phase)
 	# Recovery then a lethal Wild: the Wild completes Field Dressing (R → R).
 	var field_dressing: ComboDefinition = preload("uid://b7aknbx6rrnlh")  # res://data/combos/RR.tres
-	var healed_hp: int = 30 + DuelCatalog.BULLETS[3].amount + field_dressing.amount
-	fresh([4, 8])
+	var healed_hp: int = 30 + DuelCatalog.bullet_by_id("8").amount + field_dressing.amount
+	fresh([8, 10])
 	duel.hp = 30
 	duel.enemy_hp = 1
 	for i in 2: duel.fire_next_shot()
 	check(duel.enemy_hp == 0 and duel.hp == healed_hp and duel.resolved_combo == field_dressing, "Lethal shot resolves healing combo before victory")
 	duel.finish_shot_sequence()
 	check(duel.state == Duel.State.VICTORY and duel.hp == healed_hp, "Victory preserves immediate healing reward")
-	fresh([1, 0])
-	duel.fire_next_shot()
-	duel.fire_next_shot()
+	fresh([1, 0, 0])
+	for i in 3: duel.fire_next_shot()
 	duel.finish_shot_sequence(true)
 	duel.resolve_enemy_turn(true)
 	duel.complete_turn(true)

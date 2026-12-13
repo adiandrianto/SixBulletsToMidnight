@@ -18,6 +18,7 @@ func game() -> Node:
 	campaign.save_path = path
 	if not tutorial:
 		campaign.ready.connect(func() -> void: CampaignTutorial.mark_complete(campaign.data.profile), CONNECT_ONE_SHOT)
+	(instance.get_node("RunManager") as RunManager).play_story = intros
 	if not intros:
 		campaign.ready.connect(func() -> void:
 			for chapter in campaign.chapters:

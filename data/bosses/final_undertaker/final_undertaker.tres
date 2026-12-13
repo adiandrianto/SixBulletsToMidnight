@@ -33,7 +33,8 @@ options = Array[ExtResource("action_script")]([ExtResource("attack_12")])
 [resource]
 script = ExtResource("def_script")
 tier = 2
-title = "The Undertaker"
+title = "Tobias Vane, The Undertaker"
+description = "Three phases. Blocks and heals, then counters and poisons, then jams chambers."
 max_hp = 48
 bounty = 45
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])

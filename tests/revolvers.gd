@@ -43,7 +43,7 @@ func exercise() -> void:
 	screen.combat_finished.emit(true, 10, screen.duel.pouch)
 	await process_frame
 	check(LONG.id in career.data.profile.unlocked_revolver_ids, "Chapter I boss victory unlocks the Longshot")
-	runs.current.hideout_requested.emit()
+	runs.abandon_run()
 	var home := runs.current as HuntersHideout
 	home.open_module(1)
 	var picker: OptionButton = home.module.get_node("%Picker")
@@ -61,7 +61,6 @@ func exercise() -> void:
 	d.prepare_turn()
 	d.enemy_hp = 100
 	d.enemy_block = 0
-	d.shots_per_turn = 2
 	for i in [5, 0]:
 		screen.debug.set_slot(d.ammo, i, DuelCatalog.BULLETS[0])
 	d.debug_next_chamber = 5
@@ -70,7 +69,7 @@ func exercise() -> void:
 	d.fire_next_shot()
 	d.trinkets.equipped.assign([&"tooth"])
 	d.fire_next_shot()
-	check(d.enemy_hp == 100 - 3 - 9 - 3 - 3, "Longshot scales only ammo damage alongside Tooth and Double Tap")
+	check(d.enemy_hp == 100 - 3 - 9 - 2 - 3, "Longshot scales only ammo damage alongside Tooth and Double Tap")
 	check(not d.valid_target(true, 2), "No third reserve target")
 	runs.get_parent().free()
 	# Simulate an existing campaign predating revolvers, with rank and chapter history.

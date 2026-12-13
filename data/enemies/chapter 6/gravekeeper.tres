@@ -33,6 +33,7 @@ options = Array[ExtResource("action_script")]([ExtResource("heal_8")])
 script = ExtResource("def_script")
 tier = 1
 title = "Gravekeeper"
+description = "Blocks, heals, counters and fires double shots."
 max_hp = 68
 bounty = 13
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])

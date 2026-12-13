@@ -19,11 +19,10 @@ func fresh(seed_value := 1, opponent := 0) -> void:
 	d.start(definition, 40, seed_value)
 
 func fire_bullet(id: int, index := 1) -> ShotRecord:
-	DuelDebugPanel.new().set_slot(d.ammo, index, DuelCatalog.BULLETS[id - 1] if id else null)
-	d.debug_next_chamber = index
+	force_sequence(index, [id, 0, 0])
 	d.spin()
 	d.resolve_spin()
-	return d.combos.recent.back()
+	return d.combos.recent.front()
 
 func check_ownership(initial: Array[RoundInstance]) -> void:
 	var now := d.ammo.draw_pile.duplicate()
@@ -67,7 +66,6 @@ func replay(seed_value: int, outcomes: Dictionary) -> Array[String]:
 	return transcript
 
 func effects() -> void:
-	d.shots_per_turn = 1
 	fresh()
 	var terminal := {"win":0,"lose":0,"enemy":0}
 	var observe := func(state: Duel.State) -> void:
@@ -90,19 +88,19 @@ func effects() -> void:
 	var misfire := fire_bullet(0)
 	var first_attack: int = d.enemy.amount_at(0) * d.enemy.hits_at(0)
 	check(misfire.misfire and d.player_status.loaded == 50 and d.hp == 40 - first_attack, "Misfire leaves Loaded intact and takes one enemy attack")
-	var shot := fire_bullet(11, 0)
-	check(shot.values.get("damage") == 24 and d.combos.recent.size() == 1 and d.player_status.loaded == 0, "Golden Loaded Ricochet records one shot")
+	var shot := fire_bullet(-1, 0)
+	check(shot.values.get("damage") == 24 and d.combos.recent.size() == 3 and d.player_status.loaded == 0, "Golden Loaded Ricochet records one shot")
 	fresh()
 	d.hp = 39
 	d.tp = 4
-	fire_bullet(4,0)
+	fire_bullet(8,0)
 	check(d.hp == 40 - d.enemy.amount_at(0) * d.enemy.hits_at(0), "Healing capped before attack")
-	fire_bullet(5,0)
+	fire_bullet(6,0)
 	check(d.tp == 5, "TP capped")
 	fresh()
-	var counter_round := DuelCatalog.BULLETS[6]
+	var counter_round := test_round(20)
 	var attack: int = d.enemy.amount_at(0) * d.enemy.hits_at(0)
-	fire_bullet(7)
+	fire_bullet(20)
 	check(d.hp == 40 - maxi(0, attack - counter_round.amount) and d.enemy_hp == d.enemy.max_hp - counter_round.secondary and d.block == 0 and d.player_status.counter == 0, "Counter and block expire")
 	fresh()
 	d.block = 4
@@ -118,8 +116,9 @@ func effects() -> void:
 	fire_bullet(1)
 	check(d.enemy_hp == d.enemy.max_hp - 3 and d.enemy_block == 0 and d.hp == 32, "Next attack turn has no guard")
 	fresh(1,3)
-	d.enemy_hp = 30
-	d.enemy.actions.assign([DuelCatalog.ENEMIES[3].actions[2]])
+	d.enemy_hp = 20
+	d.enemy.low_health_attack_bonus = 8
+	d.enemy.actions.assign([EnemyActionSlot.new([preload("res://data/enemy_actions/attack_8.tres")])])
 	d.turn = 3
 	d.begin_turn()
 	check(d.intent_amount == 16, "Enraged intent")
@@ -132,7 +131,7 @@ func effects() -> void:
 	fresh()
 	var first := fire_bullet(1)
 	var second := fire_bullet(1)
-	check(first.shot_id < second.shot_id and second.combo == null and d.combos.history.is_empty(), "One-shot comparison clears history each turn")
+	check(first.shot_id < second.shot_id and second.combo == null and d.combos.history.is_empty(), "Volley clears history each turn")
 	fresh()
 	check(d.can_use(preload("uid://p841mij68rn2")), "A full cylinder can reroll a loaded chamber")  # res://data/tricks/chamber_reroll.tres
 	d.ammo.eject(0)
@@ -156,16 +155,31 @@ func effects() -> void:
 	fire_bullet(0,2)
 	check(d.ammo.hand[0] != null and d.ammo.hand[1] == other, "Reserve refill keeps occupied slots")
 
+# Legacy effects still supported by the resolver but absent from the current pouch.
+func test_round(id: int) -> BulletDefinition:
+	if id >= 0:
+		return DuelCatalog.bullet_by_id(str(id))
+	var bullet := BulletDefinition.new()
+	bullet.id = id
+	bullet.category = C.SPECIAL
+	match id:
+		-1:
+			bullet.effect = BulletDefinition.Effect.DOUBLE_HIT
+			bullet.amount = 4
+			bullet.secondary = 2
+		-2: bullet.effect = BulletDefinition.Effect.INSURE
+		-3: bullet.effect = BulletDefinition.Effect.TRANSMUTE
+	return bullet
+
 func force_sequence(start: int, ids: Array[int]) -> void:
 	var debug := DuelDebugPanel.new()
 	for offset in ids.size():
 		var index := (start + offset) % Ammunition.CHAMBER_COUNT
 		var id := ids[offset]
-		debug.set_slot(d.ammo, index, DuelCatalog.BULLETS[id - 1] if id else null)
+		debug.set_slot(d.ammo, index, test_round(id))
 	d.debug_next_chamber = start
 
 func roulette() -> void:
-	d.shots_per_turn = 3
 	fresh()
 	d.ammo.chambers[0].modifier = Chamber.Modifier.NORMAL
 	check(d.trick_cost(preload("uid://p841mij68rn2")) == 1, "Chamber Reroll costs 1 TP")  # res://data/tricks/chamber_reroll.tres
@@ -197,17 +211,17 @@ func roulette() -> void:
 	var available_after := d.ammo.draw_pile.size() + d.ammo.discard.size()
 	check(d.tp == 4 and d.ammo.loaded_count() == 6 and available_after == available_before + returned - 3, "Three rounds spent, three refilled and 1 TP restored")
 	fresh()
-	force_sequence(1, [3, 3, 1])
+	force_sequence(1, [4, 4, 1])
 	d.spin()
 	d.resolve_spin()
 	check(d.combos.recent[1].combo == preload("uid://cslgilitgkaax") and d.combos.recent[2].combo == null, "Prefix pair survives an unmatched third category")  # res://data/combos/GG.tres
 	fresh()
-	force_sequence(1, [3, 0, 1])
+	force_sequence(1, [4, 0, 1])
 	d.spin()
 	d.resolve_spin()
 	check(d.combos.recent[1].misfire and d.combos.recent[2].bullet_id == 1 and d.combos.recent[2].combo == preload("uid://by5ygruqvboir") and d.enemy_hp == d.enemy.max_hp - 2 * DuelCatalog.BULLETS[0].amount, "Empty then Attack triggers Breath Hold")  # res://data/combos/EA.tres
 	fresh()
-	force_sequence(1, [15, 0, 10])
+	force_sequence(1, [-2, 0, 11])
 	d.spin()
 	d.resolve_spin()
 	check(not d.combos.recent[1].protected and not d.player_status.insurance and d.best_match.combo == null, "Obsolete Insurance does not create a Special pair")
@@ -221,15 +235,13 @@ func roulette() -> void:
 	check(d.state == Duel.State.VICTORY and d.combos.recent.size() == 1 and d.hp == 31 and observed.enemy_turns == enemy_turns and d.ammo.loaded_count() == 5, "Lethal first shot ends the volley and skips later shots, the enemy and reload")
 	d.state_changed.disconnect(observe)
 	d.combo_triggered.disconnect(observe_combo)
-	d.shots_per_turn = 2
 	fresh()
-	force_sequence(5, [3, 3])
+	force_sequence(5, [4, 4, 0])
 	d.spin()
 	d.resolve_spin()
-	check(d.combos.recent.size() == 2 and d.combos.recent[1].chamber_index == 0 and d.combos.recent[1].combo.id == &"C15", "Two-shot comparison wraps and can award a pair")
+	check(d.combos.recent.size() == 3 and d.combos.recent[1].chamber_index == 0 and d.combos.recent[1].combo.id == &"C15", "Three-shot volley wraps and can award a pair")
 
 func defensive_intents() -> void:
-	d.shots_per_turn = 3
 	var enemy := DuelCatalog.ENEMIES[1].duplicate() as EnemyDefinition
 	enemy.actions.assign([EnemyActionSlot.new([preload("res://data/enemy_actions/block_5.tres")])])
 	d.start(enemy, 40, 1, true)
@@ -250,7 +262,7 @@ func defensive_intents() -> void:
 	d.complete_turn()
 	check(d.foe_status.counter == 4, "Counter armed before input")
 	d.block = 2
-	force_sequence(1, [0, 11, 1])
+	force_sequence(1, [0, -1, 1])
 	d.spin()
 	d.begin_shot_sequence()
 	d.fire_next_shot()
@@ -285,10 +297,9 @@ func defensive_intents() -> void:
 	check(d.foe_status.counter == 0 and d.hp == 30, "Unused Counter expires")
 
 func transmutation_odds() -> void:
-	d.shots_per_turn = 3
 	fresh()
-	force_sequence(0, [20, 1, 1])
-	force_sequence(3, [3, 0, 0])
+	force_sequence(0, [-3, 1, 1])
+	force_sequence(3, [4, 0, 0])
 	var rng_before := d.rng.state
 	var forecast := d.preview_sequence(0)
 	var double_tap: ComboDefinition = preload("uid://dqqokh0ilws3j")  # res://data/combos/AA.tres
@@ -299,7 +310,6 @@ func transmutation_odds() -> void:
 	check(is_zero_approx(forecast.misfire_chance), "Transmutation never creates an empty chamber")
 
 func automatic_reload() -> void:
-	d.shots_per_turn = 3
 	d.pouch.assign([DuelCatalog.BULLETS[0], DuelCatalog.BULLETS[2], DuelCatalog.BULLETS[4]])
 	d.start(DuelCatalog.ENEMIES[0], 40, 31)
 	var fired := d.ammo.chambers[0].bullet

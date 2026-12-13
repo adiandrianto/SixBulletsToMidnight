@@ -2,7 +2,7 @@ class_name CampaignTutorial
 extends CanvasLayer
 ## Chapter 1 tutorial, taught inside the real Campaign: Drifter, then Rustler,
 ## then the lieutenant Quickdraw, with short notes on the reward screen and in
-## town. RunManager owns it while RunData.tutorial is set.
+## town. Snakebite teaches a separate status lesson in Chapter 2.
 ##
 ## Lessons (tutorial_lesson.gd) run in order per fight. Only lessons with
 ## Continue lock the fight's controls, and only during preparation; the rest
@@ -14,6 +14,8 @@ signal skip_requested
 
 ## Profile milestone set when the tutorial is finished or skipped.
 const COMPLETE := "tutorial_complete"
+const STATUS_COMPLETE := "tutorial_status_complete"
+const STATUS_FIGHT := &"snakebite"
 ## Prefix of the per-lesson milestones, so a retried chapter skips seen lessons.
 const SEEN := "tutorial/"
 ## Contract IDs of the three tutorial fights, in order.
@@ -92,7 +94,7 @@ static func pack_starting_bandolier(run: RunData) -> void:
 ## chapter) get none.
 func attach_combat(screen: CombatScreen, contract_id: StringName) -> void:
 	detach()
-	if contract_id not in FIGHTS:
+	if contract_id not in FIGHTS and contract_id != STATUS_FIGHT:
 		return
 	combat = screen
 	combos_seen.clear()
@@ -139,10 +141,11 @@ func _lessons_for(contract_id: StringName) -> Array[TutorialLesson]:
 		&"drifter": return _drifter_lessons()
 		&"rustler": return _rustler_lessons()
 		&"quickdraw": return _quickdraw_lessons()
+		STATUS_FIGHT: return _status_lessons()
 	return []
 
 
-## Fight 1: intent, the two-shot spin, a first combo, Guard, TP and Quick Load.
+## Fight 1: intent, the three-shot spin, a first combo, Guard, TP and Quick Load.
 func _drifter_lessons() -> Array[TutorialLesson]:
 	var standard := func(bullet: BulletDefinition) -> bool: return bullet.category == Category.ATTACK and bullet.rarity == BulletDefinition.Rarity.COMMON
 	return [
@@ -152,7 +155,7 @@ func _drifter_lessons() -> Array[TutorialLesson]:
 		TutorialLesson.make(&"golden", "This is the golden chamber. A round fired from it counts %s: damage, Block, healing, all of it. Your first spin starts here." % _golden_word(), _turn_prep.bind(1), true) \
 			.pointing(func() -> Control: return _chamber_control(_golden_index())) \
 			.unless(func() -> bool: return _golden_index() < 0),
-		TutorialLesson.make(&"spin", "In Chapter 1 your revolver fires 2 chambers a turn. SPIN & FIRE picks a starting chamber, then fires clockwise. Press SPIN & FIRE.", _turn_prep.bind(1)) \
+		TutorialLesson.make(&"spin", "Your revolver fires 3 chambers a turn. SPIN & FIRE picks a starting chamber, then fires clockwise. Press SPIN & FIRE.", _turn_prep.bind(1)) \
 			.pointing(func() -> Control: return combat.fire) \
 			.until(func() -> bool: return not _prep()),
 		TutorialLesson.make(&"double_tap", "Two Standard Rounds in a row: Double Tap, +3 damage! Matching rounds fired in a row make combos. The volley tracker shows each shot.", func() -> bool: return combos_seen.has("Double Tap")) \
@@ -189,13 +192,20 @@ func _rustler_lessons() -> Array[TutorialLesson]:
 	]
 
 
-## Fight 3: the lieutenant and status effects, starting with his opening Burn.
+## Fight 3 introduces elite bounties.
 func _quickdraw_lessons() -> Array[TutorialLesson]:
 	return [
 		TutorialLesson.make(&"lieutenant", "Quickdraw is this chapter's lieutenant: an elite who guards the way to the boss. Beat him to open the showdown.", _turn_prep.bind(1), true) \
 			.pointing(func() -> Control: return combat.get_node_or_null("%EnemyName") as Control),
-		TutorialLesson.make(&"burn_intent", "Burn! At the start of your turn Burn deals damage equal to its stacks, then halves: 3, then 1. Block soaks Burn, so a Guard Round fired now protects you.", func() -> bool: return _prep() and _intent() == Intent.BURN, true) \
+	]
+
+
+func _status_lessons() -> Array[TutorialLesson]:
+	return [
+		TutorialLesson.make(&"poison_intent", "Snakebite opens with Poison. At the start of your turn it damages HP through Block, then loses one stack. Three stacks deal 3, then 2, then 1.", _turn_prep.bind(1), true) \
 			.pointing(func() -> Control: return combat.intent),
+		TutorialLesson.make(&"burn_intent", "Snakebite can also inflict Burn. It ticks before Poison, hits Block first and halves each turn, rounding down. Three stacks deal 3, then 1.", _turn_prep.bind(1), true) \
+			.pointing(func() -> Control: return combat.player_bar),
 		TutorialLesson.make(&"burn_tick", "You're burning: the ember glow at the screen's edge and the orange part of your health bar show what Burn will take. Two Recovery Rounds in a row (Field Dressing) heal it back.", func() -> bool: return _prep() and burn_ticked, true) \
 			.pointing(func() -> Control: return combat.player_bar),
 		TutorialLesson.make(&"fire_round", "Your Fire Round burns the enemy the same way. Two Fire Rounds in a row make Ignition.", func() -> bool: return _prep() and _loaded_index(Category.BURN) >= 0) \
@@ -217,13 +227,13 @@ func reward_note(wins: int) -> void:
 func town_note(wins: int, done: bool) -> void:
 	detach()
 	if done:
-		_note(&"done", "Tutorial complete! The rounds you didn't start with are waiting in the Loadout. Good hunting.")
+		_note(&"done", "The basics are complete! The rounds you didn't start with are waiting in the Loadout. Good hunting.")
 	elif wins == 0:
 		_note(&"town", "This is town. Take a bounty from the Bounty Board to start your first fight. Your first bounty: Drifter.")
 	elif wins == 1:
 		_note(&"town_2", "Between fights: the Doctor heals, the Gunsmith sells rounds, and the Loadout picks what you carry. Next bounty: Rustler.")
 	else:
-		_note(&"town_3", "The lieutenant, Quickdraw, is on the Bounty Board. He fights with fire. Your Fire Rounds wait in the Loadout if you want to pack them.")
+		_note(&"town_3", "The lieutenant, Quickdraw, is on the Bounty Board. Beat him to unlock the showdown.")
 
 
 ## A town or reward note: Continue just closes it; nothing is locked.

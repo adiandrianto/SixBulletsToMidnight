@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bvdjif7lm7ews" path="res://campaign/chapter_data.gd" id="1"]
 [ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="2"]
 [ext_resource type="Resource" uid="uid://7xxxiqam4y74" path="res://campaign/reward_pools/chapter_03_rewards.tres" id="9_sn7xi"]
+[ext_resource type="Resource" path="res://campaign/story/chapter_03_before_boss.tres" id="before_boss"]
 [ext_resource type="Resource" uid="uid://bwkpr2fsvnjix" path="res://data/bosses/laughing_jackal/laughing_jackal_contract.tres" id="boss"]
 [ext_resource type="Resource" uid="uid://br21hypff4rwn" path="res://run/contracts/cardsharp.tres" id="c_cardsharp"]
 [ext_resource type="Resource" uid="uid://bloty4clcrkvy" path="res://run/contracts/duelist.tres" id="c_duelist"]
@@ -10,7 +11,7 @@
 [ext_resource type="Resource" uid="uid://dyyg20akhwu0q" path="res://run/contracts/silver_tongue.tres" id="c_silver_tongue"]
 [ext_resource type="Resource" uid="uid://d4d6fnwai2bpj" path="res://run/contracts/stagecoach_guard.tres" id="c_stagecoach_guard"]
 [ext_resource type="Resource" uid="uid://en6brihssus8" path="res://run/contracts/undertaker.tres" id="c_undertaker"]
-[ext_resource type="Resource" path="res://campaign/story/chapter_03_intro.tres" id="story_intro"]
+[ext_resource type="Resource" uid="uid://boywwl2nxtcma" path="res://campaign/story/chapter_03_intro.tres" id="story_intro"]
 [ext_resource type="Resource" uid="uid://di6rqjbcs87mw" path="res://run/lieutenants/veteran.tres" id="veteran"]
 
 [resource]
@@ -25,6 +26,7 @@ veteran_variant = ExtResource("veteran")
 next_chapter_id = &"chapter_04"
 reward_pool = ExtResource("9_sn7xi")
 intro = ExtResource("story_intro")
+before_boss = ExtResource("before_boss")
 progression_focus = "Poison and Burn ammunition and status builds. Enemies Counter and guard more often."
 max_ammunition_rarity = 1
 restricted_ammunition_categories = PackedInt32Array()

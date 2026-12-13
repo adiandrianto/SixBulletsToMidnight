@@ -1,19 +1,24 @@
-[gd_resource type="Resource" script_class="ChapterIntro" format=3]
+[gd_resource type="Resource" script_class="ChapterIntro" format=3 uid="uid://csruftfpowupu"]
 
-[ext_resource type="Script" path="res://campaign/story/chapter_intro.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/story/chapter_01.svg" id="2"]
-
+[ext_resource type="Script" uid="uid://dxib11kpduab8" path="res://campaign/story/chapter_intro.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dpi2sitx0esg7" path="res://assets/story/chapter_01.svg" id="2"]
 [ext_resource type="PackedScene" path="res://campaign/story/forge.tscn" id="scene"]
 
 [resource]
 script = ExtResource("1")
-chapter_number = 1
 hour = "Six O'Clock"
-clock_hour = 6
-place = "Dustwater · the Gunsmith's back room"
-layout = 0
+place = "Dustwater · The Gunsmith's Workshop"
 illustration = ExtResource("2")
 animated_art = ExtResource("scene")
-accent = Color(0.937, 0.882, 0.78, 1)
-start_label = "Start the hunt"
-lines = "> The forge glows. The Gambler sets a small silver cross on the anvil.\nGUNSMITH: That's Lucille's.\nGAMBLER: She gave it to me this morning. Said I needed it more than she did.\nGUNSMITH: And tonight Vane took her up to the chapel on the hill. You know what happens at midnight.\nGAMBLER: She stops being Lucille. Unless the one who bit her is in the ground first.\nGUNSMITH: Then you'll want this melted into your iron.\n> He pours. The silver runs into one chamber of the cylinder and cools gold in the firelight.\nGUNSMITH: One chamber. Whatever leaves it hits twice as hard. Holy things don't like to be wasted.\nGAMBLER: Six chambers. Six hours.\nGUNSMITH: Five of his stand between you and him. His Grave Rider's on the road tonight, digging holes for anyone who comes looking.\nGUNSMITH: Start there. And learn to aim, boy."
+start_label = "Start the Hunt"
+lines = "> The Gambler places a small silver cross on the anvil.
+GUNSMITH: Lucille's?
+GAMBLER: She gave it to me this morning.
+GUNSMITH: Vane took her to the chapel. The bite won't claim her until midnight.
+GAMBLER: Then he's got six hours left.
+GUNSMITH: Not with ordinary iron.
+> The Gunsmith works the silver into a single chamber of the revolver. It glows gold in the firelight.
+GUNSMITH: Anything fired through that chamber carries her blessing. Twice the strength.
+GAMBLER: Six chambers. Six hours.
+GUNSMITH: Vane's got five servants between you and that chapel. Start with the Gravedigger.
+GAMBLER: Tell him to leave a hole for his master."

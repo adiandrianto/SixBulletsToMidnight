@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ChapterIntro" format=3 uid="uid://5mrl4rtmehqi"]
+
+[ext_resource type="Script" uid="uid://dxib11kpduab8" path="res://campaign/story/chapter_intro.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+kind = 1
+chapter_number = 4
+hour = "Nine O'Clock"
+clock_hour = 9
+place = "Cinder Gulch · The Burned Settlement"
+start_label = "Start Showdown"
+lines = "MARSHAL: You know the penalty for murder in my town?
+GAMBLER: Depends. How many people were in those houses?
+MARSHAL: I kept order.
+GAMBLER: You kept the ashes."
