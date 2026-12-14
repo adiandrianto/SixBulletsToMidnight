@@ -17,7 +17,10 @@ func win_hunt(manager: RunManager, contract: BountyData) -> EnemyDefinition:
 	combat.combat_finished.emit(true, 30, combat.duel.pouch)
 	combat.combat_finished.emit(true, 30, combat.duel.pouch)
 	await get_tree().process_frame
-	(manager.current as RewardScreen).choice_requested.emit(AmmunitionRewards.SKIP)
+	# Every win, the boss's included, ends on a reward screen.
+	if manager.current is RewardScreen:
+		(manager.current as RewardScreen).choice_requested.emit(AmmunitionRewards.SKIP)
+		await get_tree().process_frame
 	return fought
 
 func selection_and_order(chapter: ChapterData) -> void:
@@ -151,8 +154,15 @@ func exercise() -> void:
 				await win_hunt(manager, lieutenant)
 		manager.select_contract(chapter.gang_leader, manager.current)
 		var combat := manager.current as CombatScreen
+		var max_hp := run.max_hp
 		combat.combat_finished.emit(true, 20, combat.duel.pouch)
 		await get_tree().process_frame
+		if index < 5:
+			check(run.max_hp == max_hp + RewardRules.BOSS_MAX_HP, "Chapter %d boss raises max HP by %d" % [index + 1, RewardRules.BOSS_MAX_HP])
+			check(manager.current is RewardScreen, "Chapter %d boss opens its reward" % [index + 1])
+			if manager.current is RewardScreen:
+				(manager.current as RewardScreen).choice_requested.emit(AmmunitionRewards.SKIP)
+				await get_tree().process_frame
 	check(run.status == RunData.Status.VICTORY and manager.current is RunResult, "Final victory")
 	manager.start_chapter(manager.campaign.chapters[3])
 	manager.select_contract(manager.offered[0], manager.current)

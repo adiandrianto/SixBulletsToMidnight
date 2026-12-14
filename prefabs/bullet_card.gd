@@ -110,13 +110,16 @@ func refresh_card() -> void:
 	var category := BulletPresentation.category(bullet)
 	var rarity := BulletPresentation.rarity(bullet)
 	var values := BulletPresentation.effect_values(bullet)
-	text = "%s\n%s · %s%s\n%s" % [bullet.title, category, rarity,
+	text = "%s%s\n%s · %s%s\n%s" % [bullet.title, " (engraved +%d)" % RunData.engraving(bullet) if RunData.engraving(bullet) > 0 else "", category, rarity,
 		" · " + values if not values.is_empty() else "", bullet.description]
 	if not context.is_empty():
 		text += "\n" + context
 	tooltip_text = text
 	%Icon.texture = BulletPresentation.CATEGORY_ART.get(bullet.category)
 	%NameLabel.text = bullet.title.trim_suffix(" Round")
+	var engraved := RunData.engraving(bullet)
+	if engraved > 0:
+		%NameLabel.text += " +%d" % engraved
 	%RarityFrame.self_modulate = get_theme_color(BulletPresentation.rarity(bullet).to_lower(), &"Bullet")
 	%RarityLabel.text = rarity.to_upper()
 	%Amount.text = values

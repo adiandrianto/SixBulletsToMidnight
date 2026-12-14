@@ -108,6 +108,57 @@ var pouch_full: bool:
 func copies_of(bullet: BulletDefinition) -> int:
 	return pouch.reduce(func(total: int, carried: BulletDefinition) -> int: return total + int(carried.id == bullet.id), 0)
 
+## Engraving: +1 to a round's value, at most MAX_ENGRAVING times on one round.
+## An engraved round is its own copy of the definition (same id), so it fires,
+## counts and packs like any other copy; the level is saved per pouch slot.
+const MAX_ENGRAVING := 2
+const ENGRAVABLE_CATEGORIES := [BulletDefinition.Category.ATTACK, BulletDefinition.Category.GUARD, BulletDefinition.Category.RECOVERY]
+const ENGRAVABLE_EFFECTS := [BulletDefinition.Effect.DAMAGE, BulletDefinition.Effect.BLOCK, BulletDefinition.Effect.HEAL,
+	BulletDefinition.Effect.DOUBLE_HIT, BulletDefinition.Effect.COUNTER]
+
+static func engraving(bullet: BulletDefinition) -> int:
+	return int(bullet.get_meta(&"engraving", 0)) if bullet else 0
+
+static func can_engrave(bullet: BulletDefinition) -> bool:
+	return bullet != null and bullet.category in ENGRAVABLE_CATEGORIES and bullet.effect in ENGRAVABLE_EFFECTS \
+		and engraving(bullet) < MAX_ENGRAVING
+
+## Pouch slots that can take an engraving.
+func engravable_slots() -> Array[int]:
+	var slots: Array[int] = []
+	for i in pouch.size():
+		if can_engrave(pouch[i]):
+			slots.append(i)
+	return slots
+
+## Engraves one more level on the round in this pouch slot. False if it can't.
+func engrave(slot: int, levels := 1) -> bool:
+	if slot < 0 or slot >= pouch.size() or not can_engrave(pouch[slot]):
+		return false
+	var base := pouch[slot]
+	var level := mini(engraving(base) + levels, MAX_ENGRAVING)
+	var engraved := base.duplicate() as BulletDefinition
+	engraved.amount = base.amount + level - engraving(base)
+	engraved.set_meta(&"engraving", level)
+	pouch[slot] = engraved
+	return true
+
+## Engraving level per pouch slot, for saves.
+func engraving_levels() -> Array[int]:
+	var levels: Array[int] = []
+	for bullet in pouch:
+		levels.append(engraving(bullet))
+	return levels
+
+func restore_engravings(levels: Array) -> void:
+	for i in mini(levels.size(), pouch.size()):
+		var level := int(levels[i])
+		if level > 0 and engraving(pouch[i]) == 0:
+			var engraved := pouch[i].duplicate() as BulletDefinition
+			engraved.amount += level
+			engraved.set_meta(&"engraving", level)
+			pouch[i] = engraved
+
 ## Copies kept in town, keyed by round ID. New purchases are packed automatically.
 var held_back: Dictionary[int, int] = {}
 

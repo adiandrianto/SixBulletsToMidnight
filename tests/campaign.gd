@@ -41,6 +41,16 @@ func exercise() -> void:
 	var combat := runs.current as CombatScreen
 	combat.combat_finished.emit(true, 7, combat.duel.pouch)
 	await process_frame
+	check(runs.current is RewardScreen and initial.max_hp == 30 + RewardRules.BOSS_MAX_HP, "Boss win raises max HP and opens its reward")
+	var boss_reward := runs.current as RewardScreen
+	var trinkets_before := initial.owned_trinkets.size()
+	var trinket_index := boss_reward.choices.find_custom(func(c: RewardChoice) -> bool: return c.kind == RewardChoice.Kind.TRINKET)
+	check(boss_reward.choices.size() == RewardRules.BOSS_AMMO + 1 and trinket_index >= 0, "Boss offers rounds or a trinket")
+	boss_reward.choice_requested.emit(trinket_index)
+	await process_frame
+	check(initial.owned_trinkets.size() == trinkets_before + 1, "Boss trinket claimed")
+	check(int(campaign.data.campaign.chapter_checkpoint.get("max_hp", 0)) == initial.max_hp and campaign.data.campaign.chapter_checkpoint.owned_trinkets.size() == trinkets_before + 1,
+		"Chapter entry saved after the boss reward")
 	runs.run_finished.emit(initial)
 	var loaded := SaveManager.new(fixture.path).load_campaign()
 	check(loaded.profile.total_attempts == 1 and loaded.profile.total_victories == 0, "Chapter win keeps the campaign active")

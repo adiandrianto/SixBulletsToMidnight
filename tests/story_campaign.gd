@@ -99,6 +99,8 @@ func clear_chapter(runs: RunManager) -> void:
 	await fight(runs, chapter.gang_leader, true)
 	if chapter.after_boss:
 		finish_story(runs, chapter.after_boss)
+	skip_reward(runs)
+	await get_tree().process_frame
 	if run.chapter != chapter:
 		finish_story(runs, run.chapter.intro)
 

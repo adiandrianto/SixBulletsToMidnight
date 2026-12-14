@@ -1,0 +1,210 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" uid="uid://dh2ecxp0pmrrd" path="res://ui/font/static/Bitter-Bold.ttf" id="4_3f5ng"]
+[ext_resource type="Texture2D" path="res://assets/reserve_bullet_icon.png" id="card_icon"]
+[ext_resource type="Script" path="res://run/rewards/reward_option_card.gd" id="script"]
+[ext_resource type="Theme" uid="uid://d4kuy1n0ww4b2" path="res://prefabs/bullet_theme.tres" id="theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o11t1"]
+bg_color = Color(0, 0, 0, 0)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gnmpg"]
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_612qp"]
+bg_color = Color(0.8509804, 0.68235296, 0.37254903, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxEmpty" id="hit_empty"]
+
+[sub_resource type="StyleBoxFlat" id="hit_pressed"]
+bg_color = Color(1, 0.83, 0.42, 0.14)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.83, 0.42, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="hit_hover"]
+bg_color = Color(1, 1, 1, 0.07)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="hit_focus"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.83, 0.42, 0.9)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[node name="TrinketRewardCard" type="PanelContainer"]
+custom_minimum_size = Vector2(0, 112)
+offset_right = 150.0
+offset_bottom = 112.0
+size_flags_horizontal = 3
+theme = ExtResource("theme")
+theme_type_variation = &"Bullet"
+script = ExtResource("script")
+title = "Trinket"
+badge = ""
+amount_text = ""
+effect_text = "Trinket"
+description = "A random trinket."
+icon = ExtResource("card_icon")
+accent = Color(0.72, 0.6, 0.85, 1)
+action = "TAKE"
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 2
+
+[node name="RarityFrame" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_o11t1")
+
+[node name="Icon" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer/RarityFrame"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("card_icon")
+stretch_mode = 3
+
+[node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Trinket"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="RarityBadge" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/panel = SubResource("StyleBoxFlat_gnmpg")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/RarityBadge"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_right = 4
+
+[node name="RarityLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/RarityBadge/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Amount" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.77254903, 0.2784314, 1)
+theme_override_fonts/font = ExtResource("4_3f5ng")
+theme_override_font_sizes/font_size = 16
+text = ""
+
+[node name="Effect" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.77254903, 0.2784314, 1)
+theme_override_fonts/font = ExtResource("4_3f5ng")
+theme_override_font_sizes/font_size = 16
+text = "Trinket"
+
+[node name="Description" type="Label" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.82, 0.78, 0.7, 1)
+theme_override_font_sizes/font_size = 9
+text = "A random trinket."
+autowrap_mode = 3
+text_overrun_behavior = 3
+max_lines_visible = 2
+
+[node name="ActionBar" type="PanelContainer" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_styles/panel = SubResource("StyleBoxFlat_612qp")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ActionBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 2
+
+[node name="ActionRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ActionBar/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ActionLabel" type="Label" parent="MarginContainer/VBoxContainer/ActionBar/MarginContainer/ActionRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08627451, 0.0627451, 0.050980393, 1)
+theme_override_fonts/font = ExtResource("4_3f5ng")
+theme_override_font_sizes/font_size = 12
+text = "TAKE"
+vertical_alignment = 1
+
+[node name="HitArea" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("hit_empty")
+theme_override_styles/pressed = SubResource("hit_pressed")
+theme_override_styles/hover = SubResource("hit_hover")
+theme_override_styles/hover_pressed = SubResource("hit_pressed")
+theme_override_styles/disabled = SubResource("hit_empty")
+theme_override_styles/focus = SubResource("hit_focus")

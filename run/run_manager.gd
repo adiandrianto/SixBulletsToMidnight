@@ -175,7 +175,7 @@ func show_reward(contract: BountyData, recovered: int, payout: int, progress: Ob
 			if item:
 				data.owned_trinkets.append(item.id)
 		var stand_options := AmmunitionRewards.draw(rng, contract.reward_profile, data.addable(query.last_stand_ammunition())) if data.stand.awards_ammunition(contract) else ([] as Array[BulletDefinition])
-		finish_reward(contract, recovered, stand_options, payout, item, progress)
+		finish_reward(contract, recovered, RewardChoice.from_bullets(stand_options), payout, item, progress)
 		return
 	if contract.awards_trinket():
 		item = TrinketManager.random_unowned(data, rng, query.campaign_trinkets(data.chapter, data.eligible_trinket_ids))
@@ -183,44 +183,135 @@ func show_reward(contract: BountyData, recovered: int, payout: int, progress: Ob
 		data.owned_trinkets.append(item.id)
 		# Saved with the reward checkpoint below.
 		campaign.acquire_campaign_reward(Collection.Kind.TRINKET, String(item.id), data)
-	var options := AmmunitionRewards.draw(rng, contract.reward_profile, data.addable(query.campaign_ammunition(data.chapter, data.eligible_ammunition_ids)), 3, data.chapter)
-	if not contract.awards_ammunition():
-		options.clear()
-	finish_reward(contract, recovered, options, payout, item, progress)
+	var pool := data.addable(query.campaign_ammunition(data.chapter, data.eligible_ammunition_ids))
+	var choices: Array[RewardChoice] = []
+	if contract in data.lieutenants:
+		choices = lieutenant_choices(pool, contract.awards_ammunition())
+	elif contract.awards_ammunition():
+		choices = RewardChoice.from_bullets(AmmunitionRewards.draw(rng, contract.reward_profile, pool, RewardRules.REGULAR_AMMO, data.chapter))
+	finish_reward(contract, recovered, choices, payout, item, progress)
 
 
-func finish_reward(contract: BountyData, recovered: int, options: Array[BulletDefinition], payout: int, item: TrinketData, progress: ObjectiveProgress) -> void:
+## 1-based position of a chapter in the campaign (1 when it isn't listed).
+func chapter_number(chapter: ChapterData = null) -> int:
+	return maxi(1, campaign.chapters.find(chapter if chapter else data.chapter) + 1)
+
+
+## Lieutenant reward: a random mix of Uncommon/Rare rounds, maybe a Heal card
+## and, from chapter 4, maybe an Engraving card (RewardRules).
+func lieutenant_choices(pool: Array[BulletDefinition], with_rounds := true) -> Array[RewardChoice]:
+	var number := chapter_number()
+	var specials: Array[RewardChoice] = []
+	if rng.randf() < RewardRules.LIEUTENANT_HEAL_CHANCE:
+		specials.append(RewardChoice.heal(RewardRules.heal_amount(data.max_hp)))
+	if number >= RewardRules.ENGRAVE_FROM_CHAPTER and not data.engravable_slots().is_empty() \
+			and rng.randf() < RewardRules.LIEUTENANT_ENGRAVE_CHANCE:
+		specials.append(RewardChoice.engrave())
+	var choices: Array[RewardChoice] = []
+	if with_rounds:
+		var count := RewardRules.LIEUTENANT_CARDS - specials.size()
+		choices = RewardChoice.from_bullets(AmmunitionRewards.draw_by_rarity(rng, pool, count, RewardRules.lieutenant_rare_chance(number)))
+	choices.append_array(specials)
+	return choices
+
+
+## Boss reward: Uncommon rounds (Rare from chapter 4) or a random trinket.
+func boss_choices(chapter: ChapterData) -> Array[RewardChoice]:
+	var number := chapter_number(chapter)
+	var pool := data.addable(campaign.collection.campaign_ammunition(chapter, data.eligible_ammunition_ids))
+	var choices := RewardChoice.from_bullets(AmmunitionRewards.draw_by_rarity(rng, pool, RewardRules.BOSS_AMMO, RewardRules.boss_rare_chance(number)))
+	var trinket := TrinketManager.random_unowned(data, rng, campaign.collection.campaign_trinkets(chapter, data.eligible_trinket_ids))
+	if trinket:
+		choices.append(RewardChoice.item(trinket))
+	return choices
+
+
+func finish_reward(contract: BountyData, recovered: int, choices: Array[RewardChoice], payout: int, item: TrinketData, progress: ObjectiveProgress) -> void:
 	refresh_shop_stock()
-	var pending := {"contract": contract.id, "options": options.map(func(b: BulletDefinition): return str(b.id)),
+	checkpoint(reward_pending(contract, choices, recovered, payout, item, progress))
+	open_reward(contract, recovered, choices, payout, item, progress)
+
+
+func reward_pending(contract: BountyData, choices: Array[RewardChoice], recovered: int, payout: int, item: TrinketData, progress: ObjectiveProgress, boss := false) -> Dictionary:
+	return {"contract": contract.id, "options": choices.map(func(c: RewardChoice): return c.save()),
 		"objective": progress.objective.id if progress else "",
-		"objective_status": progress.status if progress else 0, "recovered": recovered, "money": payout, "item": item.id if item else ""}
-	checkpoint(pending)
-	open_reward(contract, recovered, options, payout, item, progress)
+		"objective_status": progress.status if progress else 0, "recovered": recovered, "money": payout,
+		"item": item.id if item else "", "boss": boss}
 
 
-func open_reward(contract: BountyData, recovered: int, options: Array[BulletDefinition], payout: int, item: TrinketData, progress: ObjectiveProgress) -> void:
+## after runs once the reward is claimed (show_town for hunts).
+func open_reward(contract: BountyData, recovered: int, choices: Array, payout: int, item: TrinketData, progress: ObjectiveProgress, boss := false) -> RewardScreen:
 	var screen := router.open(REWARD) as RewardScreen
-	screen.display(contract, recovered, options, payout, item, progress)
+	var offered: Array[RewardChoice] = []
+	for option in choices:
+		offered.append(option if option is RewardChoice else RewardChoice.ammo(option))
+	screen.display(contract, recovered, offered, payout, item, progress)
+	if boss:
+		screen.title.text = "%s · Showdown won" % contract.display_name
+		screen.add_note("+%d Max HP" % RewardRules.BOSS_MAX_HP)
 	if data.loadout_rounds().size() >= data.pouch_capacity:
 		screen.note_full_bandolier(data.pouch_capacity)
-	screen.choice_requested.connect(claim_reward.bind(screen, options))
+	var after := enter_after_boss if boss else show_town
+	screen.choice_requested.connect(claim_reward.bind(screen, offered, after))
+	screen.engrave_requested.connect(claim_engraving.bind(screen, after))
 	if data.tutorial:
 		tutorial().reward_note(data.regular_bounty_wins)
+	return screen
 
 
-func claim_reward(index: int, screen: RewardScreen, options: Array[BulletDefinition]) -> void:
+func claim_reward(index: int, screen: RewardScreen, choices: Array[RewardChoice], after: Callable = show_town) -> void:
 	if not router.is_current(screen):
 		return
-	# A reward always joins the master pouch. With the bandolier packed full,
-	# show_town() holds the new round back in town for the Loadout.
-	if AmmunitionRewards.apply_choice(index, options, data.pouch):
-		if index != AmmunitionRewards.SKIP:
-			# First-time acquisition of a Discovery round unlocks it; saved by show_town().
-			campaign.acquire_campaign_reward(Collection.Kind.AMMUNITION, str(options[index].id), data)
-		UiSfxPlayer.cue(self, &"reward_collected" if index != AmmunitionRewards.SKIP else &"ui_click")
-		if data.stand and data.boss_completed:
-			advance_stand_cycle()
-		show_town()
+	if index != AmmunitionRewards.SKIP:
+		if index < 0 or index >= choices.size():
+			return
+		var choice := choices[index]
+		match choice.kind:
+			RewardChoice.Kind.AMMO:
+				# A reward always joins the master pouch. With the bandolier packed full,
+				# show_town() holds the new round back in town for the Loadout.
+				data.pouch.append(choice.bullet)
+				# First-time acquisition of a Discovery round unlocks it; saved by show_town().
+				campaign.acquire_campaign_reward(Collection.Kind.AMMUNITION, str(choice.bullet.id), data)
+			RewardChoice.Kind.HEAL:
+				set_hp(mini(data.max_hp, data.hp + choice.amount))
+			RewardChoice.Kind.TRINKET:
+				if choice.trinket.id not in data.owned_trinkets:
+					data.owned_trinkets.append(choice.trinket.id)
+					campaign.acquire_campaign_reward(Collection.Kind.TRINKET, String(choice.trinket.id), data)
+			RewardChoice.Kind.ENGRAVE:
+				# Second step: the player picks the round (engrave_requested).
+				screen.show_engraving(data.pouch, data.engravable_slots())
+				return
+	UiSfxPlayer.cue(self, &"reward_collected" if index != AmmunitionRewards.SKIP else &"ui_click")
+	if data.stand and data.boss_completed:
+		advance_stand_cycle()
+	after.call()
+
+
+func claim_engraving(slot: int, screen: RewardScreen, after: Callable = show_town) -> void:
+	if not router.is_current(screen) or not data.engrave(slot):
+		return
+	UiSfxPlayer.cue(self, &"reward_collected")
+	after.call()
+
+
+func parse_choices(saved: Array) -> Array[RewardChoice]:
+	var choices: Array[RewardChoice] = []
+	for text in saved:
+		var choice := RewardChoice.parse(str(text))
+		if choice:
+			choices.append(choice)
+	return choices
+
+
+## The boss reward is claimed: re-commit the new chapter's entry (so a Retry
+## keeps the reward) and go there.
+func enter_after_boss() -> void:
+	if active_mode == GameMode.CAMPAIGN and not data.stand:
+		campaign.data.campaign.chapter_checkpoint.clear()
+	checkpoint()
+	enter_chapter()
 
 
 func show_result(_won: bool) -> void:
@@ -1007,6 +1098,8 @@ func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition],
 			var next := campaign.find_chapter(data.chapter.next_chapter_id)
 			if next:
 				var farewell := data.chapter.after_boss
+				var beaten := data.chapter
+				var rewards := boss_choices(beaten)
 				campaign.complete_chapter(data.chapter, data)
 				data.chapter = next
 				campaign.setup_chapter_spin_count(next)
@@ -1020,16 +1113,20 @@ func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition],
 				data.showdown_roster_ids.clear()
 				data.lieutenants = next.lieutenant_pool.duplicate()
 				data.offers_generated = false
-				set_hp(health)
+				# Beating a boss always raises max HP (and heals as much).
+				data.max_hp += RewardRules.BOSS_MAX_HP
+				set_hp(mini(data.max_hp, health + RewardRules.BOSS_MAX_HP))
 				refresh_shop_stock()
 				fit_bandolier()
 				generate_offers()
-				# Commit the win before the player can leave during a story scene.
-				checkpoint()
+				# Commit the win (and the boss reward still to pick) before the
+				# player can leave during a story scene.
+				checkpoint(reward_pending(contract, rewards, 0, payout, null, null, true))
+				var reward := open_reward.bind(contract, 0, rewards, payout, null, null, true)
 				if play_story and farewell:
-					screen.show_boss_dialogue(farewell).finished.connect(enter_chapter, CONNECT_ONE_SHOT)
+					screen.show_boss_dialogue(farewell).finished.connect(func() -> void: reward.call(), CONNECT_ONE_SHOT)
 				else:
-					enter_chapter()
+					reward.call()
 				return
 		else:
 			complete_hunt(contract, health, payout, progress, duel)
@@ -1181,7 +1278,7 @@ func checkpoint(pending := {}, encounter: StringName = &"") -> void:
 func run_snapshot(pending: Dictionary, encounter: StringName) -> Dictionary:
 	var state := {"chapter": data.chapter.id, "encounter": encounter, "max_hp": data.max_hp,
 		"seed": str(data.run_seed), "rng": str(rng.state), "pending": pending,
-		"pouch": data.pouch.map(func(b: BulletDefinition): return str(b.id)), "tutorial": data.tutorial,
+		"pouch": data.pouch.map(func(b: BulletDefinition): return str(b.id)), "engravings": data.engraving_levels(), "tutorial": data.tutorial,
 		"reserved_ammo": data.loadout_rounds(true).map(func(b: BulletDefinition): return str(b.id)),
 		"assigned_elites": true, "lieutenants": data.lieutenants.map(func(target: BountyData): return target.id),
 		"combos": data.combo_activations, "new_tricks": data.new_trick_ids, "new_ammo": data.new_ammunition_ids,
@@ -1301,6 +1398,7 @@ func restore_run(state: Dictionary, chapter: ChapterData, stand: LastStandRun = 
 			data.pouch.append(bullet)
 	if data.pouch.is_empty():
 		data.pouch = DuelCatalog.starting_pouch()
+	data.restore_engravings(state.get("engravings", []))
 	data.tutorial = bool(state.get("tutorial", false)) and not stand and not CampaignTutorial.is_complete(campaign.data.profile)
 	for id in state.get("reserved_ammo", []):
 		var bullet := DuelCatalog.bullet_by_id(str(id))
@@ -1321,6 +1419,11 @@ func restore_run(state: Dictionary, chapter: ChapterData, stand: LastStandRun = 
 		campaign.active_attempt = data
 		campaign.setup_chapter_spin_count(chapter)
 	var pending: Dictionary = state.pending
+	if not stand and pending.get("boss", false):
+		for beaten in campaign.chapters:
+			if beaten.gang_leader and beaten.gang_leader.id == pending.contract:
+				open_reward(beaten.gang_leader, 0, parse_choices(pending.options), int(pending.money), null, null, true)
+				return
 	var reward_contracts := chapter.contract_pool + data.lieutenants
 	if stand and chapter.gang_leader:
 		reward_contracts.append(chapter.gang_leader)
@@ -1331,11 +1434,7 @@ func restore_run(state: Dictionary, chapter: ChapterData, stand: LastStandRun = 
 				reward_contracts.append(load("res://run/contracts".path_join(file)))
 	for contract in reward_contracts:
 		if pending.get("contract", "") == contract.id:
-			var options: Array[BulletDefinition] = []
-			for id: String in pending.options:
-				var bullet := DuelCatalog.bullet_by_id(id)
-				if bullet:
-					options.append(bullet)
+			var options := parse_choices(pending.options)
 			var progress: ObjectiveProgress
 			for objective in objectives:
 				if objective.id == pending.objective:

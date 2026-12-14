@@ -261,3 +261,28 @@ Only Chapter I uses its boss today; II-VI are ready for their chapters.
 - The Remove tab and paid round removal are gone. A full bandolier no longer blocks
   the shop: bought rounds are packed while there is room and otherwise wait in
   town for the Loadout, like rewards.
+
+## Campaign rewards
+- Tuning lives in `run/rewards/reward_rules.gd` (`RewardRules`).
+- Regular bounty: pick one of 2 rounds (`REGULAR_AMMO`).
+- Lieutenant: 3 cards. A Heal card (15% of max HP, rounded down) joins with
+  `LIEUTENANT_HEAL_CHANCE`; from chapter 4 an Engraving card joins with
+  `LIEUTENANT_ENGRAVE_CHANCE`; the rest are Uncommon rounds, each Rare with 10%
+  (chapters 1–3) or 25% (chapters 4–6). A pool without that rarity falls back
+  to the other one, then to any round.
+- Boss: +3 max HP and 3 HP automatically on the win, then pick between 2 rounds
+  (Uncommon in chapters 1–3, Rare after) and a random trinket. The screen opens
+  after the farewell scene; claiming it re-saves the new chapter's entry so a
+  Retry keeps the reward. The final boss ends the run as before.
+- Cards are `RewardChoice` (round, heal, trinket, engrave), saved in a pending
+  reward as short strings; a bare round id still loads as a round.
+- Card scenes: rounds use `bullet_reward_card.tscn`; `engraving_reward_card.tscn`,
+  `heal_reward_card.tscn` and `trinket_reward_card.tscn` share
+  `RewardOptionCard` (title, badge, amount, effect, description, icon, accent and
+  action are set per scene in the inspector).
+- Engraving: picking the card opens a round picker (copies at the same level
+  show once). `RunData.engrave(slot)` replaces that pouch slot with a copy of the
+  definition (same id) with `amount + 1`, up to `MAX_ENGRAVING` (+2). Only
+  Attack, Guard and Recovery rounds with a plain value effect can be engraved.
+  Levels are saved per pouch slot (`engravings` in the run snapshot). Bullet
+  cards show the level after the name ("Steel +1").

@@ -19,6 +19,28 @@ static func draw(rng: RandomNumberGenerator, profile: RewardProfile = null,
 		options.append(pool.pop_at(pick(rng, weights)))
 	return options
 
+## Up to count different rounds of a set rarity: each option is Rare with
+## rare_chance, otherwise base_rarity. When that rarity has run out the other
+## one is used, then any eligible round, so an option is never lost.
+static func draw_by_rarity(rng: RandomNumberGenerator, eligible: Array[BulletDefinition], count: int,
+		rare_chance: float, base_rarity := BulletDefinition.Rarity.UNCOMMON) -> Array[BulletDefinition]:
+	var pool := eligible.filter(func(bullet: BulletDefinition) -> bool: return bullet != null)
+	var options: Array[BulletDefinition] = []
+	for i in count:
+		if pool.is_empty():
+			break
+		var wanted := BulletDefinition.Rarity.RARE if rng.randf() < rare_chance else base_rarity
+		var fallback := base_rarity if wanted == BulletDefinition.Rarity.RARE else BulletDefinition.Rarity.RARE
+		var candidates := pool.filter(func(b: BulletDefinition) -> bool: return b.rarity == wanted)
+		if candidates.is_empty():
+			candidates = pool.filter(func(b: BulletDefinition) -> bool: return b.rarity == fallback)
+		if candidates.is_empty():
+			candidates = pool
+		var chosen: BulletDefinition = candidates[rng.randi_range(0, candidates.size() - 1)]
+		pool.erase(chosen)
+		options.append(chosen)
+	return options
+
 ## Index chosen by weight. Negative weights count as 0; when every weight is 0
 ## the choice is uniform. weights must not be empty.
 static func pick(rng: RandomNumberGenerator, weights: PackedFloat32Array) -> int:

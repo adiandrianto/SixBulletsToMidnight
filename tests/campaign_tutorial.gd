@@ -188,6 +188,10 @@ func full_tutorial() -> void:
 
 	runs.select_contract(data.chapter.gang_leader, town())
 	await win(runs.current as CombatScreen)
+	if runs.current is RewardScreen:
+		check((runs.current as RewardScreen).title.text.ends_with("Showdown won"), "The boss ends on its own reward screen")
+		runs.current.skip_button.pressed.emit()
+		await get_tree().process_frame
 	var snake := preload("res://run/contracts/snakebite.tres") as BountyData
 	data.regular_bounty_wins = snake.enemy.required_bounty_wins
 	runs.select_contract(snake, town())
