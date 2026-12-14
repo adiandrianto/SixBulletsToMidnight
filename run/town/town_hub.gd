@@ -135,7 +135,7 @@ func _choose_contract(target: BountyData) -> void:
 	if needs_ammo_change:
 		start_hunt.tooltip_text = "Pack %d to %d rounds in the Bandolier to start a hunt." % [BountyRun.MIN_POUCH, data.pouch_capacity]
 		return
-	start_hunt.tooltip_text = "Hunt %s" % data.encounter_enemy(chosen_contract).title if chosen_contract else "Take a contract at the bounty board first."
+	start_hunt.tooltip_text = "Hunt %s" % data.encounter_name(chosen_contract) if chosen_contract else "Take a contract at the bounty board first."
 
 func _loadout_changed() -> void:
 	_choose_contract(chosen_contract)

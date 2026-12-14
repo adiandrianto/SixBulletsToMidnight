@@ -1004,14 +1004,19 @@ func begin_encounter(contract: BountyData) -> void:
 	UiSfxPlayer.cue(self, &"showdown_started" if showdown else &"contract_accepted")
 	var group: Array[EnemyDefinition] = []
 	if showdown:
+		# The boss and its bodyguards, then any surviving lieutenants, up to three.
 		data.showdown_roster_ids.clear()
+		group = contract.group()
 		for member in data.showdown_roster():
-			group.append(member.enemy)
-			data.showdown_roster_ids.append(member.id)
+			if member == contract:
+				data.showdown_roster_ids.append(member.id)
+			elif group.size() < 3:
+				group.append(member.enemy)
+				data.showdown_roster_ids.append(member.id)
 	else:
-		# Standalone hunts field the Veteran variant where it applies; the
-		# showdown above always uses base stats.
-		group.append(data.encounter_enemy(contract))
+		# Standalone hunts field the Veteran variant where it applies (the main
+		# enemy only); the showdown above always uses base stats.
+		group = contract.group(data.encounter_enemy(contract))
 	var seed_value := rng.randi()
 	var screen := COMBAT.instantiate() as CombatScreen
 	screen.campaign = campaign

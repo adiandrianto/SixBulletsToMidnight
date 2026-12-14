@@ -1,11 +1,14 @@
 [gd_resource type="Resource" script_class="BountyData" format=3 uid="uid://d3ibhj7n7wtyx"]
 
 [ext_resource type="Script" uid="uid://45pnpo8lkoy7" path="res://run/bounty_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="enemy_script"]
 [ext_resource type="Resource" uid="uid://da00leqjoi3lo" path="res://data/bosses/marshal_of_ash/marshal_of_ash.tres" id="2"]
 [ext_resource type="Resource" uid="uid://c0w6legynksv8" path="res://run/rewards/balanced.tres" id="2_yw1ub"]
+[ext_resource type="Resource" path="res://data/bosses/marshal_of_ash/ash_deputy.tres" id="deputy"]
 
 [resource]
 script = ExtResource("1")
 id = &"marshal_of_ash"
 enemy = ExtResource("2")
+escorts = Array[ExtResource("enemy_script")]([ExtResource("deputy"), ExtResource("deputy")])
 difficulty = "Hard"

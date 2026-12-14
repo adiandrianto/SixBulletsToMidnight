@@ -5,6 +5,12 @@ enum ContractType { REGULAR = 0, LIEUTENANT = 2, BOSS = 3 }
 
 @export var id: StringName
 @export var enemy: EnemyDefinition
+## Enemies fought alongside the main enemy, in order (a twin, a boss's
+## bodyguards). An encounter holds at most three enemies.
+@export var escorts: Array[EnemyDefinition] = []
+## Name shown for the whole group (e.g. "Silver Tongue & Quicksilver").
+## Empty uses the main enemy's title.
+@export var group_name := ""
 @export var difficulty: String
 ## Retained for legacy resources. Lieutenant loot is configured on the reward profile.
 @export_storage var grants_trinket := false
@@ -36,7 +42,15 @@ var contract_type := ContractType.REGULAR:
 @export var veteran_amount_bonus: Array[int] = []
 
 var display_name: String:
-	get: return enemy.title
+	get: return group_name if not group_name.is_empty() else enemy.title
+
+## Main enemy first, then escorts, capped at the three-enemy limit.
+func group(main: EnemyDefinition = null) -> Array[EnemyDefinition]:
+	var members: Array[EnemyDefinition] = [main if main else enemy]
+	for escort in escorts:
+		if escort and members.size() < 3:
+			members.append(escort)
+	return members
 
 func awards_ammunition() -> bool:
 	return contract_type == ContractType.REGULAR or (contract_type == ContractType.LIEUTENANT and (not reward_profile or reward_profile.lieutenant_ammunition))

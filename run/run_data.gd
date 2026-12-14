@@ -67,6 +67,13 @@ func encounter_enemy(contract: BountyData) -> EnemyDefinition:
 		_veteran_enemy = chapter.veteran_variant.build_enemy(contract)
 	return _veteran_enemy
 
+## Name of the encounter as fought: the group name for a group bounty
+## ("Veteran " in front when the Veteran variant applies), else the enemy.
+func encounter_name(contract: BountyData) -> String:
+	if contract.group_name.is_empty():
+		return encounter_enemy(contract).title
+	return ("Veteran " if is_veteran(contract) else "") + contract.group_name
+
 func encounter_difficulty(contract: BountyData) -> String:
 	return chapter.veteran_variant.difficulty_for(contract) if is_veteran(contract) else contract.difficulty
 

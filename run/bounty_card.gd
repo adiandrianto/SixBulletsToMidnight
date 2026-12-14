@@ -47,19 +47,22 @@ func display(contract: BountyData, lock_threshold: int = 0, unowned_available :=
 		return
 
 	portrait.texture = _enemy.portrait
-	name_label.text = _enemy.title
+	var members := contract.group(_enemy)
+	name_label.text = (run.encounter_name(contract) if run else contract.display_name) if members.size() > 1 else _enemy.title
 	description_label.text = _enemy.description
 	description_label.visible = not _enemy.description.is_empty()
 
-	health_point_label.text = "HP %d" % _enemy.max_hp
+	health_point_label.text = "HP " + " + ".join(PackedStringArray(members.map(func(e: EnemyDefinition) -> String: return str(e.max_hp))))
 	reward_money_label.text = str(reward)
 	reward_money_label.visible = reward > 0
 	reward_money_label.get_node("../Money").visible = reward > 0
 	status_label.text = lock_reason(contract, run) if run else ("Complete %d hunts" % lock_threshold if lock_threshold > 0 else "")
 	status_label.visible = not status_label.text.is_empty()
-	tooltip_text = "%s\n%s\nHP %d\nReward: $%d" % [
-		_enemy.title, _difficulty, _enemy.max_hp,
+	tooltip_text = "%s\n%s\n%s\nReward: $%d" % [
+		name_label.text, _difficulty, health_point_label.text,
 		reward]
+	if members.size() > 1:
+		tooltip_text += "\nWith " + ", ".join(PackedStringArray(members.slice(1).map(func(e: EnemyDefinition) -> String: return e.title)))
 	if not _enemy.description.is_empty():
 		tooltip_text += "\n" + _enemy.description
 	_base_tooltip = tooltip_text

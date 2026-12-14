@@ -45,7 +45,7 @@ func add_row(target: BountyData, slot: Container) -> void:
 	_rows[target] = row
 	row.button_group = _group
 	var enemy := _data.encounter_enemy(target)
-	row.get_node("Line/Summary/Name").text = enemy.title
+	row.get_node("Line/Summary/Name").text = _data.encounter_name(target)
 	var rewards := str(_data.contract_reward(target))
 	row.get_node("Line/Summary/Stats/Rewards").text = rewards
 	var difficulty: Label = row.get_node("Line/Summary/Stats/Difficulty")
@@ -57,7 +57,7 @@ func add_row(target: BountyData, slot: Container) -> void:
 	progress.visible = target in _data.lieutenants
 	if progress.visible:
 		progress.text = elite_progress(target)
-	row.tooltip_text = "%s · %s\n$%s %s" % [enemy.title, _data.encounter_difficulty(target), rewards, progress.text]
+	row.tooltip_text = "%s · %s\n$%s %s" % [_data.encounter_name(target), _data.encounter_difficulty(target), rewards, progress.text]
 	row.accessibility_name = row.tooltip_text
 	row.pressed.connect(select.bind(target))
 

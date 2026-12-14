@@ -286,3 +286,21 @@ Only Chapter I uses its boss today; II-VI are ready for their chapters.
   Attack, Guard and Recovery rounds with a plain value effect can be engraved.
   Levels are saved per pouch slot (`engravings` in the run snapshot). Bullet
   cards show the level after the name ("Steel +1").
+## Group bounties
+- `BountyData.escorts`: enemies fought beside the bounty's enemy, in order
+  (max three enemies per encounter). `group_name` names the whole group;
+  `BountyData.group()` returns main enemy + escorts; a Veteran variant replaces
+  only the main enemy. `RunData.encounter_name()` is the name shown on the board,
+  bounty card and Start Hunt tooltip ("Veteran " in front when it applies).
+- Showdowns field the boss, its escorts, then surviving lieutenants, up to three.
+  Escorts are not added to `showdown_roster_ids`.
+- Escorts must live outside a chapter's `enemy_folder` (it is scanned for
+  bounties), e.g. `data/enemies/escorts/` or the boss's own folder.
+- Chapter 3: Silver Tongue (30 HP, guards and counters) fights with his twin
+  Quicksilver (26 HP, `data/enemies/escorts/quicksilver.tres`, mostly attacks).
+- Chapter 4: Marshal Ezekiel Ash (60 HP, was 74) brings two Ash Deputies
+  (8 HP, attack 3 or block 4; `data/bosses/marshal_of_ash/ash_deputy.tres`).
+- Tuned with the playtest runner (`silver_twins`, `marshal_posse` encounters,
+  starting build, 200 duels per profile) against the old solo fights:
+  expert/intermediate win rates match the solo versions; beginners, who always
+  shoot the first enemy, do worse in both group fights.
