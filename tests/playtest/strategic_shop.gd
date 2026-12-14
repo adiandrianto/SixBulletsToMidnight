@@ -168,12 +168,12 @@ func visit(runs: RunManager, town: TownHub, ledger: PlaytestShopper.Ledger, log:
 		var best := 0.001
 		var buy_item := false
 		var offer: AmmunitionOffer
-		if runs.can_buy_trinket() and runs.economy.trinket_price <= budget:
+		if runs.can_buy_trinket() and runs.economy.price_of_trinket(runs.data.shop_trinket) <= budget:
 			var candidate := data.owned_trinkets.duplicate()
 			candidate.append(data.shop_trinket.id)
 			var diff: float = best_items(candidate).score - item_score(data.equipped_trinkets, data.loadout_rounds())
 			if diff > 0:
-				best = diff / maxi(1, runs.economy.trinket_price)
+				best = diff / maxi(1, runs.economy.price_of_trinket(runs.data.shop_trinket))
 				buy_item = true
 		for stock in data.shop_stock:
 			if stock.price > budget or not runs.can_buy_ammunition(stock):

@@ -206,7 +206,7 @@ func economy_and_roster() -> void:
 	var originals := ["drifter", "rustler", "dusty_pete", "sodbuster_sam"]
 	for id in originals:
 		check(StringName(id) in ids, "Existing regular %s preserved" % id)
-	check(economy.ammunition_prices[BulletDefinition.Rarity.RARE] == 15 and economy.removal_price == 4 and economy.trinket_price == 18, "Run Money prices")
+	check(economy.ammunition_prices[BulletDefinition.Rarity.RARE] == 25 and economy.removal_price == 4 and economy.trinket_prices[BulletDefinition.Rarity.RARE] == 45, "Run Money prices")
 	check(preload("uid://cpwo28u0sxtbh").bonus_money == 5, "Combo Discipline pays $5")  # res://objectives/combo_discipline.tres
 
 func contract_restart() -> void:

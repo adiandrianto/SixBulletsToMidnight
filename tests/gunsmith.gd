@@ -20,7 +20,7 @@ func check_stock(stock: Array[AmmunitionOffer]) -> void:
 		check(offer.bullet in DuelCatalog.BULLETS and offer.bullet not in bullets, "distinct catalogue ammunition")
 		bullets.append(offer.bullet)
 		counts[offer.bullet.rarity] += 1
-		check(offer.price == [5, 9, 15][offer.bullet.rarity] and not offer.sold, "fresh rarity price and availability")
+		check(offer.price == EconomyData.new().ammunition_prices[offer.bullet.rarity] and not offer.sold, "fresh rarity price and availability")
 	check(counts == [3, 2, 1], "stock rarity distribution")
 
 func item_for(shop: Gunsmith, offer: AmmunitionOffer) -> ShelfItem:
@@ -123,7 +123,7 @@ func exercise_shop() -> void:
 	var trinket := trinket_item(shop)
 	var round_item := item_for(shop, stock[1])
 	if trinket:
-		var bundle := stock[1].price + data.economy.trinket_price
+		var bundle := stock[1].price + data.economy.price_of_trinket(data.shop_trinket)
 		set_money(manager, bundle)
 		shop.refresh()
 		round_item.button.pressed.emit()

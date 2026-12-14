@@ -857,7 +857,7 @@ func selection_allowed(offers: Array[AmmunitionOffer], trinket: bool) -> bool:
 
 
 func selection_price(offers: Array[AmmunitionOffer], trinket: bool) -> int:
-	var price := economy.trinket_price if trinket else 0
+	var price := economy.price_of_trinket(data.shop_trinket) if trinket else 0
 	for offer in offers:
 		price += offer.price
 	return price

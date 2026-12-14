@@ -80,6 +80,7 @@ def main() -> None:
     run("lieutenants", ["res://tests/lieutenants.tscn"], "Lieutenant failures: 0")
     run("rewards", ["res://tests/rewards.tscn"], "checks, 0 failures")
     run("group_bounties", ["res://tests/group_bounties.tscn"], "checks, 0 failures")
+    run("status_caps", ["res://tests/status_caps.tscn"], "checks, 0 failures")
     run("pouch_capacity", ["res://tests/pouch_capacity.tscn"], "Pouch capacity:")
     if "checks, 0 failures" not in (logs / "pouch_capacity.log").read_text(errors="replace"):
         raise SystemExit("pouch_capacity reported failures")

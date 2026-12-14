@@ -304,3 +304,15 @@ Only Chapter I uses its boss today; II-VI are ready for their chapters.
   starting build, 200 duels per profile) against the old solo fights:
   expert/intermediate win rates match the solo versions; beginners, who always
   shoot the first enemy, do worse in both group fights.
+
+## Status caps and Gunsmith prices
+- Poison stops at `DuelStatuses.POISON_CAP` (6) and Burn at `BURN_CAP` (10), on
+  the hunter and on enemies. Applying more tops a status back up to its cap
+  instead of adding past it (Poison's total damage grows with the square of its
+  stacks, so unlimited stacking snowballed). All gains go through
+  `DuelStatuses.add_poison()` / `add_burn()`; `Duel.apply_poison()` /
+  `apply_burn()` return the stacks that landed, which is what the shot log shows.
+  Labels read "Poison 6 (max)". Capped totals: Poison 21, Burn 18.
+- Gunsmith rounds: Common $7, Uncommon $15, Rare $25. Trinkets are priced by
+  rarity (`EconomyData.trinket_prices`, `price_of_trinket()`): $25 / $35 / $45;
+  the flat `trinket_price` is gone.

@@ -453,19 +453,21 @@ func convert_excess_healing(excess: int) -> void:
 
 
 ## Poison on an enemy (the target unless one is given). Fang adds to it.
-func apply_poison(amount: int, foe: EnemyCombatant = null) -> void:
+## Returns the stacks that landed (Poison stops at DuelStatuses.POISON_CAP).
+func apply_poison(amount: int, foe: EnemyCombatant = null) -> int:
 	foe = foe if foe else targeted_enemy()
 	if amount <= 0 or foe == null:
-		return
-	foe.status.poison += amount + trinkets.trigger(&"fang", turn)
+		return 0
+	return foe.status.add_poison(amount + trinkets.trigger(&"fang", turn))
 
 
-## Burn on an enemy (the target unless one is given).
-func apply_burn(amount: int, foe: EnemyCombatant = null) -> void:
+## Burn on an enemy (the target unless one is given). Returns the stacks that
+## landed (Burn stops at DuelStatuses.BURN_CAP).
+func apply_burn(amount: int, foe: EnemyCombatant = null) -> int:
 	foe = foe if foe else targeted_enemy()
 	if amount <= 0 or foe == null:
-		return
-	foe.status.burn += amount
+		return 0
+	return foe.status.add_burn(amount)
 
 
 func tick_player_status() -> void:
@@ -785,9 +787,9 @@ func resolve_intent() -> void:
 ## Enemy Poison and Burn land on the hunter; Heal restores the given enemy (focus if none).
 func apply_enemy_support(action: EnemyDefinition.Action, amount: int, foe: EnemyCombatant = null) -> void:
 	if action == EnemyDefinition.Action.POISON:
-		player_status.poison += amount
+		player_status.add_poison(amount)
 	elif action == EnemyDefinition.Action.BURN:
-		player_status.burn += amount
+		player_status.add_burn(amount)
 	elif action == EnemyDefinition.Action.HEAL:
 		foe = foe if foe else focus
 		if foe:
@@ -798,9 +800,9 @@ func apply_enemy_support(action: EnemyDefinition.Action, amount: int, foe: Enemy
 func apply_boss_modifier(modifier: BossModifierData, foe: EnemyCombatant) -> void:
 	match modifier.effect:
 		BossModifierData.Effect.POISON:
-			player_status.poison += modifier.amount
+			player_status.add_poison(modifier.amount)
 		BossModifierData.Effect.BURN:
-			player_status.burn += modifier.amount
+			player_status.add_burn(modifier.amount)
 		BossModifierData.Effect.HEAL:
 			apply_enemy_support(EnemyDefinition.Action.HEAL, modifier.amount, foe)
 		BossModifierData.Effect.JAM:

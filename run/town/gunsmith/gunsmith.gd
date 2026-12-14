@@ -110,7 +110,8 @@ func _build_shelves() -> void:
 		(common if offer.bullet.rarity == BulletDefinition.Rarity.COMMON else fine).append(offer)
 	_fill_shelf(%Common, "Common rounds", "$%d each" % data.economy.ammunition_prices[BulletDefinition.Rarity.COMMON], common)
 	_fill_shelf(%Fine, "Fine rounds", "Uncommon $%d · Rare $%d" % [data.economy.ammunition_prices[BulletDefinition.Rarity.UNCOMMON], data.economy.ammunition_prices[BulletDefinition.Rarity.RARE]], fine)
-	_fill_shelf(%Trinkets, "Trinkets", "$%d each" % data.economy.trinket_price, [data.shop_trinket] if data.shop_trinket else [])
+	var trinket_note := "$%d / $%d / $%d by rarity" % [data.economy.trinket_prices[BulletDefinition.Rarity.COMMON], data.economy.trinket_prices[BulletDefinition.Rarity.UNCOMMON], data.economy.trinket_prices[BulletDefinition.Rarity.RARE]]
+	_fill_shelf(%Trinkets, "Trinkets", trinket_note, [data.shop_trinket] if data.shop_trinket else [])
 
 
 func _fill_shelf(shelf: VBoxContainer, label: String, note: String, stock: Array) -> void:
@@ -155,7 +156,7 @@ func _fill_shelf(shelf: VBoxContainer, label: String, note: String, stock: Array
 		if entry is AmmunitionOffer:
 			item.show_round(entry)
 		else:
-			item.show_trinket(entry, data.economy.trinket_price, data.shop_trinket_sold)
+			item.show_trinket(entry, data.economy.price_of_trinket(entry), data.shop_trinket_sold)
 		item.toggled_item.connect(toggle)
 		item.hovered.connect(_show_details)
 		items.append(item)

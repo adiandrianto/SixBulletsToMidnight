@@ -44,11 +44,9 @@ static func apply(d: Duel, bullet: BulletDefinition, shot: ShotRecord, scale: fl
 			shot.add("tp", mini(gained, d.max_tp - d.tp))
 			d.tp = mini(d.max_tp, d.tp + gained)
 		E.BURN:
-			d.apply_burn(amount)
-			shot.add_status("burn", amount)
+			shot.add_status("burn", d.apply_burn(amount))
 		E.POISON:
-			d.apply_poison(amount)
-			shot.add_status("poison", amount)
+			shot.add_status("poison", d.apply_poison(amount))
 		E.INSURE:
 			d.log_event("Insurance requires redesign: combo preservation is obsolete.")
 		E.LOAD:

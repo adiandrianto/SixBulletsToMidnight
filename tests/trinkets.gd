@@ -24,11 +24,11 @@ func run() -> void:
 	item.button.pressed.emit()
 	shop.buy.pressed.emit()
 	check(data.owned_trinkets.is_empty() and shop.buy.disabled, "insufficient funds")
-	manager.earn_money(20)
+	manager.earn_money(50)
 	shop.refresh()
 	shop.buy.pressed.emit()
 	shop.buy.pressed.emit()
-	check(data.money == 20 - manager.economy.trinket_price and data.owned_trinkets == [offer.id] and data.shop_trinket_sold, "one trinket transaction")
+	check(data.money == 50 - manager.economy.price_of_trinket(offer) and data.owned_trinkets == [offer.id] and data.shop_trinket_sold, "one trinket transaction")
 	town.select_service(TownHub.Service.LOADOUT)
 	var inventory := town.services.get_child(0) as TownHub.Loadout
 	inventory.get_node("%Tabs").current_tab = 1
@@ -60,7 +60,7 @@ func run() -> void:
 	check(not TrinketManager.equip(data, &"ace", 2), "combat equipment locked")
 	screen.combat_finished.emit(true, 21, screen.duel.pouch)
 	await process_frame
-	check(manager.current is RewardScreen and data.money == 20 - manager.economy.trinket_price + data.contract_reward(high) + 3 and data.hp == 21 + manager.economy.bounty_recovery_hp * int(manager.economy.bounty_recovery_enabled) + 3, "lieutenant reward plus Blood Money and Flask")
+	check(manager.current is RewardScreen and data.money == 50 - manager.economy.price_of_trinket(offer) + data.contract_reward(high) + 3 and data.hp == 21 + manager.economy.bounty_recovery_hp * int(manager.economy.bounty_recovery_enabled) + 3, "lieutenant reward plus Blood Money and Flask")
 	check(data.owned_trinkets.count(&"fang") == 1 and data.shop_trinket == null, "automatic unowned reward")
 	(manager.current as RewardScreen).choice_requested.emit(-1)
 	manager.start_run()

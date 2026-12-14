@@ -86,8 +86,8 @@ func _ready() -> void:
 	var shot := ShotRecord.new()
 	EffectResolver.apply(duel, INCENDIARY, shot, 2.0)
 	check(shot.direct_damage == 0 and duel.enemy_hp == ENEMY.max_hp and duel.enemy_block == 5
-		and shot.statuses.get("burn", 0) == 14 and duel.foe_status.burn == 14,
-		"Incendiary doubles its Burn stacks at 2x and leaves HP and Block unchanged until the tick")
+		and duel.foe_status.burn == mini(INCENDIARY.amount * 2, DuelStatuses.BURN_CAP),
+		"Incendiary doubles its Burn stacks at 2x (up to the Burn cap) and leaves HP and Block unchanged until the tick")
 	check(BulletPresentation.effect_values(INCENDIARY) == "7", "Incendiary displays a single stack amount")
 	duel.trinkets.equipped.clear()
 	duel.start(ENEMY, 40, 1)

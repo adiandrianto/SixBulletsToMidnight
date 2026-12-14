@@ -2,8 +2,13 @@ class_name DuelStatuses
 extends RefCounted
 
 # Each combatant owns a separate instance. Dispatch at its turn boundary.
-const BURN_RULE := "Burn deals damage equal to its stacks, consuming Block first. Stacks halve, rounded down, even if Block absorbs all damage."
-const POISON_RULE := "Poison deals HP damage equal to its stacks, ignoring and preserving Block. Then it loses 1 stack."
+## Most stacks a combatant can carry. More Poison or Burn tops it back up to
+## the cap instead of adding past it (Poison's damage grows with the square of
+## its stacks, so unlimited stacking snowballed).
+const POISON_CAP := 6
+const BURN_CAP := 10
+const BURN_RULE := "Burn deals damage equal to its stacks, consuming Block first. Stacks halve, rounded down, even if Block absorbs all damage. Up to %d stacks." % BURN_CAP
+const POISON_RULE := "Poison deals HP damage equal to its stacks, ignoring and preserving Block. Then it loses 1 stack. Up to %d stacks." % POISON_CAP
 const TOOLTIP := "Statuses tick at the start of the hunter's turn or before enemies act. Burn resolves first.\n" + BURN_RULE + "\n" + POISON_RULE + "\nCounter retaliates once when attacked and expires after the opposing attack window. Loaded boosts the next bullet. Insurance requires redesign and has no active effect. Free Trick waives the cost of the next completed Trick."
 
 var burn := 0
@@ -13,12 +18,24 @@ var loaded := 0
 var insurance := false
 var free_trick := false
 
+## Adds Poison up to POISON_CAP; returns the stacks actually added.
+func add_poison(amount: int) -> int:
+	var before := poison
+	poison = clampi(poison + maxi(amount, 0), 0, maxi(POISON_CAP, before))
+	return poison - before
+
+## Adds Burn up to BURN_CAP; returns the stacks actually added.
+func add_burn(amount: int) -> int:
+	var before := burn
+	burn = clampi(burn + maxi(amount, 0), 0, maxi(BURN_CAP, before))
+	return burn - before
+
 func labels(include_poison := true, include_burn := true) -> PackedStringArray:
 	var active := PackedStringArray()
 	if burn and include_burn:
-		active.append("Burn %d" % burn)
+		active.append("Burn %d" % burn + (" (max)" if burn >= BURN_CAP else ""))
 	if poison and include_poison:
-		active.append("Poison %d" % poison)
+		active.append("Poison %d" % poison + (" (max)" if poison >= POISON_CAP else ""))
 	if counter:
 		active.append("Counter %d" % counter)
 	if loaded:
