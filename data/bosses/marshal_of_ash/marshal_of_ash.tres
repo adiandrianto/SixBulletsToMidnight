@@ -1,13 +1,14 @@
 [gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://da00leqjoi3lo"]
 
+[ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="9_up56s"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
 [ext_resource type="Resource" path="res://data/enemy_actions/attack_8x2.tres" id="attack_8x2"]
 [ext_resource type="Resource" path="res://data/enemy_actions/attack_9.tres" id="attack_9"]
 [ext_resource type="Resource" path="res://data/enemy_actions/block_10.tres" id="block_10"]
 [ext_resource type="Resource" path="res://data/enemy_actions/counter_6.tres" id="counter_6"]
+[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Resource" path="res://data/enemy_actions/jam_1.tres" id="jam_1"]
 [ext_resource type="Resource" path="res://data/enemy_actions/jam_2.tres" id="jam_2"]
-[ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 
 [sub_resource type="Resource" id="Slot_1"]

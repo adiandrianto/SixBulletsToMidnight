@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="EnemyDefinition" format=3]
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://c6tkopkm1nyeg"]
 
+[ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="5_kasdn"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
 [ext_resource type="Resource" path="res://data/enemy_actions/attack_3.tres" id="attack_3"]
 [ext_resource type="Resource" path="res://data/enemy_actions/block_4.tres" id="block_4"]
@@ -21,5 +22,4 @@ script = ExtResource("def_script")
 title = "Ash Deputy"
 description = "One of the Marshal's burnt deputies. Shoots light and soaks bullets meant for him."
 max_hp = 8
-bounty = 0
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2")])
