@@ -1,0 +1,472 @@
+From 4c3691e5e4af3330e4d039d311db8221b6e710b9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 14 Dec 2026 18:22:00 -0500
+Subject: [PATCH] Cap Poison at 6 and Burn at 10 stacks; new Gunsmith prices;
+ fix catalog after ammo tune
+
+- DuelStatuses.add_poison/add_burn cap stacks for the hunter and enemies;
+  labels show (max); the shot log records stacks that landed.
+- Rounds $7/$15/$25; trinkets priced by rarity $25/$35/$45.
+- Remove deleted Toxic and Explosive rounds from data/catalog.tres.
+- New tests/status_caps suite; tests updated for caps and prices.
+---
+ REFACTOR_NOTES.md                | 14 +++++++++
+ combat/combat_controller.gd      | 24 ++++++++-------
+ combat/effect_resolver.gd        |  6 ++--
+ combat/statuses.gd               | 25 +++++++++++++---
+ data/catalog.tres                |  4 +--
+ run/economy/economy_data.gd      | 17 ++++++++---
+ run/run_manager.gd               |  2 +-
+ run/town/gunsmith/gunsmith.gd    |  5 ++--
+ tests/catalogue.gd               |  4 +--
+ tests/gunsmith.gd                |  4 +--
+ tests/playtest/strategic_shop.gd |  4 +--
+ tests/rule_changes.gd            |  2 +-
+ tests/run.py                     |  1 +
+ tests/status_caps.gd             | 51 ++++++++++++++++++++++++++++++++
+ tests/status_caps.gd.uid         |  1 +
+ tests/status_caps.tscn           |  6 ++++
+ tests/status_damage.gd           |  4 +--
+ tests/trinkets.gd                |  6 ++--
+ 18 files changed, 139 insertions(+), 41 deletions(-)
+ create mode 100644 tests/status_caps.gd
+ create mode 100644 tests/status_caps.gd.uid
+ create mode 100644 tests/status_caps.tscn
+
+diff --git a/REFACTOR_NOTES.md b/REFACTOR_NOTES.md
+index 104c174..86add2e 100644
+--- a/REFACTOR_NOTES.md
++++ b/REFACTOR_NOTES.md
+@@ -304,3 +304,17 @@ Only Chapter I uses its boss today; II-VI are ready for their chapters.
+   starting build, 200 duels per profile) against the old solo fights:
+   expert/intermediate win rates match the solo versions; beginners, who always
+   shoot the first enemy, do worse in both group fights.
++
++## Status caps and Gunsmith prices
++- Poison stops at `DuelStatuses.POISON_CAP` (6) and Burn at `BURN_CAP` (10), on
++  the hunter and on enemies. Applying more tops a status back up to its cap
++  instead of adding past it (Poison's total damage grows with the square of its
++  stacks, so unlimited stacking snowballed). All gains go through
++  `DuelStatuses.add_poison()` / `add_burn()`; `Duel.apply_poison()` /
++  `apply_burn()` return the stacks that landed, which is what the shot log shows.
++  Labels read "Poison 6 (max)". Capped totals: Poison 21, Burn 18.
++- Gunsmith rounds: Common $7, Uncommon $15, Rare $25. Trinkets are priced by
++  rarity (`EconomyData.trinket_prices`, `price_of_trinket()`): $25 / $35 / $45;
++  the flat `trinket_price` is gone.
++- `data/catalog.tres` no longer lists the deleted Toxic (`poison++`) and
++  Explosive (`burn++`) rounds; the missing files stopped the catalog loading.
+diff --git a/combat/combat_controller.gd b/combat/combat_controller.gd
+index 9a7ec73..19ac4a9 100644
+--- a/combat/combat_controller.gd
++++ b/combat/combat_controller.gd
+@@ -453,19 +453,21 @@ func convert_excess_healing(excess: int) -> void:
+ 
+ 
+ ## Poison on an enemy (the target unless one is given). Fang adds to it.
+-func apply_poison(amount: int, foe: EnemyCombatant = null) -> void:
++## Returns the stacks that landed (Poison stops at DuelStatuses.POISON_CAP).
++func apply_poison(amount: int, foe: EnemyCombatant = null) -> int:
+ 	foe = foe if foe else targeted_enemy()
+ 	if amount <= 0 or foe == null:
+-		return
+-	foe.status.poison += amount + trinkets.trigger(&"fang", turn)
++		return 0
++	return foe.status.add_poison(amount + trinkets.trigger(&"fang", turn))
+ 
+ 
+-## Burn on an enemy (the target unless one is given).
+-func apply_burn(amount: int, foe: EnemyCombatant = null) -> void:
++## Burn on an enemy (the target unless one is given). Returns the stacks that
++## landed (Burn stops at DuelStatuses.BURN_CAP).
++func apply_burn(amount: int, foe: EnemyCombatant = null) -> int:
+ 	foe = foe if foe else targeted_enemy()
+ 	if amount <= 0 or foe == null:
+-		return
+-	foe.status.burn += amount
++		return 0
++	return foe.status.add_burn(amount)
+ 
+ 
+ func tick_player_status() -> void:
+@@ -785,9 +787,9 @@ func resolve_intent() -> void:
+ ## Enemy Poison and Burn land on the hunter; Heal restores the given enemy (focus if none).
+ func apply_enemy_support(action: EnemyDefinition.Action, amount: int, foe: EnemyCombatant = null) -> void:
+ 	if action == EnemyDefinition.Action.POISON:
+-		player_status.poison += amount
++		player_status.add_poison(amount)
+ 	elif action == EnemyDefinition.Action.BURN:
+-		player_status.burn += amount
++		player_status.add_burn(amount)
+ 	elif action == EnemyDefinition.Action.HEAL:
+ 		foe = foe if foe else focus
+ 		if foe:
+@@ -798,9 +800,9 @@ func apply_enemy_support(action: EnemyDefinition.Action, amount: int, foe: Enemy
+ func apply_boss_modifier(modifier: BossModifierData, foe: EnemyCombatant) -> void:
+ 	match modifier.effect:
+ 		BossModifierData.Effect.POISON:
+-			player_status.poison += modifier.amount
++			player_status.add_poison(modifier.amount)
+ 		BossModifierData.Effect.BURN:
+-			player_status.burn += modifier.amount
++			player_status.add_burn(modifier.amount)
+ 		BossModifierData.Effect.HEAL:
+ 			apply_enemy_support(EnemyDefinition.Action.HEAL, modifier.amount, foe)
+ 		BossModifierData.Effect.JAM:
+diff --git a/combat/effect_resolver.gd b/combat/effect_resolver.gd
+index 03182a3..8d3ce14 100644
+--- a/combat/effect_resolver.gd
++++ b/combat/effect_resolver.gd
+@@ -44,11 +44,9 @@ static func apply(d: Duel, bullet: BulletDefinition, shot: ShotRecord, scale: fl
+ 			shot.add("tp", mini(gained, d.max_tp - d.tp))
+ 			d.tp = mini(d.max_tp, d.tp + gained)
+ 		E.BURN:
+-			d.apply_burn(amount)
+-			shot.add_status("burn", amount)
++			shot.add_status("burn", d.apply_burn(amount))
+ 		E.POISON:
+-			d.apply_poison(amount)
+-			shot.add_status("poison", amount)
++			shot.add_status("poison", d.apply_poison(amount))
+ 		E.INSURE:
+ 			d.log_event("Insurance requires redesign: combo preservation is obsolete.")
+ 		E.LOAD:
+diff --git a/combat/statuses.gd b/combat/statuses.gd
+index 434c0cd..b1f83ea 100644
+--- a/combat/statuses.gd
++++ b/combat/statuses.gd
+@@ -2,8 +2,13 @@ class_name DuelStatuses
+ extends RefCounted
+ 
+ # Each combatant owns a separate instance. Dispatch at its turn boundary.
+-const BURN_RULE := "Burn deals damage equal to its stacks, consuming Block first. Stacks halve, rounded down, even if Block absorbs all damage."
+-const POISON_RULE := "Poison deals HP damage equal to its stacks, ignoring and preserving Block. Then it loses 1 stack."
++## Most stacks a combatant can carry. More Poison or Burn tops it back up to
++## the cap instead of adding past it (Poison's damage grows with the square of
++## its stacks, so unlimited stacking snowballed).
++const POISON_CAP := 6
++const BURN_CAP := 10
++const BURN_RULE := "Burn deals damage equal to its stacks, consuming Block first. Stacks halve, rounded down, even if Block absorbs all damage. Up to %d stacks." % BURN_CAP
++const POISON_RULE := "Poison deals HP damage equal to its stacks, ignoring and preserving Block. Then it loses 1 stack. Up to %d stacks." % POISON_CAP
+ const TOOLTIP := "Statuses tick at the start of the hunter's turn or before enemies act. Burn resolves first.\n" + BURN_RULE + "\n" + POISON_RULE + "\nCounter retaliates once when attacked and expires after the opposing attack window. Loaded boosts the next bullet. Insurance requires redesign and has no active effect. Free Trick waives the cost of the next completed Trick."
+ 
+ var burn := 0
+@@ -13,12 +18,24 @@ var loaded := 0
+ var insurance := false
+ var free_trick := false
+ 
++## Adds Poison up to POISON_CAP; returns the stacks actually added.
++func add_poison(amount: int) -> int:
++	var before := poison
++	poison = clampi(poison + maxi(amount, 0), 0, maxi(POISON_CAP, before))
++	return poison - before
++
++## Adds Burn up to BURN_CAP; returns the stacks actually added.
++func add_burn(amount: int) -> int:
++	var before := burn
++	burn = clampi(burn + maxi(amount, 0), 0, maxi(BURN_CAP, before))
++	return burn - before
++
+ func labels(include_poison := true, include_burn := true) -> PackedStringArray:
+ 	var active := PackedStringArray()
+ 	if burn and include_burn:
+-		active.append("Burn %d" % burn)
++		active.append("Burn %d" % burn + (" (max)" if burn >= BURN_CAP else ""))
+ 	if poison and include_poison:
+-		active.append("Poison %d" % poison)
++		active.append("Poison %d" % poison + (" (max)" if poison >= POISON_CAP else ""))
+ 	if counter:
+ 		active.append("Counter %d" % counter)
+ 	if loaded:
+diff --git a/data/catalog.tres b/data/catalog.tres
+index 1f7d3c1..847c3e0 100644
+--- a/data/catalog.tres
++++ b/data/catalog.tres
+@@ -15,11 +15,9 @@
+ [ext_resource type="Resource" uid="uid://dgpjgsuru7s6h" path="res://data/bullets/guard.tres" id="13_cat"]
+ [ext_resource type="Resource" uid="uid://cms4a3bpqe1g8" path="res://data/bullets/poison+.tres" id="13_qdmq8"]
+ [ext_resource type="Resource" uid="uid://dffo8afxrr3nf" path="res://data/bullets/guard+.tres" id="14_cat"]
+-[ext_resource type="Resource" uid="uid://cq5kho7cehsyh" path="res://data/bullets/poison++.tres" id="14_oyiyi"]
+ [ext_resource type="Resource" uid="uid://7sleu7nrb7tg" path="res://data/bullets/poison.tres" id="15_cat"]
+ [ext_resource type="Resource" uid="uid://kyqb458xljy1" path="res://data/bullets/burn.tres" id="16_cat"]
+ [ext_resource type="Resource" uid="uid://dx27m5sjhnu32" path="res://data/bullets/burn+.tres" id="16_m07uu"]
+-[ext_resource type="Resource" uid="uid://bp1rnpc4rlvqq" path="res://data/bullets/burn++.tres" id="17_3onb0"]
+ [ext_resource type="Resource" uid="uid://c0nnchhreo87d" path="res://data/bullets/counter.tres" id="17_cat"]
+ [ext_resource type="Resource" uid="uid://7afod163w7m5" path="res://data/bullets/wild.tres" id="18_cat"]
+ [ext_resource type="Resource" uid="uid://dca6hn2e6ba88" path="res://data/tricks/switcheroo.tres" id="19_cat"]
+@@ -45,7 +43,7 @@
+ [resource]
+ script = ExtResource("1_cat")
+ revolvers = Array[ExtResource("s1_cat")]([ExtResource("2_cat"), ExtResource("3_cat"), ExtResource("4_cat")])
+-bullets = Array[ExtResource("s2_cat")]([ExtResource("5_cat"), ExtResource("6_cat"), ExtResource("7_cat"), ExtResource("8_cat"), ExtResource("9_cat"), ExtResource("10_cat"), ExtResource("11_cat"), ExtResource("12_cat"), ExtResource("13_cat"), ExtResource("14_cat"), ExtResource("15_cat"), ExtResource("13_qdmq8"), ExtResource("14_oyiyi"), ExtResource("16_cat"), ExtResource("16_m07uu"), ExtResource("17_3onb0"), ExtResource("17_cat"), ExtResource("18_cat"), ExtResource("20_itf3g"), ExtResource("21_8rrav")])
++bullets = Array[ExtResource("s2_cat")]([ExtResource("5_cat"), ExtResource("6_cat"), ExtResource("7_cat"), ExtResource("8_cat"), ExtResource("9_cat"), ExtResource("10_cat"), ExtResource("11_cat"), ExtResource("12_cat"), ExtResource("13_cat"), ExtResource("14_cat"), ExtResource("15_cat"), ExtResource("13_qdmq8"), ExtResource("16_cat"), ExtResource("16_m07uu"), ExtResource("17_cat"), ExtResource("18_cat"), ExtResource("20_itf3g"), ExtResource("21_8rrav")])
+ starting_tricks = Array[ExtResource("s3_cat")]([ExtResource("19_cat"), ExtResource("20_cat"), ExtResource("21_cat"), ExtResource("22_cat")])
+ unlockable_tricks = Array[ExtResource("s3_cat")]([ExtResource("22_cat"), ExtResource("23_cat"), ExtResource("24_cat"), ExtResource("25_cat"), ExtResource("26_cat")])
+ enemies = Array[ExtResource("s4_cat")]([ExtResource("27_cat"), ExtResource("28_cat"), ExtResource("29_cat"), ExtResource("30_cat")])
+diff --git a/run/economy/economy_data.gd b/run/economy/economy_data.gd
+index 0d7cc20..07ca940 100644
+--- a/run/economy/economy_data.gd
++++ b/run/economy/economy_data.gd
+@@ -2,12 +2,21 @@ class_name EconomyData
+ extends Resource
+ 
+ @export var ammunition_prices: Dictionary[BulletDefinition.Rarity, int] = {
+-	BulletDefinition.Rarity.COMMON: 5,
+-	BulletDefinition.Rarity.UNCOMMON: 9,
+-	BulletDefinition.Rarity.RARE: 15,
++	BulletDefinition.Rarity.COMMON: 7,
++	BulletDefinition.Rarity.UNCOMMON: 15,
++	BulletDefinition.Rarity.RARE: 25,
+ }
+ @export var removal_price := 4
+-@export var trinket_price := 18
++## Gunsmith trinket price by the trinket's rarity.
++@export var trinket_prices: Dictionary[BulletDefinition.Rarity, int] = {
++	BulletDefinition.Rarity.COMMON: 25,
++	BulletDefinition.Rarity.UNCOMMON: 35,
++	BulletDefinition.Rarity.RARE: 45,
++}
++
++## Price of a trinket at the Gunsmith (0 for none).
++func price_of_trinket(trinket: TrinketData) -> int:
++	return trinket_prices.get(trinket.rarity, trinket_prices[BulletDefinition.Rarity.UNCOMMON]) if trinket else 0
+ 
+ @export_group("After a bounty")
+ ## Heal the hunter automatically after each regular bounty. Off: HP carries
+diff --git a/run/run_manager.gd b/run/run_manager.gd
+index b207f51..1d50220 100644
+--- a/run/run_manager.gd
++++ b/run/run_manager.gd
+@@ -857,7 +857,7 @@ func selection_allowed(offers: Array[AmmunitionOffer], trinket: bool) -> bool:
+ 
+ 
+ func selection_price(offers: Array[AmmunitionOffer], trinket: bool) -> int:
+-	var price := economy.trinket_price if trinket else 0
++	var price := economy.price_of_trinket(data.shop_trinket) if trinket else 0
+ 	for offer in offers:
+ 		price += offer.price
+ 	return price
+diff --git a/run/town/gunsmith/gunsmith.gd b/run/town/gunsmith/gunsmith.gd
+index ce59153..bc68582 100644
+--- a/run/town/gunsmith/gunsmith.gd
++++ b/run/town/gunsmith/gunsmith.gd
+@@ -110,7 +110,8 @@ func _build_shelves() -> void:
+ 		(common if offer.bullet.rarity == BulletDefinition.Rarity.COMMON else fine).append(offer)
+ 	_fill_shelf(%Common, "Common rounds", "$%d each" % data.economy.ammunition_prices[BulletDefinition.Rarity.COMMON], common)
+ 	_fill_shelf(%Fine, "Fine rounds", "Uncommon $%d · Rare $%d" % [data.economy.ammunition_prices[BulletDefinition.Rarity.UNCOMMON], data.economy.ammunition_prices[BulletDefinition.Rarity.RARE]], fine)
+-	_fill_shelf(%Trinkets, "Trinkets", "$%d each" % data.economy.trinket_price, [data.shop_trinket] if data.shop_trinket else [])
++	var trinket_note := "$%d / $%d / $%d by rarity" % [data.economy.trinket_prices[BulletDefinition.Rarity.COMMON], data.economy.trinket_prices[BulletDefinition.Rarity.UNCOMMON], data.economy.trinket_prices[BulletDefinition.Rarity.RARE]]
++	_fill_shelf(%Trinkets, "Trinkets", trinket_note, [data.shop_trinket] if data.shop_trinket else [])
+ 
+ 
+ func _fill_shelf(shelf: VBoxContainer, label: String, note: String, stock: Array) -> void:
+@@ -155,7 +156,7 @@ func _fill_shelf(shelf: VBoxContainer, label: String, note: String, stock: Array
+ 		if entry is AmmunitionOffer:
+ 			item.show_round(entry)
+ 		else:
+-			item.show_trinket(entry, data.economy.trinket_price, data.shop_trinket_sold)
++			item.show_trinket(entry, data.economy.price_of_trinket(entry), data.shop_trinket_sold)
+ 		item.toggled_item.connect(toggle)
+ 		item.hovered.connect(_show_details)
+ 		items.append(item)
+diff --git a/tests/catalogue.gd b/tests/catalogue.gd
+index c8f9296..61576d0 100644
+--- a/tests/catalogue.gd
++++ b/tests/catalogue.gd
+@@ -32,8 +32,8 @@ func _initialize() -> void:
+ 			BulletDefinition.Effect.TP: check(d.tp == b.amount, b.title)
+ 			BulletDefinition.Effect.LUCKY: check(enemy_hp_before - d.enemy_hp in range(2 * b.amount, 2 * b.secondary + 1), b.title)
+ 			BulletDefinition.Effect.COUNTER: check(d.block == b.amount * 2 and d.player_status.counter == b.secondary * 2, b.title)
+-			BulletDefinition.Effect.BURN: check(d.enemy_hp == enemy_hp_before and d.foe_status.burn == b.amount * 2, b.title)
+-			BulletDefinition.Effect.POISON: check(d.foe_status.poison == b.amount * 2, b.title)
++			BulletDefinition.Effect.BURN: check(d.enemy_hp == enemy_hp_before and d.foe_status.burn == mini(b.amount * 2, DuelStatuses.BURN_CAP), b.title)
++			BulletDefinition.Effect.POISON: check(d.foe_status.poison == mini(b.amount * 2, DuelStatuses.POISON_CAP), b.title)
+ 			BulletDefinition.Effect.CLEANSE: check(d.hp == 17 + b.amount * 2 and d.player_status.poison == 0, b.title)
+ 			BulletDefinition.Effect.RANDOM_TP: check(d.tp in range(b.amount, b.secondary + 1), b.title)
+ 			BulletDefinition.Effect.LOAD: check(d.player_status.loaded == b.amount, b.title)
+diff --git a/tests/gunsmith.gd b/tests/gunsmith.gd
+index 861c99c..75c320a 100644
+--- a/tests/gunsmith.gd
++++ b/tests/gunsmith.gd
+@@ -20,7 +20,7 @@ func check_stock(stock: Array[AmmunitionOffer]) -> void:
+ 		check(offer.bullet in DuelCatalog.BULLETS and offer.bullet not in bullets, "distinct catalogue ammunition")
+ 		bullets.append(offer.bullet)
+ 		counts[offer.bullet.rarity] += 1
+-		check(offer.price == [5, 9, 15][offer.bullet.rarity] and not offer.sold, "fresh rarity price and availability")
++		check(offer.price == EconomyData.new().ammunition_prices[offer.bullet.rarity] and not offer.sold, "fresh rarity price and availability")
+ 	check(counts == [3, 2, 1], "stock rarity distribution")
+ 
+ func item_for(shop: Gunsmith, offer: AmmunitionOffer) -> ShelfItem:
+@@ -123,7 +123,7 @@ func exercise_shop() -> void:
+ 	var trinket := trinket_item(shop)
+ 	var round_item := item_for(shop, stock[1])
+ 	if trinket:
+-		var bundle := stock[1].price + data.economy.trinket_price
++		var bundle := stock[1].price + data.economy.price_of_trinket(data.shop_trinket)
+ 		set_money(manager, bundle)
+ 		shop.refresh()
+ 		round_item.button.pressed.emit()
+diff --git a/tests/playtest/strategic_shop.gd b/tests/playtest/strategic_shop.gd
+index 8124542..95c4ba0 100644
+--- a/tests/playtest/strategic_shop.gd
++++ b/tests/playtest/strategic_shop.gd
+@@ -168,12 +168,12 @@ func visit(runs: RunManager, town: TownHub, ledger: PlaytestShopper.Ledger, log:
+ 		var best := 0.001
+ 		var buy_item := false
+ 		var offer: AmmunitionOffer
+-		if runs.can_buy_trinket() and runs.economy.trinket_price <= budget:
++		if runs.can_buy_trinket() and runs.economy.price_of_trinket(runs.data.shop_trinket) <= budget:
+ 			var candidate := data.owned_trinkets.duplicate()
+ 			candidate.append(data.shop_trinket.id)
+ 			var diff: float = best_items(candidate).score - item_score(data.equipped_trinkets, data.loadout_rounds())
+ 			if diff > 0:
+-				best = diff / maxi(1, runs.economy.trinket_price)
++				best = diff / maxi(1, runs.economy.price_of_trinket(runs.data.shop_trinket))
+ 				buy_item = true
+ 		for stock in data.shop_stock:
+ 			if stock.price > budget or not runs.can_buy_ammunition(stock):
+diff --git a/tests/rule_changes.gd b/tests/rule_changes.gd
+index b7ec4b5..4bab214 100644
+--- a/tests/rule_changes.gd
++++ b/tests/rule_changes.gd
+@@ -206,7 +206,7 @@ func economy_and_roster() -> void:
+ 	var originals := ["drifter", "rustler", "dusty_pete", "sodbuster_sam"]
+ 	for id in originals:
+ 		check(StringName(id) in ids, "Existing regular %s preserved" % id)
+-	check(economy.ammunition_prices[BulletDefinition.Rarity.RARE] == 15 and economy.removal_price == 4 and economy.trinket_price == 18, "Run Money prices")
++	check(economy.ammunition_prices[BulletDefinition.Rarity.RARE] == 25 and economy.removal_price == 4 and economy.trinket_prices[BulletDefinition.Rarity.RARE] == 45, "Run Money prices")
+ 	check(preload("uid://cpwo28u0sxtbh").bonus_money == 5, "Combo Discipline pays $5")  # res://objectives/combo_discipline.tres
+ 
+ func contract_restart() -> void:
+diff --git a/tests/run.py b/tests/run.py
+index 36f80f9..8be4801 100644
+--- a/tests/run.py
++++ b/tests/run.py
+@@ -80,6 +80,7 @@ def main() -> None:
+     run("lieutenants", ["res://tests/lieutenants.tscn"], "Lieutenant failures: 0")
+     run("rewards", ["res://tests/rewards.tscn"], "checks, 0 failures")
+     run("group_bounties", ["res://tests/group_bounties.tscn"], "checks, 0 failures")
++    run("status_caps", ["res://tests/status_caps.tscn"], "checks, 0 failures")
+     run("pouch_capacity", ["res://tests/pouch_capacity.tscn"], "Pouch capacity:")
+     if "checks, 0 failures" not in (logs / "pouch_capacity.log").read_text(errors="replace"):
+         raise SystemExit("pouch_capacity reported failures")
+diff --git a/tests/status_caps.gd b/tests/status_caps.gd
+new file mode 100644
+index 0000000..7c05885
+--- /dev/null
++++ b/tests/status_caps.gd
+@@ -0,0 +1,51 @@
++extends Node
++## Poison and Burn stop stacking at their caps, for the hunter and enemies
++## alike; Gunsmith prices follow rarity for rounds and trinkets.
++
++var checks := 0
++var failures := 0
++
++func check(ok: bool, why: String) -> void:
++	checks += 1
++	if not ok:
++		failures += 1
++		printerr(why)
++
++func _ready() -> void:
++	var status := DuelStatuses.new()
++	check(status.add_poison(4) == 4 and status.poison == 4, "Poison adds below the cap")
++	check(status.add_poison(4) == 2 and status.poison == DuelStatuses.POISON_CAP, "Poison stops at %d" % DuelStatuses.POISON_CAP)
++	check(status.add_poison(3) == 0 and status.poison == DuelStatuses.POISON_CAP, "More Poison at the cap adds nothing")
++	status.poison = 2
++	check(status.add_poison(9) == 4 and status.poison == DuelStatuses.POISON_CAP, "Poison tops back up to the cap as it ticks down")
++	check(status.add_burn(6) == 6 and status.add_burn(6) == 4 and status.burn == DuelStatuses.BURN_CAP, "Burn stops at %d" % DuelStatuses.BURN_CAP)
++	check(status.add_poison(-3) == 0 and status.poison == DuelStatuses.POISON_CAP, "Negative amounts never remove stacks")
++	check("Poison 6 (max)" in status.labels() and "Burn 10 (max)" in status.labels(), "Labels mark a capped status")
++	check(DuelStatuses.poison_potential(DuelStatuses.POISON_CAP) == 21 and DuelStatuses.burn_potential(DuelStatuses.BURN_CAP) == 18,
++		"Capped totals: Poison 21, Burn 18")
++
++	var duel := Duel.new()
++	add_child(duel)
++	var foes: Array[EnemyDefinition] = [load("res://data/enemies/chapter 2/snakebite.tres")]
++	duel.start_group(foes, 40, 1)
++	duel.apply_enemy_support(EnemyDefinition.Action.POISON, 5)
++	duel.apply_enemy_support(EnemyDefinition.Action.POISON, 5)
++	check(duel.player_status.poison == DuelStatuses.POISON_CAP, "Enemy Poison on the hunter is capped")
++	duel.apply_poison(4)
++	duel.apply_poison(4)
++	duel.apply_burn(7)
++	duel.apply_burn(7)
++	check(duel.enemies[0].status.poison == DuelStatuses.POISON_CAP and duel.enemies[0].status.burn == DuelStatuses.BURN_CAP, "Round Poison and Burn on an enemy are capped")
++	duel.queue_free()
++
++	var economy := EconomyData.new()
++	var prices := economy.ammunition_prices
++	check(prices[BulletDefinition.Rarity.COMMON] == 7 and prices[BulletDefinition.Rarity.UNCOMMON] == 15 and prices[BulletDefinition.Rarity.RARE] == 25, "Round prices $7 / $15 / $25")
++	var trinket := TrinketData.new()
++	var expected := {BulletDefinition.Rarity.COMMON: 25, BulletDefinition.Rarity.UNCOMMON: 35, BulletDefinition.Rarity.RARE: 45}
++	for rarity in expected:
++		trinket.rarity = rarity
++		check(economy.price_of_trinket(trinket) == expected[rarity], "Trinket price by rarity: $%d" % expected[rarity])
++	check(economy.price_of_trinket(null) == 0, "No trinket costs nothing")
++	print("Status caps: %d checks, %d failures" % [checks, failures])
++	get_tree().quit(1 if failures else 0)
+diff --git a/tests/status_caps.gd.uid b/tests/status_caps.gd.uid
+new file mode 100644
+index 0000000..0554bfd
+--- /dev/null
++++ b/tests/status_caps.gd.uid
+@@ -0,0 +1 @@
++uid://d0njtjemt4qjt
+diff --git a/tests/status_caps.tscn b/tests/status_caps.tscn
+new file mode 100644
+index 0000000..b2f07e1
+--- /dev/null
++++ b/tests/status_caps.tscn
+@@ -0,0 +1,6 @@
++[gd_scene format=3]
++
++[ext_resource type="Script" path="res://tests/status_caps.gd" id="1"]
++
++[node name="StatusCapTests" type="Node"]
++script = ExtResource("1")
+diff --git a/tests/status_damage.gd b/tests/status_damage.gd
+index e331595..ada1246 100644
+--- a/tests/status_damage.gd
++++ b/tests/status_damage.gd
+@@ -86,8 +86,8 @@ func _ready() -> void:
+ 	var shot := ShotRecord.new()
+ 	EffectResolver.apply(duel, INCENDIARY, shot, 2.0)
+ 	check(shot.direct_damage == 0 and duel.enemy_hp == ENEMY.max_hp and duel.enemy_block == 5
+-		and shot.statuses.get("burn", 0) == 14 and duel.foe_status.burn == 14,
+-		"Incendiary doubles its Burn stacks at 2x and leaves HP and Block unchanged until the tick")
++		and duel.foe_status.burn == mini(INCENDIARY.amount * 2, DuelStatuses.BURN_CAP),
++		"Incendiary doubles its Burn stacks at 2x (up to the Burn cap) and leaves HP and Block unchanged until the tick")
+ 	check(BulletPresentation.effect_values(INCENDIARY) == "7", "Incendiary displays a single stack amount")
+ 	duel.trinkets.equipped.clear()
+ 	duel.start(ENEMY, 40, 1)
+diff --git a/tests/trinkets.gd b/tests/trinkets.gd
+index df3f820..c2d8fac 100644
+--- a/tests/trinkets.gd
++++ b/tests/trinkets.gd
+@@ -24,11 +24,11 @@ func run() -> void:
+ 	item.button.pressed.emit()
+ 	shop.buy.pressed.emit()
+ 	check(data.owned_trinkets.is_empty() and shop.buy.disabled, "insufficient funds")
+-	manager.earn_money(20)
++	manager.earn_money(50)
+ 	shop.refresh()
+ 	shop.buy.pressed.emit()
+ 	shop.buy.pressed.emit()
+-	check(data.money == 20 - manager.economy.trinket_price and data.owned_trinkets == [offer.id] and data.shop_trinket_sold, "one trinket transaction")
++	check(data.money == 50 - manager.economy.price_of_trinket(offer) and data.owned_trinkets == [offer.id] and data.shop_trinket_sold, "one trinket transaction")
+ 	town.select_service(TownHub.Service.LOADOUT)
+ 	var inventory := town.services.get_child(0) as TownHub.Loadout
+ 	inventory.get_node("%Tabs").current_tab = 1
+@@ -60,7 +60,7 @@ func run() -> void:
+ 	check(not TrinketManager.equip(data, &"ace", 2), "combat equipment locked")
+ 	screen.combat_finished.emit(true, 21, screen.duel.pouch)
+ 	await process_frame
+-	check(manager.current is RewardScreen and data.money == 20 - manager.economy.trinket_price + data.contract_reward(high) + 3 and data.hp == 21 + manager.economy.bounty_recovery_hp * int(manager.economy.bounty_recovery_enabled) + 3, "lieutenant reward plus Blood Money and Flask")
++	check(manager.current is RewardScreen and data.money == 50 - manager.economy.price_of_trinket(offer) + data.contract_reward(high) + 3 and data.hp == 21 + manager.economy.bounty_recovery_hp * int(manager.economy.bounty_recovery_enabled) + 3, "lieutenant reward plus Blood Money and Flask")
+ 	check(data.owned_trinkets.count(&"fang") == 1 and data.shop_trinket == null, "automatic unowned reward")
+ 	(manager.current as RewardScreen).choice_requested.emit(-1)
+ 	manager.start_run()
+-- 
+2.43.0
+

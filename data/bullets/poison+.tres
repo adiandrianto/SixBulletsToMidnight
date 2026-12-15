@@ -10,5 +10,5 @@ category = 7
 effect = 7
 rarity = 2
 amount = 4
-description = "Apply 4 Poison. Deals HP damage through Block and loses 1 stack each turn. Max 6 stack"
+description = "Apply 4 Poison. Deals HP damage through Block and loses 1 stack each turn. Max 6 stacks"
 metadata/_custom_type_script = "uid://ci2rjaljlffhf"
