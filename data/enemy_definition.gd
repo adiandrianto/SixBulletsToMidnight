@@ -21,6 +21,10 @@ enum Tier { NORMAL, ELITE, BOSS }
 @export var opening_action := -1
 ## Runtime Veteran bonuses by slot; shared EnemyAction resources stay reusable.
 var action_amount_bonuses: Array[int] = []
+## Raises this enemy's Attack and Counter values by this percent, rounded
+## (e.g. 12 turns Attack 9 into 10). Lets later chapters hit harder while the
+## shared EnemyAction resources stay unchanged.
+@export_range(0, 100, 1, "or_greater") var damage_bonus_percent := 0
 @export var low_health_attack_bonus: int
 @export var counter_block: int
 @export var portrait: Texture2D = preload("uid://drg1mkpdwkm52")  # res://assets/icons/bounty_portrait_01.png
@@ -64,7 +68,13 @@ func amount_at(slot: int, option: int = 0) -> int:
 	if not move:
 		return 0
 	var bonus := action_amount_bonuses[slot] if slot < action_amount_bonuses.size() else 0
-	return maxi(0, move.amount + bonus)
+	return maxi(0, scaled_amount(move.action_type, move.amount) + bonus)
+
+## A move's amount with damage_bonus_percent applied (Attack and Counter only).
+func scaled_amount(action_type: int, amount: int) -> int:
+	if damage_bonus_percent <= 0 or action_type not in [Action.ATTACK, Action.COUNTER]:
+		return amount
+	return roundi(amount * (1.0 + damage_bonus_percent / 100.0))
 
 
 func hits_at(slot: int, option: int = 0) -> int:

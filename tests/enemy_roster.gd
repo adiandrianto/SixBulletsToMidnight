@@ -42,17 +42,19 @@ func exercise() -> void:
 		for i in contract.enemy.actions.size():
 			var definition := contract.enemy.duplicate() as EnemyDefinition
 			var move := contract.enemy.move_at(i)
+			# Chapter 4–6 enemies hit harder through damage_bonus_percent.
+			var amount := contract.enemy.scaled_amount(move.action_type, move.amount)
 			definition.actions = [EnemyActionSlot.new([move])]
 			screen.launch(definition, 100, 42)
 			var displayed := screen.intent.items[&"primary"].data
-			var expected := [EnemyIntentData.category_for(move.action_type, move.hits), move.amount, move.hits]
+			var expected := [EnemyIntentData.category_for(move.action_type, move.hits), amount, move.hits]
 			check(displayed.category == expected[0] and displayed.amount == expected[1] and displayed.hits == expected[2], "%s turn %d intent category/value/hits" % [contract.id, i + 1])
 			if contract.id == &"berserker" and i == 2:
-				d.enemy_hp = contract.enemy.max_hp / 2
-				check(d.intent_amount == move.amount, "No bonus at half health")
+				d.enemy_hp = (contract.enemy.max_hp + 1) / 2
+				check(d.intent_amount == amount, "No bonus at half health")
 				d.hurt(false, 1)
 				screen.refresh()
-				check(screen.intent.items[&"primary"].data.amount == move.amount + contract.enemy.low_health_attack_bonus, "Active attack modifier displayed")
+				check(screen.intent.items[&"primary"].data.amount == amount + contract.enemy.low_health_attack_bonus, "Active attack modifier displayed")
 			if contract.id == &"undertaker" and i == 1:
 				d.enemy_hp -= 2
 			for slot in 3:
@@ -80,7 +82,7 @@ func exercise() -> void:
 			if contract.id == &"undertaker" and i == 1:
 				check(d.enemy_hp == definition.max_hp, "Healing respects maximum")
 			if contract.id == &"berserker" and i == 2:
-				check(d.hp == hp_before - (move.amount + contract.enemy.low_health_attack_bonus), "Modified damage matches intent")
+				check(d.hp == hp_before - (amount + contract.enemy.low_health_attack_bonus), "Modified damage matches intent")
 				d.enemy_hp = contract.enemy.max_hp
 			d.complete_turn()
 		d.enemy_hp = 1

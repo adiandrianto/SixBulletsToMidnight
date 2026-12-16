@@ -14,15 +14,15 @@ func check(ok: bool, why: String) -> void:
 func _ready() -> void:
 	var status := DuelStatuses.new()
 	check(status.add_poison(4) == 4 and status.poison == 4, "Poison adds below the cap")
-	check(status.add_poison(4) == 2 and status.poison == DuelStatuses.POISON_CAP, "Poison stops at %d" % DuelStatuses.POISON_CAP)
+	check(status.add_poison(4) == DuelStatuses.POISON_CAP - 4 and status.poison == DuelStatuses.POISON_CAP, "Poison stops at %d" % DuelStatuses.POISON_CAP)
 	check(status.add_poison(3) == 0 and status.poison == DuelStatuses.POISON_CAP, "More Poison at the cap adds nothing")
 	status.poison = 2
-	check(status.add_poison(9) == 4 and status.poison == DuelStatuses.POISON_CAP, "Poison tops back up to the cap as it ticks down")
+	check(status.add_poison(9) == DuelStatuses.POISON_CAP - 2 and status.poison == DuelStatuses.POISON_CAP, "Poison tops back up to the cap as it ticks down")
 	check(status.add_burn(6) == 6 and status.add_burn(6) == 4 and status.burn == DuelStatuses.BURN_CAP, "Burn stops at %d" % DuelStatuses.BURN_CAP)
 	check(status.add_poison(-3) == 0 and status.poison == DuelStatuses.POISON_CAP, "Negative amounts never remove stacks")
-	check("Poison 6 (max)" in status.labels() and "Burn 10 (max)" in status.labels(), "Labels mark a capped status")
-	check(DuelStatuses.poison_potential(DuelStatuses.POISON_CAP) == 21 and DuelStatuses.burn_potential(DuelStatuses.BURN_CAP) == 18,
-		"Capped totals: Poison 21, Burn 18")
+	check("Poison %d (max)" % DuelStatuses.POISON_CAP in status.labels() and "Burn 10 (max)" in status.labels(), "Labels mark a capped status")
+	check(DuelStatuses.poison_potential(DuelStatuses.POISON_CAP) == 28 and DuelStatuses.burn_potential(DuelStatuses.BURN_CAP) == 18,
+		"Capped totals: Poison 28, Burn 18")
 
 	var duel := Duel.new()
 	add_child(duel)
@@ -47,5 +47,14 @@ func _ready() -> void:
 		trinket.rarity = rarity
 		check(economy.price_of_trinket(trinket) == expected[rarity], "Trinket price by rarity: $%d" % expected[rarity])
 	check(economy.price_of_trinket(null) == 0, "No trinket costs nothing")
+	# Later chapters hit harder through damage_bonus_percent, Vane excepted.
+	var marshal := load("res://data/bosses/marshal_of_ash/marshal_of_ash.tres") as EnemyDefinition
+	check(marshal.damage_bonus_percent == 12 and marshal.scaled_amount(EnemyAction.Type.ATTACK, 9) == 10 and marshal.scaled_amount(EnemyAction.Type.BLOCK, 10) == 10,
+		"Damage bonus raises Attack (9 -> 10) and leaves Block alone")
+	check(marshal.scaled_amount(EnemyAction.Type.COUNTER, 6) == 7, "Damage bonus raises Counter (6 -> 7)")
+	var vane := load("res://data/bosses/final_undertaker/final_undertaker.tres") as EnemyDefinition
+	check(vane.damage_bonus_percent == 0, "Tobias Vane keeps his damage")
+	var early := load("res://data/enemies/chapter 3/silver_tongue.tres") as EnemyDefinition
+	check(early.damage_bonus_percent == 0, "Chapter 3 enemies are unchanged")
 	print("Status caps: %d checks, %d failures" % [checks, failures])
 	get_tree().quit(1 if failures else 0)

@@ -8,13 +8,12 @@
 
 [sub_resource type="Resource" id="Resource_7kwuv"]
 script = ExtResource("4_tht2e")
-kind = 3
-rank = ExtResource("3")
+kind = 1
+chapter_id = &"chapter_05"
 
 [sub_resource type="Resource" id="Resource_jfacn"]
 script = ExtResource("5_gwk1j")
 conditions = Array[ExtResource("4_tht2e")]([SubResource("Resource_7kwuv")])
-minimum_chapter_id = &"chapter_03"
 
 [resource]
 script = ExtResource("1")

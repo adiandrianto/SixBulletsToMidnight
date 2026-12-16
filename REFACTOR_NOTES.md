@@ -306,13 +306,24 @@ Only Chapter I uses its boss today; II-VI are ready for their chapters.
   shoot the first enemy, do worse in both group fights.
 
 ## Status caps and Gunsmith prices
-- Poison stops at `DuelStatuses.POISON_CAP` (6) and Burn at `BURN_CAP` (10), on
+- Poison stops at `DuelStatuses.POISON_CAP` (7) and Burn at `BURN_CAP` (10), on
   the hunter and on enemies. Applying more tops a status back up to its cap
   instead of adding past it (Poison's total damage grows with the square of its
   stacks, so unlimited stacking snowballed). All gains go through
   `DuelStatuses.add_poison()` / `add_burn()`; `Duel.apply_poison()` /
   `apply_burn()` return the stacks that landed, which is what the shot log shows.
-  Labels read "Poison 6 (max)". Capped totals: Poison 21, Burn 18.
+  Labels read "Poison 7 (max)". Capped totals: Poison 28, Burn 18.
 - Gunsmith rounds: Common $7, Uncommon $15, Rare $25. Trinkets are priced by
   rarity (`EconomyData.trinket_prices`, `price_of_trinket()`): $25 / $35 / $45;
   the flat `trinket_price` is gone.
+
+## Chapter 4–6 tuning and trick unlocks
+- `EnemyDefinition.damage_bonus_percent` raises that enemy's Attack and Counter
+  values by a percent, rounded (`scaled_amount()`), leaving the shared
+  EnemyAction resources unchanged. Block, heal, status and jam amounts are not
+  scaled. Veteran bonuses add on top.
+- Every Chapter 4–6 enemy (regulars, lieutenants, the Marshal and his Ash
+  Deputies, the Pale Deputy) has +12% max HP and `damage_bonus_percent = 12`.
+  Tobias Vane (`final_undertaker` and its phases) is unchanged.
+- Grease (`jam_buster`) unlocks by completing Chapter 3; Steady Hand by
+  completing Chapter 5 (Campaign milestones, no Hunt Rank path).

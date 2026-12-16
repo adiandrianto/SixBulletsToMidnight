@@ -57,7 +57,8 @@ func base_amount(effect_index: int = 0) -> int:
 	if selected_effects.is_empty():
 		return 0
 	var bonuses := definition.action_amount_bonuses
-	return maxi(0, selected_effects[effect_index].amount + (bonuses[intent] if intent < bonuses.size() else 0))
+	var effect := selected_effects[effect_index]
+	return maxi(0, definition.scaled_amount(effect.action_type, effect.amount) + (bonuses[intent] if intent < bonuses.size() else 0))
 
 
 func hit_count(effect_index: int = 0) -> int:

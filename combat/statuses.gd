@@ -5,7 +5,7 @@ extends RefCounted
 ## Most stacks a combatant can carry. More Poison or Burn tops it back up to
 ## the cap instead of adding past it (Poison's damage grows with the square of
 ## its stacks, so unlimited stacking snowballed).
-const POISON_CAP := 6
+const POISON_CAP := 7
 const BURN_CAP := 10
 const BURN_RULE := "Burn deals damage equal to its stacks, consuming Block first. Stacks halve, rounded down, even if Block absorbs all damage. Up to %d stacks." % BURN_CAP
 const POISON_RULE := "Poison deals HP damage equal to its stacks, ignoring and preserving Block. Then it loses 1 stack. Up to %d stacks." % POISON_CAP

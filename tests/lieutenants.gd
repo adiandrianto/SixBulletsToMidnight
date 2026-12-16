@@ -29,13 +29,13 @@ func selection_and_order(chapter: ChapterData) -> void:
 	# The Veteran enhances only the configured action and never mutates the base resource.
 	for contract in chapter.lieutenant_pool:
 		var base_hp := contract.enemy.max_hp
-		var base_amounts := contract.enemy.actions.map(func(slot: EnemyActionSlot): return slot.options[0].amount)
+		var base_amounts := range(contract.enemy.actions.size()).map(func(slot: int): return contract.enemy.amount_at(slot))
 		var veteran := variant.build_enemy(contract)
 		check(veteran.title.begins_with("Veteran ") and veteran.get_id() == contract.enemy.get_id(), "%s Veteran keeps its enemy id" % contract.id)
 		check(veteran.actions.size() == contract.enemy.actions.size(), "%s Veteran keeps its action pattern" % contract.id)
 		for slot in base_amounts.size():
 			check(veteran.amount_at(slot) == base_amounts[slot] + contract.veteran_amount_bonus[slot], "%s Veteran action %d amount" % [contract.id, slot])
-		check(contract.enemy.max_hp == base_hp and contract.enemy.actions.map(func(slot: EnemyActionSlot): return slot.options[0].amount) == base_amounts, "%s base enemy unchanged" % contract.id)
+		check(contract.enemy.max_hp == base_hp and range(contract.enemy.actions.size()).map(func(slot: int): return contract.enemy.amount_at(slot)) == base_amounts, "%s base enemy unchanged" % contract.id)
 	var undertaker := preload("uid://en6brihssus8") as BountyData  # res://run/contracts/undertaker.tres
 	var heal_slot := undertaker.enemy.actions.find_custom(func(slot: EnemyActionSlot): return slot.options[0].action_type == EnemyDefinition.Action.HEAL)
 	check(variant.build_enemy(undertaker).amount_at(heal_slot) > undertaker.enemy.amount_at(heal_slot), "Undertaker Veteran heals harder")
