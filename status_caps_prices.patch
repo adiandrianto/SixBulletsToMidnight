@@ -1,20 +1,17 @@
-From 4c3691e5e4af3330e4d039d311db8221b6e710b9 Mon Sep 17 00:00:00 2001
+From dbcc1d8136521fd5bb0334784beff924f3402c73 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Mon, 14 Dec 2026 18:22:00 -0500
-Subject: [PATCH] Cap Poison at 6 and Burn at 10 stacks; new Gunsmith prices;
- fix catalog after ammo tune
+Subject: [PATCH] Cap Poison at 6 and Burn at 10 stacks; new Gunsmith prices
 
 - DuelStatuses.add_poison/add_burn cap stacks for the hunter and enemies;
   labels show (max); the shot log records stacks that landed.
 - Rounds $7/$15/$25; trinkets priced by rarity $25/$35/$45.
-- Remove deleted Toxic and Explosive rounds from data/catalog.tres.
 - New tests/status_caps suite; tests updated for caps and prices.
 ---
- REFACTOR_NOTES.md                | 14 +++++++++
+ REFACTOR_NOTES.md                | 12 ++++++++
  combat/combat_controller.gd      | 24 ++++++++-------
  combat/effect_resolver.gd        |  6 ++--
  combat/statuses.gd               | 25 +++++++++++++---
- data/catalog.tres                |  4 +--
  run/economy/economy_data.gd      | 17 ++++++++---
  run/run_manager.gd               |  2 +-
  run/town/gunsmith/gunsmith.gd    |  5 ++--
@@ -28,16 +25,16 @@ Subject: [PATCH] Cap Poison at 6 and Burn at 10 stacks; new Gunsmith prices;
  tests/status_caps.tscn           |  6 ++++
  tests/status_damage.gd           |  4 +--
  tests/trinkets.gd                |  6 ++--
- 18 files changed, 139 insertions(+), 41 deletions(-)
+ 17 files changed, 136 insertions(+), 38 deletions(-)
  create mode 100644 tests/status_caps.gd
  create mode 100644 tests/status_caps.gd.uid
  create mode 100644 tests/status_caps.tscn
 
 diff --git a/REFACTOR_NOTES.md b/REFACTOR_NOTES.md
-index 104c174..86add2e 100644
+index 104c174..35c8488 100644
 --- a/REFACTOR_NOTES.md
 +++ b/REFACTOR_NOTES.md
-@@ -304,3 +304,17 @@ Only Chapter I uses its boss today; II-VI are ready for their chapters.
+@@ -304,3 +304,15 @@ Only Chapter I uses its boss today; II-VI are ready for their chapters.
    starting build, 200 duels per profile) against the old solo fights:
    expert/intermediate win rates match the solo versions; beginners, who always
    shoot the first enemy, do worse in both group fights.
@@ -53,8 +50,6 @@ index 104c174..86add2e 100644
 +- Gunsmith rounds: Common $7, Uncommon $15, Rare $25. Trinkets are priced by
 +  rarity (`EconomyData.trinket_prices`, `price_of_trinket()`): $25 / $35 / $45;
 +  the flat `trinket_price` is gone.
-+- `data/catalog.tres` no longer lists the deleted Toxic (`poison++`) and
-+  Explosive (`burn++`) rounds; the missing files stopped the catalog loading.
 diff --git a/combat/combat_controller.gd b/combat/combat_controller.gd
 index 9a7ec73..19ac4a9 100644
 --- a/combat/combat_controller.gd
@@ -177,31 +172,6 @@ index 434c0cd..b1f83ea 100644
  	if counter:
  		active.append("Counter %d" % counter)
  	if loaded:
-diff --git a/data/catalog.tres b/data/catalog.tres
-index 1f7d3c1..847c3e0 100644
---- a/data/catalog.tres
-+++ b/data/catalog.tres
-@@ -15,11 +15,9 @@
- [ext_resource type="Resource" uid="uid://dgpjgsuru7s6h" path="res://data/bullets/guard.tres" id="13_cat"]
- [ext_resource type="Resource" uid="uid://cms4a3bpqe1g8" path="res://data/bullets/poison+.tres" id="13_qdmq8"]
- [ext_resource type="Resource" uid="uid://dffo8afxrr3nf" path="res://data/bullets/guard+.tres" id="14_cat"]
--[ext_resource type="Resource" uid="uid://cq5kho7cehsyh" path="res://data/bullets/poison++.tres" id="14_oyiyi"]
- [ext_resource type="Resource" uid="uid://7sleu7nrb7tg" path="res://data/bullets/poison.tres" id="15_cat"]
- [ext_resource type="Resource" uid="uid://kyqb458xljy1" path="res://data/bullets/burn.tres" id="16_cat"]
- [ext_resource type="Resource" uid="uid://dx27m5sjhnu32" path="res://data/bullets/burn+.tres" id="16_m07uu"]
--[ext_resource type="Resource" uid="uid://bp1rnpc4rlvqq" path="res://data/bullets/burn++.tres" id="17_3onb0"]
- [ext_resource type="Resource" uid="uid://c0nnchhreo87d" path="res://data/bullets/counter.tres" id="17_cat"]
- [ext_resource type="Resource" uid="uid://7afod163w7m5" path="res://data/bullets/wild.tres" id="18_cat"]
- [ext_resource type="Resource" uid="uid://dca6hn2e6ba88" path="res://data/tricks/switcheroo.tres" id="19_cat"]
-@@ -45,7 +43,7 @@
- [resource]
- script = ExtResource("1_cat")
- revolvers = Array[ExtResource("s1_cat")]([ExtResource("2_cat"), ExtResource("3_cat"), ExtResource("4_cat")])
--bullets = Array[ExtResource("s2_cat")]([ExtResource("5_cat"), ExtResource("6_cat"), ExtResource("7_cat"), ExtResource("8_cat"), ExtResource("9_cat"), ExtResource("10_cat"), ExtResource("11_cat"), ExtResource("12_cat"), ExtResource("13_cat"), ExtResource("14_cat"), ExtResource("15_cat"), ExtResource("13_qdmq8"), ExtResource("14_oyiyi"), ExtResource("16_cat"), ExtResource("16_m07uu"), ExtResource("17_3onb0"), ExtResource("17_cat"), ExtResource("18_cat"), ExtResource("20_itf3g"), ExtResource("21_8rrav")])
-+bullets = Array[ExtResource("s2_cat")]([ExtResource("5_cat"), ExtResource("6_cat"), ExtResource("7_cat"), ExtResource("8_cat"), ExtResource("9_cat"), ExtResource("10_cat"), ExtResource("11_cat"), ExtResource("12_cat"), ExtResource("13_cat"), ExtResource("14_cat"), ExtResource("15_cat"), ExtResource("13_qdmq8"), ExtResource("16_cat"), ExtResource("16_m07uu"), ExtResource("17_cat"), ExtResource("18_cat"), ExtResource("20_itf3g"), ExtResource("21_8rrav")])
- starting_tricks = Array[ExtResource("s3_cat")]([ExtResource("19_cat"), ExtResource("20_cat"), ExtResource("21_cat"), ExtResource("22_cat")])
- unlockable_tricks = Array[ExtResource("s3_cat")]([ExtResource("22_cat"), ExtResource("23_cat"), ExtResource("24_cat"), ExtResource("25_cat"), ExtResource("26_cat")])
- enemies = Array[ExtResource("s4_cat")]([ExtResource("27_cat"), ExtResource("28_cat"), ExtResource("29_cat"), ExtResource("30_cat")])
 diff --git a/run/economy/economy_data.gd b/run/economy/economy_data.gd
 index 0d7cc20..07ca940 100644
 --- a/run/economy/economy_data.gd
