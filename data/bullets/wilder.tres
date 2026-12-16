@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_txe1m")
 id = 21
-title = "wilder"
-category = 4
+title = "Wilder Round"
+category = 5
 rarity = 2
 amount = 5
 description = "Deal 5 damage. Matches any combo category."
