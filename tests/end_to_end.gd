@@ -191,7 +191,7 @@ func campaign_journey() -> void:
 	check(runs.try_buy_treatment(treatment, shop_town) and run.hp > run.max_hp - 10 and run.money == cash - treatment.price, "Doctor heals for Money")
 	shop_town.select_service(TownHub.Service.BOARD)
 	await clear_chapter()
-	check("wild_card" in profile().unlocked_trick_ids and profile().hunter_rank >= 2, "Rank unlock in Chapter 2: Wild Card")
+	check("wild_card" in profile().unlocked_trick_ids, "Chapter 1 unlock: Wild Chamber")
 	await clear_chapter()
 	check(runs.data.chapter.id == &"chapter_04" and "last_stand" in profile().unlock_flags and "last_stand" in on_disk().profile.unlock_flags, "Completing Chapter 3 unlocks Last Stand")
 	# Switch modes from the Chapter 4 town and back.

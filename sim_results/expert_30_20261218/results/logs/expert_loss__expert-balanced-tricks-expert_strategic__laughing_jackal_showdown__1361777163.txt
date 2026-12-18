@@ -1,0 +1,43 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: laughing_jackal_showdown · Seed: 1361777163 · Result: LOSS (attack: Jack Callahan, The Cardsharp) in 3 turns · HP 0/36
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters laughing_jackal_showdown --replay-seed 1361777163
+
+== Turn snapshots and bot actions ==
+T1 | HP 29/36 TP 3 blk 0 psn 0 | Jack Callahan, The Cardsharp 72/72 blk 0 · ATTACK 0×1 | [Loaded* Recovery Fortified Heavy Standard Lucky]
+  · Quick Load [(1, 0), (0, 0)]
+T2 | HP 27/36 TP 4 blk 0 psn 0 | Jack Callahan, The Cardsharp 62/72 blk 0 · ATTACK 6×2 | [Loaded* Heavy Standard Heavy Standard Lucky]
+  · Quick Load [(1, 1), (0, 0)]
+  · Quick Load [(1, 2), (0, 2)]
+T3 | HP 15/36 TP 4 blk 0 psn 0 | Jack Callahan, The Cardsharp 42/72 blk 0 · ATTACK 6×2 | [Standard* Loaded Standard Heavy Standard Lucky]
+  · Quick Load [(1, 2), (0, 1)]
+  · Switcheroo [(0, 5), (0, 0)]
+
+== Combat log ==
+Duel begins against Jack Callahan, The Cardsharp.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+T1 · #1 Heavy Round — damage 10
+T1 · #2 Recovery Round — healing 3
+T1 · #3 Fortified Round — block 6
+T1 | Volley [Attack -> Recovery -> Guard] | No combo
+Jack Callahan, The Cardsharp · Attack 11 × 1
+Auto reload · 3 chambers refilled.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+Used Quick Load for 1 TP.
+T2 · #1 Lucky Round — damage 6
+T2 · #2 Heavy Round — damage 5
+T2 · #3 Lucky Round — damage 3
+T2 shot 6 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T2 | Volley [Attack -> Attack -> Attack] | Critical Shot
+Jack Callahan, The Cardsharp · Attack 6 × 2
+Auto reload · 3 chambers refilled.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+Used Switcheroo for 1 TP.
+T3 · #2 Standard Round — damage 3
+T3 · #3 Standard Round — damage 3
+T3 · #4 Heavy Round — damage 5
+T3 shot 9 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T3 | Volley [Attack -> Attack -> Attack] | Critical Shot
+Jack Callahan, The Cardsharp · Attack 8 × 2

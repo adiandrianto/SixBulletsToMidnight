@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="TrinketData" format=3 uid="uid://bx5h6qds83a4j"]
 
 [ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/trinkets/second_chance.svg" id="icon"]
 [ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="3_2x7d4"]
 [ext_resource type="Resource" uid="uid://c4jyoj4ek51jh" path="res://campaign/ranks/deadeye.tres" id="4_72v04"]
 [ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="5_x3ran"]
+[ext_resource type="Texture2D" uid="uid://co6qeq1a8glx4" path="res://assets/trinkets/second_chance.svg" id="icon"]
 
 [sub_resource type="Resource" id="Resource_r3awe"]
 script = ExtResource("3_2x7d4")
@@ -27,6 +27,5 @@ title = "Second Chance"
 description = "Once per combat, spin on lethal damage. One of six chambers restores half your max HP, rounded up."
 icon = ExtResource("icon")
 rarity = 2
-amount = 1
 limit = 1
 unlock = SubResource("Resource_wc7aj")

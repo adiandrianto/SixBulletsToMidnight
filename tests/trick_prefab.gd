@@ -20,7 +20,7 @@ func run() -> void:
 	screen.launch(DuelCatalog.ENEMIES[0], 20, 123)
 	var d := screen.duel
 	await process_frame
-	check(d.max_trick == 4 and screen.tricks.size() == 4, "Default combat loads four trick prefabs")
+	check(d.max_trick == 5 and screen.tricks.size() == 4, "Default combat loads four trick prefabs")
 	for trick in screen.tricks:
 		check(trick is TextureButton and trick.get_node_or_null("TPCost") is Label, "Tricks display an icon with the TP cost overlay")
 		check(trick.tp_cost == trick.def.cost and trick.tp_cost_label.text == str(trick.tp_cost), "Exported TP cost and overlay match combat cost")

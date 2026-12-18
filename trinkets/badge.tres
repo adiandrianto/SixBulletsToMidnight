@@ -15,8 +15,8 @@ conditions = Array[ExtResource("3_tbrdo")]([SubResource("Resource_drfjr")])
 [resource]
 script = ExtResource("1")
 id = &"badge"
-rarity = 0
 title = "Lawman's Badge"
 description = "+$5 on victory."
+rarity = 0
 amount = 5
 unlock = SubResource("Resource_2fu7l")

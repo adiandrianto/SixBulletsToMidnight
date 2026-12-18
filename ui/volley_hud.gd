@@ -224,6 +224,8 @@ static func bonus_text(combo: ComboDefinition, shot: ShotRecord) -> String:
 			parts.append("%d%% REPEAT" % combo.amount)
 		Reward.POISON:
 			parts.append("+%d POISON" % combo.amount)
+		Reward.COUNTER:
+			parts.append("+%d COUNTER" % combo.amount)
 		Reward.BURN:
 			parts.append("+%d BURN" % combo.amount)
 	if combo.bonus_block:

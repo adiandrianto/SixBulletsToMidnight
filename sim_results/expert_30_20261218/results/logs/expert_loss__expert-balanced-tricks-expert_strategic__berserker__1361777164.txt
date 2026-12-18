@@ -1,0 +1,51 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: berserker · Seed: 1361777164 · Result: LOSS (attack: Berserker) in 4 turns · HP 0/42
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters berserker --replay-seed 1361777164
+
+== Turn snapshots and bot actions ==
+T1 | HP 42/42 TP 3 blk 0 psn 0 | Berserker 65/65 blk 0 · ATTACK 0×1 | [Fire* Lucky Wild Guard Medic Fortified]
+  · Quick Load [(1, 1), (0, 4)]
+  · Quick Load [(1, 2), (0, 0)]
+  · Switcheroo [(0, 3), (0, 4)]
+T2 | HP 38/42 TP 2 blk 0 psn 0 | Berserker 57/65 blk 0 · ATTACK 15×1 | [Lucky* Loaded Lucky Heavy Guard Fortified]
+  · Quick Load [(1, 0), (0, 1)]
+T3 | HP 32/42 TP 2 blk 0 psn 0 | Berserker 52/65 blk 0 · ATTACK 15×1 | [Lucky* Standard Lucky Recovery Standard Wild]
+  · Chamber Reroll [(0, 3)]
+T4 | HP 13/42 TP 2 blk 0 psn 0 | Berserker 25/65 blk 0 · ATTACK 19×1 | [Lucky* Heavy Wild Heavy Standard Wild]
+  · Switcheroo [(0, 0), (0, 1)]
+
+== Combat log ==
+Duel begins against Berserker.
+Used Quick Load for 1 TP.
+Used Quick Load for 1 TP.
+Silver Spur activated.
+Used Switcheroo for 0 TP.
+T1 · #2 Lucky Round — damage 5
+T1 · #3 Wild Round — damage 3
+T1 · #4 Fortified Round — block 6
+T1 | Volley [Attack -> Wild -> Guard] | No combo
+Berserker · Attack 10 × 1
+Auto reload · 3 chambers refilled.
+Used Quick Load for 1 TP.
+T2 · #4 Heavy Round — damage 5
+T2 · #5 Guard Round — block 3
+T2 · #6 Fortified Round — block 6
+T2 | Volley [Attack -> Guard -> Guard] | No combo
+Berserker · Attack 15 × 1
+Auto reload · 3 chambers refilled.
+Used Chamber Reroll for 1 TP.
+T3 · #2 Standard Round — damage 3
+T3 · #3 Lucky Round — damage 3
+T3 · #4 Deadeye Round — damage 7
+T3 shot 9 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T3 | Volley [Attack -> Attack -> Attack] | Critical Shot
+Berserker · Attack 19 × 1
+Auto reload · 3 chambers refilled.
+Silver Spur activated.
+Used Switcheroo for 0 TP.
+T4 · #1 Heavy Round — damage 10
+T4 · #2 Lucky Round — damage 5
+T4 · #3 Wild Round — damage 3
+T4 shot 12 | Critical Shot | Attack -> Attack -> Wild. Triple the damage of the last bullet
+T4 | Volley [Attack -> Attack -> Wild] | Critical Shot
+Berserker · Attack 19 × 1

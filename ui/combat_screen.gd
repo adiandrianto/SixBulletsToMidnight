@@ -20,7 +20,7 @@ const ENEMY_VIEW := preload("uid://bae75p6owu3gy")  # res://ui/enemy_view.tscn
 const StatusEffectsLabel := preload("uid://b0uon62v3ppxm")  # res://ui/status_effects_label.gd
 const TrickFeedback := preload("uid://clloiqn1ld0po")  # res://ui/trick_round_feedback.gd
 const ENEMY_HIT_FLASH := preload("uid://cl6v2i6kt8xlk")  # res://ui/enemy_hit_flash.gdshader
-## Rounds marked by Wild Card.
+## Rounds marked by Wild Chamber.
 const WILD_TINT := BulletPresentation.WILD_TINT
 const DAMAGE_FONT := CombatHitFeedback.DAMAGE_FONT
 const DAMAGE_FONT_SIZES := CombatHitFeedback.DAMAGE_FONT_SIZES
@@ -569,14 +569,16 @@ func refresh() -> void:
 	var fired := PackedStringArray()
 	for shot in duel.combos.recent:
 		fired.append("#%d %s" % [shot.chamber_index + 1, BulletDefinition.Category.keys()[shot.category].capitalize()])
-	var chance_per_chamber := 100.0 / chambers.size()
+	var chance_per_chamber := 100.0 if duel.valid_chamber(duel.steady_start) else 100.0 / chambers.size()
 	preview.text = "%s  %s\nCombo  %.1f%%     Any misfire  %.1f%%" % [
 		"Firing" if firing else "Last turn",
 		" → ".join(fired) if not fired.is_empty() else "—",
 		odds.qualifying * chance_per_chamber, odds.misfires * chance_per_chamber,
 	]
 	preview.tooltip_text = chamber_odds.tooltip_text
-	fire.text = "SPIN & FIRE ×%d" % duel.shots_this_turn()
+	if duel.valid_chamber(duel.steady_start):
+		preview.tooltip_text = describe_sequence(duel.preview_sequence(duel.steady_start)) + "\n" + preview.tooltip_text
+	fire.text = ("REVERSE ×%d" if duel.reverse_spin else "SPIN & FIRE ×%d") % duel.shots_this_turn()
 	refresh_result()
 	for b in toolbar:
 		b.disabled = reloading or duel.state not in PLAYER_ACTION_STATES
@@ -653,6 +655,8 @@ func refresh_chambers(ammo_busy: bool) -> Dictionary:
 		jam_overlay.visible = slot.jammed
 		if slot.bullet and not slot.jammed:
 			caption.text = slot.bullet.definition.title.trim_suffix(" Round")
+		if duel.valid_chamber(duel.steady_start) and duel.steady_start != i:
+			continue
 		var sequence := duel.preview_sequence(i)
 		misfires += sequence.misfire_chance
 		qualifying += sequence.any_combo_chance
@@ -661,7 +665,7 @@ func refresh_chambers(ammo_busy: bool) -> Dictionary:
 
 	var odds := PackedStringArray()
 	var details := PackedStringArray()
-	var chance_per_chamber := 100.0 / chambers.size()
+	var chance_per_chamber := 100.0 if duel.valid_chamber(duel.steady_start) else 100.0 / chambers.size()
 	for combo in duel.combos.definitions:
 		if wins.has(combo):
 			var chance := wins[combo] * chance_per_chamber

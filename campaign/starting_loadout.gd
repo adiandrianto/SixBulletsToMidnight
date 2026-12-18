@@ -23,13 +23,32 @@ func _init(career: HunterProfile, rank: HunterRankData, slots: Dictionary = {}) 
 	pouch = selection.rounds
 	if not selection.problem.is_empty():
 		problem = selection.problem
-	tricks = resolve_tricks(slots.get("tricks", DuelCatalog.default_trick_ids()), career)
+	tricks = restore_tricks(slots.get("tricks", DuelCatalog.default_trick_ids()), career)
 	if tricks.is_empty():
 		tricks = DuelCatalog.STARTING_TRICKS.duplicate()
 
+## Old loadouts pinned Reroll instead of Quick Load. Preserve other choices.
+static func restore_tricks(saved: PackedStringArray, career: HunterProfile) -> Array[TrickDefinition]:
+	var ids := saved.duplicate()
+	var fixed := DuelCatalog.RELOAD_SLOT
+	var quick := String(DuelCatalog.STARTING_TRICKS[fixed].get_id())
+	if ids.size() == 4:
+		var old := ids.find(quick)
+		if old >= 0:
+			ids[old] = ids[fixed]
+		elif ids[fixed] != "chamber_reroll" and ids[2] == "chamber_reroll":
+			ids[2] = ids[fixed]
+		ids[fixed] = quick
+		if "wild_card" in career.unlocked_trick_ids:
+			for trick in [DuelCatalog.WILD_CARD] + DuelCatalog.STARTING_TRICKS:
+				if trick.get_id() not in ids:
+					ids.append(trick.get_id())
+					break
+	return resolve_tricks(ids, career)
+
 static func resolve_tricks(ids: PackedStringArray, career: HunterProfile) -> Array[TrickDefinition]:
 	var equipped: Array[TrickDefinition] = []
-	if ids.size() != DuelCatalog.STARTING_TRICKS.size() or ids[DuelCatalog.RELOAD_SLOT] != DuelCatalog.STARTING_TRICKS[DuelCatalog.RELOAD_SLOT].get_id():
+	if ids.size() < DuelCatalog.STARTING_TRICKS.size() or ids.size() > DuelCatalog.MAX_TRICKS or ids[DuelCatalog.RELOAD_SLOT] != DuelCatalog.STARTING_TRICKS[DuelCatalog.RELOAD_SLOT].get_id():
 		return []
 	var catalogue := DuelCatalog.all_tricks()
 	for id in ids:

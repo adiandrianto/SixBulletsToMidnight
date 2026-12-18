@@ -11,4 +11,4 @@ priority = 300
 reward = 1
 amount = 8
 bonus_block = 3
-description = "Deal 8 bonus damage."
+description = "Deal 8 bonus damage and gain 3 Block."

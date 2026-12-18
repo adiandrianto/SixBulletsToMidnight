@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ComboDefinition" format=3]
+
+[ext_resource type="Script" uid="uid://wui3auspnknp" path="res://data/combo_definition.gd" id="1_40i6h"]
+
+[resource]
+script = ExtResource("1_40i6h")
+id = &"FGG"
+title = "Riposte"
+pattern = Array[int]([3, 1, 1])
+priority = 300
+reward = 13
+amount = 6
+description = "Gain 6 Counter. Strike back once on the next attack this turn, even if blocked."

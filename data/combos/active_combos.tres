@@ -12,7 +12,11 @@
 [ext_resource type="Resource" uid="uid://by5ygruqvboir" path="res://data/combos/EA.tres" id="14_ea"]
 [ext_resource type="Resource" uid="uid://cb4yii2kawawx" path="res://data/combos/FPP.tres" id="15_387uv"]
 [ext_resource type="Resource" uid="uid://cqxl31wfukooo" path="res://data/combos/FBB.tres" id="16_68ggg"]
+[ext_resource type="Resource" path="res://data/combos/EAA.tres" id="EAA"]
+[ext_resource type="Resource" path="res://data/combos/EGG.tres" id="EGG"]
+[ext_resource type="Resource" path="res://data/combos/ERR.tres" id="ERR"]
+[ext_resource type="Resource" path="res://data/combos/FGG.tres" id="FGG"]
 
 [resource]
 script = ExtResource("13_rthq7")
-combos = Array[ExtResource("1_smmly")]([ExtResource("6_t21b3"), ExtResource("7_h6ie7"), ExtResource("8_hlutr"), ExtResource("9_t21b3"), ExtResource("9_387uv"), ExtResource("11_t21b3"), ExtResource("12_h6ie7"), ExtResource("14_ea"), ExtResource("15_387uv"), ExtResource("16_68ggg")])
+combos = Array[ExtResource("1_smmly")]([ExtResource("6_t21b3"), ExtResource("7_h6ie7"), ExtResource("8_hlutr"), ExtResource("9_t21b3"), ExtResource("9_387uv"), ExtResource("11_t21b3"), ExtResource("12_h6ie7"), ExtResource("14_ea"), ExtResource("EAA"), ExtResource("EGG"), ExtResource("ERR"), ExtResource("15_387uv"), ExtResource("16_68ggg"), ExtResource("FGG")])

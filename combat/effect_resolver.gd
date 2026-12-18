@@ -26,8 +26,9 @@ static func apply(d: Duel, bullet: BulletDefinition, shot: ShotRecord, scale: fl
 			d.block += amount
 			shot.add("block", amount)
 			if bullet.effect == E.COUNTER:
-				d.player_status.counter = roundi(bullet.secondary * scale)
-				shot.add_status("counter", d.player_status.counter)
+				var counter := roundi(bullet.secondary * scale)
+				d.player_status.counter += counter
+				shot.add_status("counter", counter)
 		E.HEAL, E.CLEANSE:
 			if d.hp > 0:
 				var healed := mini(amount, d.max_hp - d.hp)

@@ -124,7 +124,7 @@ func catalogue_and_defaults() -> void:
 	check(query.unlocked_ids(K.REVOLVER) == PackedStringArray(["peacemaker"]), "Default revolver")
 	check(sorted(query.unlocked_ids(K.TRICK)) == sorted(PackedStringArray(["switcheroo", "quick_load", "chamber_reroll", "speed_loader"])), "Default Tricks")
 	check("Complete Chapter 3" in query.requirement_text(K.TRICK, "jam_buster"), "Grease unlocks after Chapter 3: %s" % query.requirement_text(K.TRICK, "jam_buster"))
-	check("Complete Chapter 5" in query.requirement_text(K.TRICK, "steady_hand"), "Steady Hand unlocks after Chapter 5: %s" % query.requirement_text(K.TRICK, "steady_hand"))
+	check("Complete Chapter 6" in query.requirement_text(K.TRICK, "steady_hand"), "Steady Hand unlocks after Chapter 6: %s" % query.requirement_text(K.TRICK, "steady_hand"))
 	check(notices.is_empty(), "Load-time defaults are silent")
 	check("horseshoe" not in query.unlocked_ids(K.TRINKET), "Horseshoe starts locked")
 	var venom := query.requirement_text(K.AMMUNITION, "11")
@@ -143,7 +143,7 @@ func rank_and_chapter_gates() -> void:
 	var runs := launch()
 	var career := runs.campaign
 	var query := career.collection
-	check(query.is_unlocked(K.TRICK, "wild_card") and query.is_unlocked(K.TRINKET, "spur") and query.is_unlocked(K.TRINKET, "horseshoe"), "Ungated rank unlocks apply")
+	check(not query.is_unlocked(K.TRICK, "wild_card") and query.is_unlocked(K.TRINKET, "spur") and query.is_unlocked(K.TRINKET, "horseshoe"), "Ungated rank unlocks apply")
 	for gated: Array in [[K.TRICK, "fan_the_hammer"], [K.REVOLVER, "quickdraw"], [K.AMMUNITION, "5"], [K.AMMUNITION, "3"], [K.TRINKET, "second_chance"]]:
 		check(not query.is_unlocked(gated[0], gated[1]), "Hunt Rank cannot bypass the chapter gate of %s" % gated[1])
 	runs.start_run(CH1.id)
@@ -152,7 +152,7 @@ func rank_and_chapter_gates() -> void:
 	notices.clear()
 	career.complete_chapter(CH1, runs.data)
 	query = career.collection
-	for unlocked: Array in [[K.TRICK, "fan_the_hammer"], [K.REVOLVER, "quickdraw"], [K.AMMUNITION, "5"], [K.AMMUNITION, "11"], [K.AMMUNITION, "14"], [K.TRINKET, "fang"]]:
+	for unlocked: Array in [[K.TRICK, "wild_card"], [K.REVOLVER, "quickdraw"], [K.AMMUNITION, "5"], [K.AMMUNITION, "11"], [K.AMMUNITION, "14"], [K.TRINKET, "fang"]]:
 		check(query.is_unlocked(unlocked[0], unlocked[1]), "Reaching Chapter 2 unlocks %s" % unlocked[1])
 	check(not query.is_unlocked(K.AMMUNITION, "3") and not query.is_unlocked(K.TRICK, "steady_hand"), "Later chapter gates still hold")
 	check(not query.is_unlocked(K.TRICK, "jam_buster"), "Grease waits for Chapter 3")

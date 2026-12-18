@@ -15,6 +15,7 @@ enum Reward {
 	PERCENTAGE_REPEAT = 10, ## Repeat Amount percent of the final shot's damage, block, healing, and supported statuses.
 	POISON = 11, ## Apply Amount Poison to the current enemy.
 	BURN = 12, ## Apply Amount Burn to the current enemy.
+	COUNTER = 13, ## Add Amount to the next retaliation this turn.
 }
 
 enum PatternSlot {

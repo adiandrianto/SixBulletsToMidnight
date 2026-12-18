@@ -1,0 +1,26 @@
+profile,skill,personality,tricks,shop,seed,result,stage_reached,duels,reached_showdown,defeat_by,death_cause,hp_entering_mean,hp_entering_min,money_earned,heals_bought,hp_bought,money_on_healing,ammo_bought,money_on_ammo,pouch_end,trinkets,chapter_reached,retries
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777161,defeat,3,19,1,claim_jumper,attack: Claim Jumper,29.47,19,196,13,190,175,3,21,34,0,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777162,defeat,4,14,1,undertaker,attack: Billy Kid,27.71,14,122,9,119,105,2,14,28,1,chapter_03,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777163,defeat,7,23,1,marshal_of_ash,attack: Marshal Ezekiel Ash,30.00,18,235,20,245,220,2,14,39,2,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777164,defeat,6,10,1,sister_mercy,attack: Sister Mercy,29.40,25,77,6,69,75,0,0,24,1,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777165,defeat,6,10,1,sister_mercy,attack: Sister Mercy,23.00,14,77,8,78,75,0,0,24,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777166,defeat,2,18,1,bushwhacker,poison: Bushwhacker,28.89,21,195,11,121,115,7,73,38,0,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777167,defeat,3,7,1,bootlegger,poison: Bootlegger,26.00,12,50,5,51,50,0,0,21,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777168,defeat,6,22,1,saboteur,attack: Veteran Saboteur,30.55,16,235,20,240,235,0,0,34,2,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777169,defeat,6,10,1,sister_mercy,attack: Sister Mercy,29.20,15,79,5,84,70,1,7,25,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777170,defeat,5,9,1,hangman,attack: Veteran The Hangman,25.67,11,64,6,71,60,0,0,23,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973434,defeat,6,22,1,saboteur,attack: Veteran Saboteur,30.09,12,223,17,253,220,0,0,36,1,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973435,defeat,4,8,1,snakebite,poison: Snakebite,28.13,25,56,5,52,50,0,0,22,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973436,defeat,3,19,1,claim_jumper,attack: Claim Jumper,27.58,18,186,16,211,170,2,14,34,2,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973437,defeat,6,10,1,sister_mercy,attack: Sister Mercy,28.50,22,76,3,48,40,4,28,28,1,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973438,defeat,5,9,1,hangman,attack: Veteran The Hangman,27.89,16,69,6,61,60,0,0,23,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973439,defeat,1,17,1,dynamiter,attack: Dynamiter,32.24,28,189,8,120,110,5,43,35,1,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973440,defeat,5,9,1,hangman,attack: Veteran The Hangman,25.11,21,69,7,75,65,0,0,23,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973441,defeat,7,23,1,marshal_of_ash,counter: Marshal Ezekiel Ash,28.00,6,229,20,241,205,3,21,39,2,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973442,defeat,3,19,1,claim_jumper,attack: Claim Jumper,30.47,20,194,14,196,185,1,7,33,1,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973443,defeat,4,8,1,snakebite,burn: Snakebite,27.13,23,51,4,39,40,0,0,22,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973467,defeat,7,23,1,marshal_of_ash,attack: Marshal Ezekiel Ash,29.57,19,244,16,233,200,4,28,41,3,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973468,defeat,5,9,1,hangman,attack: Veteran The Hangman,27.44,17,66,4,54,45,1,7,24,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973469,defeat,5,21,1,sheriff,attack: Iron Sheriff,30.05,10,239,17,251,210,1,7,33,3,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973470,defeat,8,31,1,bounty_killer,attack: Veteran Bounty Killer,28.29,12,332,31,380,315,2,14,43,3,chapter_05,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973471,defeat,4,8,1,snakebite,burn: Snakebite,27.88,16,62,6,58,60,0,0,22,0,chapter_02,0

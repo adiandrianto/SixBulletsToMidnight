@@ -1,0 +1,46 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: saboteur · Seed: 1988973438 · Result: LOSS (attack: Veteran Saboteur) in 4 turns · HP 0/39
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters saboteur --replay-seed 1988973438
+
+== Turn snapshots and bot actions ==
+T1 | HP 29/39 TP 3 blk 0 psn 0 | Veteran Saboteur 73/73 blk 0 · ATTACK 0×1 | [Phantom* Guard Guard Fire Recovery Standard]
+  · Quick Load [(1, 1), (0, 0)]
+T2 | HP 21/39 TP 3 blk 0 psn 0 | Veteran Saboteur 66/73 blk 0 · JAM 1×1 | [Counter* Guard Guard Fire Recovery Loaded]
+  · Quick Load [(1, 0), (0, 0)]
+T3 | HP 21/39 TP 3 blk 0 psn 0 | Veteran Saboteur 60/73 blk 0 · ATTACK 11×1 | [Heavy* Lucky Guard Wild Recovery Loaded]
+  · Quick Load [(1, 1), (0, 2)]
+  · Fan the Hammer []
+T4 | HP 10/39 TP 1 blk 0 psn 0 | Veteran Saboteur 27/73 blk 0 · ATTACK 11×1 | [Heavy* Standard Fire Lucky Recovery Loaded]
+
+== Combat log ==
+Duel begins against Veteran Saboteur.
+Used Quick Load for 1 TP.
+T1 · #4 Fire Round — burn 4
+T1 · #5 Recovery Round — healing 3
+T1 · #6 Standard Round — damage 3
+T1 | Volley [Burn -> Recovery -> Attack] | No combo
+Veteran Saboteur · Attack 11 × 1
+Auto reload · 3 chambers refilled.
+Veteran Saboteur · Jam 1 × 1
+Veteran Saboteur jams chamber #5.
+Used Quick Load for 1 TP.
+T2 · #2 Guard Round — block 3
+T2 · #3 Guard Round — block 3
+T2 · #4 Fire Round — burn 4
+T2 | Volley [Guard -> Guard -> Burn] | No combo
+Auto reload · 3 chambers refilled.
+Used Quick Load for 1 TP.
+Used Fan the Hammer for 2 TP.
+T3 · #1 Heavy Round — damage 10
+T3 · #2 Lucky Round — damage 5
+T3 · #3 Phantom Round — copied id 19, damage 4
+T3 shot 9 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T3 · #4 Wild Round — damage 3
+T3 | Volley [Attack -> Attack -> Attack -> Wild] | Critical Shot
+Veteran Saboteur · Attack 11 × 1
+Auto reload · 4 chambers refilled.
+T4 · #2 Standard Round — damage 3
+T4 · #3 Fire Round — burn 4
+T4 · #4 Lucky Round — damage 5
+T4 | Volley [Attack -> Burn -> Attack] | No combo
+Veteran Saboteur · Attack 11 × 1

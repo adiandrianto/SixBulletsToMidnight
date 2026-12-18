@@ -68,18 +68,15 @@ func show_combo_list() -> void:
 	var combos := ComboResolver.ACTIVE_COMBOS.combos
 	for index in combos.size():
 		var combo: ComboDefinition = combos[index]
-		if screen.combo_discovered(combo):
-			var title_row := dialog.row()
-			var icons := ComboIconRow.new()
-			title_row.add_child(icons)
-			icons.set_pattern(combo.pattern)
-			var title := Label.new()
-			title.text = combo.title
-			title.add_theme_font_size_override("font_size", 9)
-			title_row.add_child(title)
-			dialog.line(combo.description)
-		else:
-			dialog.line("???")
+		var title_row := dialog.row()
+		var icons := ComboIconRow.new()
+		title_row.add_child(icons)
+		icons.set_pattern(combo.pattern)
+		var title := Label.new()
+		title.text = combo.title
+		title.add_theme_font_size_override("font_size", 9)
+		title_row.add_child(title)
+		dialog.line(combo.description)
 		if index < combos.size() - 1:
 			var separator := HSeparator.new()
 			var line_style := StyleBoxLine.new()

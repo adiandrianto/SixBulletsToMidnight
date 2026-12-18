@@ -10,7 +10,7 @@ extends Resource
 @export var bullets: Array[BulletDefinition] = []
 ## The four Tricks every hunter starts with, in slot order.
 @export var starting_tricks: Array[TrickDefinition] = []
-## Tricks unlocked by Hunter Rank.
+## Tricks unlocked by beating chapter bosses.
 @export var unlockable_tricks: Array[TrickDefinition] = []
 ## Workbench encounter order.
 @export var enemies: Array[EnemyDefinition] = []

@@ -11,7 +11,7 @@ static func _active_combo_ids() -> Array[StringName]:
 		if combo.id not in ids:
 			ids.append(combo.id)
 	return ids
-const TRICKS := ["Switcheroo", "Quick Load", "Eject", "Chamber Reroll", "Speed Loader", "Fan the Hammer", "Wild Card", "Steady Hand", "Grease"]
+const TRICKS := ["Switcheroo", "Quick Load", "Eject", "Chamber Reroll", "Speed Loader", "Fan the Hammer", "Wild Chamber", "Steady Hand", "Grease", "Reverse Spin"]
 
 class Group:
 	var profile: PlaytestProfile

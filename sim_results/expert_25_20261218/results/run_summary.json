@@ -1,0 +1,1962 @@
+{
+  "battles": 378,
+  "groups": [
+    {
+      "battles": 25,
+      "battles_with_combo": {
+        "AAA": 20,
+        "FAA": 6,
+        "GAA": 6,
+        "GGG": 4,
+        "RRR": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 30,
+        "FAA": 7,
+        "GAA": 7,
+        "GGG": 4,
+        "RRR": 1
+      },
+      "death_causes": {},
+      "encounter": "rustler",
+      "hp_end_wins": {
+        "mean": 21.28,
+        "median": 20.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 1.96,
+        "damage_dealt": 32.0,
+        "damage_from_attacks": 8.64,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 8.64,
+        "enemy_blocked": 4.2,
+        "golden_shots": 2.24,
+        "healed": 2.44,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 6.48,
+        "shots": 12.28,
+        "tp_regen": 3.08,
+        "tp_spent": 5.16,
+        "tp_volley": 1.4,
+        "tricks_used": 5.16
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 27,
+        "Quick Load": 79,
+        "Speed Loader": 17,
+        "Switcheroo": 6
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 4.16,
+        "median": 4.0,
+        "p10": 3.0,
+        "p90": 5.0,
+        "p95": 5.0
+      },
+      "win_ci95": [
+        0.866803526878357,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 25
+    },
+    {
+      "battles": 378,
+      "battles_with_combo": {
+        "AAA": 350,
+        "FAA": 88,
+        "FFF": 16,
+        "GAA": 127,
+        "GGG": 42,
+        "RRR": 25,
+        "WWW": 2
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 732,
+        "FAA": 98,
+        "FFF": 17,
+        "GAA": 145,
+        "GGG": 43,
+        "RRR": 28,
+        "WWW": 2
+      },
+      "death_causes": {
+        "attack: Billy Kid": 1,
+        "attack: Claim Jumper": 3,
+        "attack: Dynamiter": 1,
+        "attack: Iron Sheriff": 1,
+        "attack: Marshal Ezekiel Ash": 2,
+        "attack: Sister Mercy": 4,
+        "attack: Veteran Bounty Killer": 1,
+        "attack: Veteran Saboteur": 2,
+        "attack: Veteran The Hangman": 4,
+        "burn: Snakebite": 2,
+        "counter: Marshal Ezekiel Ash": 1,
+        "poison: Bootlegger": 1,
+        "poison: Bushwhacker": 1,
+        "poison: Snakebite": 1
+      },
+      "encounter": "ALL",
+      "hp_end_wins": {
+        "mean": 18.1841359773371,
+        "median": 19.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 2.81746031746032,
+        "damage_dealt": 56.3756613756614,
+        "damage_from_attacks": 13.1031746031746,
+        "damage_from_burn": 0.288359788359788,
+        "damage_from_counter": 1.26190476190476,
+        "damage_from_poison": 2.41798941798942,
+        "damage_received": 17.0714285714286,
+        "enemy_blocked": 8.33333333333333,
+        "golden_shots": 2.95238095238095,
+        "healed": 5.27513227513228,
+        "jams": 0.132275132275132,
+        "misfires": 0.132275132275132,
+        "player_blocked": 7.11904761904762,
+        "shots": 17.1534391534392,
+        "tp_regen": 4.52116402116402,
+        "tp_spent": 6.7010582010582,
+        "tp_volley": 1.65873015873016,
+        "tricks_used": 8.25925925925926
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 616,
+        "Quick Load": 1746,
+        "Speed Loader": 423,
+        "Switcheroo": 337
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 5.86507936507936,
+        "median": 6.0,
+        "p10": 4.0,
+        "p90": 9.0,
+        "p95": 10.0
+      },
+      "win_ci95": [
+        0.904190599918365,
+        0.954804301261902
+      ],
+      "win_rate": 0.933862433862434,
+      "wins": 353
+    },
+    {
+      "battles": 25,
+      "battles_with_combo": {
+        "AAA": 19,
+        "FAA": 6,
+        "FFF": 2,
+        "GAA": 9,
+        "GGG": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 23,
+        "FAA": 7,
+        "FFF": 2,
+        "GAA": 11,
+        "GGG": 1
+      },
+      "death_causes": {},
+      "encounter": "drifter",
+      "hp_end_wins": {
+        "mean": 22.2,
+        "median": 24.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 1.76,
+        "damage_dealt": 30.0,
+        "damage_from_attacks": 6.68,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 6.68,
+        "enemy_blocked": 4.0,
+        "golden_shots": 1.56,
+        "healed": 2.16,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 4.96,
+        "shots": 11.56,
+        "tp_regen": 2.76,
+        "tp_spent": 4.92,
+        "tp_volley": 1.64,
+        "tricks_used": 4.88
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 45,
+        "Quick Load": 56,
+        "Speed Loader": 13,
+        "Switcheroo": 8
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 4.0,
+        "median": 4.0,
+        "p10": 3.0,
+        "p90": 5.6,
+        "p95": 6.0
+      },
+      "win_ci95": [
+        0.866803526878357,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 25
+    },
+    {
+      "battles": 25,
+      "battles_with_combo": {
+        "AAA": 21,
+        "FAA": 6,
+        "GAA": 13,
+        "GGG": 2
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 24,
+        "FAA": 6,
+        "GAA": 13,
+        "GGG": 2
+      },
+      "death_causes": {},
+      "encounter": "quickdraw",
+      "hp_end_wins": {
+        "mean": 18.08,
+        "median": 19.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 1.8,
+        "damage_dealt": 40.0,
+        "damage_from_attacks": 11.08,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 11.08,
+        "enemy_blocked": 0.0,
+        "golden_shots": 2.52,
+        "healed": 5.68,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 8.96,
+        "shots": 15.0,
+        "tp_regen": 3.76,
+        "tp_spent": 5.88,
+        "tp_volley": 1.8,
+        "tricks_used": 5.84
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 30,
+        "Quick Load": 74,
+        "Speed Loader": 23,
+        "Switcheroo": 19
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 5.2,
+        "median": 5.0,
+        "p10": 4.0,
+        "p90": 6.6,
+        "p95": 7.0
+      },
+      "win_ci95": [
+        0.866803526878357,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 25
+    },
+    {
+      "battles": 25,
+      "battles_with_combo": {
+        "AAA": 25,
+        "FAA": 8,
+        "FFF": 2,
+        "GAA": 11,
+        "GGG": 4,
+        "RRR": 2
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 43,
+        "FAA": 8,
+        "FFF": 2,
+        "GAA": 12,
+        "GGG": 5,
+        "RRR": 2
+      },
+      "death_causes": {},
+      "encounter": "grave_rider_showdown",
+      "hp_end_wins": {
+        "mean": 14.64,
+        "median": 15.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 2.88,
+        "damage_dealt": 48.0,
+        "damage_from_attacks": 20.2,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 20.2,
+        "enemy_blocked": 12.28,
+        "golden_shots": 3.44,
+        "healed": 6.36,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 9.72,
+        "shots": 20.44,
+        "tp_regen": 5.72,
+        "tp_spent": 8.72,
+        "tp_volley": 2.56,
+        "tricks_used": 10.0
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 67,
+        "Quick Load": 125,
+        "Speed Loader": 29,
+        "Switcheroo": 29
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 6.96,
+        "median": 7.0,
+        "p10": 5.4,
+        "p90": 9.2,
+        "p95": 10.0
+      },
+      "win_ci95": [
+        0.866803526878357,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 25
+    },
+    {
+      "battles": 41,
+      "battles_with_combo": {
+        "AAA": 41,
+        "FAA": 18,
+        "FFF": 4,
+        "GAA": 18,
+        "GGG": 6,
+        "RRR": 4
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 87,
+        "FAA": 22,
+        "FFF": 4,
+        "GAA": 18,
+        "GGG": 6,
+        "RRR": 4
+      },
+      "death_causes": {},
+      "encounter": "gravedigger",
+      "hp_end_wins": {
+        "mean": 23.1707317073171,
+        "median": 24.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 3.4390243902439,
+        "damage_dealt": 59.5609756097561,
+        "damage_from_attacks": 11.6341463414634,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 11.6341463414634,
+        "enemy_blocked": 11.7560975609756,
+        "golden_shots": 3.78048780487805,
+        "healed": 6.46341463414634,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 6.14634146341463,
+        "shots": 21.2926829268293,
+        "tp_regen": 5.5609756097561,
+        "tp_spent": 9.09756097560976,
+        "tp_volley": 2.97560975609756,
+        "tricks_used": 10.1463414634146
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 81,
+        "Quick Load": 240,
+        "Speed Loader": 68,
+        "Switcheroo": 27
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 7.19512195121951,
+        "median": 7.0,
+        "p10": 5.0,
+        "p90": 9.0,
+        "p95": 10.0
+      },
+      "win_ci95": [
+        0.914329528808594,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 41
+    },
+    {
+      "battles": 34,
+      "battles_with_combo": {
+        "AAA": 32,
+        "FAA": 9,
+        "FFF": 1,
+        "GAA": 9,
+        "GGG": 4,
+        "RRR": 4
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 69,
+        "FAA": 9,
+        "FFF": 1,
+        "GAA": 11,
+        "GGG": 4,
+        "RRR": 4
+      },
+      "death_causes": {
+        "poison: Bootlegger": 1
+      },
+      "encounter": "bootlegger",
+      "hp_end_wins": {
+        "mean": 17.7575757575758,
+        "median": 18.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 2.88235294117647,
+        "damage_dealt": 53.6470588235294,
+        "damage_from_attacks": 11.9117647058824,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 7.35294117647059,
+        "damage_received": 19.2647058823529,
+        "enemy_blocked": 8.47058823529412,
+        "golden_shots": 3.29411764705882,
+        "healed": 8.0,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 6.35294117647059,
+        "shots": 19.6764705882353,
+        "tp_regen": 5.08823529411765,
+        "tp_spent": 8.20588235294118,
+        "tp_volley": 2.64705882352941,
+        "tricks_used": 9.47058823529412
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 73,
+        "Quick Load": 174,
+        "Speed Loader": 44,
+        "Switcheroo": 31
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 6.70588235294118,
+        "median": 6.0,
+        "p10": 5.0,
+        "p90": 8.7,
+        "p95": 11.0
+      },
+      "win_ci95": [
+        0.850840985774994,
+        0.994789242744446
+      ],
+      "win_rate": 0.970588235294118,
+      "wins": 33
+    },
+    {
+      "battles": 24,
+      "battles_with_combo": {
+        "AAA": 22,
+        "FAA": 14,
+        "FFF": 2,
+        "GAA": 3,
+        "GGG": 2,
+        "RRR": 5
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 42,
+        "FAA": 16,
+        "FFF": 3,
+        "GAA": 3,
+        "GGG": 2,
+        "RRR": 5
+      },
+      "death_causes": {
+        "burn: Snakebite": 2,
+        "poison: Snakebite": 1
+      },
+      "encounter": "snakebite",
+      "hp_end_wins": {
+        "mean": 16.6666666666667,
+        "median": 16.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 2.95833333333333,
+        "damage_dealt": 66.7083333333333,
+        "damage_from_attacks": 3.16666666666667,
+        "damage_from_burn": 4.54166666666667,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 13.5416666666667,
+        "damage_received": 21.25,
+        "enemy_blocked": 0.0,
+        "golden_shots": 4.0,
+        "healed": 10.625,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 1.83333333333333,
+        "shots": 20.4166666666667,
+        "tp_regen": 5.54166666666667,
+        "tp_spent": 8.625,
+        "tp_volley": 2.83333333333333,
+        "tricks_used": 9.625
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 38,
+        "Quick Load": 129,
+        "Speed Loader": 42,
+        "Switcheroo": 22
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 7.0,
+        "median": 7.0,
+        "p10": 5.0,
+        "p90": 9.0,
+        "p95": 10.7
+      },
+      "win_ci95": [
+        0.689957141876221,
+        0.95655745267868
+      ],
+      "win_rate": 0.875,
+      "wins": 21
+    },
+    {
+      "battles": 21,
+      "battles_with_combo": {
+        "AAA": 21,
+        "FAA": 4,
+        "FFF": 2,
+        "GAA": 9,
+        "GGG": 3,
+        "RRR": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 60,
+        "FAA": 4,
+        "FFF": 2,
+        "GAA": 13,
+        "GGG": 3,
+        "RRR": 2
+      },
+      "death_causes": {
+        "attack: Veteran The Hangman": 4
+      },
+      "encounter": "hangman",
+      "hp_end_wins": {
+        "mean": 18.2941176470588,
+        "median": 18.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 4.0,
+        "damage_dealt": 73.5714285714286,
+        "damage_from_attacks": 20.5714285714286,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 20.5714285714286,
+        "enemy_blocked": 15.4761904761905,
+        "golden_shots": 4.14285714285714,
+        "healed": 8.71428571428571,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 11.4761904761905,
+        "shots": 22.9047619047619,
+        "tp_regen": 6.23809523809524,
+        "tp_spent": 9.57142857142857,
+        "tp_volley": 2.61904761904762,
+        "tricks_used": 11.5238095238095
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 47,
+        "Quick Load": 131,
+        "Speed Loader": 37,
+        "Switcheroo": 27
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 7.80952380952381,
+        "median": 8.0,
+        "p10": 5.0,
+        "p90": 12.0,
+        "p95": 13.0
+      },
+      "win_ci95": [
+        0.599990129470825,
+        0.923325598239899
+      ],
+      "win_rate": 0.80952380952381,
+      "wins": 17
+    },
+    {
+      "battles": 17,
+      "battles_with_combo": {
+        "AAA": 17,
+        "FAA": 7,
+        "FFF": 1,
+        "GAA": 7,
+        "GGG": 3,
+        "RRR": 3
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 55,
+        "FAA": 7,
+        "FFF": 1,
+        "GAA": 7,
+        "GGG": 3,
+        "RRR": 5
+      },
+      "death_causes": {
+        "attack: Sister Mercy": 4
+      },
+      "encounter": "sister_mercy_showdown",
+      "hp_end_wins": {
+        "mean": 8.23076923076923,
+        "median": 6.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 4.58823529411765,
+        "damage_dealt": 94.2941176470588,
+        "damage_from_attacks": 21.5294117647059,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 12.2941176470588,
+        "damage_received": 33.8235294117647,
+        "enemy_blocked": 12.8235294117647,
+        "golden_shots": 4.11764705882353,
+        "healed": 12.0588235294118,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 8.23529411764706,
+        "shots": 25.4117647058824,
+        "tp_regen": 7.0,
+        "tp_spent": 9.52941176470588,
+        "tp_volley": 2.0,
+        "tricks_used": 12.1764705882353
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 41,
+        "Quick Load": 114,
+        "Speed Loader": 30,
+        "Switcheroo": 22
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 8.58823529411765,
+        "median": 7.0,
+        "p10": 6.0,
+        "p90": 13.4,
+        "p95": 14.2
+      },
+      "win_ci95": [
+        0.527377545833588,
+        0.904451131820679
+      ],
+      "win_rate": 0.764705882352941,
+      "wins": 13
+    },
+    {
+      "battles": 22,
+      "battles_with_combo": {
+        "AAA": 22,
+        "FAA": 5,
+        "FFF": 1,
+        "GAA": 5,
+        "GGG": 4,
+        "WWW": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 42,
+        "FAA": 5,
+        "FFF": 1,
+        "GAA": 5,
+        "GGG": 4,
+        "WWW": 1
+      },
+      "death_causes": {},
+      "encounter": "cardsharp",
+      "hp_end_wins": {
+        "mean": 18.2272727272727,
+        "median": 19.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 2.63636363636364,
+        "damage_dealt": 54.0,
+        "damage_from_attacks": 13.2727272727273,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 4.63636363636364,
+        "damage_from_poison": 0.0,
+        "damage_received": 17.9090909090909,
+        "enemy_blocked": 6.0,
+        "golden_shots": 2.5,
+        "healed": 1.95454545454545,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 8.36363636363636,
+        "shots": 13.5454545454545,
+        "tp_regen": 3.40909090909091,
+        "tp_spent": 4.68181818181818,
+        "tp_volley": 1.0,
+        "tricks_used": 6.40909090909091
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 30,
+        "Quick Load": 84,
+        "Speed Loader": 18,
+        "Switcheroo": 9
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 4.68181818181818,
+        "median": 4.0,
+        "p10": 4.0,
+        "p90": 6.0,
+        "p95": 6.95
+      },
+      "win_ci95": [
+        0.851340472698212,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 22
+    },
+    {
+      "battles": 10,
+      "battles_with_combo": {
+        "AAA": 9,
+        "FAA": 2,
+        "GAA": 3,
+        "GGG": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 18,
+        "FAA": 3,
+        "GAA": 3,
+        "GGG": 1
+      },
+      "death_causes": {},
+      "encounter": "posse_rider",
+      "hp_end_wins": {
+        "mean": 21.6,
+        "median": 22.5
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 2.5,
+        "damage_dealt": 50.0,
+        "damage_from_attacks": 12.1,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 12.1,
+        "enemy_blocked": 15.4,
+        "golden_shots": 2.6,
+        "healed": 3.0,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 8.4,
+        "shots": 14.6,
+        "tp_regen": 4.0,
+        "tp_spent": 5.1,
+        "tp_volley": 0.9,
+        "tricks_used": 7.7
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 16,
+        "Quick Load": 49,
+        "Speed Loader": 6,
+        "Switcheroo": 6
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 5.1,
+        "median": 5.0,
+        "p10": 4.0,
+        "p90": 6.2,
+        "p95": 7.1
+      },
+      "win_ci95": [
+        0.722459852695465,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 10
+    },
+    {
+      "battles": 13,
+      "battles_with_combo": {
+        "AAA": 13,
+        "FAA": 2,
+        "FFF": 1,
+        "GAA": 5,
+        "GGG": 1,
+        "RRR": 2,
+        "WWW": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 42,
+        "FAA": 3,
+        "FFF": 1,
+        "GAA": 7,
+        "GGG": 1,
+        "RRR": 2,
+        "WWW": 1
+      },
+      "death_causes": {
+        "attack: Billy Kid": 1
+      },
+      "encounter": "undertaker",
+      "hp_end_wins": {
+        "mean": 19.25,
+        "median": 18.5
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 4.38461538461539,
+        "damage_dealt": 75.6923076923077,
+        "damage_from_attacks": 16.4615384615385,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 16.4615384615385,
+        "enemy_blocked": 14.9230769230769,
+        "golden_shots": 3.15384615384615,
+        "healed": 5.15384615384615,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 8.84615384615385,
+        "shots": 18.6153846153846,
+        "tp_regen": 4.92307692307692,
+        "tp_spent": 6.46153846153846,
+        "tp_volley": 1.0,
+        "tricks_used": 9.07692307692308
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 26,
+        "Quick Load": 71,
+        "Speed Loader": 16,
+        "Switcheroo": 5
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 6.30769230769231,
+        "median": 7.0,
+        "p10": 4.2,
+        "p90": 8.0,
+        "p95": 8.4
+      },
+      "win_ci95": [
+        0.666854679584503,
+        0.986289918422699
+      ],
+      "win_rate": 0.923076923076923,
+      "wins": 12
+    },
+    {
+      "battles": 12,
+      "battles_with_combo": {
+        "AAA": 12,
+        "GAA": 3,
+        "GGG": 4
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 30,
+        "GAA": 4,
+        "GGG": 4
+      },
+      "death_causes": {},
+      "encounter": "silver_tongue",
+      "hp_end_wins": {
+        "mean": 18.0,
+        "median": 19.5
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 3.16666666666667,
+        "damage_dealt": 64.0,
+        "damage_from_attacks": 11.5833333333333,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 2.33333333333333,
+        "damage_from_poison": 0.0,
+        "damage_received": 13.9166666666667,
+        "enemy_blocked": 10.0833333333333,
+        "golden_shots": 3.75,
+        "healed": 2.16666666666667,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 8.33333333333333,
+        "shots": 16.3333333333333,
+        "tp_regen": 4.41666666666667,
+        "tp_spent": 5.83333333333333,
+        "tp_volley": 0.583333333333333,
+        "tricks_used": 8.41666666666667
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 9,
+        "Quick Load": 62,
+        "Speed Loader": 17,
+        "Switcheroo": 13
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 5.66666666666667,
+        "median": 6.0,
+        "p10": 4.0,
+        "p90": 7.0,
+        "p95": 7.0
+      },
+      "win_ci95": [
+        0.757499217987061,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 12
+    },
+    {
+      "battles": 12,
+      "battles_with_combo": {
+        "AAA": 12,
+        "GAA": 5
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 38,
+        "GAA": 6
+      },
+      "death_causes": {},
+      "encounter": "laughing_jackal_showdown",
+      "hp_end_wins": {
+        "mean": 12.4166666666667,
+        "median": 14.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 3.66666666666667,
+        "damage_dealt": 72.0,
+        "damage_from_attacks": 11.0,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 12.25,
+        "damage_from_poison": 0.0,
+        "damage_received": 23.25,
+        "enemy_blocked": 19.0,
+        "golden_shots": 2.91666666666667,
+        "healed": 3.5,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 4.58333333333333,
+        "shots": 16.0,
+        "tp_regen": 4.33333333333333,
+        "tp_spent": 6.25,
+        "tp_volley": 0.5,
+        "tricks_used": 8.5
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 16,
+        "Quick Load": 64,
+        "Speed Loader": 11,
+        "Switcheroo": 11
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 5.5,
+        "median": 5.5,
+        "p10": 4.0,
+        "p90": 6.9,
+        "p95": 7.45
+      },
+      "win_ci95": [
+        0.757499217987061,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 12
+    },
+    {
+      "battles": 22,
+      "battles_with_combo": {
+        "AAA": 18,
+        "GAA": 8,
+        "RRR": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 27,
+        "GAA": 10,
+        "RRR": 1
+      },
+      "death_causes": {
+        "attack: Claim Jumper": 3
+      },
+      "encounter": "claim_jumper",
+      "hp_end_wins": {
+        "mean": 18.0526315789474,
+        "median": 16.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 1.72727272727273,
+        "damage_dealt": 53.3636363636364,
+        "damage_from_attacks": 18.9090909090909,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 18.9090909090909,
+        "enemy_blocked": 0.0,
+        "golden_shots": 2.09090909090909,
+        "healed": 2.18181818181818,
+        "jams": 1.04545454545455,
+        "misfires": 1.04545454545455,
+        "player_blocked": 7.95454545454545,
+        "shots": 12.5,
+        "tp_regen": 3.13636363636364,
+        "tp_spent": 3.31818181818182,
+        "tp_volley": 0.136363636363636,
+        "tricks_used": 6.09090909090909
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 18,
+        "Quick Load": 71,
+        "Speed Loader": 9,
+        "Switcheroo": 36
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 4.22727272727273,
+        "median": 4.5,
+        "p10": 2.1,
+        "p90": 5.9,
+        "p95": 6.0
+      },
+      "win_ci95": [
+        0.666645884513855,
+        0.952510833740234
+      ],
+      "win_rate": 0.863636363636364,
+      "wins": 19
+    },
+    {
+      "battles": 8,
+      "battles_with_combo": {
+        "AAA": 7
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 17
+      },
+      "death_causes": {
+        "poison: Bushwhacker": 1
+      },
+      "encounter": "bushwhacker",
+      "hp_end_wins": {
+        "mean": 17.1428571428571,
+        "median": 14.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 2.125,
+        "damage_dealt": 59.75,
+        "damage_from_attacks": 8.5,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 7.125,
+        "damage_from_poison": 7.625,
+        "damage_received": 23.25,
+        "enemy_blocked": 5.0,
+        "golden_shots": 1.5,
+        "healed": 1.125,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 4.875,
+        "shots": 11.75,
+        "tp_regen": 3.125,
+        "tp_spent": 4.25,
+        "tp_volley": 0.0,
+        "tricks_used": 5.875
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 9,
+        "Quick Load": 26,
+        "Speed Loader": 6,
+        "Switcheroo": 6
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 4.25,
+        "median": 4.5,
+        "p10": 2.7,
+        "p90": 5.3,
+        "p95": 5.65
+      },
+      "win_ci95": [
+        0.529105186462402,
+        0.977583110332489
+      ],
+      "win_rate": 0.875,
+      "wins": 7
+    },
+    {
+      "battles": 7,
+      "battles_with_combo": {
+        "AAA": 7,
+        "FAA": 1,
+        "GAA": 2,
+        "RRR": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 20,
+        "FAA": 1,
+        "GAA": 2,
+        "RRR": 1
+      },
+      "death_causes": {},
+      "encounter": "stagecoach_guard",
+      "hp_end_wins": {
+        "mean": 19.7142857142857,
+        "median": 21.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 3.42857142857143,
+        "damage_dealt": 58.0,
+        "damage_from_attacks": 8.57142857142857,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 5.14285714285714,
+        "damage_from_poison": 0.0,
+        "damage_received": 13.7142857142857,
+        "enemy_blocked": 29.8571428571429,
+        "golden_shots": 3.14285714285714,
+        "healed": 3.71428571428571,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 4.28571428571429,
+        "shots": 19.1428571428571,
+        "tp_regen": 5.42857142857143,
+        "tp_spent": 7.42857142857143,
+        "tp_volley": 1.28571428571429,
+        "tricks_used": 8.28571428571429
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 16,
+        "Quick Load": 31,
+        "Speed Loader": 9,
+        "Switcheroo": 2
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 6.42857142857143,
+        "median": 6.0,
+        "p10": 4.6,
+        "p90": 8.8,
+        "p95": 9.4
+      },
+      "win_ci95": [
+        0.645661175251007,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 7
+    },
+    {
+      "battles": 10,
+      "battles_with_combo": {
+        "AAA": 9,
+        "GAA": 2,
+        "GGG": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 19,
+        "GAA": 2,
+        "GGG": 1
+      },
+      "death_causes": {
+        "attack: Dynamiter": 1
+      },
+      "encounter": "dynamiter",
+      "hp_end_wins": {
+        "mean": 13.4444444444444,
+        "median": 13.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 2.2,
+        "damage_dealt": 56.8,
+        "damage_from_attacks": 24.8,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 2.0,
+        "damage_received": 26.8,
+        "enemy_blocked": 0.0,
+        "golden_shots": 2.1,
+        "healed": 3.0,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 9.9,
+        "shots": 12.8,
+        "tp_regen": 3.4,
+        "tp_spent": 3.6,
+        "tp_volley": 0.1,
+        "tricks_used": 6.8
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 5,
+        "Quick Load": 41,
+        "Speed Loader": 10,
+        "Switcheroo": 12
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 4.4,
+        "median": 4.0,
+        "p10": 3.9,
+        "p90": 5.1,
+        "p95": 5.55
+      },
+      "win_ci95": [
+        0.595843613147736,
+        0.982124269008636
+      ],
+      "win_rate": 0.9,
+      "wins": 9
+    },
+    {
+      "battles": 7,
+      "battles_with_combo": {
+        "AAA": 6,
+        "GAA": 4,
+        "GGG": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 19,
+        "GAA": 5,
+        "GGG": 1
+      },
+      "death_causes": {
+        "attack: Iron Sheriff": 1
+      },
+      "encounter": "sheriff",
+      "hp_end_wins": {
+        "mean": 11.1666666666667,
+        "median": 6.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 3.57142857142857,
+        "damage_dealt": 71.0,
+        "damage_from_attacks": 10.7142857142857,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 8.71428571428571,
+        "damage_from_poison": 0.0,
+        "damage_received": 19.4285714285714,
+        "enemy_blocked": 20.1428571428571,
+        "golden_shots": 2.28571428571429,
+        "healed": 3.42857142857143,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 8.14285714285714,
+        "shots": 15.4285714285714,
+        "tp_regen": 4.0,
+        "tp_spent": 5.71428571428571,
+        "tp_volley": 0.0,
+        "tricks_used": 9.42857142857143
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 9,
+        "Quick Load": 38,
+        "Speed Loader": 6,
+        "Switcheroo": 13
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 5.28571428571429,
+        "median": 5.0,
+        "p10": 3.6,
+        "p90": 7.0,
+        "p95": 7.0
+      },
+      "win_ci95": [
+        0.486865490674973,
+        0.974321067333221
+      ],
+      "win_rate": 0.857142857142857,
+      "wins": 6
+    },
+    {
+      "battles": 6,
+      "battles_with_combo": {
+        "AAA": 6,
+        "GAA": 2,
+        "RRR": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 7,
+        "GAA": 3,
+        "RRR": 1
+      },
+      "death_causes": {
+        "attack: Veteran Saboteur": 2
+      },
+      "encounter": "saboteur",
+      "hp_end_wins": {
+        "mean": 16.75,
+        "median": 16.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 1.83333333333333,
+        "damage_dealt": 66.5,
+        "damage_from_attacks": 9.66666666666667,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 6.83333333333333,
+        "damage_received": 16.5,
+        "enemy_blocked": 5.16666666666667,
+        "golden_shots": 1.66666666666667,
+        "healed": 5.66666666666667,
+        "jams": 1.16666666666667,
+        "misfires": 1.16666666666667,
+        "player_blocked": 6.83333333333333,
+        "shots": 15.1666666666667,
+        "tp_regen": 4.16666666666667,
+        "tp_spent": 4.16666666666667,
+        "tp_volley": 0.166666666666667,
+        "tricks_used": 8.5
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 4,
+        "Quick Load": 30,
+        "Speed Loader": 4,
+        "Switcheroo": 13
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 5.16666666666667,
+        "median": 5.0,
+        "p10": 4.0,
+        "p90": 6.5,
+        "p95": 6.75
+      },
+      "win_ci95": [
+        0.299988329410553,
+        0.903230667114258
+      ],
+      "win_rate": 0.666666666666667,
+      "wins": 4
+    },
+    {
+      "battles": 4,
+      "battles_with_combo": {
+        "AAA": 3
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 6
+      },
+      "death_causes": {
+        "attack: Marshal Ezekiel Ash": 2,
+        "counter: Marshal Ezekiel Ash": 1
+      },
+      "encounter": "marshal_of_ash_showdown",
+      "hp_end_wins": {
+        "mean": 13.0,
+        "median": 13.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 1.5,
+        "damage_dealt": 56.75,
+        "damage_from_attacks": 27.5,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 3.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 30.5,
+        "enemy_blocked": 7.25,
+        "golden_shots": 2.75,
+        "healed": 2.75,
+        "jams": 4.0,
+        "misfires": 4.0,
+        "player_blocked": 7.75,
+        "shots": 16.75,
+        "tp_regen": 4.0,
+        "tp_spent": 4.25,
+        "tp_volley": 0.5,
+        "tricks_used": 10.25
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 2,
+        "Quick Load": 22,
+        "Speed Loader": 3,
+        "Switcheroo": 14
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 5.75,
+        "median": 5.5,
+        "p10": 3.6,
+        "p90": 8.1,
+        "p95": 8.55
+      },
+      "win_ci95": [
+        0.0455860644578934,
+        0.699363946914673
+      ],
+      "win_rate": 0.25,
+      "wins": 1
+    },
+    {
+      "battles": 2,
+      "battles_with_combo": {
+        "AAA": 2,
+        "GAA": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 4,
+        "GAA": 1
+      },
+      "death_causes": {},
+      "encounter": "hellfire_preacher",
+      "hp_end_wins": {
+        "mean": 23.0,
+        "median": 23.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 2.5,
+        "damage_dealt": 65.0,
+        "damage_from_attacks": 0.0,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 14.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 14.0,
+        "enemy_blocked": 7.5,
+        "golden_shots": 3.0,
+        "healed": 0.0,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 0.0,
+        "shots": 9.0,
+        "tp_regen": 2.0,
+        "tp_spent": 4.0,
+        "tp_volley": 0.0,
+        "tricks_used": 6.0
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Quick Load": 9,
+        "Speed Loader": 2,
+        "Switcheroo": 1
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 3.0,
+        "median": 3.0,
+        "p10": 3.0,
+        "p90": 3.0,
+        "p95": 3.0
+      },
+      "win_ci95": [
+        0.342371940612793,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 2
+    },
+    {
+      "battles": 2,
+      "battles_with_combo": {
+        "AAA": 2
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 4
+      },
+      "death_causes": {},
+      "encounter": "powder_monkey",
+      "hp_end_wins": {
+        "mean": 23.0,
+        "median": 23.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 2.0,
+        "damage_dealt": 63.0,
+        "damage_from_attacks": 16.0,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 16.0,
+        "enemy_blocked": 4.0,
+        "golden_shots": 1.5,
+        "healed": 0.0,
+        "jams": 1.5,
+        "misfires": 1.5,
+        "player_blocked": 0.0,
+        "shots": 12.0,
+        "tp_regen": 3.5,
+        "tp_spent": 3.5,
+        "tp_volley": 0.0,
+        "tricks_used": 6.0
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 2,
+        "Quick Load": 7,
+        "Speed Loader": 1,
+        "Switcheroo": 2
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 4.5,
+        "median": 4.5,
+        "p10": 4.1,
+        "p90": 4.9,
+        "p95": 4.95
+      },
+      "win_ci95": [
+        0.342371940612793,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 2
+    },
+    {
+      "battles": 1,
+      "battles_with_combo": {
+        "AAA": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 3
+      },
+      "death_causes": {},
+      "encounter": "berserker",
+      "hp_end_wins": {
+        "mean": 24.0,
+        "median": 24.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 3.0,
+        "damage_dealt": 65.0,
+        "damage_from_attacks": 14.0,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 14.0,
+        "enemy_blocked": 18.0,
+        "golden_shots": 1.0,
+        "healed": 0.0,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 0.0,
+        "shots": 12.0,
+        "tp_regen": 3.0,
+        "tp_spent": 4.0,
+        "tp_volley": 0.0,
+        "tricks_used": 6.0
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 1,
+        "Quick Load": 4,
+        "Speed Loader": 1
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 4.0,
+        "median": 4.0,
+        "p10": 4.0,
+        "p90": 4.0,
+        "p95": 4.0
+      },
+      "win_ci95": [
+        0.206543296575546,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 1
+    },
+    {
+      "battles": 1,
+      "battles_with_combo": {
+        "AAA": 1,
+        "GAA": 1,
+        "GGG": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 1,
+        "GAA": 1,
+        "GGG": 1
+      },
+      "death_causes": {},
+      "encounter": "iron_widow",
+      "hp_end_wins": {
+        "mean": 10.0,
+        "median": 10.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 3.0,
+        "damage_dealt": 82.0,
+        "damage_from_attacks": 20.0,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 8.0,
+        "damage_received": 28.0,
+        "enemy_blocked": 0.0,
+        "golden_shots": 1.0,
+        "healed": 8.0,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 14.0,
+        "shots": 16.0,
+        "tp_regen": 5.0,
+        "tp_spent": 7.0,
+        "tp_volley": 0.0,
+        "tricks_used": 11.0
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Quick Load": 10,
+        "Speed Loader": 1
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 6.0,
+        "median": 6.0,
+        "p10": 6.0,
+        "p90": 6.0,
+        "p95": 6.0
+      },
+      "win_ci95": [
+        0.206543296575546,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 1
+    },
+    {
+      "battles": 1,
+      "battles_with_combo": {
+        "AAA": 1,
+        "GAA": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 1,
+        "GAA": 1
+      },
+      "death_causes": {},
+      "encounter": "hex_gunner",
+      "hp_end_wins": {
+        "mean": 2.0,
+        "median": 2.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 2.0,
+        "damage_dealt": 67.0,
+        "damage_from_attacks": 19.0,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 6.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 25.0,
+        "enemy_blocked": 5.0,
+        "golden_shots": 1.0,
+        "healed": 0.0,
+        "jams": 1.0,
+        "misfires": 1.0,
+        "player_blocked": 21.0,
+        "shots": 13.0,
+        "tp_regen": 4.0,
+        "tp_spent": 7.0,
+        "tp_volley": 0.0,
+        "tricks_used": 10.0
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 4,
+        "Quick Load": 4,
+        "Switcheroo": 2
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 5.0,
+        "median": 5.0,
+        "p10": 5.0,
+        "p90": 5.0,
+        "p95": 5.0
+      },
+      "win_ci95": [
+        0.206543296575546,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 1
+    },
+    {
+      "battles": 1,
+      "battles_with_combo": {
+        "AAA": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AAA": 1
+      },
+      "death_causes": {
+        "attack: Veteran Bounty Killer": 1
+      },
+      "encounter": "bounty_killer",
+      "hp_end_wins": {
+        "mean": 0.0,
+        "median": 0.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 1.0,
+        "damage_dealt": 22.0,
+        "damage_from_attacks": 14.0,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 14.0,
+        "enemy_blocked": 0.0,
+        "golden_shots": 0.0,
+        "healed": 0.0,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 0.0,
+        "shots": 3.0,
+        "tp_regen": 0.0,
+        "tp_spent": 1.0,
+        "tp_volley": 0.0,
+        "tricks_used": 2.0
+      },
+      "personality": "balanced",
+      "profile": "expert/balanced/tricks/expert_strategic",
+      "shop": "expert_strategic",
+      "skill": "expert",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Quick Load": 1,
+        "Switcheroo": 1
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 1.0,
+        "median": 1.0,
+        "p10": 1.0,
+        "p90": 1.0,
+        "p95": 1.0
+      },
+      "win_ci95": [
+        0.0,
+        0.793456733226776
+      ],
+      "win_rate": 0.0,
+      "wins": 0
+    }
+  ],
+  "mode": "run"
+}

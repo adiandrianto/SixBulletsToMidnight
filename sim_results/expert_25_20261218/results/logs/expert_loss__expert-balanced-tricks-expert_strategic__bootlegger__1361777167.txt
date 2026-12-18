@@ -1,0 +1,48 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: bootlegger · Seed: 1361777167 · Result: LOSS (poison: Bootlegger) in 5 turns · HP 0/33
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters bootlegger --replay-seed 1361777167
+
+== Turn snapshots and bot actions ==
+T1 | HP 12/33 TP 3 blk 0 psn 0 | Bootlegger 48/48 blk 0 · ATTACK 0×1 | [Heavy* Recovery Lucky Standard Guard Standard]
+  · Quick Load [(1, 2), (0, 1)]
+  · Switcheroo [(0, 3), (0, 4)]
+T2 | HP 3/33 TP 2 blk 0 psn 0 | Bootlegger 26/48 blk 0 · HEAL 4×1 | [Focus* Focus Standard Guard Standard Standard]
+T3 | HP 3/33 TP 5 blk 0 psn 0 | Bootlegger 27/48 blk 4 · POISON 2×1 | [Focus* Focus Standard Guard Standard Standard]
+  · Quick Load [(1, 0), (0, 0)]
+  · Speed Loader []
+  · Quick Load [(1, 2), (0, 3)]
+T4 | HP 1/33 TP 3 blk 0 psn 1 | Bootlegger 16/48 blk 0 · ATTACK 9×1 | [Recovery* Focus Standard Standard Wild Guard]
+
+== Combat log ==
+Duel begins against Bootlegger.
+Used Quick Load for 1 TP.
+Used Switcheroo for 1 TP.
+T1 · #1 Heavy Round — damage 10
+T1 · #2 Standard Round — damage 3
+T1 · #3 Lucky Round — damage 3
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Critical Shot
+Bootlegger · Attack 9 × 1
+Auto reload · 3 chambers refilled.
+T2 · #1 Focus Round — tp 1
+T2 · #2 Focus Round — tp 1
+T2 · #3 Standard Round — damage 3
+T2 | Volley [Focus -> Focus -> Attack] | No combo
+Bootlegger · Heal 4 × 1
+Auto reload · 3 chambers refilled.
+Bootlegger · Block 4 × 1
+Used Quick Load for 1 TP.
+Used Speed Loader for 2 TP.
+Used Quick Load for 0 TP.
+T3 · #4 Standard Round — damage 0
+T3 · #5 Standard Round — damage 2
+T3 · #6 Standard Round — damage 3
+T3 shot 9 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T3 | Volley [Attack -> Attack -> Attack] | Critical Shot
+Bootlegger · Poison 2 × 1
+Auto reload · 3 chambers refilled.
+T4 · #6 Guard Round — block 3
+T4 · #1 Recovery Round — healing 6
+T4 · #2 Focus Round — tp 1
+T4 | Volley [Guard -> Recovery -> Focus] | No combo
+Bootlegger · Attack 9 × 1

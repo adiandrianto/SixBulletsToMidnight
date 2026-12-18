@@ -1,0 +1,22 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: bounty_killer · Seed: 1988973470 · Result: LOSS (attack: Veteran Bounty Killer) in 1 turns · HP 0/42
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters bounty_killer --replay-seed 1988973470
+
+== Turn snapshots and bot actions ==
+T1 | HP 14/42 TP 3 blk 0 psn 0 | Veteran Bounty Killer 79/79 blk 0 · ATTACK 0×1 | [Medic* Counter Fortified Lucky Heavy Counter]
+  · Quick Load [(1, 1), (0, 0)]
+  · Switcheroo [(0, 5), (0, 0)]
+
+== Combat log ==
+Bandolier activated.
+Duel begins against Veteran Bounty Killer.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+Used Switcheroo for 1 TP.
+Bounty Ledger activated.
+T1 · #4 Lucky Round — damage 8
+T1 · #5 Heavy Round — damage 5
+T1 · #6 Wild Round — damage 3
+T1 shot 3 | Critical Shot | Attack -> Attack -> Wild. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Wild] | Critical Shot
+Veteran Bounty Killer · Attack 14 × 1

@@ -1,0 +1,31 @@
+profile,skill,personality,tricks,shop,seed,result,stage_reached,duels,reached_showdown,defeat_by,death_cause,hp_entering_mean,hp_entering_min,money_earned,heals_bought,hp_bought,money_on_healing,ammo_bought,money_on_ammo,pouch_end,trinkets,chapter_reached,retries
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777161,defeat,3,13,1,cardsharp,attack: Black Jack,27.54,21,117,8,109,95,3,21,28,0,chapter_03,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777162,defeat,6,16,1,laughing_jackal,attack: Jack Callahan; The Cardsharp,27.38,14,151,15,167,150,0,0,29,2,chapter_03,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777163,defeat,6,16,1,laughing_jackal,counter: Jack Callahan; The Cardsharp,29.19,22,148,11,136,125,3,21,33,1,chapter_03,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777164,defeat,4,27,1,berserker,attack: Berserker,33.41,25,308,20,334,285,1,15,38,2,chapter_05,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777165,defeat,2,12,1,posse_rider,attack: Posse Rider,28.33,24,108,9,122,105,0,0,26,0,chapter_03,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777166,defeat,7,23,1,marshal_of_ash,attack: Marshal Ezekiel Ash,30.00,20,245,19,232,230,1,15,35,0,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777167,defeat,4,8,1,snakebite,poison: Snakebite,26.13,11,55,5,58,55,0,0,22,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777168,victory,5,37,1,,,34.54,16,552,20,306,290,4,60,46,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777169,defeat,6,10,1,sister_mercy,attack: Sister Mercy,30.20,20,79,5,75,70,1,7,25,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777170,defeat,4,8,1,snakebite,burn: Snakebite,26.38,9,55,5,66,55,0,0,22,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973434,defeat,6,10,1,sister_mercy,attack: Sister Mercy,29.90,24,80,5,60,55,2,14,26,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973435,defeat,4,8,1,snakebite,poison: Snakebite,28.00,23,58,4,47,45,0,0,22,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973436,defeat,7,23,1,marshal_of_ash,counter: Marshal Ezekiel Ash,31.52,24,233,15,239,205,3,21,38,2,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973437,defeat,6,10,1,sister_mercy,poison: Sister Mercy,27.40,21,76,5,52,45,3,21,27,1,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973438,defeat,6,22,1,saboteur,attack: Veteran Saboteur,32.05,16,224,16,221,215,1,7,36,0,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973439,defeat,9,32,1,pale_deputy,attack: Abel Crowe; The Firstborn,35.25,28,419,18,287,270,8,88,48,3,chapter_05,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973440,defeat,6,10,1,sister_mercy,attack: Sister Mercy,26.00,21,81,9,92,80,0,0,24,1,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973441,defeat,6,10,1,sister_mercy,attack: Sister Mercy,27.40,24,72,4,42,45,3,21,27,1,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973442,defeat,8,31,1,bounty_killer,attack: Veteran Bounty Killer,32.94,20,346,19,334,295,5,51,48,3,chapter_05,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973443,defeat,6,10,1,sister_mercy,attack: Sister Mercy,27.50,23,72,8,73,70,0,0,24,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973467,defeat,7,23,1,marshal_of_ash,attack: Marshal Ezekiel Ash,31.22,19,244,17,226,205,4,36,41,3,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973468,defeat,6,10,1,sister_mercy,attack: Sister Mercy,27.70,17,72,7,77,70,0,0,24,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973469,defeat,5,21,1,sheriff,attack: Iron Sheriff,30.81,10,233,14,204,190,2,22,35,3,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973470,defeat,1,24,1,berserker,attack: Berserker,31.17,19,262,15,200,200,2,14,40,4,chapter_05,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973471,defeat,6,16,1,laughing_jackal,attack: Jack Callahan; The Cardsharp,27.19,20,163,14,162,155,1,7,30,0,chapter_03,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973472,defeat,4,8,1,snakebite,burn: Snakebite,26.50,9,56,5,64,55,0,0,22,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973473,defeat,6,22,1,saboteur,attack: Veteran Saboteur,29.68,18,226,17,224,205,0,0,36,0,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973474,defeat,6,10,1,sister_mercy,attack: Sister Mercy,27.20,16,76,8,78,75,0,0,24,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973475,defeat,4,8,1,snakebite,poison: Snakebite,28.38,22,62,5,52,55,0,0,22,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973476,defeat,6,16,1,laughing_jackal,counter: Jack Callahan; The Cardsharp,31.25,19,154,11,121,130,1,15,30,1,chapter_03,0

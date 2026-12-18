@@ -1,0 +1,42 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: sheriff · Seed: 1361777169 · Result: LOSS (attack: Iron Sheriff) in 4 turns · HP 0/39
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters sheriff --replay-seed 1361777169
+
+== Turn snapshots and bot actions ==
+T1 | HP 19/39 TP 3 blk 0 psn 0 | Iron Sheriff 72/72 blk 0 · ATTACK 0×1 | [Recovery* Fortified Standard Lucky Loaded Guard]
+  · Chamber Reroll [(0, 5)]
+  · Quick Load [(1, 1), (0, 4)]
+T2 | HP 18/39 TP 2 blk 0 psn 0 | Iron Sheriff 71/72 blk 0 · ATTACK 6×2 | [Fire* Fortified Standard Lucky Heavy Loaded]
+T3 | HP 15/39 TP 3 blk 0 psn 0 | Iron Sheriff 57/72 blk 0 · ATTACK 6×2 | [Fire* Standard Recovery Heavy Heavy Loaded]
+  · Quick Load [(1, 0), (0, 2)]
+T4 | HP 3/39 TP 3 blk 0 psn 0 | Iron Sheriff 47/72 blk 0 · ATTACK 15×1 | [Fire* Standard Fortified Standard Fire Fire]
+
+== Combat log ==
+Duel begins against Iron Sheriff.
+Iron Sheriff · Counter 7 × 1
+Used Chamber Reroll for 1 TP.
+Used Quick Load for 1 TP.
+T1 · #5 Wild Round — damage 0
+T1 · #6 Standard Round — damage 1
+T1 · #1 Recovery Round — healing 6
+T1 | Volley [Wild -> Attack -> Recovery] | No combo
+Auto reload · 3 chambers refilled.
+T2 · #2 Fortified Round — block 6
+T2 · #3 Standard Round — damage 3
+T2 · #4 Lucky Round — damage 3
+T2 shot 6 | Counter Draw | Guard -> Attack -> Attack. Deal 8 bonus damage.
+T2 | Volley [Guard -> Attack -> Attack] | Counter Draw
+Iron Sheriff · Attack 6 × 2
+Auto reload · 3 chambers refilled.
+Used Quick Load for 1 TP.
+T3 · #4 Heavy Round — damage 5
+T3 · #5 Heavy Round — damage 5
+T3 · #6 Loaded Round — loaded percent 100
+T3 | Volley [Attack -> Attack -> Special] | No combo
+Iron Sheriff · Attack 6 × 2
+Auto reload · 3 chambers refilled.
+T4 · #5 Fire Round — burn 8
+T4 · #6 Fire Round — burn 2
+T4 · #1 Fire Round — burn 0
+T4 | Volley [Burn -> Burn -> Burn] | No combo
+Iron Sheriff · Attack 15 × 1

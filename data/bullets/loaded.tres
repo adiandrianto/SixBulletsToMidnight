@@ -2,6 +2,22 @@
 
 [ext_resource type="Resource" uid="uid://c4jyoj4ek51jh" path="res://campaign/ranks/deadeye.tres" id="1_e2yo4"]
 [ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="2_ogs51"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="condition"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="rule"]
+
+[sub_resource type="Resource" id="discovery"]
+script = ExtResource("condition")
+kind = 2
+
+[sub_resource type="Resource" id="by_rank"]
+script = ExtResource("condition")
+kind = 3
+rank = ExtResource("1_e2yo4")
+
+[sub_resource type="Resource" id="unlock"]
+script = ExtResource("rule")
+conditions = Array[ExtResource("condition")]([SubResource("discovery"), SubResource("by_rank")])
+minimum_chapter_id = &"chapter_02"
 
 [resource]
 script = ExtResource("2_ogs51")
@@ -13,3 +29,4 @@ rarity = 1
 amount = 100
 description = "Boost the next fired bullet’s eligible effects by 100%."
 minimum_hunter_rank = ExtResource("1_e2yo4")
+unlock = SubResource("unlock")

@@ -91,9 +91,10 @@ func run() -> void:
 		check(screen.pending_shot_damage.is_empty(), "Shot damage is presented exactly once after combo matching")
 		await create_timer(maxf(0.35, CombatMotion.length(screen.HIT_STOP_CLIPS[index]) + 0.05), true, false, true).timeout
 	screen.restart()
-	# Second Wind previews healing without activating combo attack feedback.
+	# Recovery, Guard, Attack ends with ordinary shot feedback.
+	var rounds := [preload("res://data/bullets/recovery.tres"), preload("res://data/bullets/guard.tres"), preload("res://data/bullets/attack.tres")]
 	for index in 3:
-		screen.debug.set_slot(d.ammo, index, DuelCatalog.BULLETS[[3, 2, 0][index]])
+		screen.debug.set_slot(d.ammo, index, rounds[index])
 	d.debug_next_chamber = 0
 	d.spin()
 	screen.spin_tween.kill()
@@ -101,9 +102,9 @@ func run() -> void:
 	for index in 3:
 		d.fire_next_shot()
 		if index == 2:
-			check(d.best_match.combo != null and d.best_match.combo.id == &"C10", "Real sequence previews Second Wind")
+			check(d.best_match.combo == null, "Recovery, Guard, Attack has no combo")
 			number = screen.damage_numbers.back()
-			check(number.get_theme_color("font_color") == screen.DAMAGE_COLORS[0], "Healing preview does not activate attack combo feedback")
+			check(number.get_theme_color("font_color") == screen.DAMAGE_COLORS[0], "Ordinary shot uses base damage feedback")
 		await create_timer(1.05 if index == 2 else 0.35, true, false, true).timeout
 	screen.restart()
 

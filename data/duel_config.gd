@@ -12,7 +12,7 @@ static var _default: DuelConfig
 @export var tp_regen := 1
 @export var victory_recovery := 5
 @export_range(0, 16) var max_trinket := 3
-@export_range(0, 16) var max_trick := 4
+@export_range(0, 16) var max_trick := DuelCatalog.MAX_TRICKS
 
 ## The project-wide rules. Loaded on first use: a preload here would be a
 ## cyclic reference, because the resource itself uses this script.

@@ -1,0 +1,65 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: snakebite · Seed: 1361777170 · Result: LOSS (burn: Snakebite) in 7 turns · HP 0/33
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters snakebite --replay-seed 1361777170
+
+== Turn snapshots and bot actions ==
+T1 | HP 13/33 TP 3 blk 0 psn 0 | Snakebite 60/60 blk 0 · ATTACK 0×1 | [Guard* Focus Standard Focus Standard Guard]
+  · Quick Load [(1, 0), (0, 0)]
+  · Chamber Reroll [(0, 5)]
+T2 | HP 10/33 TP 3 blk 0 psn 2 | Snakebite 51/60 blk 0 · HEAL 5×1 | [Standard* Guard Standard Focus Standard Recovery]
+T3 | HP 11/33 TP 4 blk 0 psn 1 | Snakebite 47/60 blk 0 · BURN 3×1 | [Standard* Guard Standard Focus Standard Loaded]
+  · Quick Load [(1, 1), (0, 1)]
+T4 | HP 7/33 TP 5 blk 0 psn 0 | Snakebite 44/60 blk 0 · BURN 3×1 | [Standard* Recovery Standard Wild Focus Recovery]
+  · Speed Loader []
+  · Quick Load [(1, 1), (0, 1)]
+T5 | HP 6/33 TP 5 blk 0 psn 0 | Snakebite 38/60 blk 0 · ATTACK 4×1 | [Standard* Standard Standard Wild Guard Guard]
+T6 | HP 4/33 TP 5 blk 0 psn 0 | Snakebite 32/60 blk 0 · BURN 3×1 | [Loaded* Standard Standard Wild Focus Recovery]
+  · Switcheroo [(0, 5), (0, 0)]
+  · Speed Loader []
+  · Quick Load [(1, 2), (0, 0)]
+
+== Combat log ==
+Duel begins against Snakebite.
+Used Quick Load for 1 TP.
+Used Chamber Reroll for 1 TP.
+T1 · #6 Standard Round — damage 3
+T1 · #1 Lucky Round — damage 6
+T1 · #2 Focus Round — tp 1
+T1 | Volley [Attack -> Attack -> Focus] | No combo
+Snakebite · Poison 3 × 1
+Auto reload · 3 chambers refilled.
+T2 · #5 Standard Round — damage 3
+T2 · #6 Recovery Round — healing 3
+T2 · #1 Standard Round — damage 6
+T2 | Volley [Attack -> Recovery -> Attack] | No combo
+Snakebite · Heal 5 × 1
+Auto reload · 3 chambers refilled.
+Used Quick Load for 1 TP.
+T3 · #4 Focus Round — tp 1
+T3 · #5 Standard Round — damage 3
+T3 · #6 Loaded Round — loaded percent 100
+T3 | Volley [Focus -> Attack -> Special] | No combo
+Snakebite · Burn 3 × 1
+Auto reload · 3 chambers refilled.
+Used Speed Loader for 2 TP.
+Used Quick Load for 0 TP.
+T4 · #5 Focus Round — tp 1
+T4 · #6 Recovery Round — healing 3
+T4 · #1 Standard Round — damage 6
+T4 | Volley [Focus -> Recovery -> Attack] | No combo
+Snakebite · Burn 3 × 1
+Auto reload · 3 chambers refilled.
+T5 · #5 Guard Round — block 3
+T5 · #6 Guard Round — block 3
+T5 · #1 Standard Round — damage 6
+T5 | Volley [Guard -> Guard -> Attack] | No combo
+Snakebite · Attack 4 × 1
+Auto reload · 3 chambers refilled.
+Used Switcheroo for 1 TP.
+Used Speed Loader for 2 TP.
+Used Quick Load for 0 TP.
+T6 · #6 Loaded Round — loaded percent 100
+T6 · #1 Lucky Round — damage 12
+T6 · #2 Standard Round — damage 3
+T6 | Volley [Special -> Attack -> Attack] | No combo
+Snakebite · Burn 3 × 1

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ComboDefinition" format=3]
+
+[ext_resource type="Script" uid="uid://wui3auspnknp" path="res://data/combo_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"EAA"
+title = "Ambush"
+pattern = Array[int]([6, 0, 0])
+priority = 300
+reward = 1
+amount = 10
+description = "Deal 10 bonus damage."

@@ -148,11 +148,12 @@ func animate_spin(index: int) -> void:
 	var previous_direction := chamber_direction(index, center)
 	var pointer_direction := screen.pointer.get_global_transform() * (screen.pointer.size / 2) - center
 	var start_angle := wheel.rotation
-	var angle := start_angle - TAU * screen.cylinder_spin_count - fposmod(pointer_direction.angle_to(previous_direction), TAU)
+	var step := -1.0 if duel.reverse_spin else 1.0
+	var angle := start_angle - step * (TAU * screen.cylinder_spin_count + fposmod(step * pointer_direction.angle_to(previous_direction), TAU))
 	var angles: Array[float] = [angle]
-	for chamber_index in duel.clockwise_chambers(index).slice(1):
+	for chamber_index in duel.volley_chambers(index).slice(1):
 		var direction := chamber_direction(chamber_index, center)
-		angle -= fposmod(previous_direction.angle_to(direction), TAU)
+		angle -= step * fposmod(step * previous_direction.angle_to(direction), TAU)
 		angles.append(angle)
 		previous_direction = direction
 	if screen.spin_seconds <= 0:

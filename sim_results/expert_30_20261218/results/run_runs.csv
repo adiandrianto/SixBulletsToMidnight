@@ -1,0 +1,31 @@
+profile,skill,personality,tricks,shop,seed,result,stage_reached,duels,reached_showdown,defeat_by,death_cause,hp_entering_mean,hp_entering_min,money_earned,heals_bought,hp_bought,money_on_healing,ammo_bought,money_on_ammo,pouch_end,trinkets,chapter_reached,retries
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777161,defeat,6,10,1,sister_mercy,poison: Sister Mercy,26.80,21,78,5,55,55,3,21,26,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777162,defeat,3,13,1,cardsharp,attack: Black Jack,27.46,14,116,8,122,105,0,0,26,1,chapter_03,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777163,defeat,6,16,1,laughing_jackal,attack: Jack Callahan; The Cardsharp,30.31,24,148,11,143,130,2,14,32,1,chapter_03,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777164,defeat,4,27,1,berserker,attack: Berserker,33.07,25,309,23,341,290,1,15,38,2,chapter_05,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777165,defeat,6,10,1,sister_mercy,attack: Sister Mercy,22.80,14,77,8,78,75,0,0,24,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777166,defeat,6,10,1,sister_mercy,attack: Sister Mercy,29.60,21,81,5,60,65,1,7,25,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777167,defeat,3,7,1,bootlegger,attack: Bootlegger,26.00,12,50,5,51,50,0,0,21,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777168,defeat,8,31,1,bounty_killer,attack: Veteran Bounty Killer,33.10,16,348,26,369,340,0,0,41,3,chapter_05,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777169,defeat,5,21,1,sheriff,attack: Iron Sheriff,30.00,13,213,15,249,205,1,7,34,0,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1361777170,defeat,4,8,1,snakebite,burn: Snakebite,27.63,13,55,5,66,55,0,0,22,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973434,defeat,6,16,1,laughing_jackal,attack: Jack Callahan; The Cardsharp,30.50,24,150,9,153,125,1,15,31,0,chapter_03,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973435,defeat,4,8,1,snakebite,poison: Snakebite,27.75,25,56,5,52,50,0,0,22,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973436,defeat,2,6,1,bootlegger,poison: Bootlegger,27.33,24,41,3,28,25,2,14,22,1,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973437,defeat,8,31,1,bounty_killer,attack: Veteran Bounty Killer,33.29,22,355,22,375,310,5,43,47,2,chapter_05,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973438,defeat,6,22,1,saboteur,attack: Veteran Saboteur,30.18,14,232,17,236,215,1,15,36,0,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973439,defeat,6,10,1,sister_mercy,attack: Sister Mercy,30.70,28,83,4,50,50,3,21,27,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973440,defeat,6,10,1,sister_mercy,attack: Sister Mercy,26.40,21,81,9,92,80,0,0,24,1,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973441,defeat,6,10,1,sister_mercy,attack: Sister Mercy,29.00,24,72,3,34,40,3,21,27,1,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973442,defeat,7,23,1,marshal_of_ash,attack: Marshal Ezekiel Ash,29.43,20,239,22,237,230,1,7,37,3,chapter_04,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973443,defeat,6,10,1,sister_mercy,attack: Sister Mercy,28.10,23,72,6,73,70,0,0,24,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973467,defeat,9,32,1,pale_deputy,attack: Abel Crowe; The Firstborn,32.91,19,362,21,381,315,4,36,48,3,chapter_05,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973468,defeat,8,31,1,bounty_killer,attack: Veteran Bounty Killer,33.19,17,354,24,413,350,0,0,44,3,chapter_05,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973469,defeat,6,16,1,laughing_jackal,attack: Jack Callahan; The Cardsharp,26.13,10,144,12,177,140,0,0,30,3,chapter_03,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973470,defeat,7,30,1,hex_gunner,counter: Hex Gunner,30.93,18,320,21,305,280,4,36,45,3,chapter_05,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973471,defeat,2,12,1,stagecoach_guard,counter: Stagecoach Guard,28.75,23,114,9,115,110,0,0,26,0,chapter_03,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973472,defeat,4,8,1,snakebite,attack: Snakebite,26.50,11,56,6,62,55,0,0,22,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973473,defeat,6,10,1,sister_mercy,attack: Sister Mercy,26.60,22,77,7,68,75,0,0,24,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973474,defeat,6,16,1,laughing_jackal,counter: Jack Callahan; The Cardsharp,26.56,14,161,15,169,160,0,0,30,0,chapter_03,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973475,defeat,4,8,1,snakebite,poison: Snakebite,26.13,22,62,5,54,55,0,0,22,0,chapter_02,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1988973476,defeat,3,19,1,bushwhacker,poison: Bushwhacker,31.68,26,205,9,147,140,5,51,37,1,chapter_04,0

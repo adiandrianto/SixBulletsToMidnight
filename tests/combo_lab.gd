@@ -47,7 +47,7 @@ func run() -> void:
 	var status_duel := Duel.new()
 	status_duel.start(DuelCatalog.ENEMIES[0], 40, 1)
 	var status_effects := preload("uid://b0yj4q21anf4p")  # res://combat/combo_effects.gd
-	for path in ["res://data/combos/FPP.tres", "res://data/combos/FBB.tres"]:
+	for path in ["res://data/combos/FPP.tres", "res://data/combos/FBB.tres", "res://data/combos/FGG.tres"]:
 		var combo := load(path) as ComboDefinition
 		var parsed := ComboText.parse_effect("+1 block " + ComboText.effect_of(combo) + " +1 TP")
 		check(parsed.ok and parsed.reward == combo.reward and parsed.amount == combo.amount
@@ -55,6 +55,7 @@ func run() -> void:
 		status_effects.apply(status_duel, combo, ShotRecord.new(), null)
 	check(status_duel.foe_status.poison == 2 and status_duel.foe_status.burn == 2,
 		"Status combo rewards apply stacks directly to the target")
+	check(status_duel.player_status.counter == 6, "Riposte grants Counter to the player")
 	status_duel.free()
 	var chain := load("uid://c8kpbgdmseh6r") as ComboDefinition  # res://data/combos/SSS.tres
 	var percentage_repeat := ComboText.parse_effect(ComboText.effect_of(chain))

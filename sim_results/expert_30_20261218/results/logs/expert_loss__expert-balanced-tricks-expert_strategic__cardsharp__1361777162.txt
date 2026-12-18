@@ -1,0 +1,57 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: cardsharp · Seed: 1361777162 · Result: LOSS (attack: Black Jack) in 5 turns · HP 0/36
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters cardsharp --replay-seed 1361777162
+
+== Turn snapshots and bot actions ==
+T1 | HP 26/36 TP 3 blk 0 psn 0 | Black Jack 54/54 blk 0 · ATTACK 0×1 | [Loaded* Guard Loaded Guard Fortified Recovery]
+  · Quick Load [(1, 0), (0, 0)]
+  · Quick Load [(1, 1), (0, 3)]
+T2 | HP 23/36 TP 2 blk 0 psn 0 | Black Jack 52/54 blk 0 · ATTACK 10×1 | [Lucky* Standard Focus Standard Fortified Recovery]
+  · Quick Load [(1, 2), (0, 5)]
+  · Switcheroo [(0, 3), (0, 4)]
+T3 | HP 13/36 TP 2 blk 0 psn 0 | Black Jack 29/54 blk 4 · COUNTER 3×1 | [Recovery* Focus Wild Fortified Standard Standard]
+T4 | HP 10/36 TP 4 blk 0 psn 0 | Black Jack 29/54 blk 0 · ATTACK 8×1 | [Recovery* Standard Focus Recovery Standard Standard]
+  · Chamber Reroll [(0, 0)]
+T5 | HP 2/36 TP 4 blk 0 psn 0 | Black Jack 9/54 blk 0 · ATTACK 8×1 | [Standard* Guard Focus Recovery Standard Lucky]
+  · Switcheroo [(0, 5), (0, 0)]
+
+== Combat log ==
+Duel begins against Black Jack.
+Black Jack · Counter 3 × 1
+Used Quick Load for 1 TP.
+Used Quick Load for 1 TP.
+T1 · #1 Standard Round — damage 2
+T1 · #2 Guard Round — block 3
+T1 · #3 Loaded Round — loaded percent 100
+T1 | Volley [Attack -> Guard -> Special] | No combo
+Auto reload · 3 chambers refilled.
+Used Quick Load for 1 TP.
+Used Switcheroo for 1 TP.
+T2 · #1 Lucky Round — damage 20
+T2 · #2 Standard Round — damage 3
+T2 · #3 Focus Round — tp 1
+T2 | Volley [Attack -> Attack -> Focus] | No combo
+Black Jack · Attack 10 × 1
+Auto reload · 3 chambers refilled.
+Black Jack · Counter 3 × 1
+T3 · #2 Focus Round — tp 1
+T3 · #3 Wild Round — damage 0
+T3 · #4 Fortified Round — block 6
+T3 | Volley [Focus -> Wild -> Guard] | No combo
+Auto reload · 3 chambers refilled.
+Used Chamber Reroll for 1 TP.
+Dead Man's Coin activated.
+T4 · #6 Standard Round — damage 5
+T4 · #1 Wild Round — damage 6
+T4 · #2 Standard Round — damage 3
+T4 shot 12 | Critical Shot | Attack -> Wild -> Attack. Triple the damage of the last bullet
+T4 | Volley [Attack -> Wild -> Attack] | Critical Shot
+Black Jack · Attack 8 × 1
+Auto reload · 3 chambers refilled.
+Used Switcheroo for 1 TP.
+T5 · #4 Recovery Round — healing 3
+Dead Man's Coin activated.
+T5 · #5 Standard Round — damage 5
+T5 · #6 Standard Round — damage 3
+T5 | Volley [Recovery -> Attack -> Attack] | No combo
+Black Jack · Attack 8 × 1

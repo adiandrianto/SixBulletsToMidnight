@@ -46,6 +46,7 @@ func _ready() -> void:
 	start_hunt.pressed.connect(_start_hunt)
 	animation.animation_finished.connect(func(_clip: StringName): finish_slide())
 
+var trick_collection: Collection
 var data: RunData
 var offers: Array[BountyData]
 var leader: BountyData
@@ -118,7 +119,7 @@ func add_service(scene: PackedScene) -> void:
 			# Opening the board picks the first huntable contract it shows.
 			board.select(board.card.bounty)
 	elif service is Loadout:
-		service.display(data)
+		service.display(data, trick_collection)
 		service.changed.connect(_loadout_changed)
 	elif service is Gunsmith:
 		gunsmith_opened.emit(service as Gunsmith)

@@ -1,15 +1,27 @@
 [gd_resource type="Resource" script_class="TrickDefinition" format=3 uid="uid://cljnwtte56686"]
 
 [ext_resource type="Script" uid="uid://76m27cdu5o00" path="res://data/trick_definition.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://l55c8qal0ech" path="res://ui/trick_icons/empty.png" id="1_4dqml"]
-[ext_resource type="Texture2D" uid="uid://b8q6fxfmcto2f" path="res://ui/trick_icons/empty_hovered.png" id="1_h2r2x"]
-[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/drifter.tres" id="2_h2r2x"]
+[ext_resource type="Texture2D" uid="uid://l55c8qal0ech" path="res://assets/trick_icons/empty.png" id="1_4dqml"]
+[ext_resource type="Texture2D" uid="uid://b8q6fxfmcto2f" path="res://assets/trick_icons/empty_hovered.png" id="1_h2r2x"]
+[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/drifter.tres" id="3_waukj"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="condition"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="rule"]
+
+[sub_resource type="Resource" id="boss"]
+script = ExtResource("condition")
+kind = 1
+chapter_id = &"chapter_04"
+
+[sub_resource type="Resource" id="unlock"]
+script = ExtResource("rule")
+conditions = Array[ExtResource("condition")]([SubResource("boss")])
 
 [resource]
 script = ExtResource("1")
 kind = 2
 title = "Eject"
-description = "Discard the contents of one chamber."
+description = "Discard one round to leave an empty chamber."
+unlock = SubResource("unlock")
 icon = ExtResource("1_4dqml")
 hovered_icon = ExtResource("1_h2r2x")
 targeting_mode = 2

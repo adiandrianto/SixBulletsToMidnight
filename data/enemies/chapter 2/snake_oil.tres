@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://dy17scyf3kfx0"]
 
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="2_o6md1"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_8.tres" id="5_q78kk"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_10.tres" id="attack_10"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Resource" path="res://data/enemy_actions/heal_5.tres" id="heal_5"]
 [ext_resource type="Resource" path="res://data/enemy_actions/poison_3.tres" id="poison_3"]
@@ -21,7 +21,7 @@ options = Array[ExtResource("action_script")]([ExtResource("heal_5")])
 [sub_resource type="Resource" id="Slot_3"]
 resource_name = "Slot 3"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("attack_10")])
+options = Array[ExtResource("action_script")]([ExtResource("5_q78kk")])
 
 [resource]
 script = ExtResource("def_script")

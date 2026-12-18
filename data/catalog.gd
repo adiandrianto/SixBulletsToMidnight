@@ -4,7 +4,8 @@ extends RefCounted
 ## Each pack ships only its own resource graph.
 static var DATA_PATH := "res://data/catalog_demo.tres" if BuildConfig.is_demo else "res://data/catalog.tres"
 ## Quick Load's fixed slot in every starting loadout.
-const RELOAD_SLOT := 2
+const RELOAD_SLOT := 1
+const MAX_TRICKS := 5
 
 static var DATA: CatalogData = _load_data()
 
@@ -12,7 +13,7 @@ static var REVOLVERS: Array[RevolverData] = DATA.revolvers
 static var DEFAULT_REVOLVER: RevolverData = DATA.revolvers[0]
 static var BULLETS: Array[BulletDefinition] = DATA.bullets
 static var STARTING_TRICKS: Array[TrickDefinition] = DATA.starting_tricks
-## Tricks beyond the starting four, unlocked by Hunter Rank.
+## Tricks beyond the starting four, unlocked by beating chapter bosses.
 static var UNLOCKABLE_TRICKS: Array[TrickDefinition] = DATA.unlockable_tricks
 static var ENEMIES: Array[EnemyDefinition] = DATA.enemies
 static var SPEED_LOADER: TrickDefinition = DATA.speed_loader

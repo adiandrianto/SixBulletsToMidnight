@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://run/town/trick_loadout.gd" id="script"]
+[ext_resource type="PackedScene" path="res://run/town/trick_loadout_row.tscn" id="row"]
+
+[node name="Tricks" type="VBoxContainer"]
+offset_right = 326.0
+offset_bottom = 170.0
+script = ExtResource("script")
+row_scene = ExtResource("row")
+
+[node name="Heading" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.77, 0.44, 1)
+theme_override_font_sizes/font_size = 11
+text = "EQUIPPED TRICKS"
+clip_text = true
+
+[node name="Slots" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Slot1" type="Button" parent="Slots"]
+layout_mode = 2
+custom_minimum_size = Vector2(32, 26)
+size_flags_horizontal = 3
+toggle_mode = true
+expand_icon = true
+theme_override_font_sizes/font_size = 10
+theme_override_constants/icon_max_width = 20
+text = "1"
+
+[node name="Slot2" type="Button" parent="Slots"]
+layout_mode = 2
+custom_minimum_size = Vector2(32, 26)
+size_flags_horizontal = 3
+toggle_mode = true
+expand_icon = true
+theme_override_font_sizes/font_size = 10
+theme_override_constants/icon_max_width = 20
+text = "2"
+
+[node name="Slot3" type="Button" parent="Slots"]
+layout_mode = 2
+custom_minimum_size = Vector2(32, 26)
+size_flags_horizontal = 3
+toggle_mode = true
+expand_icon = true
+theme_override_font_sizes/font_size = 10
+theme_override_constants/icon_max_width = 20
+text = "3"
+
+[node name="Slot4" type="Button" parent="Slots"]
+layout_mode = 2
+custom_minimum_size = Vector2(32, 26)
+size_flags_horizontal = 3
+toggle_mode = true
+expand_icon = true
+theme_override_font_sizes/font_size = 10
+theme_override_constants/icon_max_width = 20
+text = "4"
+
+[node name="Slot5" type="Button" parent="Slots"]
+layout_mode = 2
+custom_minimum_size = Vector2(32, 26)
+size_flags_horizontal = 3
+toggle_mode = true
+expand_icon = true
+theme_override_font_sizes/font_size = 10
+theme_override_constants/icon_max_width = 20
+text = "5"
+
+[node name="List" type="ScrollContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Rows" type="VBoxContainer" parent="List"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AvailableTitle" type="Label" parent="List/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.77, 0.44, 1)
+theme_override_font_sizes/font_size = 10
+text = "AVAILABLE"
+
+[node name="Available" type="VBoxContainer" parent="List/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LockedTitle" type="Label" parent="List/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.77, 0.44, 1)
+theme_override_font_sizes/font_size = 10
+text = "LOCKED"
+
+[node name="Locked" type="VBoxContainer" parent="List/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+

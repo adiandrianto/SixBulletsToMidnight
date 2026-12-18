@@ -107,6 +107,8 @@ static func can_use(duel: Duel, trick: TrickDefinition) -> bool:
 			return duel.ammo.chambers.size() > 1 and duel.ammo.loaded_count() > 0
 		TrickDefinition.Kind.SPEED_LOADER:
 			return duel.ammo.hand.count(null) < duel.ammo.hand.size()
+		TrickDefinition.Kind.REVERSE_SPIN:
+			return true
 		TrickDefinition.Kind.FAN_THE_HAMMER:
 			return not duel.fan_the_hammer and duel.shots_this_turn() < duel.revolver.chamber_count
 		TrickDefinition.Kind.WILD_CARD:
@@ -143,6 +145,9 @@ static func use_skill(duel: Duel, trick: TrickDefinition) -> void:
 			# Set after paying, so the free Quick Load is not spent on this trick.
 			duel.free_quick_load = true
 			duel.changed.emit()
+		TrickDefinition.Kind.REVERSE_SPIN:
+			duel.reverse_spin = not duel.reverse_spin
+			complete_trick(duel)
 		TrickDefinition.Kind.FAN_THE_HAMMER:
 			duel.fan_the_hammer = true
 			complete_trick(duel)
@@ -213,7 +218,7 @@ static func target(duel: Duel, hand_slot: bool, i: int) -> void:
 			duel.trick_rounds_changed.emit(duel.active_skill.kind, -1, i, [original], [duel.ammo.chambers[i].bullet])
 		TrickDefinition.Kind.WILD_CARD:
 			duel.ammo.chambers[i].bullet.wild_card = true
-			duel.log_event("Wild Card · chamber #%d counts as Wild." % (i + 1))
+			duel.log_event("Wild Chamber · chamber #%d counts as Wild." % (i + 1))
 		TrickDefinition.Kind.STEADY_HAND:
 			duel.steady_start = i
 			duel.steady_hand_used = true

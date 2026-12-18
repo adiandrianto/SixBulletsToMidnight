@@ -229,7 +229,7 @@ func run() -> void:
 	# 7. Combat screen overlays the jam on the round; Eject leaves the overlay.
 	var screen := preload("uid://7vp1qae610lr").instantiate() as CombatScreen  # res://ui/combat_screen.tscn
 	screen.turn_banner_seconds = 0.0
-	screen.configure_group([SABOTEUR] as Array[EnemyDefinition], 40, 40, DuelCatalog.starting_pouch(), 9)
+	screen.configure_group([jammer] as Array[EnemyDefinition], 40, 40, DuelCatalog.starting_pouch(), 9)
 	add_child(screen)
 	await get_tree().process_frame
 	screen.turn_sequence_id += 1

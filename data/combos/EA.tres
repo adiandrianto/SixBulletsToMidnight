@@ -10,4 +10,4 @@ pattern = Array[int]([6, 0])
 priority = 300
 reward = 0
 amount = 100
-description = "Bonus damage equal to the final matching shot's direct damage before block."
+description = "Double the following Attack round's direct damage before Block."

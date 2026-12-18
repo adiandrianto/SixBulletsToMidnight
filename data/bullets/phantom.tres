@@ -1,17 +1,31 @@
-[gd_resource type="Resource" load_steps=3 format=3 uid="uid://bj5mqg4uv2a61"]
+[gd_resource type="Resource" script_class="BulletDefinition" format=3 uid="uid://bj5mqg4uv2a61"]
 
 [ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="1"]
-
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="condition"]
 [ext_resource type="Resource" uid="uid://bijdru72uo62j" path="res://campaign/ranks/legend.tres" id="rank"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="rule"]
+
+[sub_resource type="Resource" id="discovery"]
+script = ExtResource("condition")
+kind = 2
+
+[sub_resource type="Resource" id="by_rank"]
+script = ExtResource("condition")
+kind = 3
+rank = ExtResource("rank")
+
+[sub_resource type="Resource" id="unlock"]
+script = ExtResource("rule")
+conditions = Array[ExtResource("condition")]([SubResource("discovery"), SubResource("by_rank")])
+minimum_chapter_id = &"chapter_04"
 
 [resource]
 script = ExtResource("1")
-minimum_hunter_rank = ExtResource("rank")
 id = 18
 title = "Phantom Round"
 category = 4
 effect = 13
 rarity = 2
-amount = 0
-secondary = 0
 description = "Copy the last non-Phantom round's effect at base strength and its combo category."
+minimum_hunter_rank = ExtResource("rank")
+unlock = SubResource("unlock")

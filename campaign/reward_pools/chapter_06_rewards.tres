@@ -30,8 +30,10 @@
 [ext_resource type="Resource" uid="uid://2optas2s0xwo" path="res://trinkets/medal.tres" id="27_e8gex"]
 [ext_resource type="Resource" uid="uid://e4g0nexgcrpp" path="res://trinkets/ace.tres" id="28_wy1h7"]
 [ext_resource type="Resource" uid="uid://dkupinvsf1fvo" path="res://trinkets/bandolier.tres" id="29_pcv31"]
+[ext_resource type="Resource" uid="uid://vmi5vd6p5si4" path="res://data/bullets/loaded.tres" id="ammo_loaded"]
+[ext_resource type="Resource" uid="uid://bj5mqg4uv2a61" path="res://data/bullets/phantom.tres" id="ammo_phantom"]
 
 [resource]
 script = ExtResource("16_l778u")
-ammunition = Array[ExtResource("1_o6rgj")]([ExtResource("2_8nvcm"), ExtResource("3_qrsaa"), ExtResource("4_g5whl"), ExtResource("5_pbahr"), ExtResource("6_o1von"), ExtResource("7_v2xvd"), ExtResource("8_jj01k"), ExtResource("9_ckq11"), ExtResource("10_tnf64"), ExtResource("11_6bpj4"), ExtResource("12_3xwcf"), ExtResource("13_umao2"), ExtResource("14_wvnun"), ExtResource("15_mfucj")])
+ammunition = Array[ExtResource("1_o6rgj")]([ExtResource("2_8nvcm"), ExtResource("3_qrsaa"), ExtResource("4_g5whl"), ExtResource("5_pbahr"), ExtResource("6_o1von"), ExtResource("7_v2xvd"), ExtResource("8_jj01k"), ExtResource("9_ckq11"), ExtResource("10_tnf64"), ExtResource("11_6bpj4"), ExtResource("12_3xwcf"), ExtResource("13_umao2"), ExtResource("14_wvnun"), ExtResource("15_mfucj"), ExtResource("ammo_loaded"), ExtResource("ammo_phantom")])
 trinkets = Array[ExtResource("17_muanb")]([ExtResource("18_7ccmm"), ExtResource("20_i380j"), ExtResource("22_oqvxi"), ExtResource("23_bdmdd"), ExtResource("24_3v2fh"), ExtResource("item_horseshoe"), ExtResource("item_coin"), ExtResource("item_ledger"), ExtResource("item_second_chance"), ExtResource("26_hdjmk"), ExtResource("27_e8gex"), ExtResource("28_wy1h7"), ExtResource("29_pcv31")])

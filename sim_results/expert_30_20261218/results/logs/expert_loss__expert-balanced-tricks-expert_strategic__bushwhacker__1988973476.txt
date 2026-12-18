@@ -1,0 +1,55 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: bushwhacker · Seed: 1988973476 · Result: LOSS (poison: Bushwhacker) in 6 turns · HP 0/39
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters bushwhacker --replay-seed 1988973476
+
+== Turn snapshots and bot actions ==
+T1 | HP 33/39 TP 3 blk 0 psn 0 | Bushwhacker 60/60 blk 0 · ATTACK 0×1 | [Heavy* Heavy Wild Venom Recovery Loaded]
+  · Speed Loader []
+  · Quick Load [(1, 1), (0, 3)]
+  · Quick Load [(1, 1), (0, 0)]
+T2 | HP 23/39 TP 1 blk 0 psn 0 | Bushwhacker 51/60 blk 0 · POISON 3×1 | [Venom* Heavy Wild Venom Venom Loaded]
+T3 | HP 20/39 TP 2 blk 0 psn 2 | Bushwhacker 41/60 blk 0 · ATTACK 13×1 | [Venom* Heavy Standard Recovery Guard Loaded]
+  · Quick Load [(1, 1), (0, 3)]
+T4 | HP 8/39 TP 2 blk 0 psn 1 | Bushwhacker 27/60 blk 4 · COUNTER 6×1 | [Venom* Heavy Fortified Standard Standard Loaded]
+T5 | HP 1/39 TP 3 blk 0 psn 0 | Bushwhacker 20/60 blk 0 · POISON 3×1 | [Venom* Heavy Fortified Counter Recovery Counter]
+  · Quick Load [(1, 0), (0, 5)]
+  · Quick Load [(1, 2), (0, 3)]
+
+== Combat log ==
+Duel begins against Bushwhacker.
+Used Speed Loader for 2 TP.
+Used Quick Load for 0 TP.
+Used Quick Load for 1 TP.
+T1 · #3 Wild Round — damage 3
+T1 · #4 Lucky Round — damage 6
+T1 · #5 Recovery Round — healing 3
+T1 | Volley [Wild -> Attack -> Recovery] | No combo
+Bushwhacker · Attack 13 × 1
+Auto reload · 3 chambers refilled.
+T2 · #3 Wild Round — damage 3
+T2 · #4 Venom Round — poison 3
+T2 · #5 Venom Round — poison 3
+T2 shot 6 | Toxic | Wild -> Poison -> Poison. Apply 2 Poison. Poison deals HP damage through Block and loses 1 stack each tick.
+T2 | Volley [Wild -> Poison -> Poison] | Toxic
+Bushwhacker · Poison 3 × 1
+Auto reload · 3 chambers refilled.
+Used Quick Load for 1 TP.
+T3 · #3 Standard Round — damage 3
+T3 · #4 Heavy Round — damage 5
+T3 · #5 Guard Round — block 3
+T3 | Volley [Attack -> Attack -> Guard] | No combo
+Bushwhacker · Attack 13 × 1
+Auto reload · 3 chambers refilled.
+Bushwhacker · Counter 6 × 1
+T4 · #4 Standard Round — damage 0
+T4 · #5 Standard Round — damage 2
+T4 · #6 Loaded Round — loaded percent 100
+T4 | Volley [Attack -> Attack -> Special] | No combo
+Auto reload · 3 chambers refilled.
+Used Quick Load for 1 TP.
+Used Quick Load for 1 TP.
+T5 · #6 Loaded Round — loaded percent 100
+T5 · #1 Venom Round — poison 3
+T5 · #2 Heavy Round — damage 5
+T5 | Volley [Special -> Poison -> Attack] | No combo
+Bushwhacker · Poison 3 × 1

@@ -32,6 +32,8 @@ static func apply(duel: Duel, combo: ComboDefinition, shot: ShotRecord, middle: 
 			repeat_statuses(duel, shot, combo.amount)
 		Reward.POISON:
 			duel.apply_poison(combo.amount)
+		Reward.COUNTER:
+			duel.player_status.counter += combo.amount
 		Reward.BURN:
 			duel.apply_burn(combo.amount)
 	duel.block += combo.bonus_block

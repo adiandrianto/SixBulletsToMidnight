@@ -272,6 +272,9 @@ func simulate_run(profile: PlaytestProfile, seed_value: int) -> RunRecord:
 			PlaytestShopper.visit(runs, town, profile, record.ledger)
 		var data := runs.data
 		var contract := PlaytestShopper.choose_contract(runs)
+		if profile.skill == PlaytestProfile.Skill.EXPERT and profile.use_tricks:
+			PlaytestBot.equip_for_contract(data, runs.campaign.data.profile, contract)
+		visit["tricks"] = data.starting_tricks.map(func(t: TrickDefinition): return t.get_id())
 		visit.merge({
 			"hp": data.hp, "money": data.money, "ammo": ledger.ammo_bought.slice(ammo_start),
 			"ammo_cost": ledger.money_on_ammo - cost_start, "heal_cost": ledger.money_on_healing - heal_start,

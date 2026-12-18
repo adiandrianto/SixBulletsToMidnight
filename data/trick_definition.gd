@@ -2,7 +2,7 @@ class_name TrickDefinition
 extends Resource
 
 ## Append new kinds at the end: resources store these as numbers.
-enum Kind { SWITCHEROO, QUICK_LOAD, EJECT, CHAMBER_REROLL, SPEED_LOADER, FAN_THE_HAMMER, WILD_CARD, STEADY_HAND, GREASE }
+enum Kind { SWITCHEROO, QUICK_LOAD, EJECT, CHAMBER_REROLL, SPEED_LOADER, FAN_THE_HAMMER, WILD_CARD, STEADY_HAND, GREASE, REVERSE_SPIN }
 
 @export var kind: Kind
 @export var title: String

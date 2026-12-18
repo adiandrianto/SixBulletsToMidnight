@@ -1,0 +1,57 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: bounty_killer · Seed: 1988973442 · Result: LOSS (attack: Veteran Bounty Killer) in 4 turns · HP 0/42
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters bounty_killer --replay-seed 1988973442
+
+== Turn snapshots and bot actions ==
+T1 | HP 42/42 TP 3 blk 0 psn 0 | Veteran Bounty Killer 79/79 blk 0 · ATTACK 0×1 | [Phantom* Loaded Recovery Fire Heavy Deadeye]
+  · Quick Load [(1, 1), (0, 2)]
+  · Switcheroo [(0, 5), (0, 0)]
+  · Quick Load [(1, 0), (0, 3)]
+T2 | HP 40/42 TP 2 blk 0 psn 0 | Veteran Bounty Killer 74/79 blk 0 · ATTACK 14×1 | [Deadeye* Counter Venom Recovery Heavy Phantom]
+  · Quick Load [(1, 2), (0, 3)]
+  · Fan the Hammer []
+T3 | HP 26/42 TP 1 blk 0 psn 0 | Veteran Bounty Killer 49/79 blk 0 · ATTACK 14×1 | [Deadeye* Heavy Lucky Counter Heavy Recovery]
+  · Quick Load [(1, 0), (0, 5)]
+T4 | HP 13/42 TP 2 blk 0 psn 0 | Veteran Bounty Killer 36/79 blk 0 · ATTACK 9×2 | [Deadeye* Medic Loaded Lucky Heavy Fire]
+  · Wild Chamber [(0, 5)]
+
+== Combat log ==
+Duel begins against Veteran Bounty Killer.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+Used Switcheroo for 1 TP.
+Used Quick Load for 1 TP.
+T1 · #2 Loaded Round — loaded percent 100
+T1 · #3 Fortified Round — block 12
+T1 · #4 Heavy Round — damage 5
+T1 | Volley [Special -> Guard -> Attack] | No combo
+Veteran Bounty Killer · Attack 7 × 2
+Auto reload · 3 chambers refilled.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+Used Fan the Hammer for 2 TP.
+T2 · #6 Phantom Round — copied id 2, damage 5
+T2 · #1 Deadeye Round — damage 14
+T2 · #2 Counter Round — block 3, counter 3
+T2 · #3 Venom Round — poison 3
+T2 | Volley [Attack -> Attack -> Guard -> Poison] | No combo
+Fan the Hammer · block 3 lost.
+Veteran Bounty Killer · Attack 14 × 1
+Auto reload · 4 chambers refilled.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+T3 · #2 Heavy Round — damage 5
+T3 · #3 Lucky Round — damage 3
+T3 · #4 Counter Round — block 3, counter 3
+T3 | Volley [Attack -> Attack -> Guard] | No combo
+Veteran Bounty Killer · Attack 16 × 1
+Auto reload · 3 chambers refilled.
+Wild Chamber · chamber #6 counts as Wild.
+Used Wild Chamber for 2 TP.
+T4 · #1 Deadeye Round — damage 14
+T4 · #2 Medic Round — healing 4
+T4 · #3 Loaded Round — loaded percent 100
+T4 | Volley [Attack -> Recovery -> Special] | No combo
+Veteran Bounty Killer · Attack 9 × 2
+Second Chance activated.
+Second Chance landed on an empty chamber.

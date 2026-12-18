@@ -149,6 +149,8 @@ static func progression_summary(data: RunData, limit := 3) -> String:
 	if not data.ranks_gained.is_empty():
 		parts.append("Rank %s" % data.ranks_gained.back().display_name)
 	var names := PackedStringArray()
+	if "steady_hand" in data.new_trick_ids:
+		names.append("Steady Hand")
 	for pair: Array in [[Collection.Kind.AMMUNITION, data.new_ammunition_ids], [Collection.Kind.TRINKET, data.new_trinket_ids],
 			[Collection.Kind.REVOLVER, data.new_revolver_ids], [Collection.Kind.TRICK, data.new_trick_ids]]:
 		for id: String in pair[1]:

@@ -1,0 +1,26 @@
+Reason: very_short_win
+Profile: expert/balanced/tricks/expert_strategic · Encounter: drifter · Seed: 1361777164 · Result: WIN in 2 turns · HP 30/30
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters drifter --replay-seed 1361777164
+
+== Turn snapshots and bot actions ==
+T1 | HP 30/30 TP 3 blk 0 psn 0 | Drifter 30/30 blk 0 · ATTACK 0×1 | [Focus* Standard Standard Guard Focus Guard]
+  · Quick Load [(1, 0), (0, 0)]
+T2 | HP 30/30 TP 3 blk 0 psn 0 | Drifter 16/30 blk 0 · ATTACK 6×1 | [Recovery* Standard Wild Guard Focus Guard]
+  · Chamber Reroll [(0, 0)]
+
+== Combat log ==
+Duel begins against Drifter.
+Drifter · Block 4 × 1
+Used Quick Load for 1 TP.
+T1 · #1 Standard Round — damage 2
+T1 · #2 Standard Round — damage 3
+T1 · #3 Standard Round — damage 3
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Critical Shot
+Auto reload · 3 chambers refilled.
+Used Chamber Reroll for 1 TP.
+T2 · #6 Guard Round — block 3
+T2 · #1 Standard Round — damage 6
+T2 · #2 Standard Round — damage 3
+T2 shot 6 | Counter Draw | Guard -> Attack -> Attack. Deal 8 bonus damage.
+T2 | Volley [Guard -> Attack -> Attack] | Counter Draw

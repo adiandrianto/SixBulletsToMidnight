@@ -1,0 +1,43 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: pale_deputy_showdown · Seed: 1988973467 · Result: LOSS (attack: Abel Crowe, The Firstborn) in 3 turns · HP 0/42
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters pale_deputy_showdown --replay-seed 1988973467
+
+== Turn snapshots and bot actions ==
+T1 | HP 42/42 TP 3 blk 0 psn 0 | Abel Crowe, The Firstborn 90/90 blk 0 · ATTACK 0×1 | [Heavy* Lucky Heavy Lucky Medic Heavy]
+  · Quick Load [(1, 0), (0, 4)]
+T2 | HP 29/42 TP 3 blk 0 psn 0 | Abel Crowe, The Firstborn 70/90 blk 0 · ATTACK 13×1 | [Heavy* Lucky Fortified Counter Loaded Heavy]
+  · Switcheroo [(0, 3), (0, 4)]
+T3 | HP 22/42 TP 5 blk 0 psn 0 | Abel Crowe, The Firstborn 44/90 blk 0 · ATTACK 12×2 | [Venom* Lucky Fortified Loaded Phantom Loaded]
+  · Switcheroo [(0, 2), (0, 3)]
+  · Speed Loader []
+  · Quick Load [(1, 2), (0, 2)]
+
+== Combat log ==
+Duel begins against Abel Crowe, The Firstborn.
+Used Quick Load for 1 TP.
+T1 · #3 Heavy Round — damage 5
+T1 · #4 Lucky Round — damage 6
+T1 · #5 Lucky Round — damage 3
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Critical Shot
+Abel Crowe, The Firstborn · Attack 13 × 1
+Auto reload · 3 chambers refilled.
+Silver Spur activated.
+Used Switcheroo for 0 TP.
+T2 · #5 Counter Round — block 3, counter 3
+T2 · #6 Heavy Round — damage 5
+T2 · #1 Heavy Round — damage 10
+Lucky Horseshoe activated.
+T2 shot 6 | Counter Draw | Guard -> Attack -> Attack. Deal 8 bonus damage.
+T2 | Volley [Guard -> Attack -> Attack] | Counter Draw
+Abel Crowe, The Firstborn · Attack 13 × 1
+Auto reload · 3 chambers refilled.
+Silver Spur activated.
+Used Switcheroo for 0 TP.
+Used Speed Loader for 2 TP.
+Used Quick Load for 0 TP.
+T3 · #5 Phantom Round — copied id 2, damage 5
+T3 · #6 Loaded Round — loaded percent 100
+T3 · #1 Venom Round — poison 7
+T3 | Volley [Attack -> Special -> Poison] | No combo
+Abel Crowe, The Firstborn · Attack 12 × 2

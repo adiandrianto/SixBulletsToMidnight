@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://bc4h50ukkngr4"]
 
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="1_v2u5d"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_7.tres" id="4_cxrkp"]
 [ext_resource type="Resource" path="res://data/enemy_actions/attack_6.tres" id="6_867uq"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
@@ -17,7 +16,7 @@ options = Array[ExtResource("action_script")]([ExtResource("poison_2")])
 [sub_resource type="Resource" id="Slot_2"]
 resource_name = "Slot 2"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("4_cxrkp")])
+options = Array[ExtResource("action_script")]([ExtResource("6_867uq")])
 
 [sub_resource type="Resource" id="Slot_3"]
 resource_name = "Slot 3"
@@ -34,7 +33,7 @@ script = ExtResource("def_script")
 tier = 2
 title = "Sister Mercy"
 description = "Blocks, heals and poisons. Hits harder at low HP."
-max_hp = 90
+max_hp = 86
 bounty = 25
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])
 opening_action = 0

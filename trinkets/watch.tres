@@ -17,7 +17,6 @@ script = ExtResource("1")
 id = &"watch"
 title = "Pocket Watch"
 description = "Start each combat with +2 TP."
-rarity = 1
 amount = 2
 limit = 1
 unlock = SubResource("Resource_vtpws")

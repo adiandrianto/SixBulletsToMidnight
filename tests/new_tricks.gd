@@ -1,5 +1,5 @@
 extends Node
-## Fan the Hammer, Wild Card, Steady Hand and Speed Loader: rules, previews,
+## Fan the Hammer, Wild Chamber, Steady Hand and Speed Loader: rules, previews,
 ## combat-screen display and the Mulligan save migration.
 ## Runs as a scene (tests/new_tricks.tscn) so autoloads exist.
 
@@ -26,11 +26,12 @@ func fresh(rounds: Array) -> void:
 	if duel:
 		duel.free()
 	duel = Duel.new()
-	duel.max_trick = 8
+	duel.max_trick = DuelCatalog.all_tricks().size()
 	duel.tricks = DuelCatalog.all_tricks()
 	duel.pouch = DuelCatalog.starting_pouch()
 	duel.start(DRIFTER, 40, 5)
 	duel.enemy_hp = 200
+	duel.enemy_block = 0
 	duel.tp = duel.max_tp
 	var debug := DuelDebugPanel.new()
 	for i in rounds.size():
@@ -78,21 +79,21 @@ func run() -> void:
 	check(block_after_volley > 0 and duel.block == 0 and duel.hp == hp_before - attack, "Fan the Hammer discards volley block (%d); the enemy deals %d damage" % [block_after_volley, attack])
 	check(duel.shots_this_turn() == 3 and not duel.fan_the_hammer, "Next turn is back to 3 shots")
 
-	# --- Wild Card ---
+	# --- Wild Chamber ---
 	fresh([RECOVERY, STANDARD, RECOVERY])
-	check(DuelCatalog.WILD_CARD.cost == 1, "Wild Card costs 1 TP")
+	check(DuelCatalog.WILD_CARD.cost == 2, "Wild Chamber costs 2 TP")
 	var miracle_cure: ComboDefinition = preload("uid://d3e10j8yhsnxm")  # res://data/combos/RRR.tres
-	check(not duel.preview_sequence(0).combo_chances.has(miracle_cure), "R, A: no Miracle Cure before Wild Card")
+	check(not duel.preview_sequence(0).combo_chances.has(miracle_cure), "R, A: no Miracle Cure before Wild Chamber")
 	duel.ammo.eject(5)
-	check(not use(DuelCatalog.WILD_CARD, 5) and duel.state == Duel.State.PLAYER_PREPARATION, "Wild Card cannot target an empty chamber")
+	check(not use(DuelCatalog.WILD_CARD, 5) and duel.state == Duel.State.PLAYER_PREPARATION, "Wild Chamber cannot target an empty chamber")
 	tp = duel.tp
-	check(use(DuelCatalog.WILD_CARD, 1) and duel.ammo.chambers[1].bullet.wild_card and duel.tp == tp - 1, "Wild Card marks the Standard round for 1 TP")
+	check(use(DuelCatalog.WILD_CARD, 1) and duel.ammo.chambers[1].bullet.wild_card and duel.tp == tp - 2, "Wild Chamber marks the Standard round for 2 TP")
 	check(duel.preview_sequence(0).combo_chances.has(miracle_cure), "Preview: R, Wild, R completes Miracle Cure")
 	var enemy_before := duel.enemy_hp
 	shots = fire(0)
 	check(shots[1].category == BulletDefinition.Category.WILD and shots[2].combo == miracle_cure, "Fired as Wild: Miracle Cure triggers")
 	check(enemy_before - duel.enemy_hp >= STANDARD.amount, "The round keeps its own effect (damage)")
-	check(duel.combos.recent[1] and not duel.ammo.discard.any(func(r: RoundInstance) -> bool: return r.wild_card), "Wild Card clears once fired")
+	check(duel.combos.recent[1] and not duel.ammo.discard.any(func(r: RoundInstance) -> bool: return r.wild_card), "Wild Chamber clears once fired")
 
 	# --- Steady Hand ---
 	fresh([STANDARD, STANDARD, STANDARD, GUARD, GUARD, GUARD])
@@ -106,6 +107,43 @@ func run() -> void:
 	var steady_screen := duel.steady_hand_used
 	duel.reset_encounter()
 	check(steady_screen and not duel.steady_hand_used, "Steady Hand is available again next fight")
+
+	# Reversal is repeatable, with one payment for each successful toggle.
+	var reverse := preload("res://data/tricks/reverse_spin.tres")
+	fresh([STANDARD, GUARD, GUARD, GUARD, STANDARD, STANDARD])
+	duel.tp = 4
+	check(use(reverse) and duel.tp == 2 and duel.reverse_spin, "Reverse costs two")
+	check(duel.preview_sequence(0).chambers == [0, 5, 4], "Reverse wraps around chamber one")
+	check(use(reverse) and duel.tp == 0 and not duel.reverse_spin, "Second activation restores clockwise")
+	check(not use(reverse) and not duel.reverse_spin, "Insufficient TP leaves direction unchanged")
+	duel.player_status.free_trick = true
+	check(use(reverse) and duel.reverse_spin and not duel.player_status.free_trick, "Third activation can use a free Trick")
+	duel.tp = 4
+	check(use(DuelCatalog.STEADY_HAND, 0), "Steady Hand after reversal")
+	duel.tp = 2
+	check(use(DuelCatalog.FAN_THE_HAMMER), "Fan after reversal")
+	check(duel.preview_sequence(0).chambers == [0, 5, 4, 3], "Four-shot reverse preview")
+	shots = fire()
+	check(shots.map(func(s: ShotRecord): return s.chamber_index) == [0, 5, 4, 3], "Reverse volley matches preview")
+	check(shots[2].combo and shots[2].combo.id == &"AAA", "Critical Shot in reverse")
+	duel.finish_shot_sequence()
+	check(not duel.reverse_spin and duel.volley_chambers(0) == [0, 1, 2], "Direction resets next turn")
+	fresh([STANDARD, STANDARD, GUARD])
+	check(use(preload("res://data/tricks/eject.tres"), 0), "Eject chamber one")
+	shots = fire(0)
+	check(shots[1].combo and shots[1].combo.id == &"EA", "Eject sets up Breath Hold")
+
+	# With a free Steady Hand, the expert can set up a reversed Critical Shot.
+	fresh([STANDARD, GUARD, GUARD, GUARD, preload("res://data/bullets/attack++.tres"), STANDARD])
+	duel.tricks = [DuelCatalog.STEADY_HAND, reverse]
+	duel.player_status.free_trick = true
+	check(use(DuelCatalog.STEADY_HAND, 0), "Free Steady Hand sets up a chosen start")
+	var expert := PlaytestBot.new(PlaytestProfile.new(PlaytestProfile.Skill.EXPERT), 42)
+	var action := expert.decide(PlaytestView.capture(duel))
+	check(action.trick == reverse and use(reverse), "Expert selects Reverse Spin for a high-value finishing shot")
+	shots = fire()
+	check(shots[2].combo and shots[2].combo.id == &"AAA" and shots[2].direct_damage == 7, "Reversal places Deadeye last")
+	expert.dispose()
 
 	# --- Speed Loader ---
 	fresh([STANDARD, STANDARD, STANDARD])
@@ -130,8 +168,15 @@ func run() -> void:
 	if screen.duel.state == Duel.State.TURN_START:
 		screen.duel.prepare_turn()
 	var d := screen.duel
-	d.max_trick = 8
-	d.tricks = DuelCatalog.all_tricks()
+	d.max_trick = 5
+	d.tricks = [QUICK_LOAD, DuelCatalog.WILD_CARD, DuelCatalog.FAN_THE_HAMMER, DuelCatalog.STEADY_HAND, reverse]
+	await get_tree().process_frame
+	check(screen.tricks.size() == 5 and screen.tricks[4].def == reverse, "Five Tricks on combat HUD")
+	d.tp = d.max_tp
+	d.use_skill(reverse)
+	check(screen.fire.text.begins_with("REVERSE"), "Fire button reflects direction")
+	d.use_skill(reverse)
+	check(screen.fire.text.begins_with("SPIN"), "Second use restores fire button")
 	d.tp = d.max_tp
 	d.use_skill(DuelCatalog.FAN_THE_HAMMER)
 	await get_tree().process_frame
@@ -152,7 +197,7 @@ func run() -> void:
 	for i in d.ammo.chambers.size():
 		if d.ammo.chambers[i].bullet and d.ammo.chambers[i].bullet.wild_card:
 			wild_shown = screen.chambers[i].get_node("BulletArt").modulate == CombatScreen.WILD_TINT
-	check(wild_shown, "Wild Card round is tinted")
+	check(wild_shown, "Wild Chamber round is tinted")
 	screen.free()
 
 	# --- Old saves: Mulligan becomes Speed Loader ---

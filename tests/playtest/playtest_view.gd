@@ -33,6 +33,7 @@ var counter := 0
 var loaded := 0
 var free_trick := false
 var volley_size := 3
+var reverse_spin := false
 ## Steady Hand: the chamber the next volley starts from (-1 = random spin).
 var steady_start := -1
 var chambers: Array[BulletDefinition] = []
@@ -67,6 +68,7 @@ static func capture(duel: Duel) -> PlaytestView:
 	view.loaded = duel.player_status.loaded
 	view.free_trick = duel.player_status.free_trick
 	view.volley_size = duel.shots_this_turn()
+	view.reverse_spin = duel.reverse_spin
 	view.steady_start = duel.steady_start
 	view.golden = duel.revolver.golden_indices
 	view.golden_multiplier = duel.golden_multiplier

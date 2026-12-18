@@ -53,7 +53,7 @@ func run_checks() -> void:
 	for i in screen.duel.ammo.chambers.size():
 		screen.duel.ammo.chambers[i].bullet = RoundInstance.new(ATTACK if i < 3 else GUARD)
 	screen.duel.changed.emit()
-	check(screen.discovered_combo_count() == 0 and ComboResolver.ACTIVE_COMBOS.combos.size() == 10, "Fresh collection count is wrong")
+	check(screen.discovered_combo_count() == 0 and ComboResolver.ACTIVE_COMBOS.combos.size() == 14, "Fresh collection count is wrong")
 	var button_rect := screen.combo_list_button.get_global_rect()
 	check(screen.get_global_rect().encloses(button_rect), "Collection button extends outside combat")
 	check(not button_rect.intersects(screen.volley_hud.get_global_rect()), "Collection button overlaps the volley")
@@ -70,11 +70,13 @@ func run_checks() -> void:
 	check("???" in odds_dialog and not "Critical Shot" in odds_dialog and not "Iron Fortress" in odds_dialog, "Spin-odds dialog leaks an undiscovered combo")
 	screen.close_dialog()
 	screen.combo_list_button.pressed.emit()
-	var unknown := 0
-	for row in screen.dialog.body.get_children():
-		if row is Label and (row as Label).text == "???":
-			unknown += 1
-	check(unknown == 10, "Fresh collection does not have 10 hidden entries")
+	var rows := screen.dialog.body.get_children().slice(1)
+	for i in ComboResolver.ACTIVE_COMBOS.combos.size():
+		var combo := ComboResolver.ACTIVE_COMBOS.combos[i]
+		var row := rows[i * 3] as HBoxContainer
+		check(row != null and row.get_child(0) is ComboIconRow and row.get_child(1).text == combo.title, "Missing recipe for " + combo.title)
+		check(rows[i * 3 + 1].text == combo.description, "Missing effect for " + combo.title)
+	check(screen.discovered_combo_count() == 0, "Reading the list grants discoveries")
 	screen.close_dialog()
 	screen.duel.practice_next_chamber = 0
 	screen.fire.pressed.emit()

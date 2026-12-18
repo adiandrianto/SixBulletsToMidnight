@@ -70,6 +70,7 @@ static func effect_of(combo: ComboDefinition) -> String:
 		Reward.HEAL: main = "+%d heal" % combo.amount
 		Reward.TP: main = "+%d TP" % combo.amount
 		Reward.POISON: main = "+%d Poison" % combo.amount
+		Reward.COUNTER: main = "+%d Counter" % combo.amount
 		Reward.BURN: main = "+%d Burn" % combo.amount
 		Reward.CLEANSE: main = "+%d heal & cleanse" % combo.amount
 		Reward.FREE_TRICK: main = "free trick"
@@ -121,22 +122,24 @@ static func parse_effect(text: String) -> Dictionary:
 			kind = "heal"
 		elif term.ends_with("poison"):
 			kind = "poison"
+		elif term.ends_with("counter"):
+			kind = "counter"
 		elif term.ends_with("burn"):
 			kind = "burn"
 		elif term.contains("tp"):
 			kind = "tp"
 		else:
 			return {"ok": false, "error": "Unknown effect \"%s\"" % term}
-		if kind in ["damage", "block", "heal", "tp", "percentage_repeat", "poison", "burn"] and n < 0:
+		if kind in ["damage", "block", "heal", "tp", "percentage_repeat", "poison", "burn", "counter"] and n < 0:
 			return {"ok": false, "error": "\"%s\" needs a number" % term}
 		kinds.append(kind)
 		match kind:
 			"cleanse": cleanse = true
 			"repeat_status": repeat_status = true
-			"poison", "burn":
+			"poison", "burn", "counter":
 				if status_reward != -1:
 					return {"ok": false, "error": "Choose one status reward"}
-				status_reward = Reward.POISON if kind == "poison" else Reward.BURN
+				status_reward = {"poison": Reward.POISON, "burn": Reward.BURN, "counter": Reward.COUNTER}[kind]
 				status_amount = n
 			"heal":
 				if heal >= 0:
@@ -167,7 +170,7 @@ static func parse_effect(text: String) -> Dictionary:
 			"free_trick": out.reward = Reward.FREE_TRICK
 	if status_reward != -1:
 		for kind in kinds:
-			if kind not in ["poison", "burn", "block", "tp"]:
+			if kind not in ["poison", "burn", "counter", "block", "tp"]:
 				return {"ok": false, "error": "A status reward can only include block and TP bonuses"}
 		if out.reward == Reward.BLOCK:
 			out.bonus_block += out.amount
@@ -213,6 +216,7 @@ static func describe(combo: ComboDefinition) -> String:
 		Reward.HEAL: text = "Heal %d HP." % combo.amount
 		Reward.TP: text = "Gain %d TP." % combo.amount
 		Reward.POISON: text = "Apply %d Poison. %s" % [combo.amount, DuelStatuses.POISON_RULE]
+		Reward.COUNTER: text = "Gain %d Counter. Strike back once on the next attack this turn, even if blocked." % combo.amount
 		Reward.BURN: text = "Apply %d Burn. %s" % [combo.amount, DuelStatuses.BURN_RULE]
 		Reward.CLEANSE: text = "Heal %d HP and cleanse all negative statuses." % combo.amount
 		Reward.FREE_TRICK: text = "Your next Trick is free."

@@ -1,0 +1,58 @@
+extends "res://tests/collection_unlocks.gd"
+
+func exercise() -> void:
+	seed_save(func(_p: HunterProfile) -> void: pass)
+	var runs := launch()
+	var career := runs.campaign
+	runs.start_run(CH1.id)
+	var data := runs.data
+	var rewards := ["wild_card", "fan_the_hammer", "jam_buster", "eject", "reverse_spin", "steady_hand"]
+	var costs := [2, 2, 1, 1, 2, 4]
+	check(data.starting_tricks.size() == 4 and career.data.profile.unlocked_trick_ids.size() == 4, "Four starters")
+	check(data.starting_tricks[DuelCatalog.RELOAD_SLOT].kind == TrickDefinition.Kind.QUICK_LOAD, "Quick Load fixed")
+	for i in rewards.size():
+		var id: String = rewards[i]
+		check(not career.collection.is_unlocked(K.TRICK, id), "Locked before chapter " + id)
+		career.complete_chapter(career.chapters[i], data)
+		check(career.collection.is_unlocked(K.TRICK, id) and data.new_trick_ids.size() == i + 1, "One unlock " + id)
+		check(Collection.find(K.TRICK, id).cost == costs[i], "Cost " + id)
+		check(data.starting_tricks.size() == 5 and data.starting_tricks[4] == DuelCatalog.WILD_CARD, "Fifth slot")
+	check(career.sync_unlocks(data).is_empty(), "No duplicate grants")
+	check(on_disk().profile.unlocked_trick_ids.size() == 10, "All six permanent")
+	await close(runs)
+
+	seed_save(func(p: HunterProfile) -> void:
+		p.completed_chapter_ids = PackedStringArray(["chapter_01", "chapter_02"])
+		p.unlocked_chapter_ids = PackedStringArray(["chapter_01", "chapter_02", "chapter_03"]))
+	runs = launch()
+	career = runs.campaign
+	check(career.collection.is_unlocked(K.TRICK, "fan_the_hammer"), "Retroactive grant")
+	runs.start_run(CH3.id)
+	var town := runs.current as TownHub
+	town.select_service(TownHub.Service.LOADOUT)
+	var page := town.services.get_child(0)
+	var tab = page.get_node("%Tricks")
+	page.get_node("%Tabs").current_tab = 2
+	await get_tree().process_frame
+	check(tab.get_node("%Slots").get_child_count() == 5, "Scene owns five slots")
+	check(tab.get_node("%Slots").get_child(DuelCatalog.RELOAD_SLOT).disabled, "Quick Load cannot be replaced")
+	check(tab.choices[&"eject"].disabled, "Locked entry")
+	check(tab.get_node("%Available").get_child_count() == 6, "Available list")
+	var entry := runs.data.starting_tricks.duplicate()
+	tab.get_node("%Slots").get_child(2).pressed.emit()
+	tab.choices[&"fan_the_hammer"].pressed.emit()
+	var chosen := runs.data.starting_tricks.duplicate()
+	check(chosen[2] == DuelCatalog.FAN_THE_HAMMER, "Swap for Fan the Hammer")
+	check(career.data.campaign.chapter_checkpoint.tricks[2] == "chamber_reroll", "Chapter kit unchanged")
+	check(on_disk().campaign.checkpoint.tricks[2] == "fan_the_hammer", "Town kit saved")
+	check(not career.data.campaign.starting_loadout.has("tricks"), "Hideout defaults untouched")
+	check(runs.return_to_menu(town) == OK, "Return to Hideout")
+	await close(runs)
+	runs = launch()
+	check(runs.continue_campaign() == OK and runs.data.starting_tricks == chosen, "Continue keeps swaps")
+	runs.return_to_menu()
+	check(runs.retry_chapter() == OK and runs.data.starting_tricks == entry, "Retry restores entry")
+	await close(runs)
+	fixture.clean()
+	print("Trick progression: %d checks, %d failures" % [checks, failures])
+	get_tree().quit(int(failures > 0))

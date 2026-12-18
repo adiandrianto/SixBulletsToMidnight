@@ -23,7 +23,7 @@ group = &"sustain"
 [resource]
 script = ExtResource("1")
 id = &"medal"
-rarity = 0
 title = "Doctor's Medal"
 description = "Excess healing is converted into block."
+rarity = 0
 unlock = SubResource("Resource_7ocf5")

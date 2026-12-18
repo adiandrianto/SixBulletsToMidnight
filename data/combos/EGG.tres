@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ComboDefinition" format=3]
+
+[ext_resource type="Script" uid="uid://wui3auspnknp" path="res://data/combo_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"EGG"
+title = "Take Cover"
+pattern = Array[int]([6, 1, 1])
+priority = 300
+reward = 2
+amount = 8
+bonus_tp = 1
+description = "Gain 8 Block and 1 TP."

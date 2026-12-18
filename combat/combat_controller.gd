@@ -54,7 +54,7 @@ const COMBO_EFFECTS := preload("uid://b0yj4q21anf4p")  # res://combat/combo_effe
 
 ## Stands for a jammed chamber in previews and forecasts (category MISFIRE).
 static var JAMMED_ROUND: BulletDefinition = _jammed_round()
-## Combo-category stand-ins for Wild Card rounds in previews and forecasts.
+## Combo-category stand-ins for Wild Chamber rounds in previews and forecasts.
 ## Cleared at every encounter start so edited definitions never go stale.
 static var _wild_variants: Dictionary[BulletDefinition, BulletDefinition] = {}
 
@@ -80,7 +80,7 @@ var starting_tp := 3
 var tp_regen := 1
 var victory_recovery := 5
 var max_trinket := TrinketManager.MAX_EQUIPPED
-var max_trick := 4:
+var max_trick := DuelCatalog.MAX_TRICKS:
 	set(value):
 		max_trick = maxi(0, value)
 		if tricks != null:
@@ -127,6 +127,7 @@ var debug_next_chamber := -1
 ## Set only by the Campaign tutorial to stage a spin. Consumed by the next spin.
 var practice_next_chamber := -1
 ## Fan the Hammer is active this turn: one extra shot, block lost before enemies act.
+var reverse_spin := false
 var fan_the_hammer := false
 ## Steady Hand: the chamber the next spin starts from (-1 = random).
 var steady_start := -1
@@ -311,6 +312,7 @@ func reset_encounter() -> void:
 	previous = null
 	debug_next_chamber = -1
 	practice_next_chamber = -1
+	reverse_spin = false
 	fan_the_hammer = false
 	steady_start = -1
 	steady_hand_used = false
@@ -327,6 +329,7 @@ func begin_turn(defer_preparation := false) -> void:
 	resolved_combo = null
 	best_match = ComboResolver.MatchResult.new()
 	revolver_free_trick_used = false
+	reverse_spin = false
 	fan_the_hammer = false
 	free_quick_load = false
 	player_status.insurance = false
@@ -535,7 +538,7 @@ func begin_shot_sequence() -> bool:
 		return false
 	combos.clear_turn()
 	combos.recent.clear()
-	pending_chambers = clockwise_chambers(selected)
+	pending_chambers = volley_chambers(selected)
 	best_match = ComboResolver.MatchResult.new()
 	phase(State.SHOT_RESOLUTION)
 	return true
@@ -607,10 +610,10 @@ func finish_shot_sequence(defer_enemy_turn := false) -> void:
 		resolve_enemy_turn()
 
 
-func clockwise_chambers(start_index: int) -> Array[int]:
+func volley_chambers(start_index: int) -> Array[int]:
 	var indices: Array[int] = []
 	for offset in shots_this_turn():
-		indices.append((start_index + offset) % revolver.chamber_count)
+		indices.append(posmod(start_index + (-offset if reverse_spin else offset), revolver.chamber_count))
 	return indices
 
 
@@ -846,7 +849,7 @@ func assign_tricks(selection: Array[TrickDefinition]) -> bool:
 
 func preview_sequence(start_index: int) -> SequencePreview:
 	var preview := SequencePreview.new()
-	preview.chambers = clockwise_chambers(start_index)
+	preview.chambers = volley_chambers(start_index)
 	var initial := ForecastBranch.new()
 	initial.prior = previous
 	for chamber in ammo.chambers:
@@ -910,7 +913,7 @@ func forecast_shot(branch: ForecastBranch, index: int) -> Array[ForecastBranch]:
 	return outcomes
 
 
-## Phantom inherits the last real shot's category. An explicit Wild Card still wins.
+## Phantom inherits the last real shot's category. An explicit Wild Chamber still wins.
 static func combo_category(bullet: BulletDefinition, prior: BulletDefinition) -> BulletDefinition.Category:
 	if bullet == null or bullet == JAMMED_ROUND:
 		return BulletDefinition.Category.MISFIRE

@@ -150,13 +150,25 @@ func show_town() -> void:
 
 
 func bind_town(town: TownHub) -> void:
+	town.trick_collection = campaign.collection
 	town.display(data, offered, data.chapter.gang_leader, can_buy_treatment)
 	town.contract_selected.connect(select_contract.bind(town))
 	town.treatment_requested.connect(try_buy_treatment.bind(town))
 	town.gunsmith_opened.connect(open_gunsmith)
-	town.loadout_changed.connect(checkpoint)
+	town.loadout_changed.connect(save_town_equipment)
 	money_changed.connect(town.refresh_stats.unbind(1))
 	hp_changed.connect(town.refresh_stats.unbind(1))
+
+
+func save_town_equipment() -> void:
+	checkpoint()
+	# Continue keeps town Trick choices. Retry still uses the chapter-entry kit.
+	var saved := campaign.data.campaign.checkpoint
+	if active_mode == GameMode.CAMPAIGN and saved.get("chapter", "") == data.chapter.id:
+		var ids := data.starting_tricks.map(func(t: TrickDefinition): return String(t.get_id()))
+		if ids != saved.get("tricks", []):
+			saved.tricks = ids
+			campaign.data.emit_changed()
 
 
 func refresh_town() -> void:
@@ -254,6 +266,13 @@ func open_reward(contract: BountyData, recovered: int, choices: Array, payout: i
 	if boss:
 		screen.title.text = "%s Â· Showdown won" % contract.display_name
 		screen.add_note("+%d Max HP" % RewardRules.BOSS_MAX_HP)
+		for id in data.new_trick_ids:
+			var trick := Collection.find(Collection.Kind.TRICK, id) as TrickDefinition
+			if trick and trick.unlock:
+				for condition in trick.unlock.conditions:
+					var chapter := campaign.find_chapter(condition.chapter_id)
+					if chapter and chapter.gang_leader.id == contract.id:
+						screen.add_note("Trick unlocked: %s (%d TP)" % [trick.title, trick.cost])
 	if data.loadout_rounds().size() >= data.pouch_capacity:
 		screen.note_full_bandolier(data.pouch_capacity)
 	var after := enter_after_boss if boss else show_town
@@ -1352,7 +1371,10 @@ func resume_campaign() -> void:
 		return
 	var entry := campaign.data.campaign.chapter_checkpoint
 	if not entry.is_empty():
+		var latest := campaign.data.campaign.checkpoint
 		campaign.data.campaign.checkpoint = entry.duplicate(true)
+		if latest.get("chapter", "") == entry.chapter and latest.has("tricks"):
+			campaign.data.campaign.checkpoint.tricks = latest.tricks.duplicate()
 	var state := campaign.data.campaign.checkpoint
 	if state.is_empty():
 		show_hideout()
@@ -1389,7 +1411,7 @@ func restore_run(state: Dictionary, chapter: ChapterData, stand: LastStandRun = 
 	data.max_trinket = duel_config.max_trinket
 	var revolver := DuelCatalog.revolver_for_id(state.revolver)
 	data.revolver = (revolver if revolver else DuelCatalog.DEFAULT_REVOLVER).duplicate(true)
-	data.starting_tricks = StartingLoadout.resolve_tricks(PackedStringArray(state.tricks), campaign.data.profile)
+	data.starting_tricks = StartingLoadout.restore_tricks(PackedStringArray(state.tricks), campaign.data.profile)
 	if data.starting_tricks.is_empty():
 		data.starting_tricks = DuelCatalog.STARTING_TRICKS.duplicate()
 	data.eligible_ammunition_ids = PackedStringArray(state.eligible)

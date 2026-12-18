@@ -7,7 +7,7 @@ var catalogue := DuelCatalog.all_tricks()
 var choices: Array[Button] = []
 
 func _ready() -> void:
-	for i in DuelCatalog.STARTING_TRICKS.size():
+	for i in DuelCatalog.MAX_TRICKS:
 		var slot := Button.new()
 		slot.custom_minimum_size = Vector2(48, 22)
 		slot.expand_icon = true
@@ -53,7 +53,7 @@ func equip(trick: TrickDefinition) -> void:
 		refresh()
 
 func restore() -> void:
-	draft = DuelCatalog.default_trick_ids()
+	draft = default_ids()
 	refresh()
 
 func save() -> void:
@@ -61,7 +61,14 @@ func save() -> void:
 	if not error.is_empty():
 		%Contents.text = error
 
+func default_ids() -> PackedStringArray:
+	var ids := DuelCatalog.default_trick_ids()
+	if "wild_card" in campaign.data.profile.unlocked_trick_ids:
+		ids.append("wild_card")
+	return ids
+
 func refresh() -> void:
+	%Slots.get_child(4).visible = draft.size() == 5
 	for i in catalogue.size():
 		var trick := catalogue[i]
 		var id := trick.get_id()
@@ -80,5 +87,5 @@ func refresh() -> void:
 			trick.title, trick.cost, trick.description, status if requirement == "Unlocked" else "%s   /   %s" % [status, requirement]]
 		choices[i].disabled = slot_index == selected or slot_index == DuelCatalog.RELOAD_SLOT or id not in campaign.data.profile.unlocked_trick_ids
 		choices[i].tooltip_text = choices[i].text
-	%Save.disabled = draft == campaign.data.campaign.starting_loadout.get("tricks", DuelCatalog.default_trick_ids())
-	%Restore.disabled = draft == DuelCatalog.default_trick_ids()
+	%Save.disabled = draft == campaign.data.campaign.starting_loadout.get("tricks", default_ids())
+	%Restore.disabled = draft == default_ids()

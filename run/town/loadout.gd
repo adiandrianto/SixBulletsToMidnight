@@ -10,7 +10,10 @@ var run: RunData
 var ammo_rows: Dictionary[int, PanelContainer] = {}
 var trinket_buttons: Dictionary[StringName, Button] = {}
 
-func display(data: RunData) -> void:
+func display(data: RunData, collection: Collection = null) -> void:
+	%Tricks.display(data, collection)
+	if not %Tricks.changed.is_connected(changed.emit):
+		%Tricks.changed.connect(changed.emit)
 	run = data
 	var bullets := run.pouch.duplicate()
 	bullets.sort_custom(func(a: BulletDefinition, b: BulletDefinition) -> bool:

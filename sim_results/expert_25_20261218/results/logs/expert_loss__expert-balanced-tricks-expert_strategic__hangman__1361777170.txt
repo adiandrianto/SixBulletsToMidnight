@@ -1,0 +1,36 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: hangman · Seed: 1361777170 · Result: LOSS (attack: Veteran The Hangman) in 3 turns · HP 0/33
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters hangman --replay-seed 1361777170
+
+== Turn snapshots and bot actions ==
+T1 | HP 11/33 TP 3 blk 0 psn 0 | Veteran The Hangman 70/70 blk 0 · ATTACK 0×1 | [Standard* Guard Focus Guard Recovery Standard]
+  · Quick Load [(1, 2), (0, 4)]
+T2 | HP 9/33 TP 4 blk 0 psn 0 | Veteran The Hangman 70/70 blk 0 · ATTACK 8×1 | [Standard* Lucky Standard Fortified Heavy Standard]
+  · Switcheroo [(0, 0), (0, 1)]
+T3 | HP 9/33 TP 4 blk 0 psn 0 | Veteran The Hangman 54/70 blk 0 · ATTACK 13×1 | [Lucky* Standard Standard Heavy Standard Guard]
+  · Quick Load [(1, 0), (0, 5)]
+
+== Combat log ==
+Duel begins against Veteran The Hangman.
+Used Quick Load for 1 TP.
+T1 · #2 Guard Round — block 3
+T1 · #3 Focus Round — tp 1
+T1 · #4 Guard Round — block 3
+T1 | Volley [Guard -> Focus -> Guard] | No combo
+Veteran The Hangman · Attack 8 × 1
+Auto reload · 3 chambers refilled.
+Used Switcheroo for 1 TP.
+T2 · #4 Fortified Round — block 6
+T2 · #5 Heavy Round — damage 5
+T2 · #6 Standard Round — damage 3
+T2 shot 6 | Counter Draw | Guard -> Attack -> Attack. Deal 8 bonus damage.
+T2 | Volley [Guard -> Attack -> Attack] | Counter Draw
+Veteran The Hangman · Attack 8 × 1
+Auto reload · 3 chambers refilled.
+Used Quick Load for 1 TP.
+T3 · #1 Lucky Round — damage 6
+T3 · #2 Standard Round — damage 3
+T3 · #3 Standard Round — damage 3
+T3 shot 9 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T3 | Volley [Attack -> Attack -> Attack] | Critical Shot
+Veteran The Hangman · Attack 13 × 1

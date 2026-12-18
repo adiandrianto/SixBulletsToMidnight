@@ -28,6 +28,6 @@ script = ExtResource("def_script")
 title = "Scalp Hunter"
 description = "Mixes double shots with Poison."
 max_hp = 63
-damage_bonus_percent = 12
 bounty = 12
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])
+damage_bonus_percent = 12

@@ -18,9 +18,9 @@ func record(id: int, category: BulletDefinition.Category) -> ShotRecord:
 	shot.misfire = category == C.MISFIRE
 	return shot
 
-func fresh(ids: Array[int], golden := false) -> void:
+func fresh(ids: Array[int], golden := false, target: EnemyDefinition = null) -> void:
 	duel.pouch = DuelCatalog.starting_pouch()
-	duel.start(DuelCatalog.ENEMIES[0], 40, 1)
+	duel.start(target if target else DuelCatalog.ENEMIES[0], 40, 1)
 	duel.enemy_hp = 100
 	duel.trinkets.equipped.clear()
 	var debug := DuelDebugPanel.new()
@@ -144,12 +144,57 @@ func empty_combo_rules() -> void:
 	var final_shot := duel.combos.recent[1]
 	check(final_shot.combo == breath_hold and duel.enemy_hp == hp_before - final_shot.direct_damage * 2, "Breath Hold doubles the Attack's direct damage")
 
+func empty_rewards() -> void:
+	fresh([0, 1, 1])
+	var preview := duel.preview_sequence(0)
+	check(preview.combo_chances.size() == 2 and preview.any_combo_chance == 1.0, "EAA previews both combos in one volley")
+	duel.fire_next_shot()
+	duel.fire_next_shot()
+	check(duel.enemy_hp == 94, "Breath Hold doubles the first Standard")
+	duel.fire_next_shot()
+	check(duel.enemy_hp == 81, "Ambush adds ten on top of the second Standard")
+	fresh([0, 4, 4])
+	duel.tp = 0
+	for i in 3: duel.fire_next_shot()
+	check(duel.block == 14 and duel.tp == 1, "Take Cover adds eight Block and one TP")
+	fresh([0, 8, 8])
+	duel.hp = 5
+	duel.player_status.poison = 4
+	duel.player_status.burn = 3
+	for i in 3: duel.fire_next_shot()
+	check(duel.hp == 16 and duel.player_status.poison == 0 and duel.player_status.burn == 0, "Catch Your Breath heals five beyond the two Recovery rounds and cleanses both statuses")
+	fresh([1, 1, 1])
+	duel.ammo.chambers[0].jammed = true
+	check(duel.preview_sequence(0).combo_chances.is_empty(), "Jams cannot start Empty combos")
+	for i in 3: duel.fire_next_shot()
+	check(duel.combos.activated.is_empty(), "A jam does not trigger Breath Hold or Ambush")
+
+func riposte_rewards() -> void:
+	fresh([6, 4, 4])
+	for i in 3: duel.fire_next_shot()
+	check(duel.player_status.counter == 6 and duel.block == 6, "Riposte grants six Counter alongside Guard Block")
+	duel.finish_shot_sequence()
+	check(duel.player_status.counter == 0, "Unused Counter expires after the enemy phase")
+	var target := EnemyDefinition.new()
+	target.max_hp = 100
+	var attack := EnemyAction.new()
+	attack.amount = 2
+	attack.hits = 2
+	target.actions = [EnemyActionSlot.new([attack])]
+	fresh([6, 4, 20], false, target)
+	for i in 3: duel.fire_next_shot()
+	check(duel.player_status.counter == 9, "Riposte stacks with Counter Round")
+	var before := duel.hp
+	duel.finish_shot_sequence()
+	check(duel.hp == before and duel.enemy_hp == 91 and duel.player_status.counter == 0, "A blocked attack triggers Riposte once")
+
 func examples() -> void:
 	# Bullet ids: 1 Standard (A), 4 Guard (G), 8 Recovery (R), 6 Focus (F),
 	# 10 Wild (W), 11 Venom (P), 0 empty chamber.
 	var cases: Array[Array] = [
 		[[1, 1, 1], ["", "", "Critical Shot"]],
 		[[6, 1, 1], ["", "", "Deadeye"]],
+		[[6, 4, 4], ["", "", "Riposte"]],
 		[[4, 4, 4], ["", "", "Iron Fortress"]],
 		[[8, 8, 8], ["", "", "Miracle Cure"]],
 		[[6, 6, 6], ["", "", "Perfect Focus"]],
@@ -160,7 +205,11 @@ func examples() -> void:
 		[[4, 1, 4], ["", "", ""]],
 		# An Empty takes its own slot; the final Attack can complete E → A.
 		[[1, 0, 1], ["", "", "Breath Hold"]],
-		[[0, 1, 1], ["", "Breath Hold", ""]],
+		[[0, 1, 1], ["", "Breath Hold", "Ambush"]],
+		[[0, 4, 4], ["", "", "Take Cover"]],
+		[[0, 8, 8], ["", "", "Catch Your Breath"]],
+		[[0, 4, 10], ["", "", "Take Cover"]],
+		[[0, 8, 4], ["", "", ""]],
 		[[1, 1, 0], ["", "", ""]],
 		# Wild counts toward any combo; real Wilds make Jackpot.
 		[[10, 10, 10], ["", "", "Jackpot"]],
@@ -329,6 +378,8 @@ func special_rounds() -> void:
 func _initialize() -> void:
 	misfire_and_wild_rules()
 	empty_combo_rules()
+	empty_rewards()
+	riposte_rewards()
 	examples()
 	guards_and_integration()
 	special_rounds()

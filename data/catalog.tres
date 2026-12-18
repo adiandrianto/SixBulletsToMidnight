@@ -38,6 +38,8 @@
 [ext_resource type="Resource" uid="uid://dosow7d1qisyx" path="res://data/starting_pouch.tres" id="31_cat"]
 [ext_resource type="Script" uid="uid://dinlfj723nuyy" path="res://data/revolver_data.gd" id="s1_cat"]
 [ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="s2_cat"]
+[ext_resource type="Resource" path="res://data/tricks/eject.tres" id="eject"]
+[ext_resource type="Resource" path="res://data/tricks/reverse_spin.tres" id="reverse"]
 [ext_resource type="Script" uid="uid://76m27cdu5o00" path="res://data/trick_definition.gd" id="s3_cat"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="s4_cat"]
 
@@ -46,7 +48,7 @@ script = ExtResource("1_cat")
 revolvers = Array[ExtResource("s1_cat")]([ExtResource("2_cat"), ExtResource("3_cat"), ExtResource("4_cat")])
 bullets = Array[ExtResource("s2_cat")]([ExtResource("5_cat"), ExtResource("6_cat"), ExtResource("7_cat"), ExtResource("11_cat"), ExtResource("12_cat"), ExtResource("9_cat"), ExtResource("10_cat"), ExtResource("18_cat"), ExtResource("10_dxvgn"), ExtResource("15_cat"), ExtResource("13_qdmq8"), ExtResource("13_cat"), ExtResource("14_cat"), ExtResource("21_8rrav"), ExtResource("8_cat"), ExtResource("20_itf3g"), ExtResource("17_cat"), ExtResource("16_cat"), ExtResource("16_m07uu")])
 starting_tricks = Array[ExtResource("s3_cat")]([ExtResource("19_cat"), ExtResource("20_cat"), ExtResource("21_cat"), ExtResource("22_cat")])
-unlockable_tricks = Array[ExtResource("s3_cat")]([ExtResource("22_cat"), ExtResource("23_cat"), ExtResource("24_cat"), ExtResource("25_cat"), ExtResource("26_cat")])
+unlockable_tricks = Array[ExtResource("s3_cat")]([ExtResource("23_cat"), ExtResource("24_cat"), ExtResource("26_cat"), ExtResource("eject"), ExtResource("reverse"), ExtResource("25_cat")])
 enemies = Array[ExtResource("s4_cat")]([ExtResource("27_cat"), ExtResource("28_cat"), ExtResource("29_cat"), ExtResource("30_cat")])
 starting_pouch = ExtResource("31_cat")
 speed_loader = ExtResource("22_cat")

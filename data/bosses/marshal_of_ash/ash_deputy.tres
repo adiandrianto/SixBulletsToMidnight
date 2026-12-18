@@ -22,5 +22,5 @@ script = ExtResource("def_script")
 title = "Ash Deputy"
 description = "One of the Marshal's burnt deputies. Shoots light and soaks bullets meant for him."
 max_hp = 9
-damage_bonus_percent = 12
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2")])
+damage_bonus_percent = 12

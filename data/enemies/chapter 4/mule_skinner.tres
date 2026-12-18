@@ -28,6 +28,6 @@ script = ExtResource("def_script")
 title = "Mule Skinner"
 description = "Blocks and poisons you between shots."
 max_hp = 65
-damage_bonus_percent = 12
 bounty = 11
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])
+damage_bonus_percent = 12

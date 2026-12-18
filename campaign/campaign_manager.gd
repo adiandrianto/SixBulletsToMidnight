@@ -75,9 +75,16 @@ func _ready() -> void:
 			loadout_notice = "Saved starting pouch was invalid (%s) and has been reset to the default." % saved_problem.trim_suffix(".")
 			push_warning(loadout_notice)
 			needs_save = true
-	if data.campaign.starting_loadout.has("tricks") and StartingLoadout.resolve_tricks(data.campaign.starting_loadout["tricks"], data.profile).is_empty():
-		data.campaign.starting_loadout.erase("tricks")
-		needs_save = true
+	if data.campaign.starting_loadout.has("tricks"):
+		var old_ids := PackedStringArray(data.campaign.starting_loadout["tricks"])
+		var restored := StartingLoadout.restore_tricks(old_ids, data.profile)
+		var updated := PackedStringArray(restored.map(func(t: TrickDefinition): return t.get_id()))
+		if updated.is_empty():
+			data.campaign.starting_loadout.erase("tricks")
+			needs_save = true
+		elif updated != old_ids:
+			data.campaign.starting_loadout["tricks"] = updated
+			needs_save = true
 	if needs_save:
 		data.emit_changed()
 
@@ -97,7 +104,7 @@ func save_tricks(ids: PackedStringArray) -> String:
 	if not in_hideout or active_attempt:
 		return "Return to the Hideout to equip Tricks."
 	if StartingLoadout.resolve_tricks(ids, data.profile).is_empty():
-		return "Equip four distinct unlocked Tricks with Quick Load in its fixed slot."
+		return "Equip four or five distinct unlocked Tricks with Quick Load in its fixed slot."
 	return _save_loadout_slot("tricks", ids)
 
 func _save_loadout_slot(slot: String, ids: PackedStringArray) -> String:
@@ -175,7 +182,10 @@ func _note_run_unlocks(run: RunData, kind: Collection.Kind, ids: PackedStringArr
 		return
 	match kind:
 		Collection.Kind.AMMUNITION: run.new_ammunition_ids.append_array(ids)
-		Collection.Kind.TRICK: run.new_trick_ids.append_array(ids)
+		Collection.Kind.TRICK:
+			run.new_trick_ids.append_array(ids)
+			if "wild_card" in ids and run.starting_tricks.size() == 4 and DuelCatalog.WILD_CARD not in run.starting_tricks:
+				run.starting_tricks.append(DuelCatalog.WILD_CARD)
 		Collection.Kind.TRINKET: run.new_trinket_ids.append_array(ids)
 		Collection.Kind.REVOLVER: run.new_revolver_ids.append_array(ids)
 

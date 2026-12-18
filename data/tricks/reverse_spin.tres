@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="TrickDefinition" format=3 uid="uid://cx5k3rxq01n4o"]
+
+[ext_resource type="Script" uid="uid://76m27cdu5o00" path="res://data/trick_definition.gd" id="1"]
+[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/drifter.tres" id="2_077x3"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="condition"]
+[ext_resource type="Texture2D" uid="uid://bm8rvq3dxlk28" path="res://assets/trick_icons/reverse_spin.svg" id="icon"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="rule"]
+
+[sub_resource type="Resource" id="boss"]
+script = ExtResource("condition")
+kind = 1
+chapter_id = &"chapter_05"
+
+[sub_resource type="Resource" id="unlock"]
+script = ExtResource("rule")
+conditions = Array[ExtResource("condition")]([SubResource("boss")])
+
+[resource]
+script = ExtResource("1")
+kind = 9
+title = "Reverse Spin"
+description = "Reverse this turn's firing direction. Use again to switch back."
+cost = 2
+unlock = SubResource("unlock")
+icon = ExtResource("icon")
+hovered_icon = ExtResource("icon")
+targeting_mode = 3

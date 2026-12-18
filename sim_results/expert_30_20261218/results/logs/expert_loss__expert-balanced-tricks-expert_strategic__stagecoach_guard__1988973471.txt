@@ -1,0 +1,53 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: stagecoach_guard · Seed: 1988973471 · Result: LOSS (counter: Stagecoach Guard) in 5 turns · HP 0/36
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters stagecoach_guard --replay-seed 1988973471
+
+== Turn snapshots and bot actions ==
+T1 | HP 23/36 TP 3 blk 0 psn 0 | Stagecoach Guard 58/58 blk 0 · ATTACK 0×1 | [Standard* Guard Recovery Guard Focus Guard]
+T2 | HP 20/36 TP 5 blk 0 psn 0 | Stagecoach Guard 58/58 blk 0 · ATTACK 9×1 | [Standard* Guard Loaded Heavy Standard Guard]
+  · Quick Load [(1, 0), (0, 5)]
+  · Chamber Reroll [(0, 2)]
+T3 | HP 11/36 TP 4 blk 0 psn 0 | Stagecoach Guard 41/58 blk 8 · BLOCK 8×1 | [Standard* Guard Standard Standard Lucky Wild]
+  · Speed Loader []
+  · Quick Load [(1, 0), (0, 1)]
+T4 | HP 11/36 TP 3 blk 0 psn 0 | Stagecoach Guard 31/58 blk 0 · ATTACK 9×1 | [Standard* Heavy Standard Standard Lucky Standard]
+T5 | HP 2/36 TP 4 blk 0 psn 0 | Stagecoach Guard 6/58 blk 4 · COUNTER 4×1 | [Lucky* Heavy Standard Standard Standard Heavy]
+  · Switcheroo [(0, 1), (0, 2)]
+
+== Combat log ==
+Duel begins against Stagecoach Guard.
+T1 · #3 Recovery Round — healing 3
+T1 · #4 Guard Round — block 3
+T1 · #5 Focus Round — tp 1
+T1 | Volley [Recovery -> Guard -> Focus] | No combo
+Stagecoach Guard · Attack 9 × 1
+Auto reload · 3 chambers refilled.
+Used Quick Load for 1 TP.
+Used Chamber Reroll for 1 TP.
+T2 · #4 Heavy Round — damage 5
+T2 · #5 Standard Round — damage 3
+T2 · #6 Standard Round — damage 3
+T2 shot 6 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T2 | Volley [Attack -> Attack -> Attack] | Critical Shot
+Stagecoach Guard · Attack 9 × 1
+Auto reload · 3 chambers refilled.
+Stagecoach Guard · Block 8 × 1
+Used Speed Loader for 2 TP.
+Used Quick Load for 0 TP.
+T3 · #6 Wild Round — damage 0
+T3 · #1 Standard Round — damage 1
+T3 · #2 Wild Round — damage 3
+T3 shot 9 | Critical Shot | Wild -> Attack -> Wild. Triple the damage of the last bullet
+T3 | Volley [Wild -> Attack -> Wild] | Critical Shot
+Auto reload · 3 chambers refilled.
+T4 · #5 Lucky Round — damage 4
+T4 · #6 Standard Round — damage 3
+T4 · #1 Standard Round — damage 6
+T4 shot 12 | Critical Shot | Attack -> Attack -> Attack. Triple the damage of the last bullet
+T4 | Volley [Attack -> Attack -> Attack] | Critical Shot
+Stagecoach Guard · Attack 9 × 1
+Auto reload · 3 chambers refilled.
+Stagecoach Guard · Counter 4 × 1
+Used Switcheroo for 1 TP.
+T5 · #3 Heavy Round — damage 1
+T5 | Volley [Attack] | No combo

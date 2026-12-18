@@ -37,6 +37,7 @@ class Context:
 	var loaded := 0
 	var previous: BulletDefinition
 	var shots := 3
+	var step := 1
 	var target_effective := 1
 	var total_effective := 1
 	var incoming := 0
@@ -51,7 +52,7 @@ class Context:
 
 	func copy() -> Context:
 		var other := Context.new()
-		for property in ["golden", "golden_multiplier", "loaded", "previous", "shots", "target_effective", "total_effective",
+		for property in ["golden", "golden_multiplier", "loaded", "previous", "shots", "step", "target_effective", "total_effective",
 				"incoming", "missing_hp", "tp_room", "fixed_start", "block_lost", "tag"]:
 			other.set(property, get(property))
 		return other
@@ -225,6 +226,52 @@ func decide_random(view: PlaytestView) -> PlaytestAction:
 			picks.assign([Vector2i(0, rng.randi_range(0, n - 1))])
 	return PlaytestAction.use(trick, picks)
 
+## Select between hunts from the visible contract and packed ammunition.
+static func equip_for_contract(data: RunData, career: HunterProfile, contract: BountyData) -> void:
+	var jams := false
+	for enemy in contract.group():
+		for slot in enemy.actions:
+			for move in slot.options:
+				for effect in move.effects():
+					if effect.action_type == EnemyDefinition.Action.JAM:
+						jams = true
+	var high_hits := 0
+	var wilds := 0
+	var attacks := 0
+	for b in data.loadout_rounds():
+		if b.category == BulletDefinition.Category.WILD:
+			wilds += 1
+		if b.category == BulletDefinition.Category.ATTACK:
+			attacks += 1
+			high_hits += int(b.amount >= 5)
+	var scores := {
+		K.SWITCHEROO: 8 + int(&"spur" in data.equipped_trinkets) * 3,
+		K.CHAMBER_REROLL: 5,
+		K.SPEED_LOADER: 7,
+		K.WILD_CARD: 10 - mini(wilds, 3),
+		K.FAN_THE_HAMMER: 9 if data.hp * 2 > data.max_hp else 6,
+		K.GREASE: 12 if jams else 0,
+		K.EJECT: 9 if high_hits >= 2 and attacks >= 7 else 4,
+		K.REVERSE_SPIN: 9 if attacks >= 6 else 7,
+		K.STEADY_HAND: 11,
+	}
+	var options := DuelCatalog.all_tricks().filter(func(t: TrickDefinition) -> bool:
+		return t.kind != K.QUICK_LOAD and t.get_id() in career.unlocked_trick_ids)
+	options.sort_custom(func(a: TrickDefinition, b: TrickDefinition) -> bool:
+		return scores[a.kind] > scores[b.kind] if scores[a.kind] != scores[b.kind] else a.kind < b.kind)
+	var chosen := options.slice(0, DuelCatalog.MAX_TRICKS - 1)
+	# Keep the original order for the starter kit so identical seeds break ties alike.
+	var ids := PackedStringArray()
+	for t in DuelCatalog.all_tricks():
+		if t in chosen:
+			ids.append(t.get_id())
+	if ids.size() < 3:
+		return
+	ids.insert(DuelCatalog.RELOAD_SLOT, "quick_load")
+	var validated := StartingLoadout.resolve_tricks(ids, career)
+	if not validated.is_empty():
+		data.starting_tricks = validated
+
 # --- Trick planning -----------------------------------------------------------
 
 func best_trick(view: PlaytestView) -> PlaytestAction:
@@ -290,6 +337,10 @@ func options_for(trick: TrickDefinition, view: PlaytestView, ctx: Context) -> Ar
 			var gain := mulligan_gain(view, ctx)
 			if gain > 0.0:
 				out.append([[] as Array[Vector2i], cylinder_value(chambers, ctx) + gain])
+		K.REVERSE_SPIN:
+			var flipped := ctx.copy()
+			flipped.step *= -1
+			out.append([[] as Array[Vector2i], cylinder_value(chambers, flipped)])
 		K.FAN_THE_HAMMER:
 			# One more shot, but this volley's block and the current block are lost.
 			var fan := ctx.copy()
@@ -383,6 +434,8 @@ func context(view: PlaytestView) -> Context:
 	ctx.loaded = view.loaded
 	ctx.previous = view.previous
 	ctx.shots = view.volley_size
+	ctx.step = -1 if view.reverse_spin else 1
+	ctx.block_lost = view.volley_size > 3
 	var target := view.enemies[view.target_index] if view.target_index in range(view.enemies.size()) else null
 	ctx.target_effective = target.hp + target.block if target and target.alive else 1
 	ctx.total_effective = 0
@@ -403,7 +456,7 @@ func volley_at(chambers: Array[BulletDefinition], ctx: Context, start: int) -> f
 	var fired: Array[BulletDefinition] = []
 	var golden: Array[bool] = []
 	for offset in ctx.shots:
-		var index := (start + offset) % n
+		var index := posmod(start + offset * ctx.step, n)
 		fired.append(chambers[index])
 		golden.append(ctx.golden[index])
 	return volley_value(fired, golden, ctx)
@@ -417,7 +470,7 @@ func cylinder_value(chambers: Array[BulletDefinition], ctx: Context) -> float:
 		var fired: Array[BulletDefinition] = []
 		var golden: Array[bool] = []
 		for offset in ctx.shots:
-			var index := (start + offset + 1) % n
+			var index := posmod(start + offset * ctx.step + 1, n)
 			fired.append(chambers[index])
 			golden.append(ctx.golden[index])
 		total += volley_value(fired, golden, ctx)
@@ -426,7 +479,7 @@ func cylinder_value(chambers: Array[BulletDefinition], ctx: Context) -> float:
 func volley_value(fired: Array[BulletDefinition], golden: Array[bool], ctx: Context) -> float:
 	var key := ctx.tag
 	for i in fired.size():
-		key += "%s%s," % ["j" if fired[i] == Duel.JAMMED_ROUND else str(fired[i].id if fired[i] else 0), "g" if golden[i] else ""]
+		key += "%s%s," % ["j" if fired[i] == Duel.JAMMED_ROUND else ("%d/%d" % [fired[i].id, fired[i].category] if fired[i] else "0"), "g" if golden[i] else ""]
 	if volley_cache.has(key):
 		return volley_cache[key]
 	var damage := 0.0
@@ -501,6 +554,9 @@ func volley_value(fired: Array[BulletDefinition], golden: Array[bool], ctx: Cont
 				R.FREE_TRICK: c_tp += 1.0
 				R.PERCENTAGE_REPEAT: c_damage = last_direct * combo.amount / 100.0
 				R.POISON: c_status = DuelStatuses.poison_potential(combo.amount)
+				R.COUNTER:
+					if ctx.incoming > 0 or not weights.sees_intent:
+						c_damage = combo.amount
 				R.BURN: c_status = DuelStatuses.burn_potential(combo.amount)
 			combo_value += score(c_damage, c_block, c_heal, c_tp, c_status, ctx, false)
 	var total_damage := damage
