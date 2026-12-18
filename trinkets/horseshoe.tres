@@ -1,10 +1,32 @@
 [gd_resource type="Resource" script_class="TrinketData" format=3 uid="uid://0hmx3yny8p7q"]
+
 [ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trinkets/horseshoe.svg" id="icon"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="3_wu852"]
+[ext_resource type="Resource" uid="uid://c8yxjfrw7cehw" path="res://campaign/ranks/bounty_hunter.tres" id="4_e84xt"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="5_3b45i"]
+
+[sub_resource type="Resource" id="Resource_rg5c0"]
+script = ExtResource("3_wu852")
+kind = 2
+
+[sub_resource type="Resource" id="Resource_oltvt"]
+script = ExtResource("3_wu852")
+kind = 3
+rank = ExtResource("4_e84xt")
+
+[sub_resource type="Resource" id="Resource_37awk"]
+script = ExtResource("5_3b45i")
+conditions = Array[ExtResource("3_wu852")]([SubResource("Resource_rg5c0"), SubResource("Resource_oltvt")])
+minimum_chapter_id = &"chapter_01"
+
 [resource]
 script = ExtResource("1")
 id = &"horseshoe"
 title = "Lucky Horseshoe"
-description = "Requires redesign: combo preservation is obsolete for volley combos. No active effect."
+description = "Gain 1 TP for every 3 volley combos activated during combat."
+icon = ExtResource("icon")
+rarity = 0
 amount = 1
-limit = 1
-requires_redesign = true
+limit = 0
+unlock = SubResource("Resource_37awk")

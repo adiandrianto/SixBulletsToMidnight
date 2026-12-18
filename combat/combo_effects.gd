@@ -39,7 +39,7 @@ static func apply(duel: Duel, combo: ComboDefinition, shot: ShotRecord, middle: 
 
 static func damage(duel: Duel, amount: int) -> void:
 	if amount > 0:
-		duel.player_attack(amount)
+		duel.player_attack(amount, false)
 
 static func heal(duel: Duel, amount: int) -> void:
 	# Healing never revives a hunter who has already fallen.

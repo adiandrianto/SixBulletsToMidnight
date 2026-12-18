@@ -36,7 +36,7 @@ Prices (`run/economy/economy_data.gd` defaults, Doctor in `run/town/doctor/`):
 | Treatment (+12 HP) | $10 |
 | Full Recovery | $20 |
 
-Optional objectives now pay $4–7 (they paid $25–50), and Blood Money pays +$3 per victory (it paid +$20), so a single bonus never outweighs a hunt's bounty.
+Optional objectives now pay $4–7 (they paid $25–50), and Lawman's Badge pays +$5 per victory, so a single bonus never outweighs a hunt's bounty.
 
 ## Pouch limits
 

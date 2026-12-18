@@ -15,8 +15,9 @@ conditions = Array[ExtResource("3_33y4f")]([SubResource("Resource_5gsfh")])
 [resource]
 script = ExtResource("1")
 id = &"flask"
+rarity = 0
 title = "Medicine Flask"
-description = "+3 HP recovery after non-boss victory."
+description = "Recover 3 HP after every victory."
 icon = ExtResource("2")
 amount = 3
 unlock = SubResource("Resource_o5aad")

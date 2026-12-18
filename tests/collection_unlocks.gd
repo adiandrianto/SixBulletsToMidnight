@@ -118,13 +118,13 @@ func catalogue_and_defaults() -> void:
 	var runs := launch()
 	var query := runs.campaign.collection
 	check(sorted(query.unlocked_ids(K.AMMUNITION)) == sorted(PackedStringArray(["1", "2", "4", "6", "8", "10", "19", "20"])), "Default ammunition")
-	check(sorted(query.unlocked_ids(K.TRINKET)) == sorted(PackedStringArray(["watch", "tooth", "casing", "resolve", "flask", "badge"])), "Default trinkets")
+	check(sorted(query.unlocked_ids(K.TRINKET)) == sorted(PackedStringArray(["watch", "casing", "resolve", "flask", "badge"])), "Default trinkets")
 	check(query.unlocked_ids(K.REVOLVER) == PackedStringArray(["peacemaker"]), "Default revolver")
 	check(sorted(query.unlocked_ids(K.TRICK)) == sorted(PackedStringArray(["switcheroo", "quick_load", "chamber_reroll", "speed_loader"])), "Default Tricks")
 	check("Complete Chapter 3" in query.requirement_text(K.TRICK, "jam_buster"), "Grease unlocks after Chapter 3: %s" % query.requirement_text(K.TRICK, "jam_buster"))
 	check("Complete Chapter 5" in query.requirement_text(K.TRICK, "steady_hand"), "Steady Hand unlocks after Chapter 5: %s" % query.requirement_text(K.TRICK, "steady_hand"))
 	check(notices.is_empty(), "Load-time defaults are silent")
-	check("horseshoe" not in query.unlocked_ids(K.TRINKET) and query.requirement_text(K.TRINKET, "horseshoe") == "Pending redesign", "Retired trinket never unlocks")
+	check("horseshoe" not in query.unlocked_ids(K.TRINKET), "Horseshoe starts locked")
 	var venom := query.requirement_text(K.AMMUNITION, "11")
 	check("Complete Chapter 1" in venom and "Claim it as a Campaign reward" in venom, "Venom requirement text: %s" % venom)
 	check(query.requirement_text(K.AMMUNITION, "1") == "Unlocked", "Unlocked requirement text")
@@ -141,8 +141,8 @@ func rank_and_chapter_gates() -> void:
 	var runs := launch()
 	var career := runs.campaign
 	var query := career.collection
-	check(query.is_unlocked(K.TRICK, "wild_card") and query.is_unlocked(K.TRINKET, "spur") and query.is_unlocked(K.TRINKET, "blood_money"), "Ungated rank unlocks apply")
-	for gated: Array in [[K.TRICK, "fan_the_hammer"], [K.REVOLVER, "quickdraw"], [K.AMMUNITION, "5"], [K.AMMUNITION, "3"], [K.TRINKET, "cylinder"]]:
+	check(query.is_unlocked(K.TRICK, "wild_card") and query.is_unlocked(K.TRINKET, "spur") and query.is_unlocked(K.TRINKET, "horseshoe"), "Ungated rank unlocks apply")
+	for gated: Array in [[K.TRICK, "fan_the_hammer"], [K.REVOLVER, "quickdraw"], [K.AMMUNITION, "5"], [K.AMMUNITION, "3"], [K.TRINKET, "second_chance"]]:
 		check(not query.is_unlocked(gated[0], gated[1]), "Hunt Rank cannot bypass the chapter gate of %s" % gated[1])
 	runs.start_run(CH1.id)
 	var pouch_before := runs.data.pouch.duplicate()
@@ -166,7 +166,7 @@ func rank_and_chapter_gates() -> void:
 	var before := career.data.profile.unlocked_ammunition_ids.duplicate()
 	check(career.sync_unlocks().is_empty() and career.unlock(K.AMMUNITION, PackedStringArray(["11", "11", "5"])).is_empty(), "Repeat unlocks add nothing")
 	check(career.data.profile.unlocked_ammunition_ids == before and notices.is_empty(), "No duplicates and no repeated notices")
-	check(career.unlock(K.AMMUNITION, PackedStringArray(["999"])).is_empty() and career.unlock(K.TRINKET, PackedStringArray(["horseshoe"])).is_empty(), "Unknown and retired IDs are ignored")
+	check(career.unlock(K.AMMUNITION, PackedStringArray(["999"])).is_empty() and career.unlock(K.TRINKET, PackedStringArray(["unknown"])).is_empty(), "Unknown IDs are ignored")
 	await close(runs)
 
 func campaign_discovery() -> void:

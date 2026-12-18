@@ -138,7 +138,7 @@ func rank_reached(rank: HunterRankData) -> bool:
 	return profile.hunter_xp >= rank.xp_threshold
 
 func condition_met(condition: UnlockCondition, rule: UnlockRule) -> bool:
-	if not condition:
+	if not condition or not BuildConfig.allows_condition(condition):
 		return false
 	match condition.kind:
 		UnlockCondition.Kind.DEFAULT:
@@ -210,7 +210,7 @@ func requirements(kind: Kind, id: String) -> Array[Dictionary]:
 		return result
 	var rule := rule_for(item)
 	for condition in rule.conditions:
-		if condition:
+		if condition and BuildConfig.allows_condition(condition):
 			var met := is_unlocked(kind, id) if condition.kind == UnlockCondition.Kind.CAMPAIGN_DISCOVERY else condition_met(condition, rule)
 			result.append({"kind": condition.kind, "text": condition_text(condition, rule), "met": met})
 	return result
@@ -226,7 +226,7 @@ func requirement_short(kind: Kind, id: String) -> String:
 	var gate := "" if rule.minimum_chapter_id.is_empty() else ", from %s" % chapter_name(rule.minimum_chapter_id)
 	var ways := PackedStringArray()
 	for condition in rule.conditions:
-		if not condition:
+		if not condition or not BuildConfig.allows_condition(condition):
 			continue
 		match condition.kind:
 			UnlockCondition.Kind.HUNT_RANK:
@@ -267,11 +267,16 @@ func can_discover(item: Resource, chapter: ChapterData) -> bool:
 ## Campaign reward candidates for a chapter. run_unlocked is the run's snapshot
 ## of permanent unlocks (taken at run start); locked items join only through Discovery.
 func campaign_rewards(kind: Kind, chapter: ChapterData, run_unlocked: PackedStringArray) -> Array:
-	var source: Array = items(kind)
+	if BuildConfig.is_demo and chapter and not BuildConfig.allows_chapter(chapter.id):
+		return []
+	var available := items(kind)
+	var source: Array = available
 	if chapter and chapter.reward_pool:
 		source = chapter.reward_pool.ammunition if kind == Kind.AMMUNITION else chapter.reward_pool.trinkets if kind == Kind.TRINKET else []
 	var result := []
 	for item: Resource in source:
+		if BuildConfig.is_demo and item not in available:
+			continue
 		if not item or retired(item) or item in result:
 			continue
 		var rule := rule_for(item)
@@ -339,6 +344,8 @@ func problems() -> PackedStringArray:
 					if condition.milestone == UnlockCondition.Milestone.BOSS_DEFEATED:
 						if not chapters.any(func(c: ChapterData) -> bool: return c.gang_leader and c.gang_leader.enemy == condition.boss):
 							found.append("%s milestone boss leads no chapter" % label)
+					elif not BuildConfig.allows_condition(condition):
+						continue
 					elif chapter_index(condition.chapter_id) < 0:
 						found.append("%s milestone chapter %s does not exist" % [label, condition.chapter_id])
 					elif gate >= 0 and chapter_index(condition.chapter_id) < gate:

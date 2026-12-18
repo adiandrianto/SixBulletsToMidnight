@@ -81,7 +81,7 @@ func ask_new_campaign() -> void:
 const LAST_STAND_REQUIREMENT := "Complete Chapter 3"
 
 static func last_stand_unlocked(manager: CampaignManager) -> bool:
-	return "last_stand" in manager.data.profile.unlock_flags
+	return not BuildConfig.is_demo and "last_stand" in manager.data.profile.unlock_flags
 
 ## One line for the menu: locked requirement, suspended run, or personal best.
 static func last_stand_status(manager: CampaignManager) -> String:
@@ -151,7 +151,7 @@ func refresh() -> void:
 	if last_stand_button:
 		var saved := campaign.data.last_stand
 		var unlocked := last_stand_unlocked(campaign)
-		last_stand_button.visible = true
+		last_stand_button.visible = not BuildConfig.is_demo
 		last_stand_button.disabled = not unlocked or (not loadout.problem.is_empty() and not saved)
 		last_stand_button.text = "Resume Last Stand" if saved and unlocked else "Last Stand"
 		last_stand_button.tooltip_text = last_stand_status(campaign)

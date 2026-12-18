@@ -1,8 +1,9 @@
 class_name SaveManager
 extends RefCounted
 
-const DEFAULT_PATH := "user://campaign.json"
+static var DEFAULT_PATH := BuildConfig.save_path
 const COUNTERS := [&"total_attempts", &"total_victories", &"hunter_xp", &"hunter_rank", &"highest_completed_chapter", &"last_stand_personal_best", &"campaign_victories", &"last_stand_runs", &"last_stand_best_cycle"]
+const REMOVED_TRINKETS := ["tooth", "cylinder"]
 const ID_LISTS := [&"unlocked_chapter_ids", &"completed_chapter_ids", &"unlocked_ammunition_ids",
 	&"unlocked_trinket_ids", &"unlocked_revolver_ids", &"unlocked_trick_ids", &"completed_onboarding_milestones",
 	&"discovered_combo_ids", &"unlock_flags", &"first_clear_bonus_chapter_ids"]
@@ -90,11 +91,44 @@ func read_campaign(source: String) -> CampaignData:
 	if not entry is Dictionary or not valid_campaign_checkpoint(entry):
 		return null
 	result.campaign.chapter_checkpoint = entry.duplicate(true)
+	for state in [result.campaign.checkpoint, result.campaign.chapter_checkpoint]:
+		for key in ["owned_trinkets", "equipped_trinkets", "eligible_trinkets", "new_trinkets"]:
+			if state.has(key):
+				state[key] = migrate_trinkets(state[key])
+		if state.get("shop_item") == "blood_money":
+			state.shop_item = "badge"
+		elif state.get("shop_item") in REMOVED_TRINKETS:
+			state.shop_item = ""
+		if not state.get("pending", {}).is_empty():
+			if state.pending.item == "blood_money":
+				state.pending.item = "badge"
+			elif state.pending.item in REMOVED_TRINKETS:
+				state.pending.item = ""
+			state.pending.options = migrate_trinkets(state.pending.options, "trinket:")
+	result.profile.unlocked_trinket_ids = PackedStringArray(migrate_trinkets(result.profile.unlocked_trinket_ids))
+	if result.last_stand:
+		result.last_stand.owned_trinkets = PackedStringArray(migrate_trinkets(result.last_stand.owned_trinkets))
+		result.last_stand.equipped_trinkets = PackedStringArray(migrate_trinkets(result.last_stand.equipped_trinkets))
 	var claimed: Variant = campaign.get("xp_claimed", [])
 	if not valid_strings(claimed):
 		return null
 	result.campaign.xp_claimed_encounters = PackedStringArray(claimed)
 	return result
+
+func migrate_trinkets(ids: Variant, prefix := "") -> Array:
+	var values := Array(ids).duplicate()
+	for removed in REMOVED_TRINKETS:
+		while prefix + removed in values:
+			values.erase(prefix + removed)
+	var old := prefix + "blood_money"
+	var replacement := prefix + "badge"
+	while old in values:
+		if replacement in values:
+			values.erase(old)
+		else:
+			values[values.find(old)] = replacement
+	return values
+
 
 func valid_campaign_checkpoint(state: Dictionary) -> bool:
 	if state.is_empty():

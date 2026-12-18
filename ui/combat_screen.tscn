@@ -8,10 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://bjg8iyp3eh53n" path="res://assets/cylinder_only.png" id="5_1m7p1"]
 [ext_resource type="Material" uid="uid://jqng0iw7lh0y" path="res://ui/styles/outline_shader.tres" id="5_2sh3c"]
 [ext_resource type="Resource" uid="uid://cljnwtte56686" path="res://data/tricks/eject.tres" id="5_vcj6o"]
-[ext_resource type="Resource" uid="uid://dkupinvsf1fvo" path="res://trinkets/bandolier.tres" id="5_y7foh"]
 [ext_resource type="Theme" uid="uid://c783ixggjldag" path="res://ui/styles/combat_ui.tres" id="6_3k5oe"]
 [ext_resource type="Resource" uid="uid://xi087vxjd67" path="res://trinkets/flask.tres" id="6_iv5w3"]
-[ext_resource type="Resource" uid="uid://co5r5svqbccfm" path="res://data/tricks/jam_buster.tres" id="6_vcj6o"]
 [ext_resource type="Resource" uid="uid://1jx158unv015" path="res://trinkets/spur.tres" id="7_5myrf"]
 [ext_resource type="Texture2D" uid="uid://cwsx606kpa1qa" path="res://assets/hand_only.png" id="8_8krra"]
 [ext_resource type="Texture2D" uid="uid://bgmk2r7sc31jg" path="res://assets/shield_icon.png" id="9_8krra"]
@@ -430,8 +428,8 @@ script = ExtResource("1")
 
 [node name="Duel" type="Node" parent="." unique_id=1250055348]
 script = ExtResource("2")
-starting_trinkets = Array[ExtResource("4_5ujqd")]([ExtResource("5_y7foh"), ExtResource("6_iv5w3"), ExtResource("7_5myrf")])
-tricks = Array[Object]([ExtResource("4_wbv4s"), ExtResource("5_vcj6o"), ExtResource("6_vcj6o")])
+starting_trinkets = Array[ExtResource("4_5ujqd")]([ExtResource("6_iv5w3"), ExtResource("7_5myrf")])
+tricks = Array[Object]([ExtResource("4_wbv4s"), ExtResource("5_vcj6o")])
 
 [node name="Background" type="TextureRect" parent="." unique_id=65951532]
 material = SubResource("ShaderMaterial_gik00")

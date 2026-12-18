@@ -11,11 +11,10 @@
 [ext_resource type="Resource" uid="uid://dffo8afxrr3nf" path="res://data/bullets/guard+.tres" id="9_5es8v"]
 [ext_resource type="Script" uid="uid://b2cthj1yrjlao" path="res://campaign/chapter_reward_pool.gd" id="12_gktft"]
 [ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="13_ntlnb"]
-[ext_resource type="Resource" uid="uid://cbbbbhvwk6guf" path="res://trinkets/tooth.tres" id="15_r0mqw"]
 [ext_resource type="Resource" uid="uid://dsf2loqfvxfik" path="res://trinkets/casing.tres" id="16_j00id"]
 [ext_resource type="Resource" uid="uid://d32scb8gvbw5i" path="res://trinkets/resolve.tres" id="17_n8v60"]
 
 [resource]
 script = ExtResource("12_gktft")
 ammunition = Array[ExtResource("1_okkpf")]([ExtResource("2_d3klq"), ExtResource("3_crapd"), ExtResource("4_nbh32"), ExtResource("5_b3xt0"), ExtResource("6_ma2v6"), ExtResource("7_uikvg"), ExtResource("8_j8f30"), ExtResource("9_5es8v")])
-trinkets = Array[ExtResource("13_ntlnb")]([ExtResource("15_r0mqw"), ExtResource("16_j00id"), ExtResource("17_n8v60")])
+trinkets = Array[ExtResource("13_ntlnb")]([ExtResource("16_j00id"), ExtResource("17_n8v60")])

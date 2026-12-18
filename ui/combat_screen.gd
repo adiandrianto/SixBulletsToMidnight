@@ -234,6 +234,14 @@ var debug: DuelDebugPanel:
 	get: return dialogs.debug
 
 
+# Standalone combat defaults. Campaign encounters supply their own trinkets.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_SCENE_INSTANTIATED and not BuildConfig.is_demo:
+		var controller := $Duel as Duel
+		controller.starting_trinkets.push_front(TrinketManager.ITEMS[&"bandolier"])
+		controller.tricks.append(DuelCatalog.GREASE)
+
+
 func _init() -> void:
 	for component: Node in [enemy_sprites, hit_feedback, volley, dialogs]:
 		add_child(component, false, Node.INTERNAL_MODE_FRONT)
@@ -281,6 +289,7 @@ func _ready() -> void:
 	if is_instance_valid(campaign):
 		duel.combo_resolved.connect(campaign.record_combo)
 	duel.combo_resolved.connect(volley.show_combo)
+	duel.second_chance_spun.connect(show_second_chance)
 	duel.changed.connect(refresh)
 	trick_feedback.finished.connect(refresh)
 	duel.trick_rounds_changed.connect(show_trick_rounds)
@@ -677,7 +686,28 @@ func refresh_chambers(ammo_busy: bool) -> Dictionary:
 
 ## Reveals the outcome once the result delay has passed, then either reports
 ## it to the run (bounty fights) or opens the workbench result dialogs.
+var spinning_for_life := false
+
+
+func show_second_chance(chamber: int, restored: int) -> void:
+	spinning_for_life = true
+	var overlay := preload("res://ui/second_chance_spin.gd").new()
+	var previous_mode := process_mode
+	overlay.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(overlay)
+	process_mode = Node.PROCESS_MODE_DISABLED
+	if spin_seconds > 0:
+		spin_sfx.play()
+	await overlay.play(chamber, restored, 1.25 if spin_seconds > 0 else 0.0)
+	overlay.queue_free()
+	process_mode = previous_mode
+	spinning_for_life = false
+	refresh()
+
+
 func refresh_result() -> void:
+	if spinning_for_life:
+		return
 	if practice_mode or not duel.is_finished():
 		return
 	if not result_revealed:

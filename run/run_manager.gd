@@ -37,7 +37,7 @@ const CHAPTER_INTRO := preload("res://campaign/story/chapter_intro_screen.tscn")
 ## Combat rules shared with every Duel (slots, HP, TP).
 @export var duel_config: DuelConfig = DuelConfig.default_config()
 ## Last Stand cycles, enemy pools, scaling and rewards.
-@export var last_stand_config: LastStandConfig = preload("uid://bmhvwntlttpm1")  # res://run/last_stand/last_stand_config.tres
+@export var last_stand_config: LastStandConfig = null if BuildConfig.is_demo else load("res://run/last_stand/last_stand_config.tres")
 
 const GameMode := CampaignData.GameMode
 var play_story := true
@@ -247,7 +247,7 @@ func open_reward(contract: BountyData, recovered: int, choices: Array, payout: i
 		offered.append(option if option is RewardChoice else RewardChoice.ammo(option))
 	screen.display(contract, recovered, offered, payout, item, progress)
 	if boss:
-		screen.title.text = "%s · Showdown won" % contract.display_name
+		screen.title.text = "%s Â· Showdown won" % contract.display_name
 		screen.add_note("+%d Max HP" % RewardRules.BOSS_MAX_HP)
 	if data.loadout_rounds().size() >= data.pouch_capacity:
 		screen.note_full_bandolier(data.pouch_capacity)
@@ -388,7 +388,7 @@ func suspend_active_run() -> Error:
 ## volleys. Nothing carries over from the Campaign. A suspended Last Stand is ended
 ## first and its statistics recorded.
 func start_last_stand() -> Error:
-	if "last_stand" not in campaign.data.profile.unlock_flags:
+	if BuildConfig.is_demo or "last_stand" not in campaign.data.profile.unlock_flags:
 		return ERR_UNAUTHORIZED
 	var loadout := StartingLoadout.new(campaign.data.profile, campaign.current_rank(), campaign.data.campaign.starting_loadout)
 	if not loadout.problem.is_empty():
@@ -428,6 +428,8 @@ func start_last_stand() -> Error:
 ## Resumes the suspended Last Stand exactly where it was saved (town, fight or
 ## pending reward). There is no retry: a defeat ends the run.
 func continue_last_stand() -> Error:
+	if BuildConfig.is_demo:
+		return ERR_UNAUTHORIZED
 	if active_mode == GameMode.LAST_STAND and is_active():
 		return OK
 	if not campaign.data.last_stand:
@@ -526,7 +528,6 @@ func finish_stand_victory(contract: BountyData, health: int, progress: Objective
 	stand.add_stat("encounters_cleared")
 	stand.remember(contract.enemy)
 	var payout := data.contract_reward(contract)
-	payout += duel.trinkets.trigger(&"blood_money", duel.turn)
 	payout += duel.trinkets.trigger(&"badge", duel.turn)
 	if objective_complete:
 		payout += progress.objective.bonus_money
@@ -1092,13 +1093,14 @@ func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition],
 		data.completed_ids.append(contract.id)
 		campaign.reward_encounter(data, contract, objective_complete)
 		var payout := data.contract_reward(contract)
-		payout += duel.trinkets.trigger(&"blood_money", duel.turn)
 		payout += duel.trinkets.trigger(&"badge", duel.turn)
 		if objective_complete:
 			payout += progress.objective.bonus_money
 		if not earn_money(payout):
 			payout = 0
 		if showdown:
+			# Campaign bosses bypass complete_hunt and its Flask recovery.
+			health = mini(data.max_hp, health + duel.trinkets.trigger(&"flask", duel.turn))
 			data.boss_completed = true
 			var next := campaign.find_chapter(data.chapter.next_chapter_id)
 			if next:
@@ -1385,6 +1387,9 @@ func restore_run(state: Dictionary, chapter: ChapterData, stand: LastStandRun = 
 	for field in CHECKPOINT_LISTS:
 		var list: Array = data.get(field)
 		list.assign(state[field])
+	if BuildConfig.is_demo:
+		data.owned_trinkets = data.owned_trinkets.filter(func(id): return id in TrinketManager.ITEMS)
+		data.equipped_trinkets = data.equipped_trinkets.filter(func(id): return id in data.owned_trinkets)
 	# Earlier saves drew different elites into these same chapter threshold slots.
 	if not state.has("assigned_elites"):
 		var previous := data.defeated_lieutenant_ids.duplicate()
@@ -1433,7 +1438,7 @@ func restore_run(state: Dictionary, chapter: ChapterData, stand: LastStandRun = 
 	if stand and chapter.gang_leader:
 		reward_contracts.append(chapter.gang_leader)
 	# The pending choice can belong to a contract removed from this chapter.
-	if not pending.is_empty() and not reward_contracts.any(func(b: BountyData): return b.id == pending.contract):
+	if not BuildConfig.is_demo and not pending.is_empty() and not reward_contracts.any(func(b: BountyData): return b.id == pending.contract):
 		for file in ResourceLoader.list_directory("res://run/contracts"):
 			if file.get_basename() == pending.contract and file.get_extension() == "tres":
 				reward_contracts.append(load("res://run/contracts".path_join(file)))

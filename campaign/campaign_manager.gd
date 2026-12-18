@@ -22,7 +22,7 @@ signal hunt_rank_increased(previous: HunterRankData, current: HunterRankData)
 ## Ranks in threshold order, read from progression.
 var ranks: Array[HunterRankData]:
 	get: return progression.sorted_ranks() if progression else ([] as Array[HunterRankData])
-@export var chapters: Array[ChapterData] = []
+@export var chapters: Array[ChapterData] = BuildConfig.load_chapters()
 var save_path := SaveManager.DEFAULT_PATH
 var data: CampaignData
 var resolving_encounter := false
@@ -516,7 +516,7 @@ func sync_chapter_milestones() -> bool:
 	for index in chapters.size():
 		if chapters[index].id in data.profile.completed_chapter_ids:
 			data.profile.highest_completed_chapter = maxi(data.profile.highest_completed_chapter, index + 1)
-	if &"chapter_03" in data.profile.completed_chapter_ids and "last_stand" not in data.profile.unlock_flags:
+	if not BuildConfig.is_demo and &"chapter_03" in data.profile.completed_chapter_ids and "last_stand" not in data.profile.unlock_flags:
 		data.profile.unlock_flags.append("last_stand")
 		return true
 	return previous != data.profile.highest_completed_chapter

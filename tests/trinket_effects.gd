@@ -11,32 +11,29 @@ func _ready() -> void:
 	var duel := Duel.new()
 	add_child(duel)
 	duel.pouch = DuelCatalog.starting_pouch()
-	duel.trinkets.equipped.assign([&"watch", &"bandolier", &"cylinder"])
+	duel.trinkets.equipped.assign([&"watch", &"bandolier"])
 	duel.start(DuelCatalog.ENEMIES[0], 30, 12)
 	check(duel.tp == mini(duel.max_tp, duel.starting_tp + 2), "Pocket Watch starting TP")
 	check(duel.ammo.hand.size() == duel.revolver.reserve_capacity + 1, "Bandolier reserve capacity")
 	var golden := 0
 	for chamber in duel.ammo.chambers:
 		golden += int(chamber.modifier == Chamber.Modifier.GOLDEN)
-	check(golden == duel.revolver.golden_indices.size() + 1, "Polished Cylinder adds one Golden chamber")
+	check(golden == duel.revolver.golden_indices.size(), "Only native Golden chambers remain")
 	duel.start(DuelCatalog.ENEMIES[0], 30, 12)
 	check(duel.ammo.hand.size() == duel.revolver.reserve_capacity + 1, "Bandolier resets each combat")
 
-	duel.trinkets.equipped.assign([&"medal", &"fang", &"tooth"])
+	duel.trinkets.equipped.assign([&"medal", &"fang"])
 	duel.start(DuelCatalog.ENEMIES[0], 30, 17)
 	duel.hp = duel.max_hp - 1
 	duel.convert_excess_healing(4)
 	check(duel.block == 4, "Doctor's Medal converts excess healing")
-	duel.apply_poison(3)
-	duel.apply_poison(3)
-	check(duel.foe_status.poison == 8, "Snake Fang adds two stacks once")
-	duel.enemy_block = 3
-	duel.player_attack(3)
-	check(duel.trinkets.available(&"tooth", duel.turn), "Vulture's Tooth waits for HP damage")
-	duel.enemy_block = 3
-	var hp_before := duel.enemy_hp
-	duel.player_attack(4)
-	check(hp_before - duel.enemy_hp == 4 and not duel.trinkets.available(&"tooth", duel.turn), "Vulture's Tooth adds three to the first damaging hit")
+	duel.apply_poison(2)
+	duel.apply_poison(2)
+	check(duel.foe_status.poison == 6, "Snake Fang adds two stacks once")
+	for id in ["casing", "medal", "badge", "horseshoe", "flask", "spur"]:
+		check(TrinketManager.ITEMS[id].rarity == BulletDefinition.Rarity.COMMON, "%s is Common" % id)
+	for id in ["tooth", "cylinder"]:
+		check(not TrinketManager.ITEMS.has(id), "%s removed from catalog" % id)
 
 	duel.trinkets.equipped.assign([&"spur", &"casing", &"ace"])
 	var selected_tricks: Array[TrickDefinition] = [
@@ -55,14 +52,60 @@ func _ready() -> void:
 	duel.target(true, 0)
 	duel.target(false, 0)
 	check(not duel.trinkets.available(&"casing", duel.turn), "Casing consumed on successful load")
+	check(duel.trinkets.available(&"spur", duel.turn + 1), "Spur refreshes next turn")
+	duel.trinkets.equipped.assign([&"coin", &"ledger", &"second_chance"])
+	var elite := DuelCatalog.ENEMIES[0].duplicate() as EnemyDefinition
+	elite.tier = EnemyDefinition.Tier.ELITE
+	elite.max_hp = 100
+	duel.start(elite, 10, 42)
+	duel.max_hp = 20
+	duel.enemy_block = 2
+	duel.player_attack(2)
+	duel.player_attack(1, false)
+	check(duel.player_attack(1) == 5 and duel.player_attack(1) == 1, "Shot bonuses stack once after blocked and combo hits")
+	duel.turn += 1
+	duel.hp = 11
+	check(duel.player_attack(1) == 3, "Ledger alone above half HP")
+	var revived := false
+	var missed := false
+	for seed_value in 60:
+		duel.start(elite, 10, seed_value)
+		duel.max_hp = 21
+		duel.hurt_player(99, true)
+		if duel.hp == 11:
+			revived = true
+			check(not duel.trinkets.available(&"second_chance", duel.turn), "Only one spin per combat")
+			duel.hurt_player(99, true)
+		else:
+			missed = true
+		check(duel.hp == 0, "Empty chamber or second lethal hit defeats hunter")
+		if revived and missed:
+			break
+	check(revived and missed, "Both roulette outcomes reachable")
+	duel.trinkets.equipped.assign([&"horseshoe"])
+	duel.start(elite, 10, 17)
+	duel.tp = 0
+	for i in 6:
+		duel.turn += 1
+		duel.combos.clear_turn()
+		duel.resolving_shot = true
+		duel.state = Duel.State.SHOT_RESOLUTION
+		var candidate := ComboResolver.MatchResult.new()
+		candidate.combo = ComboDefinition.new()
+		candidate.combo.reward = ComboDefinition.Reward.BLOCK
+		candidate.shot = ShotRecord.new()
+		duel.activate_combo(candidate)
+		check(duel.tp == floori((i + 1) / 3.0), "Horseshoe pays every third combo across turns")
 	duel.free()
+	check(TrinketManager.ITEMS[&"badge"].amount == 5, "Badge pays five dollars")
+	check(SaveManager.new().migrate_trinkets(["blood_money", "badge"]) == ["badge"], "Old trinkets merge without duplicate badges")
 
 	var run_data := RunData.new()
 	run_data.max_trinket = 2
-	run_data.owned_trinkets.assign([&"watch", &"bandolier", &"cylinder"])
+	run_data.owned_trinkets.assign([&"watch", &"bandolier", &"flask"])
 	check(TrinketManager.equip(run_data, &"watch", 0), "first trinket equips")
 	check(TrinketManager.equip(run_data, &"bandolier", 1), "second trinket equips")
-	check(not TrinketManager.equip(run_data, &"cylinder", 2) and run_data.equipped_trinkets.size() == 2,
+	check(not TrinketManager.equip(run_data, &"flask", 2) and run_data.equipped_trinkets.size() == 2,
 		"cannot equip beyond max trinket")
 
 	var screen := preload("uid://7vp1qae610lr").instantiate() as CombatScreen  # res://ui/combat_screen.tscn
@@ -96,6 +139,12 @@ func _ready() -> void:
 	click.pressed = false
 	get_viewport().push_input(click, true)
 	check(screen.dialog == null, "clicking a combat trinket has no action")
+	screen.spin_seconds = 0
+	screen_duel.trinkets.equipped.assign([&"second_chance"])
+	screen_duel.hurt_player(999, true)
+	check(screen.spinning_for_life, "Lethal damage opens Second Chance")
+	await get_tree().create_timer(1.1).timeout
+	check(not screen.spinning_for_life and screen.can_process(), "Spin returns control")
 	screen.free()
 
 	var fixture := CampaignFixture.new()
@@ -109,6 +158,23 @@ func _ready() -> void:
 	var campaign_screen := manager.current as CombatScreen
 	check(campaign_screen.duel.starting_trinkets.is_empty() and campaign_screen.duel.trinkets.equipped.is_empty(),
 		"campaign combat only uses equipped inventory trinkets")
+	manager.data.owned_trinkets.assign([&"blood_money", &"badge", &"tooth", &"cylinder"])
+	manager.data.equipped_trinkets.assign([&"blood_money", &"cylinder", &"tooth"])
+	var snapshot := manager.campaign.data.duplicate(true) as CampaignData
+	snapshot.campaign.checkpoint = manager.run_snapshot({}, &"")
+	snapshot.campaign.chapter_checkpoint = snapshot.campaign.checkpoint.duplicate(true)
+	var storage := SaveManager.new(fixture.path)
+	check(storage.save_campaign(snapshot) == OK, "Write legacy trinket fixture")
+	var migrated := storage.read_campaign(fixture.path)
+	check(migrated != null and migrated.campaign.checkpoint.get("owned_trinkets") == ["badge"] and migrated.campaign.checkpoint.get("equipped_trinkets") == ["badge"], "Campaign save merges Blood Money into equipped Badge")
+	manager.data.owned_trinkets.assign([&"badge"])
+	manager.data.equipped_trinkets.assign([&"badge"])
+	campaign_screen.duel.trinkets.equipped.assign([&"badge"])
+	var original_money := manager.data.money
+	var payout := manager.data.contract_reward(contract)
+	campaign_screen.combat_finished.emit(true, 20, campaign_screen.duel.pouch)
+	await get_tree().process_frame
+	check(manager.data.money == original_money + payout + 5, "Badge adds five dollars to victory payout")
 	game.free()
 	fixture.clean()
 	print("Trinket effect failures: ", failures)

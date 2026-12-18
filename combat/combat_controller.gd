@@ -18,6 +18,7 @@ signal damage_resolved(by_player: bool, absorbed: int, hp_damage: int)
 signal status_damage_resolved(by_player: bool, status: StringName, hp_damage: int)
 signal counter_triggered
 signal combo_triggered(title: String)
+signal second_chance_spun(chamber: int, restored: int)
 signal combo_resolved(combo: ComboDefinition)
 signal trick_completed
 ## Slots are ordered first selection, then destination. Speed Loader uses hand order.
@@ -99,6 +100,7 @@ var tp: int
 var block: int
 var turn: int
 var logs: Array[String] = []
+var horseshoe_combos := 0
 var trinkets := TrinketManager.new()
 var boss_modifiers: Array[BossModifierData] = []
 var player_status := DuelStatuses.new()
@@ -298,13 +300,6 @@ func start_group(opponents: Array[EnemyDefinition], health: int, combat_seed: in
 	if trinkets.available(&"bandolier", turn):
 		ammo.hand.resize(ammo.hand.size() + trinkets.trigger(&"bandolier", turn))
 		ammo.refill_hand()
-	var normal_chambers: Array[Chamber] = []
-	for chamber in ammo.chambers:
-		if chamber.modifier == Chamber.Modifier.NORMAL:
-			normal_chambers.append(chamber)
-	if not normal_chambers.is_empty() and trinkets.available(&"cylinder", turn):
-		normal_chambers[rng.randi_range(0, normal_chambers.size() - 1)].modifier = Chamber.Modifier.GOLDEN
-		trinkets.trigger(&"cylinder", turn)
 	phase(State.COMBAT_START)
 	begin_turn(defer_preparation)
 
@@ -314,6 +309,7 @@ func reset_encounter() -> void:
 	resolving_shot = false
 	next_shot_id = 1
 	trinkets.used.clear()
+	horseshoe_combos = 0
 	combos = ComboResolver.new()
 	pending_chambers.clear()
 	best_match = ComboResolver.MatchResult.new()
@@ -401,6 +397,12 @@ func hurt_player(amount: int, pierce := false, status: StringName = &"") -> int:
 	var loss := mini(amount - absorbed, hp)
 	block -= absorbed
 	hp = maxi(0, hp - loss)
+	if hp == 0 and loss > 0 and trinkets.trigger(&"second_chance", turn):
+		var chamber := rng.randi_range(0, 5)
+		if chamber == 0:
+			hp = ceili(max_hp * 0.5)
+		log_event("Second Chance restored %d HP." % hp if hp else "Second Chance landed on an empty chamber.")
+		second_chance_spun.emit(chamber, hp)
 	damage_resolved.emit(true, absorbed, loss)
 	damage_taken.emit(true, loss)
 	if status != &"":
@@ -437,12 +439,15 @@ func hurt(player: bool, amount: int, pierce := false, status: StringName = &"") 
 
 
 ## The hunter's direct damage always lands on the selected target.
-func player_attack(amount: int) -> int:
+func player_attack(amount: int, is_shot := true) -> int:
 	var foe := targeted_enemy()
 	if foe == null or foe.hp <= 0:
 		return 0
 	if amount > foe.block:
-		amount += trinkets.trigger(&"tooth", turn)
+		if is_shot and hp * 2 <= max_hp:
+			amount += trinkets.trigger(&"coin", turn)
+		if is_shot and foe.definition.tier in [EnemyDefinition.Tier.ELITE, EnemyDefinition.Tier.BOSS]:
+			amount += trinkets.trigger(&"ledger", turn)
 	return hurt_enemy(foe, amount)
 
 
@@ -590,6 +595,11 @@ func activate_combo(candidate: ComboResolver.MatchResult) -> void:
 	if candidate.combo.id == &"C15":
 		block += trinkets.trigger(&"resolve", turn)
 	pay_contributing_jackpots(candidate)
+	if trinkets.available(&"horseshoe", turn):
+		horseshoe_combos += 1
+		if horseshoe_combos == 3:
+			horseshoe_combos = 0
+			tp = mini(max_tp, tp + trinkets.trigger(&"horseshoe", turn))
 	log_combo(candidate.combo, candidate.shot)
 	phase(State.SHOT_RESOLUTION)
 

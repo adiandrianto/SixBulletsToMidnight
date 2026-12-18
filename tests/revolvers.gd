@@ -67,9 +67,8 @@ func exercise() -> void:
 	d.spin()
 	d.begin_shot_sequence()
 	d.fire_next_shot()
-	d.trinkets.equipped.assign([&"tooth"])
 	d.fire_next_shot()
-	check(d.enemy_hp == 100 - 3 - 9 - 2 - 3, "Longshot scales only ammo damage alongside Tooth and Double Tap")
+	check(d.enemy_hp == 100 - 3 - 9 - 3, "Longshot scales only ammo damage alongside Double Tap")
 	check(not d.valid_target(true, 2), "No third reserve target")
 	runs.get_parent().free()
 	# Simulate an existing campaign predating revolvers, with rank and chapter history.

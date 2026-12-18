@@ -152,11 +152,14 @@ func exercise() -> void:
 				await win_hunt(manager, manager.offered[0])
 			for lieutenant in run.lieutenants:
 				await win_hunt(manager, lieutenant)
+		run.owned_trinkets.assign([&"flask"])
+		run.equipped_trinkets.assign([&"flask"])
 		manager.select_contract(chapter.gang_leader, manager.current)
 		var combat := manager.current as CombatScreen
 		var max_hp := run.max_hp
 		combat.combat_finished.emit(true, 20, combat.duel.pouch)
 		await get_tree().process_frame
+		check(run.hp == mini(23, max_hp) + (run.max_hp - max_hp), "Flask heals 3 after chapter %d boss" % [index + 1])
 		if index < 5:
 			check(run.max_hp == max_hp + RewardRules.BOSS_MAX_HP, "Chapter %d boss raises max HP by %d" % [index + 1, RewardRules.BOSS_MAX_HP])
 			check(manager.current is RewardScreen, "Chapter %d boss opens its reward" % [index + 1])

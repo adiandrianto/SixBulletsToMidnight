@@ -22,9 +22,13 @@ func _ready() -> void:
 	exercise.call_deferred()
 
 func exercise() -> void:
-	chapter_data()
-	await story_flow()
-	await reward_limits()
+	if BuildConfig.is_demo:
+		await demo_flow()
+	else:
+		check(BuildConfig.max_chapter == 6 and SaveManager.new().path == "user://campaign.json", "Full campaign defaults")
+		chapter_data()
+		await story_flow()
+		await reward_limits()
 	fixture.clean()
 	print("Story campaign: %d checks, %d failures" % [checks, failures])
 	get_tree().quit(int(failures > 0))
@@ -150,6 +154,38 @@ func chapter_data() -> void:
 	var first_jam := chapters.find_custom(func(c: ChapterData) -> bool: return A.JAM in enemy_actions(c))
 	if first_jam != 3:
 		print("Content audit: enemy Jam first appears in chapter %d (intended: Chapter 4)." % (first_jam + 1))
+
+func demo_flow() -> void:
+	check(BuildConfig.max_chapter == 2 and SaveManager.new().path == "user://campaign_demo.json", "Demo defaults")
+	fixture.intros = true
+	var runs := launch()
+	var career := runs.campaign
+	check(career.chapters.size() == 2 and not career.find_chapter(&"chapter_03"), "Demo roster")
+	check(not (runs.current as HuntersHideout).last_stand_button.visible, "Hide Last Stand")
+	career.data.profile.unlock_flags.append("last_stand")
+	check(runs.start_last_stand() == ERR_UNAUTHORIZED and runs.continue_last_stand() == ERR_UNAUTHORIZED, "Ignore stale Last Stand flag")
+	career.data.profile.unlock_flags.erase("last_stand")
+	check(DuelCatalog.ENEMIES.size() == 3 and not DuelCatalog.bullet_by_id("3"), "Filter Sheriff and Deadeye Round")
+	check(not DuelCatalog.GREASE and not DuelCatalog.STEADY_HAND, "Filter later tricks")
+	check(not TrinketManager.ITEMS.has(&"bandolier") and TrinketManager.ITEMS.has(&"medal"), "Demo trinkets")
+	check(career.collection.problems().is_empty(), "Valid demo collection")
+	(runs.current.get_node("%StartHunt") as Button).pressed.emit()
+	finish_story(runs, runs.data.chapter.intro)
+	await clear_chapter(runs)
+	check(runs.data.chapter.id == &"chapter_02", "Advance to Chapter 2")
+	runs.return_to_menu(runs.current)
+	await close(runs)
+	runs = launch()
+	(runs.current.get_node("%StartHunt") as Button).pressed.emit()
+	check(runs.data.chapter.id == &"chapter_02", "Resume Chapter 2")
+	await clear_chapter(runs)
+	check(runs.current is RunResult and runs.current.get_node("%Subtitle").text == "DEMO COMPLETE", "Demo ending")
+	var disk := on_disk()
+	check(disk.profile.completed_chapter_ids.size() == 2 and not "chapter_03" in disk.profile.unlocked_chapter_ids, "No later unlock")
+	check(disk.campaign.checkpoint.is_empty() and not runs.has_unfinished_campaign(), "Demo closes campaign")
+	(runs.current.get_node("%Retry") as Button).pressed.emit()
+	check(runs.data.chapter.id == &"chapter_01", "Replay demo")
+	await close(runs)
 
 func story_flow() -> void:
 	DirAccess.make_dir_recursive_absolute(fixture.directory)

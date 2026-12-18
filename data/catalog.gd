@@ -1,10 +1,8 @@
 class_name DuelCatalog
 extends RefCounted
 
-## Code-facing view of data/catalog.tres (CatalogData). Edit the resource to
-## add content; these lists are filled from it when the class first loads.
-
-const DATA_PATH := "uid://dh4kf4bkgjsxj"  # res://data/catalog.tres
+## Each pack ships only its own resource graph.
+static var DATA_PATH := "res://data/catalog_demo.tres" if BuildConfig.is_demo else "res://data/catalog.tres"
 ## Quick Load's fixed slot in every starting loadout.
 const RELOAD_SLOT := 2
 

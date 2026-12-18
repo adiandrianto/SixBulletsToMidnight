@@ -16,7 +16,7 @@ func _init(state: RunData, player: PlaytestProfile) -> void:
 		for trick in data.starting_tricks:
 			tricks.append(trick.kind)
 
-func item_value(id: StringName, worn: Array, rounds: Array) -> float:
+func item_value(id: StringName, _worn: Array, rounds: Array) -> float:
 	var guards := 0
 	var heals := 0
 	var poisons := 0
@@ -27,18 +27,20 @@ func item_value(id: StringName, worn: Array, rounds: Array) -> float:
 	match id:
 		&"ace":
 			var gold := data.revolver.golden_indices.size() if data.revolver else 1
-			return minf(10, 4 * (gold + int(&"cylinder" in worn))) if profile.use_tricks else 0
-		&"cylinder": return 9
+			return minf(10, 4 * gold) if profile.use_tricks else 0
 		&"casing": return 10 if TrickDefinition.Kind.QUICK_LOAD in tricks else 0
 		&"spur": return 4 if TrickDefinition.Kind.SWITCHEROO in tricks else 0
 		&"watch": return 7 if profile.use_tricks else 0
 		&"fang": return minf(8, poisons * 4)
 		&"resolve": return minf(9, guards * 1.5) if guards >= 2 else 0
 		&"medal": return minf(9, heals * 2)
-		&"flask": return 0 if boss else (10 if data.hp < data.max_hp else 6)
-		&"tooth": return 4
+		&"flask": return 10 if data.hp < data.max_hp else 6
 		&"bandolier": return 5 if profile.use_tricks else 1
-		&"badge", &"blood_money":
+		&"coin": return 6 if data.hp * 2 <= data.max_hp else 2
+		&"ledger": return 7 if boss else 3
+		&"second_chance": return 4
+		&"horseshoe": return 4 if profile.use_tricks else 0
+		&"badge":
 			return 0 if finale else TrinketManager.ITEMS[id].amount * mini(4, chapters_left + 1)
 	return 0
 

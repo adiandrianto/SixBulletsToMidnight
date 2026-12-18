@@ -3,22 +3,21 @@ extends RefCounted
 
 signal activated(item: TrinketData)
 const MAX_EQUIPPED := 3
-const ITEMS: Dictionary[StringName, TrinketData] = {
-	&"horseshoe": preload("uid://0hmx3yny8p7q"),  # res://trinkets/horseshoe.tres
-	&"spur": preload("uid://1jx158unv015"),  # res://trinkets/spur.tres
-	&"blood_money": preload("uid://b6eknrvh403yv"),  # res://trinkets/blood_money.tres
-	&"ace": preload("uid://e4g0nexgcrpp"),  # res://trinkets/ace.tres
-	&"resolve": preload("uid://d32scb8gvbw5i"),  # res://trinkets/resolve.tres
-	&"tooth": preload("uid://cbbbbhvwk6guf"),  # res://trinkets/tooth.tres
-	&"fang": preload("uid://bi730bmsjiq1v"),  # res://trinkets/fang.tres
-	&"flask": preload("uid://xi087vxjd67"),  # res://trinkets/flask.tres
-	&"badge": preload("uid://bjmvt2by7aq1u"),  # res://trinkets/badge.tres
-	&"bandolier": preload("uid://dkupinvsf1fvo"),  # res://trinkets/bandolier.tres
-	&"medal": preload("uid://2optas2s0xwo"),  # res://trinkets/medal.tres
-	&"cylinder": preload("uid://bsgqb1x4s7xgk"),  # res://trinkets/cylinder.tres
-	&"casing": preload("uid://dsf2loqfvxfik"),  # res://trinkets/casing.tres
-	&"watch": preload("uid://bvkv5w5npqe0x"),  # res://trinkets/watch.tres
-}
+static var ITEMS: Dictionary[StringName, TrinketData] = _available_items()
+
+static func _available_items() -> Dictionary[StringName, TrinketData]:
+	var items: Dictionary[StringName, TrinketData] = {}
+	if BuildConfig.is_demo:
+		for chapter in BuildConfig.load_chapters():
+			for item in chapter.reward_pool.trinkets:
+				items[item.id] = item
+	else:
+		# Preserve the full collection's original display and draw order.
+		for id in ["horseshoe", "spur", "coin", "ledger", "second_chance", "ace", "resolve", "fang",
+				"flask", "badge", "bandolier", "medal", "casing", "watch"]:
+			items[id] = load("res://trinkets/%s.tres" % id)
+	return items
+
 var equipped: Array[StringName] = []
 var used: Dictionary[StringName, int] = {}
 var activating := false

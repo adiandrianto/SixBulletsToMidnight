@@ -12,7 +12,7 @@ const DEFEAT_COLOR := Color(0.63, 0.31, 0.30)
 
 var displayed := false
 ## Chapters in the Campaign, for the completion figure.
-var chapter_count := 6
+var chapter_count := BuildConfig.max_chapter
 
 func _ready() -> void:
 	var feedback := FeedbackManager
@@ -86,6 +86,10 @@ func show_campaign_victory(data: RunData) -> void:
 	show_progression(data)
 	%Retry.text = "Hunt Again"
 	%Retry.tooltip_text = "Replay the Campaign from Chapter 1. Unlocks and Hunt Rank are kept."
+	if BuildConfig.is_demo:
+		%Subtitle.text = "DEMO COMPLETE"
+		%DefeatedBy.text = "Thanks for playing Six Bullets to Midnight!"
+		%Retry.text = "Replay Demo"
 	focus_target = %Return
 
 ## Last Stand over: encounters, bosses, personal best, Hunt XP, ranks and unlocks.

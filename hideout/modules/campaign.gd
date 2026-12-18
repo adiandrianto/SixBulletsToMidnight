@@ -10,6 +10,7 @@ func _ready() -> void:
 	list.item_selected.connect(select_chapter)
 	campaign_line = status_row("CampaignStatus")
 	last_stand_line = status_row("LastStandStatus")
+	last_stand_line.visible = not BuildConfig.is_demo
 
 func status_row(row_name: String) -> Label:
 	var label := Label.new()

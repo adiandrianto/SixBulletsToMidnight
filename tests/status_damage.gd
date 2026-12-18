@@ -13,7 +13,7 @@ func _ready() -> void:
 	var duel := Duel.new()
 	add_child(duel)
 	duel.pouch = DuelCatalog.starting_pouch()
-	duel.trinkets.equipped.assign([&"fang", &"tooth"])
+	duel.trinkets.equipped.assign([&"fang", &"coin"])
 	duel.start(ENEMY, 40, 1)
 	var ticks: Array[String] = []
 	duel.status_damage_resolved.connect(func(_hunter: bool, status: StringName, hp_damage: int) -> void:
@@ -64,7 +64,7 @@ func _ready() -> void:
 	ticks.clear()
 	duel.tick_status(false)
 	check(ticks == ["burn 5", "poison 4"] and duel.hp == hp_before and duel.foe_status.counter == 3
-		and duel.trinkets.available(&"tooth", duel.turn), "Burn precedes Poison and status ticks skip Counter and Vulture's Tooth")
+		and duel.trinkets.available(&"coin", duel.turn), "Burn precedes Poison and status ticks skip Counter and Dead Man's Coin")
 	duel.apply_poison(2)
 	check(duel.foe_status.poison == 7, "Snake Fang applies to the first Poison application, independently of ticks")
 
