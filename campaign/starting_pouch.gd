@@ -6,8 +6,8 @@ var replacements := 0
 var cost := 0
 var problem := ""
 
-# Starting-loadout copy limits. During a run RunData.COPY_LIMITS and the revolver's
-# pouch_capacity apply to rewards and the Gunsmith.
+# Starting-loadout copy limits. During a run RunData.COPY_LIMITS and the
+# bandolier capacity apply to rewards and the Gunsmith.
 ## Basic (zero-cost) starter ammunition: max(default starter copies, BASIC_COPY_FLOOR).
 const BASIC_COPY_FLOOR := 3
 ## Everything else, by rarity. Wild Round overrides this with starting_copy_limit = 2.
@@ -42,7 +42,7 @@ func _init(ids: PackedStringArray, career: HunterProfile, rank: HunterRankData) 
 			rounds.append(defaults[i])
 			continue
 		var bullet := DuelCatalog.bullet_by_id(ids[i])
-		if not bullet or not bullet.starting_loadout_eligible or bullet.requires_redesign or ids[i] not in career.unlocked_ammunition_ids:
+		if not bullet or not bullet.starting_loadout_eligible or Collection.retired(bullet) or ids[i] not in career.unlocked_ammunition_ids:
 			problem = "This round is unavailable for the starting pouch."
 			return
 		rounds.append(bullet)

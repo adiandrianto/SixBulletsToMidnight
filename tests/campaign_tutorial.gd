@@ -106,7 +106,7 @@ func full_tutorial() -> void:
 	check(await wait_for(func() -> bool: return lesson_id() == &"intent"), "Fight 1 opens on the intent lesson")
 	check(screen.fire.disabled, "A lesson waiting for Continue locks SPIN & FIRE")
 	var chambers := screen.duel.ammo.chambers
-	check(chambers[0].bullet.definition.category == BulletDefinition.Category.ATTACK and chambers[1].bullet.definition.category == BulletDefinition.Category.ATTACK, "First spin is staged on two Standard Rounds")
+	check(chambers[0].bullet.definition.category == BulletDefinition.Category.ATTACK and chambers[1].bullet.definition.category == BulletDefinition.Category.ATTACK and chambers[2].bullet.definition.category == BulletDefinition.Category.ATTACK, "First spin is staged on three Standard Rounds")
 	check(screen.duel.practice_next_chamber == 0, "First spin starts on chamber 1")
 	await press_continue()
 	check(lesson_id() == &"golden", "Golden chamber lesson follows the intent")
@@ -116,8 +116,8 @@ func full_tutorial() -> void:
 	check(lesson_id() == &"spin" and not screen.fire.disabled, "Continue unlocks the fight and points at SPIN & FIRE")
 	check(coach().focus.target == screen.fire, "Spin lesson points at SPIN & FIRE")
 	screen.fire.pressed.emit()
-	check(await wait_for(func() -> bool: return coach().combos_seen.has("Double Tap"), 900), "Staged spin fires Double Tap")
-	check(await wait_for(func() -> bool: return lesson_id() == &"double_tap", 300), "Double Tap lesson follows the combo")
+	check(await wait_for(func() -> bool: return coach().combos_seen.has("Critical Shot"), 900), "Staged spin fires Critical Shot")
+	check(await wait_for(func() -> bool: return lesson_id() == &"critical_shot", 300), "Critical Shot lesson follows the combo")
 	check(await wait_for(func() -> bool: return lesson_id() == &"combo_list", 1800), "Combo list lesson on the next turn")
 	check(coach().focus.target == screen.combo_list_button and not screen.combo_list_button.disabled, "Combo list lesson points at an open combo list button")
 	screen.combo_list_button.pressed.emit()
@@ -149,7 +149,7 @@ func full_tutorial() -> void:
 		return
 	check(await wait_for(func() -> bool: return lesson_id() == &"wild"), "Fight 2 opens on the Wild lesson")
 	chambers = screen.duel.ammo.chambers
-	check(chambers[0].bullet.definition.category == BulletDefinition.Category.WILD and chambers[1].bullet.definition.category == BulletDefinition.Category.GUARD, "Fight 2 is staged on Wild + Guard")
+	check(chambers[0].bullet.definition.category == BulletDefinition.Category.WILD and chambers[1].bullet.definition.category == BulletDefinition.Category.GUARD and chambers[2].bullet.definition.category == BulletDefinition.Category.GUARD, "Fight 2 is staged on Wild + Guard + Guard")
 	await press_continue()
 	await win(screen)
 	var second := runs.current as RewardScreen

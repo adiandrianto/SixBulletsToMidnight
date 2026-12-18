@@ -60,22 +60,21 @@ func run() -> void:
 	d = fresh([1, 1, 1])
 	for i in 3:
 		d.fire_next_shot()
-	var double_tap: ComboDefinition = preload("uid://dqqokh0ilws3j")  # res://data/combos/AA.tres
 	var critical: ComboDefinition = preload("uid://q54503neh1bf")  # res://data/combos/AAA.tres
 	var critical_bonus := roundi(3 * (critical.amount if critical.amount > 0 else 100) / 100.0)
-	check(d.enemy_hp == 100 - 3 - (3 + double_tap.amount) - (3 + critical_bonus), "AAA = 3, 3+Double Tap, 3+Critical Shot bonus")
+	check(d.enemy_hp == 100 - 3 - 3 - (3 + critical_bonus), "AAA = 3, 3, 3+Critical Shot bonus")
 	check(preload("uid://c8f0xa0an3xxw").title == "Quick Load", "Quick Load title")  # res://data/tricks/quick_load.tres
 
 	# Wild stands in for a missing category.
-	d = fresh([1, 4, 8])
+	d = fresh([1, 8, 10])
 	for i in 3:
 		d.fire_next_shot()
-	check(titles(d) == ["", "", "Field Dressing"], "A, R, Wild: Wild completes Field Dressing (R → R)")
-	d = fresh([1, 1, 8])
+	check(titles(d) == ["", "", ""], "A, R, Wild cannot match a triple")
+	d = fresh([1, 1, 10])
 	for i in 3:
 		d.fire_next_shot()
 	check(titles(d)[2] == "Critical Shot", "A, A, Wild completes Critical Shot")
-	d = fresh([4, 4, 8])
+	d = fresh([8, 8, 10])
 	for i in 3:
 		d.fire_next_shot()
 	check(titles(d)[2] == "Miracle Cure", "R, R, Wild completes Miracle Cure")
@@ -88,11 +87,11 @@ func run() -> void:
 	d = fresh([19, 1, 0])
 	for i in 3:
 		d.fire_next_shot()
-	check(titles(d)[1] == "Double Tap" and d.tp == 2, "Jackpot as first shot pays +2 TP via Double Tap")
+	check(titles(d)[1] == "" and d.tp == 0, "Two attacks do not earn Jackpot TP")
 	d = fresh([19, 1, 1])
 	for i in 3:
 		d.fire_next_shot()
-	check(titles(d) == ["", "Double Tap", "Critical Shot"] and d.tp == 2, "A contributing Jackpot pays once per turn")
+	check(titles(d) == ["", "", "Critical Shot"] and d.tp == 2, "A contributing Jackpot pays once per turn")
 	d = fresh([1, 1, 19])
 	for i in 3:
 		d.fire_next_shot()
@@ -107,7 +106,7 @@ func run() -> void:
 	d = fresh([1, 18, 18])
 	for i in 3:
 		d.fire_next_shot()
-	check(d.enemy_hp == 100 - 9 and d.previous.id == 1, "Phantom, Phantom both repeat the last Standard")
+	check(d.enemy_hp == 100 - 15 and d.previous.id == 1, "Two Phantoms repeat Standard and trigger Critical Shot")
 	d = fresh([18])
 	d.previous = null
 	d.fire_next_shot()
@@ -122,9 +121,9 @@ func run() -> void:
 	for i in 3:
 		d.fire_next_shot()
 	check(progress.progress == 2 and progress.status == ObjectiveProgress.Status.ACTIVE, "Two distinct combos tracked")
-	d.combo_resolved.emit(preload("uid://dqqokh0ilws3j"))  # res://data/combos/AA.tres
+	d.combo_resolved.emit(preload("uid://q54503neh1bf"))  # res://data/combos/AAA.tres
 	check(progress.progress == 2, "A repeated combo type does not count again")
-	d.combo_resolved.emit(preload("uid://cslgilitgkaax"))  # res://data/combos/GG.tres
+	d.combo_resolved.emit(preload("uid://smffciexp6j5"))  # res://data/combos/GGG.tres
 	check(progress.status == ObjectiveProgress.Status.COMPLETE, "Third distinct combo completes Combo Discipline")
 
 	# Intel is gone from contracts and run state.
@@ -158,7 +157,7 @@ func lethal_volleys() -> void:
 	var d := fresh_against(preload("uid://d3hr3v8hvhwww"), [1, 4, 4], 2, 45)  # res://data/enemies/chapter 3/duelist.tres
 	d.resolve_spin()
 	check(d.state == Duel.State.DEFEAT and d.hp == 0 and d.combos.recent.size() == 1, "Hunter downed mid-volley stays down and the volley stops")
-	# Combo healing cannot revive either (Guard -> Recovery is Field Dressing).
+	# Combo healing cannot revive either.
 	d = fresh_against(preload("uid://d3hr3v8hvhwww"), [1, 3, 4], 2, 45)  # res://data/enemies/chapter 3/duelist.tres
 	d.resolve_spin()
 	check(d.state == Duel.State.DEFEAT and d.hp == 0, "No combo heal from 0 HP")
@@ -166,9 +165,9 @@ func lethal_volleys() -> void:
 	d = fresh_against(preload("uid://dyj3bjf1q5m24"), [1, 1, 1], 40, 1)  # res://data/enemies/chapter 1/drifter.tres
 	d.resolve_spin()
 	check(d.state == Duel.State.VICTORY and d.combos.recent.size() == 1, "Volley stops after the enemy falls")
-	d = fresh_against(preload("uid://dyj3bjf1q5m24"), [1, 1, 1], 40, 4)  # res://data/enemies/chapter 1/drifter.tres
+	d = fresh_against(preload("uid://dyj3bjf1q5m24"), [1, 1, 1], 40, 7)  # res://data/enemies/chapter 1/drifter.tres
 	d.resolve_spin()
-	check(d.state == Duel.State.VICTORY and d.combos.recent.size() == 2 and d.combos.recent[1].combo != null and d.combos.recent[1].combo.title == "Double Tap", "Lethal shot still resolves its own combo")
+	check(d.state == Duel.State.VICTORY and d.combos.recent.size() == 3 and d.combos.recent[2].combo != null and d.combos.recent[2].combo.title == "Critical Shot", "Lethal shot still resolves its own combo")
 	var golden := preload("uid://5dduu6y1lupf") as BountyObjectiveData  # res://objectives/golden.tres
 	d = fresh_against(preload("uid://dyj3bjf1q5m24"), [1, 1, 1], 40, 1)  # res://data/enemies/chapter 1/drifter.tres
 	for chamber in d.ammo.chambers:

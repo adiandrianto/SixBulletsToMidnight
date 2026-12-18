@@ -177,8 +177,8 @@ func show_reward(contract: BountyData, recovered: int, payout: int, progress: Ob
 		var stand_options := AmmunitionRewards.draw(rng, contract.reward_profile, data.addable(query.last_stand_ammunition())) if data.stand.awards_ammunition(contract) else ([] as Array[BulletDefinition])
 		finish_reward(contract, recovered, RewardChoice.from_bullets(stand_options), payout, item, progress)
 		return
-	if contract.awards_trinket():
-		item = TrinketManager.random_unowned(data, rng, query.campaign_trinkets(data.chapter, data.eligible_trinket_ids))
+	if contract.awards_trinket(rng):
+		item = campaign_trinket(data.chapter)
 	if item:
 		data.owned_trinkets.append(item.id)
 		# Saved with the reward checkpoint below.
@@ -215,12 +215,17 @@ func lieutenant_choices(pool: Array[BulletDefinition], with_rounds := true) -> A
 	return choices
 
 
+func campaign_trinket(chapter: ChapterData) -> TrinketData:
+	var pool := campaign.collection.campaign_trinkets(chapter, data.eligible_trinket_ids)
+	return TrinketManager.campaign_draw(rng, pool, data.owned_trinkets)
+
+
 ## Boss reward: Uncommon rounds (Rare from chapter 4) or a random trinket.
 func boss_choices(chapter: ChapterData) -> Array[RewardChoice]:
 	var number := chapter_number(chapter)
 	var pool := data.addable(campaign.collection.campaign_ammunition(chapter, data.eligible_ammunition_ids))
 	var choices := RewardChoice.from_bullets(AmmunitionRewards.draw_by_rarity(rng, pool, RewardRules.BOSS_AMMO, RewardRules.boss_rare_chance(number)))
-	var trinket := TrinketManager.random_unowned(data, rng, campaign.collection.campaign_trinkets(chapter, data.eligible_trinket_ids))
+	var trinket := campaign_trinket(chapter)
 	if trinket:
 		choices.append(RewardChoice.item(trinket))
 	return choices
@@ -279,6 +284,9 @@ func claim_reward(index: int, screen: RewardScreen, choices: Array[RewardChoice]
 				if choice.trinket.id not in data.owned_trinkets:
 					data.owned_trinkets.append(choice.trinket.id)
 					campaign.acquire_campaign_reward(Collection.Kind.TRINKET, String(choice.trinket.id), data)
+					# The next town's stock was rolled before the boss card was picked.
+					if data.shop_trinket and data.shop_trinket.id == choice.trinket.id:
+						refresh_shop_trinket()
 			RewardChoice.Kind.ENGRAVE:
 				# Second step: the player picks the round (engrave_requested).
 				screen.show_engraving(data.pouch, data.engravable_slots())
@@ -296,10 +304,16 @@ func claim_engraving(slot: int, screen: RewardScreen, after: Callable = show_tow
 	after.call()
 
 
-func parse_choices(saved: Array) -> Array[RewardChoice]:
+func parse_choices(saved: Array, boss_chapter: ChapterData = null) -> Array[RewardChoice]:
 	var choices: Array[RewardChoice] = []
 	for text in saved:
 		var choice := RewardChoice.parse(str(text))
+		# Legacy saves may reference an owned, merged or removed boss reward.
+		if boss_chapter and str(text).begins_with("trinket:") and (not choice or choice.trinket.id in data.owned_trinkets):
+			var replacement := campaign_trinket(boss_chapter)
+			if not replacement:
+				continue
+			choice = RewardChoice.item(replacement)
 		if choice:
 			choices.append(choice)
 	return choices
@@ -388,7 +402,7 @@ func suspend_active_run() -> Error:
 ## volleys. Nothing carries over from the Campaign. A suspended Last Stand is ended
 ## first and its statistics recorded.
 func start_last_stand() -> Error:
-	if BuildConfig.is_demo or "last_stand" not in campaign.data.profile.unlock_flags:
+	if not BuildConfig.allows_last_stand() or "last_stand" not in campaign.data.profile.unlock_flags:
 		return ERR_UNAUTHORIZED
 	var loadout := StartingLoadout.new(campaign.data.profile, campaign.current_rank(), campaign.data.campaign.starting_loadout)
 	if not loadout.problem.is_empty():
@@ -428,7 +442,7 @@ func start_last_stand() -> Error:
 ## Resumes the suspended Last Stand exactly where it was saved (town, fight or
 ## pending reward). There is no retry: a defeat ends the run.
 func continue_last_stand() -> Error:
-	if BuildConfig.is_demo:
+	if not BuildConfig.allows_last_stand():
 		return ERR_UNAUTHORIZED
 	if active_mode == GameMode.LAST_STAND and is_active():
 		return OK
@@ -801,11 +815,19 @@ func sound(ok: bool, cue: StringName = &"") -> bool:
 
 # --- Town services -------------------------------------------------------------------
 
-func refresh_shop_stock() -> void:
+func refresh_shop_trinket() -> void:
 	# The Gunsmith sells unlocked items only: buying never unlocks anything.
-	data.shop_trinket = TrinketManager.random_unowned(data, rng, TrinketManager.ITEMS.values().filter(
-		func(item: TrinketData) -> bool: return String(item.id) in data.eligible_trinket_ids))
+	var pool := TrinketManager.ITEMS.values().filter(
+		func(item: TrinketData) -> bool: return String(item.id) in data.eligible_trinket_ids)
+	if data.stand:
+		data.shop_trinket = TrinketManager.random_unowned(data, rng, pool)
+	else:
+		data.shop_trinket = TrinketManager.campaign_draw(rng, pool, data.owned_trinkets)
 	data.shop_trinket_sold = false
+
+
+func refresh_shop_stock() -> void:
+	refresh_shop_trinket()
 	data.shop_stock.clear()
 	# Chapter limits apply to the Gunsmith too, whatever is permanently unlocked.
 	var eligible := DuelCatalog.ammunition_for_ids(data.eligible_ammunition_ids).filter(data.chapter.allows_ammunition)
@@ -821,7 +843,7 @@ func refresh_shop_stock() -> void:
 			data.shop_stock.append(offer)
 
 
-## Rounds packed past the revolver's capacity wait in town instead (a starting
+## Rounds packed past the bandolier capacity wait in town instead (a starting
 ## or legacy pouch, a reward or a purchase can own more than it carries).
 func fit_bandolier() -> void:
 	for bullet in data.loadout_rounds().slice(data.pouch_capacity):
@@ -1414,6 +1436,13 @@ func restore_run(state: Dictionary, chapter: ChapterData, stand: LastStandRun = 
 		var bullet := DuelCatalog.bullet_by_id(str(id))
 		if bullet:
 			data.set_packed_quantity(bullet, data.packed_quantity(bullet) - 1)
+	# Older saves may have fewer packed rounds than the current minimum.
+	for bullet in data.loadout_rounds(true):
+		if data.loadout_rounds().size() >= BountyRun.MIN_POUCH:
+			break
+		data.set_packed_quantity(bullet, data.packed_quantity(bullet) + 1)
+	if data.pouch.size() < BountyRun.MIN_POUCH:
+		data.pouch.append_array(DuelCatalog.starting_pouch().slice(data.pouch.size(), BountyRun.MIN_POUCH))
 	for row: Array in state.stock:
 		var offer := AmmunitionOffer.new()
 		offer.bullet = DuelCatalog.bullet_by_id(row[0])
@@ -1424,6 +1453,8 @@ func restore_run(state: Dictionary, chapter: ChapterData, stand: LastStandRun = 
 		data.shop_stock.append(offer)
 	data.shop_trinket = TrinketManager.ITEMS.get(StringName(state.shop_item))
 	data.shop_trinket_sold = state.sold
+	if not stand and not data.shop_trinket_sold and data.shop_trinket and data.shop_trinket.id in data.owned_trinkets:
+		refresh_shop_trinket()
 	bind_wallet()
 	if not stand:
 		campaign.active_attempt = data
@@ -1432,7 +1463,7 @@ func restore_run(state: Dictionary, chapter: ChapterData, stand: LastStandRun = 
 	if not stand and pending.get("boss", false):
 		for beaten in campaign.chapters:
 			if beaten.gang_leader and beaten.gang_leader.id == pending.contract:
-				open_reward(beaten.gang_leader, 0, parse_choices(pending.options), int(pending.money), null, null, true)
+				open_reward(beaten.gang_leader, 0, parse_choices(pending.options, beaten), int(pending.money), null, null, true)
 				return
 	var reward_contracts := chapter.contract_pool + data.lieutenants
 	if stand and chapter.gang_leader:

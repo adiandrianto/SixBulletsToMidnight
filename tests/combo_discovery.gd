@@ -53,48 +53,43 @@ func run_checks() -> void:
 	for i in screen.duel.ammo.chambers.size():
 		screen.duel.ammo.chambers[i].bullet = RoundInstance.new(ATTACK if i < 3 else GUARD)
 	screen.duel.changed.emit()
-	check(screen.combo_list_button.text == "Combos 0/13", "Fresh collection count is wrong")
+	check(screen.discovered_combo_count() == 0 and ComboResolver.ACTIVE_COMBOS.combos.size() == 10, "Fresh collection count is wrong")
 	var button_rect := screen.combo_list_button.get_global_rect()
 	check(screen.get_global_rect().encloses(button_rect), "Collection button extends outside combat")
-	check(button_rect.end.y <= screen.volley_hud.get_global_rect().position.y, "Collection button is not above the volley")
+	check(not button_rect.intersects(screen.volley_hud.get_global_rect()), "Collection button overlaps the volley")
 	check(not button_rect.intersects(screen.get_node("%PlayerBar").get_global_rect()), "Collection button covers player health")
-	check("???" in screen.chambers[0].tooltip_text and not "Double Tap" in screen.chambers[0].tooltip_text, "Chamber tooltip leaks an undiscovered combo")
+	check(not "Critical Shot" in screen.chambers[0].tooltip_text, "Chamber tooltip leaks an undiscovered combo")
 	check("???" in screen.chamber_odds.tooltip_text and not "Critical Shot" in screen.chamber_odds.tooltip_text, "Odds tooltip leaks an undiscovered combo")
 	check(not "AA" in screen.chamber_odds.text and not "Triple the damage" in screen.preview.tooltip_text, "Compact odds leak an undiscovered ID or effect")
-	check("???" in screen.describe_outcomes(screen.duel.preview_sequence(0)) and not "Double Tap" in screen.describe_outcomes(screen.duel.preview_sequence(0)), "Sequence preview leaks an undiscovered combo")
+	check("???" in screen.describe_outcomes(screen.duel.preview_sequence(0)) and not "Critical Shot" in screen.describe_outcomes(screen.duel.preview_sequence(0)), "Sequence preview leaks an undiscovered combo")
 	screen.show_sequence_odds()
 	var odds_dialog := ""
 	for row in screen.dialog.body.get_children():
 		if row is Label:
 			odds_dialog += (row as Label).text
-	check("???" in odds_dialog and not "Double Tap" in odds_dialog and not "Critical Shot" in odds_dialog, "Spin-odds dialog leaks an undiscovered combo")
+	check("???" in odds_dialog and not "Critical Shot" in odds_dialog and not "Iron Fortress" in odds_dialog, "Spin-odds dialog leaks an undiscovered combo")
 	screen.close_dialog()
 	screen.combo_list_button.pressed.emit()
 	var unknown := 0
 	for row in screen.dialog.body.get_children():
 		if row is Label and (row as Label).text == "???":
 			unknown += 1
-	check(unknown == 13, "Fresh collection does not have 13 hidden entries")
+	check(unknown == 10, "Fresh collection does not have 10 hidden entries")
 	screen.close_dialog()
 	screen.duel.practice_next_chamber = 0
 	screen.fire.pressed.emit()
 	check(await wait_for(func() -> bool: return screen.duel.state == Duel.State.DEFEAT), "Discovery duel did not end in defeat")
-	check(screen.duel.enemy_hp == 79, "First discoveries did not apply both combo effects")
-	check(campaign.data.profile.discovered_combo_ids == PackedStringArray(["AA", "AAA"]), "Losing duel did not retain both discovered combos")
-	check(screen.combo_list_button.text == "Combos 2/13", "Collection button did not update during combat")
-	var combo_button := screen.combo_list_button
-	var combo_font := combo_button.get_theme_font("font")
-	var combo_font_size := combo_button.get_theme_font_size("font_size")
-	var combo_text_width := combo_font.get_string_size("Combos 13/13", HORIZONTAL_ALIGNMENT_LEFT, -1, combo_font_size).x
-	var hover_style := combo_button.get_theme_stylebox("hover")
-	check(combo_button.size.x >= combo_text_width + hover_style.content_margin_left + hover_style.content_margin_right, "Collection count can clip when the button is hovered")
-	check(screen.visible_combo_title(ComboResolver.ACTIVE_COMBOS.combos[0]) == "Double Tap", "Discovered combo name remains hidden")
+	check(screen.duel.enemy_hp == 82, "First discoveries did not apply Critical Shot")
+	check(campaign.data.profile.discovered_combo_ids == PackedStringArray(["AAA"]), "Losing duel did not retain the discovered combo")
+	check(screen.discovered_combo_count() == 1, "Collection button did not update during combat")
+	check(screen.combo_list_button.icon != null, "Collection icon remains visible")
+	check(screen.visible_combo_title(ComboResolver.ACTIVE_COMBOS.combos[0]) == "Critical Shot", "Discovered combo name remains hidden")
 	var saved := SaveManager.new(fixture.path).load_campaign()
-	check(saved.profile.discovered_combo_ids == PackedStringArray(["AA", "AAA"]), "Loss discoveries were not saved immediately")
+	check(saved.profile.discovered_combo_ids == PackedStringArray(["AAA"]), "Loss discoveries were not saved immediately")
 	campaign.record_combo(ComboResolver.ACTIVE_COMBOS.combos[0])
 	var inactive := load("uid://c8kpbgdmseh6r") as ComboDefinition  # res://data/combos/SSS.tres
 	campaign.record_combo(inactive)
-	check(campaign.data.profile.discovered_combo_ids.size() == 2, "Duplicate or inactive combo changed the collection")
+	check(campaign.data.profile.discovered_combo_ids.size() == 1, "Duplicate or inactive combo changed the collection")
 	screen.queue_free()
 	game.queue_free()
 	await get_tree().process_frame

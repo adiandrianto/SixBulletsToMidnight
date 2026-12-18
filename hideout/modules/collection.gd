@@ -70,7 +70,7 @@ func add_round(query: Collection, bullet: BulletDefinition) -> void:
 	var id := str(bullet.id)
 	var requirement := query.requirement_text(K.AMMUNITION, id)
 	var locked := not query.is_unlocked(K.AMMUNITION, id)
-	var availability := "Locked  /  %s" % requirement if locked and not bullet.requires_redesign else requirement
+	var availability := "Locked  /  %s" % requirement if locked and not Collection.retired(bullet) else requirement
 	card.set_context(availability, locked)
 	card.set_action("", availability)
 

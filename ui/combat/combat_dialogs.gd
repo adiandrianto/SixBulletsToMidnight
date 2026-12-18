@@ -136,9 +136,9 @@ func show_rewards() -> void:
 		dialog.body.add_child(choice)
 		choice.setup(b)
 		choice.pressed.connect(claim_reward.bind(i))
-		choice.disabled = run.reward_chosen
+		choice.disabled = run.reward_chosen or run.pouch.size() >= BountyRun.MAX_POUCH
 	dialog.button(dialog.body, "Skip rewards", claim_reward.bind(-1)).disabled = run.reward_chosen
-	dialog.line("Optional · remove one round (minimum nine)")
+	dialog.line("Optional · remove one round (minimum %d)" % BountyRun.MIN_POUCH)
 	var row := dialog.row()
 	var titles := PackedStringArray()
 	for b in run.pouch:

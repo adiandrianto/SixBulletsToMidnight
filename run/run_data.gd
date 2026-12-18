@@ -108,7 +108,7 @@ const COPY_LIMITS: Dictionary[BulletDefinition.Rarity, int] = {
 	BulletDefinition.Rarity.RARE: 2,
 }
 var pouch_capacity: int:
-	get: return revolver.pouch_capacity if revolver else 18
+	get: return BountyRun.MAX_POUCH
 var pouch_full: bool:
 	get: return pouch.size() >= pouch_capacity
 

@@ -115,7 +115,7 @@ func refresh_card() -> void:
 	if not context.is_empty():
 		text += "\n" + context
 	tooltip_text = text
-	%Icon.texture = BulletPresentation.CATEGORY_ART.get(bullet.category)
+	%Icon.texture = BulletPresentation.side_art(bullet)
 	%NameLabel.text = bullet.title.trim_suffix(" Round")
 	var engraved := RunData.engraving(bullet)
 	if engraved > 0:

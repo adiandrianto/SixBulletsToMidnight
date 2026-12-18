@@ -1,0 +1,48 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: marshal_of_ash_showdown · Seed: 1361777163 · Result: LOSS (attack: Marshal Ezekiel Ash) in 3 turns · HP 0/39
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters marshal_of_ash_showdown --replay-seed 1361777163
+
+== Turn snapshots and bot actions ==
+T1 | HP 27/39 TP 3 blk 0 psn 0 | Marshal Ezekiel Ash 67/67 blk 0 · ATTACK 0×1; Ash Deputy 9/9 blk 0 · ATTACK 0×1; Ash Deputy 9/9 blk 0 · ATTACK 0×1 | [Counter* Recovery Fortified Lucky Deadeye Fire]
+  · target 1
+  · Quick Load [(1, 2), (0, 1)]
+  · Quick Load [(1, 1), (0, 2)]
+  · target 2
+T2 | HP 9/39 TP 4 blk 0 psn 0 | Marshal Ezekiel Ash 67/67 blk 0 · ATTACK 10×1; Ash Deputy down; Ash Deputy down | [Counter* Heavy Deadeye Medic Standard Fire]
+  · Quick Load [(1, 0), (0, 4)]
+  · Quick Load [(1, 1), (0, 5)]
+T3 | HP 6/39 TP 4 blk 0 psn 0 | Marshal Ezekiel Ash 57/67 blk 0 · ATTACK 9×2; Ash Deputy down; Ash Deputy down | [Counter* Heavy Heavy Medic Heavy Fortified]
+  · Quick Load [(1, 0), (0, 3)]
+
+== Combat log ==
+Duel begins against Marshal Ezekiel Ash, Ash Deputy, Ash Deputy.
+Ash Deputy · Block 4 × 1
+Target · Ash Deputy
+Copper Casing activated.
+Used Quick Load for 0 TP.
+Used Quick Load for 1 TP.
+T1 · #3 Wild Round — damage 3
+T1 · #4 Lucky Round — damage 6
+Target · Ash Deputy
+T1 · #5 Deadeye Round — damage 3
+Lucky Horseshoe activated.
+T1 shot 3 | Critical Shot | Wild -> Attack -> Attack. Triple the damage of the last bullet
+T1 | Volley [Wild -> Attack -> Attack] | Critical Shot
+Marshal Ezekiel Ash · Attack 9 × 2
+Auto reload · 3 chambers refilled.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+Used Quick Load for 1 TP.
+T2 · #3 Deadeye Round — damage 7
+T2 · #4 Medic Round — healing 4
+T2 · #5 Counter Round — block 3, counter 3
+T2 | Volley [Attack -> Recovery -> Guard] | No combo
+Marshal Ezekiel Ash · Attack 10 × 1
+Auto reload · 3 chambers refilled.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+T3 · #5 Heavy Round — damage 5
+T3 · #6 Fortified Round — block 6
+T3 · #1 Counter Round — block 6, counter 6
+T3 | Volley [Attack -> Guard -> Guard] | No combo
+Marshal Ezekiel Ash · Attack 9 × 2

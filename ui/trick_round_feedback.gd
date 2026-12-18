@@ -84,7 +84,7 @@ func bind_art(actor: Node2D, slot: Control, round: RoundInstance) -> void:
 	var art: TextureRect
 	if slot is Reserve:
 		art = TextureRect.new()
-		art.texture = Reserve.CATEGORY_ART[round.definition.category]
+		art.texture = BulletPresentation.side_art(round.definition)
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		art.stretch_mode = (slot as Reserve).stretch_mode as TextureRect.StretchMode
 	else:

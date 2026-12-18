@@ -55,7 +55,7 @@ func prepare_odds() -> void:
 		screen.debug.set_slot(d.ammo, i, DuelCatalog.BULLETS[id - 1] if id else null)
 	d.changed.emit()
 
-## Chambers 5, 0, 1 hold three Guards: Iron Wall on shot 2 only.
+## Chambers 5, 0, 1 hold three Guards: Iron Fortress on shot 3.
 func prepare_animated_combo() -> void:
 	prepare_odds()
 	screen.debug.set_slot(d.ammo, 5, DuelCatalog.BULLETS[2])
@@ -126,12 +126,12 @@ func spin_sequence() -> void:
 		check(d.turn == 1 and d.combos.recent.size() == offset + 1 and d.ammo.chambers[index].bullet == null, "One shot resolves per step, before the enemy acts")
 		check(screen.fire.disabled and trick(REROLL).disabled and screen.revolver_firing and not screen.wheel.visible, "Controls stay locked while the shooting revolver is shown")
 		if offset == 1:
-			check(result[1] != null and result[1].id == &"C15", "Second Guard resolves Iron Wall")
+			check(result[1] == null, "Two Guards do not trigger a combo")
 		elif offset == 2:
-			check(d.resolved_combo != null and d.resolved_combo.id == &"C15" and shot.combo == null, "Third Guard keeps Iron Wall resolved without replaying it")
+			check(d.resolved_combo != null and d.resolved_combo.id == &"GGG" and shot.combo == d.resolved_combo, "Third Guard resolves Iron Fortress")
 	var reached := await wait_until(func() -> bool: return d.state == Duel.State.PLAYER_PREPARATION and d.turn == 2)
 	check(reached and d.combos.recent.size() == 3, "Animation resolves exactly one three-shot volley, then the next turn")
-	check(d.combos.recent[1].combo.id == &"C15" and d.combos.recent[2].combo == null, "Only the winning combo is awarded")
+	check(d.combos.recent[1].combo == null and d.combos.recent[2].combo.id == &"GGG", "Only the winning combo is awarded")
 	check(screen.reload_tween != null and screen.fire.disabled, "Automatic refill plays feedback with controls locked")
 	var playlist: AudioStreamRandomizer = screen.reload_sfx.stream
 	var hammers := true

@@ -3,7 +3,9 @@ extends RefCounted
 
 static var DEFAULT_PATH := BuildConfig.save_path
 const COUNTERS := [&"total_attempts", &"total_victories", &"hunter_xp", &"hunter_rank", &"highest_completed_chapter", &"last_stand_personal_best", &"campaign_victories", &"last_stand_runs", &"last_stand_best_cycle"]
-const REMOVED_TRINKETS := ["tooth", "cylinder"]
+const REMOVED_COMBOS := ["AA", "C15", "FF", "RR", "FA"]
+const RENAMED_COMBOS := {"PP": "FPP", "BB": "FBB"}
+const REMOVED_TRINKETS := ["tooth", "cylinder", "resolve"]
 const ID_LISTS := [&"unlocked_chapter_ids", &"completed_chapter_ids", &"unlocked_ammunition_ids",
 	&"unlocked_trinket_ids", &"unlocked_revolver_ids", &"unlocked_trick_ids", &"completed_onboarding_milestones",
 	&"discovered_combo_ids", &"unlock_flags", &"first_clear_bonus_chapter_ids"]
@@ -92,6 +94,14 @@ func read_campaign(source: String) -> CampaignData:
 		return null
 	result.campaign.chapter_checkpoint = entry.duplicate(true)
 	for state in [result.campaign.checkpoint, result.campaign.chapter_checkpoint]:
+		if state.has("combos"):
+			for id in REMOVED_COMBOS:
+				state.combos.erase(id)
+			for id in RENAMED_COMBOS:
+				if state.combos.has(id):
+					var renamed: String = RENAMED_COMBOS[id]
+					state.combos[renamed] = int(state.combos.get(renamed, 0)) + int(state.combos[id])
+					state.combos.erase(id)
 		for key in ["owned_trinkets", "equipped_trinkets", "eligible_trinkets", "new_trinkets"]:
 			if state.has(key):
 				state[key] = migrate_trinkets(state[key])
@@ -105,6 +115,15 @@ func read_campaign(source: String) -> CampaignData:
 			elif state.pending.item in REMOVED_TRINKETS:
 				state.pending.item = ""
 			state.pending.options = migrate_trinkets(state.pending.options, "trinket:")
+	# Preserve discoveries when a status combo gains its Focus opener.
+	var discoveries := PackedStringArray()
+	for id in result.profile.discovered_combo_ids:
+		if id in REMOVED_COMBOS:
+			continue
+		var current: String = RENAMED_COMBOS.get(id, id)
+		if current not in discoveries:
+			discoveries.append(current)
+	result.profile.discovered_combo_ids = discoveries
 	result.profile.unlocked_trinket_ids = PackedStringArray(migrate_trinkets(result.profile.unlocked_trinket_ids))
 	if result.last_stand:
 		result.last_stand.owned_trinkets = PackedStringArray(migrate_trinkets(result.last_stand.owned_trinkets))

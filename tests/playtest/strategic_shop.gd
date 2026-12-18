@@ -17,11 +17,9 @@ func _init(state: RunData, player: PlaytestProfile) -> void:
 			tricks.append(trick.kind)
 
 func item_value(id: StringName, _worn: Array, rounds: Array) -> float:
-	var guards := 0
 	var heals := 0
 	var poisons := 0
 	for b: BulletDefinition in rounds:
-		guards += int(b.category == C.GUARD)
 		heals += int(b.effect == E.HEAL)
 		poisons += int(b.effect == E.POISON)
 	match id:
@@ -32,7 +30,6 @@ func item_value(id: StringName, _worn: Array, rounds: Array) -> float:
 		&"spur": return 4 if TrickDefinition.Kind.SWITCHEROO in tricks else 0
 		&"watch": return 7 if profile.use_tricks else 0
 		&"fang": return minf(8, poisons * 4)
-		&"resolve": return minf(9, guards * 1.5) if guards >= 2 else 0
 		&"medal": return minf(9, heals * 2)
 		&"flask": return 10 if data.hp < data.max_hp else 6
 		&"bandolier": return 5 if profile.use_tricks else 1
@@ -81,13 +78,11 @@ func wear(ids: Array) -> void:
 			TrinketManager.equip(data, id, data.equipped_trinkets.size())
 
 ## The first few guard and recovery rounds protect against poor draws.
-## Same-category pairs and triples support volley combos.
+## Same-category triples support volley combos.
 func value(b: BulletDefinition, count: int) -> float:
 	var score := PlaytestShopper.bullet_score(b, profile)
 	if b.category == C.GUARD:
 		score += 3.0 if count < 4 else 0.0
-		if &"resolve" in data.equipped_trinkets:
-			score += 1.0
 	if b.effect == E.HEAL:
 		score += 3.0 if count < 3 else 0.0
 		if &"medal" in data.equipped_trinkets:

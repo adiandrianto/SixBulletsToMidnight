@@ -17,7 +17,6 @@ enum Rarity { COMMON, UNCOMMON, RARE }
 @export_multiline var description: String
 
 @export var minimum_hunter_rank: HunterRankData
-@export var requires_redesign := false
 ## Permanent unlock rule. Empty: legacy rule from minimum_hunter_rank and the starting pouch.
 @export var unlock: UnlockRule
 

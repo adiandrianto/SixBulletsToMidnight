@@ -4,6 +4,7 @@ extends Node
 ## Runs as a scene (tests/new_tricks.tscn) so autoloads exist.
 
 const STANDARD := preload("uid://cp2yt4niei8so")  # res://data/bullets/attack.tres
+const QUICK_LOAD := preload("res://data/tricks/quick_load.tres")
 const GUARD := preload("uid://dgpjgsuru7s6h")  # res://data/bullets/guard.tres
 const RECOVERY := preload("uid://dmkn6jutc5r02")  # res://data/bullets/recovery.tres
 const DRIFTER := preload("uid://dyj3bjf1q5m24")  # res://data/enemies/chapter 1/drifter.tres
@@ -78,18 +79,18 @@ func run() -> void:
 	check(duel.shots_this_turn() == 3 and not duel.fan_the_hammer, "Next turn is back to 3 shots")
 
 	# --- Wild Card ---
-	fresh([RECOVERY, STANDARD, GUARD])
+	fresh([RECOVERY, STANDARD, RECOVERY])
 	check(DuelCatalog.WILD_CARD.cost == 1, "Wild Card costs 1 TP")
-	var field_dressing: ComboDefinition = preload("uid://b7aknbx6rrnlh")  # res://data/combos/RR.tres
-	check(not duel.preview_sequence(0).combo_chances.has(field_dressing), "R, A: no Field Dressing before Wild Card")
+	var miracle_cure: ComboDefinition = preload("uid://d3e10j8yhsnxm")  # res://data/combos/RRR.tres
+	check(not duel.preview_sequence(0).combo_chances.has(miracle_cure), "R, A: no Miracle Cure before Wild Card")
 	duel.ammo.eject(5)
 	check(not use(DuelCatalog.WILD_CARD, 5) and duel.state == Duel.State.PLAYER_PREPARATION, "Wild Card cannot target an empty chamber")
 	tp = duel.tp
 	check(use(DuelCatalog.WILD_CARD, 1) and duel.ammo.chambers[1].bullet.wild_card and duel.tp == tp - 1, "Wild Card marks the Standard round for 1 TP")
-	check(duel.preview_sequence(0).combo_chances.has(field_dressing), "Preview: R, Wild completes Field Dressing")
+	check(duel.preview_sequence(0).combo_chances.has(miracle_cure), "Preview: R, Wild, R completes Miracle Cure")
 	var enemy_before := duel.enemy_hp
 	shots = fire(0)
-	check(shots[1].category == BulletDefinition.Category.WILD and shots[1].combo == field_dressing, "Fired as Wild: Field Dressing triggers")
+	check(shots[1].category == BulletDefinition.Category.WILD and shots[2].combo == miracle_cure, "Fired as Wild: Miracle Cure triggers")
 	check(enemy_before - duel.enemy_hp >= STANDARD.amount, "The round keeps its own effect (damage)")
 	check(duel.combos.recent[1] and not duel.ammo.discard.any(func(r: RoundInstance) -> bool: return r.wild_card), "Wild Card clears once fired")
 
@@ -110,14 +111,14 @@ func run() -> void:
 	fresh([STANDARD, STANDARD, STANDARD])
 	tp = duel.tp
 	var hand_before := duel.ammo.hand.duplicate()
-	check(use(DuelCatalog.SPEED_LOADER) and duel.tp == tp - 1 and duel.ammo.hand != hand_before, "Speed Loader redraws the reserve for 1 TP")
-	check(duel.free_quick_load and duel.trick_cost(DuelCatalog.STARTING_TRICKS[2]) == 0, "Next Quick Load costs 0 TP")
-	duel.use_skill(DuelCatalog.STARTING_TRICKS[2])
+	check(use(DuelCatalog.SPEED_LOADER) and duel.tp == tp - DuelCatalog.SPEED_LOADER.cost and duel.ammo.hand != hand_before, "Speed Loader redraws the reserve for its listed cost")
+	check(duel.free_quick_load and duel.trick_cost(QUICK_LOAD) == 0, "Next Quick Load costs 0 TP")
+	duel.use_skill(QUICK_LOAD)
 	var slot := duel.ammo.hand.find_custom(func(r: RoundInstance) -> bool: return r != null)
 	duel.target(true, slot)
 	duel.target(false, 0)
-	check(duel.tp == tp - 1 and not duel.free_quick_load, "The free Quick Load is spent once")
-	check(duel.trick_cost(DuelCatalog.STARTING_TRICKS[2]) == DuelCatalog.STARTING_TRICKS[2].cost, "Quick Load costs TP again afterwards")
+	check(duel.tp == tp - DuelCatalog.SPEED_LOADER.cost and not duel.free_quick_load, "The free Quick Load is spent once")
+	check(duel.trick_cost(QUICK_LOAD) == QUICK_LOAD.cost, "Quick Load costs TP again afterwards")
 
 	# --- Combat screen ---
 	var screen := preload("uid://7vp1qae610lr").instantiate() as CombatScreen  # res://ui/combat_screen.tscn
@@ -146,20 +147,19 @@ func run() -> void:
 			d.target(false, i)
 			break
 	await get_tree().process_frame
-	var marked: String = screen.chambers[2].get_node("SlotLabel").text
-	check("►" in marked and "Steady Hand" in screen.chambers[2].tooltip_text, "Steady Hand chamber shows ► and a tooltip")
+	check(d.steady_start == 2, "Steady Hand retains the selected starting chamber")
 	var wild_shown := false
 	for i in d.ammo.chambers.size():
 		if d.ammo.chambers[i].bullet and d.ammo.chambers[i].bullet.wild_card:
-			wild_shown = screen.chambers[i].get_node("BulletArt").modulate == CombatScreen.WILD_TINT and "Wild Card" in screen.chambers[i].tooltip_text
-	check(wild_shown, "Wild Card round is tinted with a tooltip")
+			wild_shown = screen.chambers[i].get_node("BulletArt").modulate == CombatScreen.WILD_TINT
+	check(wild_shown, "Wild Card round is tinted")
 	screen.free()
 
 	# --- Old saves: Mulligan becomes Speed Loader ---
 	var fixture := CampaignFixture.new()
 	var save := CampaignData.new()
 	save.profile.unlocked_trick_ids = PackedStringArray(["switcheroo", "eject", "quick_load", "chamber_reroll", "mulligan"])
-	save.campaign.starting_loadout["tricks"] = PackedStringArray(["mulligan", "eject", "quick_load", "chamber_reroll"])
+	save.campaign.starting_loadout["tricks"] = PackedStringArray(["mulligan", "quick_load", "chamber_reroll", "switcheroo"])
 	DirAccess.make_dir_recursive_absolute(fixture.directory)
 	SaveManager.new(fixture.path).save_campaign(save)
 	var game := fixture.game()

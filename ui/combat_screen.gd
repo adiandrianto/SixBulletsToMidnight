@@ -256,7 +256,6 @@ func _ready() -> void:
 	create_playback(&"atmosphere", &"first_shot_marker")
 	hand_animation.animation_finished.connect(volley.on_attack_ui_animation_finished)
 	hand_animation.animation_finished.connect(volley.on_cylinder_spin_finished)
-	add_boss_modifier_badges()
 	refresh_trinket_slots()
 	duel.trinkets.activated.connect(func(item: TrinketData) -> void:
 		if duel.resolved_combo == null:
@@ -361,18 +360,6 @@ func create_playback(library: StringName, autoplay: StringName = &"") -> Animati
 	playback.autoplay = autoplay
 	add_child(playback, false, Node.INTERNAL_MODE_BACK)
 	return playback
-
-
-func add_boss_modifier_badges() -> void:
-	for modifier in duel.boss_modifiers:
-		var badge := TextureRect.new()
-		badge.texture = modifier.icon
-		badge.custom_minimum_size = Vector2(12, 12)
-		badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		badge.tooltip_text = modifier.title + "\n" + modifier.description
-		%EnemyName.get_parent().add_child(badge)
-
 
 ## Roots whose input is suppressed while the attack layout is shown.
 func attack_input_roots() -> Array[Control]:
@@ -886,8 +873,8 @@ func refresh_enemy_sprites() -> void:
 	enemy_sprites.refresh()
 
 
-func enemy_take_hit(amount: int, tier: int, enemy_index := 0, category := -1) -> void:
-	hit_feedback.enemy_take_hit(amount, tier, enemy_index, category)
+func enemy_take_hit(amount: int, tier: int, enemy_index := 0, shot: ShotRecord = null) -> void:
+	hit_feedback.enemy_take_hit(amount, tier, enemy_index, shot)
 
 
 func hit_feedback_duration(tier: int) -> float:

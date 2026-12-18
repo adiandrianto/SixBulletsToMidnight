@@ -23,7 +23,7 @@ func exercise() -> void:
 	var runs: RunManager = game.get_node("RunManager")
 	var manager := runs.campaign
 	var defaults := StartingPouch.default_ids()
-	check(defaults.size() == 12 and not disk.load_campaign().starting_loadout.has("pouch") and manager.data.hunter_xp == 200 and manager.data.starting_loadout.has("tricks"), "Invalid legacy pouch repaired without losing career")
+	check(defaults.size() == BountyRun.MIN_POUCH and not disk.load_campaign().starting_loadout.has("pouch") and manager.data.hunter_xp == 200 and manager.data.starting_loadout.has("tricks"), "Invalid legacy pouch repaired without losing career")
 	var limits := [0, 1, 2, 3, 4, 4]
 	var budgets := [0, 2, 3, 4, 5, 6]
 	var unlocked := CampaignData.new()
@@ -79,13 +79,13 @@ func exercise() -> void:
 	check(not StartingPouch.new(over, unlocked.profile, manager.ranks.back()).problem.is_empty(), "Ineligible Insurance rejected even when owned")
 	over = defaults.duplicate()
 	over.append("1")
-	check(not manager.save_pouch(over).is_empty(), "Thirteenth slot rejected")
+	check(not manager.save_pouch(over).is_empty(), "Extra slot rejected")
 	var home := runs.current as HuntersHideout
 	home.navigation.item_selected.emit(2)
 	var editor := home.module
 	var incendiary := DuelCatalog.bullet_by_id("9")
 	var basic := DuelCatalog.bullet_by_id("3")
-	check(editor.get_node("%Slots").get_child_count() == 12 and not editor.cards[DuelCatalog.bullet_by_id("17")].visible, "Editor shows 12 slots and only eligible replacements")
+	check(editor.get_node("%Slots").get_child_count() == BountyRun.MIN_POUCH and not editor.cards[DuelCatalog.bullet_by_id("17")].visible, "Editor shows starter slots and only eligible replacements")
 	editor.cards[incendiary].pressed.emit()
 	var custom := defaults.duplicate()
 	custom[0] = "9"
@@ -103,13 +103,13 @@ func exercise() -> void:
 	game = fixture.hunt()
 	root.add_child(game)
 	runs = game.get_node("RunManager")
-	check(runs.data.pouch.size() == 12 and runs.data.pouch[0] == incendiary, "Relaunched hunt uses saved pouch")
+	check(runs.data.pouch.size() == BountyRun.MIN_POUCH and runs.data.pouch[0] == incendiary, "Relaunched hunt uses saved pouch")
 	runs.current.contract_selected.emit(runs.offered[0])
 	var combat := runs.current as CombatScreen
 	combat.combat_finished.emit(true, 15, combat.duel.pouch)
 	await process_frame
 	runs.current.choice_requested.emit(0)
-	check(runs.data.pouch.size() == 13 and disk.load_campaign().starting_loadout["pouch"] == custom, "Reward isolated to active run")
+	check(runs.data.pouch.size() == BountyRun.MIN_POUCH + 1 and disk.load_campaign().starting_loadout["pouch"] == custom, "Reward isolated to active run")
 	runs.start_run()
 	check(runs.data.pouch == runs.campaign.validate_pouch(custom).rounds, "Fresh hunt discards acquired round")
 	var before := runs.data

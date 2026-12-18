@@ -34,9 +34,9 @@ func run() -> void:
 		unique_active[combo] = true
 	check(lab.enabled_combos().size() == unique_active.size(), "The %d active combos start switched on" % unique_active.size())
 	check(lab.change_count() == 0, "No changes on open")
-	var double_tap = entry(lab, "Double Tap")
-	var saved_double_tap: int = double_tap.source.amount
-	check(double_tap.sequence_text == "A → A" and double_tap.effect_text == "+%d damage" % saved_double_tap, "Double Tap shown as A → A, +%d damage" % saved_double_tap)
+	var deadeye = entry(lab, "Deadeye")
+	var saved_deadeye: int = deadeye.source.amount
+	check(deadeye.sequence_text == "F → A → A" and deadeye.effect_text == "+%d damage" % saved_deadeye, "Deadeye shown as F → A → A, +%d damage" % saved_deadeye)
 	var breath = entry(lab, "Breath Hold")
 	check(breath and breath.sequence_text == "E → A" and breath.effect_text == "+final shot damage", "Breath Hold appears in the Lab with E and the existing final shot reward")
 	var empty_sequence := ComboText.parse_sequence("EMPTY -> ATTACK")
@@ -47,7 +47,7 @@ func run() -> void:
 	var status_duel := Duel.new()
 	status_duel.start(DuelCatalog.ENEMIES[0], 40, 1)
 	var status_effects := preload("uid://b0yj4q21anf4p")  # res://combat/combo_effects.gd
-	for path in ["res://data/combos/PP.tres", "res://data/combos/BB.tres"]:
+	for path in ["res://data/combos/FPP.tres", "res://data/combos/FBB.tres"]:
 		var combo := load(path) as ComboDefinition
 		var parsed := ComboText.parse_effect("+1 block " + ComboText.effect_of(combo) + " +1 TP")
 		check(parsed.ok and parsed.reward == combo.reward and parsed.amount == combo.amount
@@ -71,15 +71,15 @@ func run() -> void:
 	# Three existing combos and one new one ("Lab Probe", F → F → A).
 	var others := 0
 	for e in lab.entries:
-		others += int(e.enabled and e.combo.title not in ["Double Tap", "Iron Wall", "Field Dressing"])
-	var list := "Sequence\tCombo\tEffect\nA → A\tDouble Tap\t+%d damage\nG → G\tIron Wall\t+6 block\nR → R\tField Dressing\t+3 heal\nF → F → A\tLab Probe\t+2 TP\n" % (saved_double_tap + 1)
+		others += int(e.enabled and e.combo.title not in ["Deadeye", "Iron Fortress", "Miracle Cure"])
+	var list := "Sequence\tCombo\tEffect\nF → A → A\tDeadeye\t+%d damage\nG → G → G\tIron Fortress\t+6 block\nR → R → R\tMiracle Cure\t+3 heal\nF → F → A\tLab Probe\t+2 TP\n" % (saved_deadeye + 1)
 	var summary: String = lab.import_list(list, true)
 	check(summary.begins_with("Imported 4 rows: 3 updated, 1 new, %d switched off" % others), summary)
 	check(lab.enabled_combos().size() == 4, "Only the pasted combos are on")
-	var concentration = entry(lab, "Lab Probe")
-	check(concentration and concentration.is_new() and Array(concentration.combo.pattern) == [3, 3, 0] and concentration.combo.reward == ComboDefinition.Reward.TP and concentration.combo.amount == 2, "Lab Probe added as F → F → A, +2 TP")
-	check(Array(entry(lab, "Field Dressing").combo.pattern) == [2, 2], "Field Dressing updated to R → R")
-	check(double_tap.combo.amount == saved_double_tap + 1 and double_tap.source.amount == saved_double_tap, "Edits change the working copy, not the saved resource")
+	var probe = entry(lab, "Lab Probe")
+	check(probe and probe.is_new() and Array(probe.combo.pattern) == [3, 3, 0] and probe.combo.reward == ComboDefinition.Reward.TP and probe.combo.amount == 2, "Lab Probe added as F → F → A, +2 TP")
+	check(Array(entry(lab, "Miracle Cure").combo.pattern) == [2, 2, 2], "Miracle Cure updated to R → R")
+	check(deadeye.combo.amount == saved_deadeye + 1 and deadeye.source.amount == saved_deadeye, "Edits change the working copy, not the saved resource")
 	lab.import_list("A → Q\tBroken\t+1 damage", false)
 	check(not entry(lab, "Broken").error.is_empty(), "Bad sequence is flagged")
 	lab.entries.erase(entry(lab, "Broken"))
@@ -109,18 +109,18 @@ func run() -> void:
 		for id in battle.combos:
 			saved_seen[id] = true
 	var saved_only := saved_seen.keys().filter(func(id: StringName) -> bool: return switched_off.has(id))
-	check(not saved_only.is_empty() and not saved_seen.has(concentration.combo.id), "Saved-combo run uses the saved list")
+	check(not saved_only.is_empty() and not saved_seen.has(probe.combo.id), "Saved-combo run uses the saved list")
 	check(lab.baseline_run.battles[0].seed_value == edited.battles[0].seed_value, "Both runs use the same seeds")
 	check(lab.results_tree.get_root().get_child_count() >= 2, "Results table filled")
 	check(lab.results_tree.get_root().get_child(0).get_text(4).ends_with("pp") or lab.results_tree.get_root().get_child(0).get_text(4).contains("pp "), "Win change vs saved shown: %s" % lab.results_tree.get_root().get_child(0).get_text(4))
 	lab.group_menu.select(5)
 	lab.refresh_results()
 	check(lab.results_tree.get_root().get_child_count() == 3, "Grouping by enemy: total + 2 enemies")
-	var rate_text: String = concentration.item.get_text(5)
-	check(not rate_text.is_empty(), "Per-turn rate shown for Concentration: %s" % rate_text)
+	var rate_text: String = probe.item.get_text(5)
+	check(not rate_text.is_empty(), "Per-turn rate shown for Lab Probe: %s" % rate_text)
 
-	# A huge Double Tap must move the win rate: edits really reach combat.
-	lab.set_entry_text(double_tap, "A → A", "+60 damage")
+	# A huge Deadeye must move the win rate: edits really reach combat.
+	lab.set_entry_text(deadeye, "F → A → A", "+60 damage")
 	lab.compare_box.button_pressed = false
 	for id in lab.encounter_boxes:
 		lab.encounter_boxes[id].button_pressed = id == "hangman"
@@ -131,7 +131,7 @@ func run() -> void:
 	for battle: PlaytestBattle in buffed.battles:
 		wins += int(battle.won)
 		turns += battle.turns
-	check(float(turns) / buffed.battles.size() < 5.0 and wins >= 28, "+60 Double Tap kills Hangman fast (%d/30 wins, %.1f turns)" % [wins, float(turns) / buffed.battles.size()])
+	check(float(turns) / buffed.battles.size() < 5.0 and wins >= 28, "+60 Deadeye kills Hangman fast (%d/30 wins, %.1f turns)" % [wins, float(turns) / buffed.battles.size()])
 
 	var csv: String = lab.export_csv()
 	check(FileAccess.file_exists(csv) and FileAccess.get_file_as_string(csv).split("\n").size() > 30, "CSV export written")

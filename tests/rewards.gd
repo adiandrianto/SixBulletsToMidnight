@@ -68,6 +68,7 @@ func campaign_rewards() -> void:
 	await get_tree().process_frame
 	var run := manager.data
 	check(manager.current is TownHub, "Campaign opens in town")
+	check_trinket_rolls(manager)
 
 	# Regular bounty: two rounds.
 	var town := manager.current as TownHub
@@ -76,6 +77,7 @@ func campaign_rewards() -> void:
 	combat.combat_finished.emit(true, 20, combat.duel.pouch)
 	await get_tree().process_frame
 	var screen := manager.current as RewardScreen
+	check(run.owned_trinkets.is_empty(), "Regular bounties never grant a trinket")
 	check(screen != null and screen.choices.size() == RewardRules.REGULAR_AMMO and screen.only_rounds(), "Regular bounty offers %d rounds" % RewardRules.REGULAR_AMMO)
 	if screen:
 		screen.choice_requested.emit(AmmunitionRewards.SKIP)
@@ -134,5 +136,48 @@ func campaign_rewards() -> void:
 	var state := manager.run_snapshot({}, &"")
 	check(int(state.engravings[slot]) == 1, "Engraving is saved with the run")
 
+	# Leave only Copper Casing in the chapter 1 pool for the free drop.
+	run.owned_trinkets.assign([&"badge"])
+	var restored := manager.parse_choices(["trinket:badge"], run.chapter)
+	check(restored.size() == 1 and restored[0].trinket.id == &"casing", "Saved boss cards cannot duplicate owned trinkets")
+	manager.rng.seed = 13
+	manager.show_reward(run.lieutenants[0], 0, 0, null)
+	check(run.owned_trinkets == [&"badge", &"casing"], "Lieutenant grants an unowned trinket alongside the cards")
+	check(not run.shop_trinket or run.shop_trinket.id not in run.owned_trinkets, "Shop excludes free drops")
+	check(manager.campaign_trinket(run.chapter) == null, "Exhausted chapter pool never repeats")
+	check(manager.parse_choices(["trinket:badge"], run.chapter).is_empty(), "No duplicate saved card when the pool is exhausted")
+	# Simulate the next town rolling the same item as a boss card.
+	run.shop_trinket = TrinketManager.ITEMS[&"flask"]
+	screen = manager.open_reward(run.chapter.gang_leader, 0, [RewardChoice.item(run.shop_trinket)], 0, null, null, true)
+	screen.choice_requested.emit(0)
+	check(&"flask" in run.owned_trinkets and run.shop_trinket and run.shop_trinket.id not in run.owned_trinkets, "Boss pickup replaces a conflicting shop offer")
+	run.owned_trinkets.assign(TrinketManager.ITEMS.keys())
+	manager.refresh_shop_trinket()
+	check(run.shop_trinket == null, "No shop offer after all trinkets are owned")
+
 	game.free()
 	fixture.clean()
+
+
+func check_trinket_rolls(manager: RunManager) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 472
+	var drops := 0
+	var trials := 0
+	for chapter in manager.campaign.chapters:
+		for elite in chapter.lieutenant_pool:
+			var successes := 0
+			for i in 1000:
+				successes += int(elite.awards_trinket(rng))
+			check(successes > 140 and successes < 260, "%s uses the Lieutenant chance" % elite.id)
+			drops += successes
+			trials += 1000
+	check(absf(float(drops) / trials - 0.20) < 0.015, "One in five Lieutenant victories grants a trinket")
+	var counts := [0, 0, 0]
+	var pool := TrinketManager.ITEMS.values()
+	for i in 10000:
+		var item := TrinketManager.campaign_draw(rng, pool, [])
+		counts[item.rarity] += 1
+	print("Lieutenant drops %d/%d, rarity draws %s" % [drops, trials, counts])
+	for rarity in 3:
+		check(absi(counts[rarity] - [6000, 3000, 1000][rarity]) < 200, "Rarity %d is weighted independently of pool size" % rarity)

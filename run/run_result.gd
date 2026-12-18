@@ -82,7 +82,7 @@ func show_campaign_victory(data: RunData) -> void:
 	%Duration.text = "%s" % format_duration(data.elapsed_seconds)
 	show_money(data)
 	%DefeatedBy.visible = true
-	%DefeatedBy.text = "The Gang Leaders are done. Last Stand stays open."
+	%DefeatedBy.text = "All Gang Leaders defeated."
 	show_progression(data)
 	%Retry.text = "Hunt Again"
 	%Retry.tooltip_text = "Replay the Campaign from Chapter 1. Unlocks and Hunt Rank are kept."

@@ -84,7 +84,7 @@ func run() -> void:
 	check(not screen.tricks[0].disabled, "Reload completion restores usable icons")
 
 	var custom := REROLL.duplicate() as TrickDefinition
-	custom.icon = preload("uid://h4fplgfygyo7")  # res://icon.svg
+	custom.icon = preload("res://assets/shield_icon.png")
 	check(d.assign_tricks([custom]), "Resource instances can be assigned")
 	check(screen.tricks[0].texture_normal == custom.icon, "The prefab uses the assigned definition's icon")
 	check(screen.tricks[0].icon == custom.icon, "The equipped icon populates the exported field")

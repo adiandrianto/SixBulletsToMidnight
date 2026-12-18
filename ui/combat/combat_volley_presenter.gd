@@ -301,7 +301,7 @@ func show_shot(shot: ShotRecord, _candidate: ComboDefinition) -> void:
 	else:
 		show_revolver_aim()
 	# Ammunition damage is presented once; combo feedback waits for resolution.
-	var outcome := screen.hit_feedback.flush_shot_damage(shot.category)
+	var outcome := screen.hit_feedback.flush_shot_damage(shot)
 	if not outcome[0]:
 		var caption: String = "JAMMED" if shot.jammed else "EMPTY" if shot.misfire else "BLOCKED" if outcome[1] else BulletDefinition.Category.keys()[shot.category]
 		screen.hit_feedback.show_shot_cue(shot, caption.to_upper())

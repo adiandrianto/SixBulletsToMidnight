@@ -42,7 +42,7 @@ func setup(definition: BulletDefinition) -> void:
 	bullet = definition
 
 func refresh_display() -> void:
-	icon = CATEGORY_ART.get(bullet.category) if bullet else null
+	icon = BulletPresentation.side_art(bullet)
 	texture_normal = icon
 	var category := BulletPresentation.category(bullet) if bullet else ""
 	tooltip_text = TooltipHelper.colorize("%s - %s\n%s" % [bullet.title, category, bullet.description]) if bullet else "Empty reserve"

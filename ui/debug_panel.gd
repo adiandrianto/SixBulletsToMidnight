@@ -67,7 +67,8 @@ func populate(screen: CombatScreen, view: DuelDialog) -> void:
 	line = view.row()
 	var bullet_pick := view.choices(line, titles)
 	view.button(line, "Add", func() -> void:
-		d.pouch.append(DuelCatalog.BULLETS[bullet_pick.selected])
+		if d.pouch.size() < BountyRun.MAX_POUCH:
+			d.pouch.append(DuelCatalog.BULLETS[bullet_pick.selected])
 		screen.show_debug())
 	view.button(line, "Remove one", func() -> void:
 		if d.pouch.size() > BountyRun.MIN_POUCH:

@@ -125,6 +125,7 @@ func display(source: Duel) -> void:
 				var shot := ShotRecord.new()
 				shot.misfire = chamber.bullet == null
 				if chamber.bullet:
+					shot.bullet_id = chamber.bullet.definition.id
 					shot.category = BulletDefinition.Category.WILD if chamber.bullet.wild_card else chamber.bullet.definition.category
 				show_tile(index, shot, chamber.modifier == Chamber.Modifier.GOLDEN, false, false, "Upcoming: " + category_name(shot.category, shot.misfire))
 			else:
@@ -135,7 +136,7 @@ func show_tile(index: int, shot: ShotRecord, golden: bool, fired: bool, current:
 	var icon := slot.get_node("Icon") as TextureRect
 	var dash := slot.get_node("Dash") as Label
 	var empty := shot != null and shot.misfire
-	icon.texture = Bullet.CATEGORY_ART.get(shot.category) if shot and not empty else EMPTY_TEXTURE
+	icon.texture = Bullet.shot_art(shot) if shot and not empty else EMPTY_TEXTURE
 	dash.visible = empty
 	var alpha := 1.0 if fired or shot == null else upcoming_alpha
 	icon.modulate.a = alpha
@@ -203,7 +204,8 @@ static func bonus_text(combo: ComboDefinition, shot: ShotRecord) -> String:
 	var parts := PackedStringArray()
 	match combo.reward:
 		Reward.FINAL_DAMAGE:
-			parts.append("+%d DMG" % (shot.direct_damage if shot else 0))
+			var percent := combo.amount if combo.amount > 0 else 100
+			parts.append("+%d DMG" % Duel.COMBO_EFFECTS.fraction(shot.direct_damage if shot else 0, percent))
 		Reward.DAMAGE:
 			parts.append("+%d DMG" % combo.amount)
 		Reward.BLOCK:

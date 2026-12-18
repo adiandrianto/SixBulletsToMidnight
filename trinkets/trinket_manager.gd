@@ -13,7 +13,7 @@ static func _available_items() -> Dictionary[StringName, TrinketData]:
 				items[item.id] = item
 	else:
 		# Preserve the full collection's original display and draw order.
-		for id in ["horseshoe", "spur", "coin", "ledger", "second_chance", "ace", "resolve", "fang",
+		for id in ["horseshoe", "spur", "coin", "ledger", "second_chance", "ace", "fang",
 				"flask", "badge", "bandolier", "medal", "casing", "watch"]:
 			items[id] = load("res://trinkets/%s.tres" % id)
 	return items
@@ -43,6 +43,23 @@ func trigger(id: StringName, turn: int) -> int:
 static func random_unowned(run: RunData, rng: RandomNumberGenerator, candidates: Array = ITEMS.values()) -> TrinketData:
 	var pool := unowned(candidates, run.owned_trinkets)
 	return null if pool.is_empty() else pool[rng.randi_range(0, pool.size()-1)]
+
+## Campaign shops and rewards roll rarity first. Empty tiers take no weight.
+static func campaign_draw(rng: RandomNumberGenerator, candidates: Array, owned: Array) -> TrinketData:
+	var tiers := {}
+	for item in unowned(candidates, owned):
+		if not tiers.has(item.rarity):
+			tiers[item.rarity] = []
+		tiers[item.rarity].append(item)
+	if tiers.is_empty():
+		return null
+	var rarities := tiers.keys()
+	var weights := PackedFloat32Array()
+	for rarity in rarities:
+		weights.append(RewardRules.TRINKET_WEIGHTS[rarity])
+	var selected: int = rarities[rng.rand_weighted(weights)]
+	var pool: Array = tiers[selected]
+	return pool[rng.randi_range(0, pool.size() - 1)]
 
 ## A trinket not in owned, weighted by the profile's rarity weights. Null when
 ## nothing is eligible; uniform when every eligible rarity weighs 0.

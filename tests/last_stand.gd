@@ -25,8 +25,11 @@ func _ready() -> void:
 
 func exercise() -> void:
 	config_and_scaling()
-	await unlock_requirement()
-	await cycles_rewards_and_resume()
+	if BuildConfig.allows_last_stand():
+		await unlock_requirement()
+		await cycles_rewards_and_resume()
+	else:
+		await disabled_access()
 	fixture.clean()
 	print("Last Stand: %d checks, %d failures" % [checks, failures])
 	get_tree().quit(int(failures > 0))
@@ -176,6 +179,27 @@ func config_and_scaling() -> void:
 					jams += 1
 					break
 		check(jams <= CONFIG.max_jam_milestones_per_cycle and stand.elite_ids.size() == 2 and not stand.boss_id.is_empty(), "Cycle plan: two Elites, a Boss, at most one Jam milestone")
+
+func disabled_access() -> void:
+	seed_save(func(p: HunterProfile) -> void:
+		p.completed_chapter_ids.append("chapter_03")
+		p.unlock_flags.append("last_stand"))
+	var saved := on_disk()
+	saved.last_stand = LastStandState.new()
+	saved.last_stand.money = 37
+	check(SaveManager.new(fixture.path).save_campaign(saved) == OK, "Seed suspended run")
+	var runs := launch()
+	var hideout := runs.current as HuntersHideout
+	check(not hideout.last_stand_button.visible and hideout.last_stand_button.disabled, "Hidden even after unlock")
+	check(runs.start_mode(Mode.LAST_STAND) == ERR_UNAUTHORIZED, "Cannot start Last Stand")
+	check(runs.load_mode(Mode.LAST_STAND) == ERR_UNAUTHORIZED, "Cannot resume Last Stand")
+	hideout.last_stand_button.pressed.emit()
+	check(runs.current == hideout and runs.data == null, "Menu signal cannot bypass the switch")
+	check(runs.new_campaign() == OK, "Campaign is still available")
+	var slot := on_disk().last_stand
+	check(slot != null and slot.money == 37, "Campaign preserves suspended Last Stand")
+	await close(runs)
+
 
 func unlock_requirement() -> void:
 	seed_save(func(_p: HunterProfile) -> void: pass)

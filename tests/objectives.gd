@@ -57,17 +57,17 @@ func exercise() -> void:
 		duel.prepare_turn()
 		match definition.metric:
 			BountyObjectiveData.Metric.COMBOS:
-				duel.combo_resolved.emit(preload("uid://cslgilitgkaax"))  # res://data/combos/GG.tres
+				duel.combo_resolved.emit(preload("uid://smffciexp6j5"))  # res://data/combos/GGG.tres
 				check(tracker.progress == 1, "Every combo counts toward the combo objective")
 				for i in definition.target:
-					duel.combo_resolved.emit(preload("uid://dqqokh0ilws3j"))  # res://data/combos/AA.tres
+					duel.combo_resolved.emit(preload("uid://q54503neh1bf"))  # res://data/combos/AAA.tres
 			BountyObjectiveData.Metric.DISTINCT_COMBOS:
 				for i in 4:
-					duel.combo_resolved.emit(preload("uid://cslgilitgkaax"))  # res://data/combos/GG.tres
+					duel.combo_resolved.emit(preload("uid://smffciexp6j5"))  # res://data/combos/GGG.tres
 				check(tracker.progress == 1, "Repeated combo type counts once")
-				duel.combo_resolved.emit(preload("uid://dqqokh0ilws3j"))  # res://data/combos/AA.tres
+				duel.combo_resolved.emit(preload("uid://q54503neh1bf"))  # res://data/combos/AAA.tres
 				check(tracker.status == ObjectiveProgress.Status.ACTIVE, "Two combo types are not enough")
-				duel.combo_resolved.emit(preload("uid://bnbqrnpjy6ewe"))  # res://data/combos/FF.tres
+				duel.combo_resolved.emit(preload("uid://cdma1c2y2a0d3"))  # res://data/combos/FFF.tres
 				check(tracker.status == ObjectiveProgress.Status.COMPLETE, "Third distinct combo completes the objective")
 			BountyObjectiveData.Metric.BLOCK:
 				duel.block = 15

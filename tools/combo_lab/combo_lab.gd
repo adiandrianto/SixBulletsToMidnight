@@ -319,7 +319,7 @@ func build_ui() -> void:
 	box.add_child(help)
 	import_text = TextEdit.new()
 	import_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	import_text.placeholder_text = "Sequence\tCombo\tEffect\nA → A\tDouble Tap\t+4 damage\nG → G\tIron Wall\t+6 block"
+	import_text.placeholder_text = "Sequence\tCombo\tEffect\nF → A → A\tDeadeye\t+8 damage\nG → G → G\tIron Fortress\t+8 block"
 	box.add_child(import_text)
 	import_disable_missing = CheckBox.new()
 	import_disable_missing.text = "Switch off combos that are not in this list"

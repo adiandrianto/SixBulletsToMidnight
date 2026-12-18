@@ -35,10 +35,8 @@ static func apply(d: Duel, bullet: BulletDefinition, shot: ShotRecord, scale: fl
 				d.convert_excess_healing(amount - healed)
 				d.hp = mini(d.max_hp, d.hp + amount)
 			if bullet.effect == E.CLEANSE:
-				if d.player_status.poison:
-					d.player_status.poison = 0
-				else:
-					d.player_status.burn = 0
+				d.player_status.poison = 0
+				d.player_status.burn = 0
 		E.TP, E.RANDOM_TP:
 			var gained := base
 			shot.add("tp", mini(gained, d.max_tp - d.tp))

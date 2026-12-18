@@ -12,8 +12,6 @@ enum ContractType { REGULAR = 0, LIEUTENANT = 2, BOSS = 3 }
 ## Empty uses the main enemy's title.
 @export var group_name := ""
 @export var difficulty: String
-## Retained for legacy resources. Lieutenant loot is configured on the reward profile.
-@export_storage var grants_trinket := false
 # Legacy contracts can still deserialize their numeric role. An assigned enemy
 # always supplies the gameplay tier.
 var contract_type := ContractType.REGULAR:
@@ -55,5 +53,5 @@ func group(main: EnemyDefinition = null) -> Array[EnemyDefinition]:
 func awards_ammunition() -> bool:
 	return contract_type == ContractType.REGULAR or (contract_type == ContractType.LIEUTENANT and (not reward_profile or reward_profile.lieutenant_ammunition))
 
-func awards_trinket() -> bool:
-	return contract_type == ContractType.LIEUTENANT and reward_profile and reward_profile.lieutenant_trinket
+func awards_trinket(rng: RandomNumberGenerator) -> bool:
+	return contract_type == ContractType.LIEUTENANT and rng.randf() < RewardRules.LIEUTENANT_TRINKET_CHANCE

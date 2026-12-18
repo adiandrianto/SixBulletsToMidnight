@@ -1,5 +1,5 @@
 extends Node
-## Run pouch limits: revolver capacity, rewards past a full bandolier, Gunsmith
+## Run pouch limits: bandolier capacity, rewards past a full bandolier, Gunsmith
 ## purchases and per-rarity copy limits.
 
 var failures := 0
@@ -33,8 +33,11 @@ func exercise() -> void:
 	runs = game.get_node("RunManager")
 	(runs.current.get_node("%StartHunt") as Button).pressed.emit()
 	var data := runs.data
-	check(data.pouch_capacity == 18, "Peacemaker pouch holds 18")
-	check(preload("res://data/revolvers/longshot.tres").pouch_capacity == 16, "Longshot pouch holds 16")
+	check(data.pouch_capacity == 24 and BountyRun.MIN_POUCH == 15, "Pack 15 to 24 rounds")
+	check(data.has_valid_ammo_count(), "Starting pouch is legal")
+	var longshot := RunData.new()
+	longshot.revolver = preload("res://data/revolvers/longshot.tres")
+	check(longshot.pouch_capacity == 24, "Longshot shares the same limit")
 	check(runs.economy.removal_price == 4, "Removal costs $4")
 
 	# Copy limits filter rewards and block Gunsmith purchases.
@@ -67,7 +70,7 @@ func exercise() -> void:
 	check(runs.try_buy_ammunition(offer, shop) and data.packed_quantity(rare) == packed_before_purchase + 1, "Purchased round starts packed")
 
 	# Fill to capacity: a reward still joins the master pouch and waits in town.
-	while data.pouch.size() < data.pouch_capacity:
+	while data.loadout_rounds().size() < data.pouch_capacity:
 		data.pouch.append(DuelCatalog.starting_pouch()[0])
 	var extra := AmmunitionOffer.new()
 	extra.bullet = DuelCatalog.starting_pouch()[0]

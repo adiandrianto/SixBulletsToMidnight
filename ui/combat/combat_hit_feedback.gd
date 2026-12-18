@@ -80,33 +80,33 @@ func show_damage(player: bool, absorbed: int, amount: int) -> void:
 		pending_shot_damage.append({"amount": amount, "absorbed": absorbed, "enemy": enemy_index})
 		return
 	var tier := 0
-	var category := -1
+	var shot: ShotRecord
 	if not player and duel.state == Duel.State.COMBO_RESOLUTION and duel.best_match.combo:
 		tier = clampi(duel.best_match.combo.pattern.size() - 1, 1, 2)
 		if duel.best_match.shot:
-			category = duel.best_match.shot.category
-	queue(player, amount, tier, enemy_attack, absorbed, enemy_index, category)
+			shot = duel.best_match.shot
+	queue(player, amount, tier, enemy_attack, absorbed, enemy_index, shot)
 
 
 ## Plays the damage held back during a shot. Returns [dealt_damage, blocked].
-func flush_shot_damage(category: int) -> Array[bool]:
+func flush_shot_damage(shot: ShotRecord) -> Array[bool]:
 	var dealt := false
 	var blocked := false
 	for impact in pending_shot_damage:
 		dealt = dealt or impact.amount > 0
 		blocked = blocked or impact.absorbed > 0
-		queue(false, impact.amount, 0, false, impact.absorbed, impact.enemy, category)
+		queue(false, impact.amount, 0, false, impact.absorbed, impact.enemy, shot)
 	pending_shot_damage.clear()
 	return [dealt, blocked]
 
 
-func queue(player: bool, amount: int, tier: int, enemy_attack := false, absorbed := 0, enemy_index := 0, category := -1) -> void:
+func queue(player: bool, amount: int, tier: int, enemy_attack := false, absorbed := 0, enemy_index := 0, shot: ShotRecord = null) -> void:
 	if not player:
 		# Enemy impacts belong to the shot that just fired, never a later queue slot.
 		if absorbed > 0:
 			show_block(false, absorbed, enemy_index)
 		if amount > 0:
-			enemy_take_hit(amount, tier, enemy_index, category)
+			enemy_take_hit(amount, tier, enemy_index, shot)
 		return
 	pending.append({"player": player, "tier": tier, "amount": amount, "enemy_attack": enemy_attack, "absorbed": absorbed, "enemy": enemy_index})
 	if not tween:
@@ -145,7 +145,7 @@ func show_block(player: bool, amount: int, enemy_index := 0) -> void:
 
 
 ## One entry point for enemy shake, screen shake, flash, number and hitstop.
-func enemy_take_hit(amount: int, tier: int, enemy_index := 0, category := -1) -> void:
+func enemy_take_hit(amount: int, tier: int, enemy_index := 0, shot: ShotRecord = null) -> void:
 	if tween:
 		tween.kill()
 	enemy_index = clampi(enemy_index, 0, sprites.arts.size() - 1)
@@ -155,7 +155,7 @@ func enemy_take_hit(amount: int, tier: int, enemy_index := 0, category := -1) ->
 	screen.modulate = rest_modulate
 	tier = clampi(tier, 0, 2)
 	sprites.arts[enemy_index].texture = sprites.pose(enemy_index, &"hurt")
-	show_damage_number(amount, tier, enemy_index, category)
+	show_damage_number(amount, tier, enemy_index, shot)
 	sprites.materials[enemy_index].set_shader_parameter("flash_amount", screen.hit_tint_strength)
 	tween = screen.create_tween().set_ignore_time_scale(true)
 	CombatMotion.append(tween, screen, HIT_CLIPS[tier], func(p: Node2D) -> void:
@@ -171,7 +171,7 @@ func enemy_take_hit(amount: int, tier: int, enemy_index := 0, category := -1) ->
 	start_hit_stop(CombatMotion.length(HIT_STOP_CLIPS[tier]))
 
 
-func show_damage_number(amount: int, tier: int, enemy_index := 0, category := -1) -> void:
+func show_damage_number(amount: int, tier: int, enemy_index := 0, shot: ShotRecord = null) -> void:
 	var number := Label.new()
 	number.text = str(amount)
 	number.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -184,7 +184,7 @@ func show_damage_number(amount: int, tier: int, enemy_index := 0, category := -1
 	screen.add_child(number)
 	number.size = number.get_minimum_size()
 	number.pivot_offset = number.size * 0.5
-	var texture: Texture2D = Bullet.CATEGORY_ART.get(category)
+	var texture: Texture2D = Bullet.shot_art(shot) if shot else null
 	if texture:
 		var icon := TextureRect.new()
 		icon.name = "ImpactIcon"
@@ -216,7 +216,7 @@ func show_shot_cue(shot: ShotRecord, caption: String) -> void:
 	cue.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cue.z_index = 10
 	screen.add_child(cue)
-	var texture: Texture2D = JAMMED_ICON if shot.jammed else Bullet.CATEGORY_ART.get(shot.category)
+	var texture: Texture2D = JAMMED_ICON if shot.jammed else Bullet.shot_art(shot)
 	var icon_width := 0.0
 	if texture:
 		var icon := TextureRect.new()

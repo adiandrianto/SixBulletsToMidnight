@@ -6,7 +6,6 @@ extends VBoxContainer
 signal toggled_item(item: ShelfItem)
 signal hovered(item: ShelfItem)
 
-const SIDE_ART := BulletPresentation.CATEGORY_ART
 const RARITY_THEME := preload("res://prefabs/bullet_theme.tres")
 const TRINKET_COLOR := Color(0.37, 0.48, 0.54)
 const GOLD := Color(0.91, 0.76, 0.48)
@@ -43,7 +42,7 @@ func show_round(item: AmmunitionOffer) -> void:
 	trinket = null
 	price = item.price
 	sold = item.sold
-	art.texture = SIDE_ART.get(item.bullet.category)
+	art.texture = BulletPresentation.side_art(item.bullet)
 	art.modulate = BulletPresentation.WILD_TINT if item.bullet.category == BulletDefinition.Category.WILD else Color.WHITE
 	refresh()
 

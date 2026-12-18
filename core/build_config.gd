@@ -1,6 +1,12 @@
 class_name BuildConfig
 extends RefCounted
 
+## Temporary release switch. Preserve unlock progress and suspended runs.
+const LAST_STAND_ENABLED := false
+
+static func allows_last_stand() -> bool:
+	return LAST_STAND_ENABLED and not is_demo
+
 ## Selected once at startup. Editor builds also accept -- --demo for tests.
 static var is_demo: bool = OS.has_feature("demo") or (OS.has_feature("editor") and (
 	ProjectSettings.get_setting("application/config/demo_in_editor", false) == true

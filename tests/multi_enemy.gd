@@ -23,6 +23,7 @@ func fresh(group: Array[EnemyDefinition], health := 40) -> void:
 		d.free()
 	d = Duel.new()
 	d.pouch = DuelCatalog.starting_pouch()
+	d.max_hp = 40
 	d.start_group(group, health, 5)
 
 func force(start: int, ids: Array[int]) -> void:
@@ -57,19 +58,19 @@ func engine_rules() -> void:
 	check(d.enemies.size() == 1 and d.enemy == DRIFTER and d.enemy_hp == 30 and d.target_index == 0, "Single enemy start")
 	# Two enemies: independent HP and targeted damage.
 	fresh([DRIFTER, GAMBLER])
-	check(d.enemies[0].hp == 30 and d.enemies[1].hp == 35 and d.enemies[0].status != d.enemies[1].status, "Two enemies own independent state")
+	check(d.enemies[0].hp == 30 and d.enemies[1].hp == GAMBLER.max_hp and d.enemies[0].status != d.enemies[1].status, "Two enemies own independent state")
 	open_volley(1, [1, 0, 0])
 	d.fire_next_shot()
-	check(d.enemies[0].hp == 27 and d.enemies[1].hp == 35, "Shot hits the selected enemy only")
+	check(d.enemies[0].hp == 27 and d.enemies[1].hp == GAMBLER.max_hp, "Shot hits the selected enemy only")
 	check(d.select_enemy(1), "Target switch between shots")
 	d.fire_next_shot()
-	check(d.enemies[1].hp == 35, "Misfire after switching does nothing")
+	check(d.enemies[1].hp == GAMBLER.max_hp, "Misfire after switching does nothing")
 	d.fire_next_shot()
 	d.finish_shot_sequence(true)
 	check(not d.select_enemy(0), "Target is locked after the volley")
 	# Independent statuses: burn on one, poison on another.
 	fresh([DRIFTER, GAMBLER])
-	open_volley(1, [9, 10, 0])
+	open_volley(1, [DuelCatalog.BULLETS.find(DuelCatalog.bullet_by_id("14")) + 1, 10, 0])
 	d.fire_next_shot()
 	d.select_enemy(1)
 	d.fire_next_shot()
@@ -80,10 +81,10 @@ func engine_rules() -> void:
 	d.fire_next_shot()
 	d.select_enemy(0)
 	fresh([DRIFTER, GAMBLER])
-	open_volley(1, [3, 0, 0])
+	open_volley(1, [DuelCatalog.BULLETS.find(DuelCatalog.bullet_by_id("4")) + 1, 0, 0])
 	d.select_enemy(1)
 	d.fire_next_shot()
-	check(d.block == block_before + 4 and d.enemies[0].hp == 30 and d.enemies[1].hp == 35, "Self-targeted Guard ignores enemies")
+	check(d.block == block_before + 3 and d.enemies[0].hp == 30 and d.enemies[1].hp == GAMBLER.max_hp, "Self-targeted Guard ignores enemies")
 	# Lethal shot with two survivors pauses for retargeting.
 	fresh([DRIFTER, GAMBLER, RUSTLER])
 	d.enemies[0].hp = 1
@@ -96,7 +97,7 @@ func engine_rules() -> void:
 	check(not d.select_enemy(0) and d.awaiting_target, "Dead enemy cannot be targeted")
 	check(d.select_enemy(2) and not d.awaiting_target, "Living enemy accepted")
 	d.continue_volley()
-	check(d.enemies[1].hp == 35 and d.enemies[2].hp < 28, "Remaining shots follow the new target")
+	check(d.enemies[1].hp == GAMBLER.max_hp and d.enemies[2].hp < RUSTLER.max_hp, "Remaining shots follow the new target")
 	check(d.state != Duel.State.VICTORY, "Boss-first elimination does not win early")
 	# Last survivor is selected automatically.
 	fresh([DRIFTER, GAMBLER])
@@ -107,9 +108,11 @@ func engine_rules() -> void:
 	d.fire_next_shot()
 	check(d.enemies[1].hp < GAMBLER.max_hp, "Volley continues on the survivor")
 	# Deterministic action order; dead enemies do not act.
-	fresh([DRIFTER, GAMBLER, RUSTLER])
+	var attacker := RUSTLER.duplicate() as EnemyDefinition
+	attacker.opening_action = 0
+	fresh([DRIFTER, GAMBLER, attacker])
 	var actors: Array[int] = []
-	d.enemy_action_resolved.connect(func(_a: int, _m: int, _h: int, _s: BossModifierData) -> void: actors.append(d.acting_index))
+	d.enemy_action_resolved.connect(func(_a: int, _m: int, _h: int) -> void: actors.append(d.acting_index))
 	d.enemies[1].hp = 0
 	d.target_index = 0
 	open_volley(1, [0, 0, 0])
@@ -122,7 +125,7 @@ func engine_rules() -> void:
 	# Defeat stops later enemies immediately.
 	fresh([DRIFTER, GAMBLER, RUSTLER], 4)
 	actors.clear()
-	d.enemy_action_resolved.connect(func(_a: int, _m: int, _h: int, _s: BossModifierData) -> void: actors.append(d.acting_index))
+	d.enemy_action_resolved.connect(func(_a: int, _m: int, _h: int) -> void: actors.append(d.acting_index))
 	open_volley(1, [0, 0, 0])
 	for i in 3:
 		d.fire_next_shot()
@@ -158,14 +161,14 @@ func screen_rules() -> void:
 	var duel := screen.duel
 	check(screen.enemy_roster.visible and not screen.enemy_status.visible and screen.enemy_views.size() == 3, "Group shows one EnemyView per enemy")
 	var view := screen.enemy_views[2]
-	check(view.intent.items.size() > 0 and view.hp_label.text == "28/28", "Each view shows its own HP and intent")
+	check(view.intent.items.size() > 0 and view.hp_label.text == "32/32", "Each view shows its own HP and intent")
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true
 	view._gui_input(click)
 	check(duel.target_index == 2 and view.marker.text.contains("TARGET") and not screen.enemy_views[0].marker.text.contains("TARGET"), "Clicking a view selects and highlights it")
-	screen.enemy_views[1].portrait.pressed.emit()
-	check(duel.target_index == 1, "Clicking the portrait selects the enemy")
+	screen.enemy_views[1]._gui_input(click)
+	check(duel.target_index == 1, "Clicking the second panel selects the enemy")
 	screen.launch_group([DRIFTER], 40, 9)
 	await process_frame
 	check(not screen.enemy_roster.visible and screen.enemy_status.visible and screen.enemy_views.is_empty(), "Single enemy keeps the original panel")
@@ -199,7 +202,7 @@ func screen_rules() -> void:
 		if duel.pending_chambers.is_empty():
 			break
 		await process_frame
-	check(duel.pending_chambers.is_empty() and duel.enemies[1].hp < hp_before and duel.enemies[2].hp == 28, "Volley resumes on the new target")
+	check(duel.pending_chambers.is_empty() and duel.enemies[1].hp < hp_before and duel.enemies[2].hp == RUSTLER.max_hp, "Volley resumes on the new target")
 	d = null
 	screen.free()
 	Engine.time_scale = 1.0

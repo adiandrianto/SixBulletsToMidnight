@@ -5,9 +5,6 @@ const DISPLAY := preload("uid://1vjhlmkltv5e")  # res://ui/enemy_intent_display.
 @export var style: EnemyIntentStyle = EnemyIntentStyle.new()
 var duel: Duel
 var items: Dictionary[StringName, EnemyIntentDisplay] = {}
-var executed: Dictionary[StringName, bool] = {}
-var shown_turn := -1
-var shown_enemy: EnemyDefinition
 # -1 follows the duel focus; otherwise always describes this roster index.
 @export var enemy_index := -1
 
@@ -28,16 +25,12 @@ func refresh() -> void:
 	var subject := duel.enemy
 	if enemy_index >= 0:
 		subject = duel.enemies[enemy_index].definition if enemy_index < duel.enemies.size() else null
-	if duel.turn != shown_turn or subject != shown_enemy or duel.state == Duel.State.COMBAT_START:
-		executed.clear()
-		shown_turn = duel.turn
-		shown_enemy = subject
 	var entries: Array[EnemyIntentData] = []
 	if enemy_index < 0:
-		entries = EnemyIntentData.from_duel(duel, executed)
+		entries = EnemyIntentData.from_duel(duel)
 	elif subject and duel.enemies[enemy_index].alive:
 		# Dead enemies cannot act, so their intent is cleared.
-		entries = duel.describe_enemy(enemy_index, executed)
+		entries = duel.describe_enemy(enemy_index)
 	var keep: Array[StringName] = []
 	for entry in entries:
 		keep.append(entry.key)
@@ -57,11 +50,9 @@ func refresh() -> void:
 func on_damage(_player: bool, _absorbed: int, _loss: int) -> void:
 	refresh()
 
-func on_execution(_action: int, _amount: int, _hits: int, source: BossModifierData) -> void:
+func on_execution(_action: int, _amount: int, _hits: int) -> void:
 	if enemy_index >= 0 and duel.acting_index != enemy_index:
 		return
-	var key := StringName("modifier:%d" % source.get_instance_id()) if source else &"primary"
-	executed[key] = true
 	refresh()
-	if items.has(key):
-		items[key].pulse(true)
+	if items.has(&"primary"):
+		items[&"primary"].pulse(true)

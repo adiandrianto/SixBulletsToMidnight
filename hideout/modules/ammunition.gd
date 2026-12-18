@@ -72,7 +72,7 @@ func refresh() -> void:
 		var bullet := DuelCatalog.bullet_by_id(draft[i])
 		var slot: Button = %Slots.get_child(i)
 		var modified := draft[i] != defaults[i]
-		slot.icon = Bullet.CATEGORY_ART.get(bullet.category)
+		slot.icon = Bullet.top_art(bullet)
 		slot.text = "%d%s" % [i + 1, "*" if modified else ""]
 		slot.tooltip_text = Bullet.describe(bullet)
 		slot.self_modulate = Color.WHEAT if modified else Color.WHITE
@@ -81,7 +81,7 @@ func refresh() -> void:
 	for bullet in cards:
 		var id := str(bullet.id)
 		var card := cards[bullet]
-		card.visible = id == defaults[selected] or (bullet.starting_loadout_eligible and not bullet.requires_redesign and id in campaign.data.profile.unlocked_ammunition_ids)
+		card.visible = id == defaults[selected] or (bullet.starting_loadout_eligible and not Collection.retired(bullet) and id in campaign.data.profile.unlocked_ammunition_ids)
 		if card.visible:
 			var reason := campaign.validate_pouch(candidate(bullet)).problem
 			var equipped := id == draft[selected]

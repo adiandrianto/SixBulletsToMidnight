@@ -384,6 +384,22 @@ _data = {
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ffywg"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y7foh"]
+resource_local_to_scene = true
+shader = ExtResource("46_5myrf")
+shader_parameter/hovered = false
+shader_parameter/art_scale = 1.0
+shader_parameter/art_center = Vector2(0.5, 0.5)
+shader_parameter/outline_color = Color(0.9372549, 0.88235295, 0.78039217, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iv5w3"]
+resource_local_to_scene = true
+shader = ExtResource("46_5myrf")
+shader_parameter/hovered = false
+shader_parameter/art_scale = 1.0
+shader_parameter/art_center = Vector2(0.5, 0.5)
+shader_parameter/outline_color = Color(0.9372549, 0.88235295, 0.78039217, 1)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5myrf"]
 resource_local_to_scene = true
 shader = ExtResource("46_5myrf")
@@ -393,22 +409,6 @@ shader_parameter/art_center = Vector2(0.5, 0.5)
 shader_parameter/outline_color = Color(0.9372549, 0.88235295, 0.78039217, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nkvni"]
-resource_local_to_scene = true
-shader = ExtResource("46_5myrf")
-shader_parameter/hovered = false
-shader_parameter/art_scale = 1.0
-shader_parameter/art_center = Vector2(0.5, 0.5)
-shader_parameter/outline_color = Color(0.9372549, 0.88235295, 0.78039217, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_4rnr0"]
-resource_local_to_scene = true
-shader = ExtResource("46_5myrf")
-shader_parameter/hovered = false
-shader_parameter/art_scale = 1.0
-shader_parameter/art_center = Vector2(0.5, 0.5)
-shader_parameter/outline_color = Color(0.9372549, 0.88235295, 0.78039217, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_g3vpv"]
 resource_local_to_scene = true
 shader = ExtResource("46_5myrf")
 shader_parameter/hovered = false
@@ -1193,28 +1193,28 @@ theme_override_constants/h_separation = 0
 
 [node name="Reserve1" parent="MarginContainer/LeftPanel/ReservePanelContainer/MarginContainer/ReservePanel/ReserveSlots" unique_id=1296715486 instance=ExtResource("reserve")]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_5myrf")
+material = SubResource("ShaderMaterial_y7foh")
 layout_mode = 2
 ignore_texture_size = true
 stretch_mode = 3
 
 [node name="Reserve2" parent="MarginContainer/LeftPanel/ReservePanelContainer/MarginContainer/ReservePanel/ReserveSlots" unique_id=251822444 instance=ExtResource("reserve")]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_nkvni")
+material = SubResource("ShaderMaterial_iv5w3")
 layout_mode = 2
 ignore_texture_size = true
 stretch_mode = 3
 
 [node name="Reserve3" parent="MarginContainer/LeftPanel/ReservePanelContainer/MarginContainer/ReservePanel/ReserveSlots" unique_id=1696969573 instance=ExtResource("reserve")]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_4rnr0")
+material = SubResource("ShaderMaterial_5myrf")
 layout_mode = 2
 ignore_texture_size = true
 stretch_mode = 3
 
 [node name="Reserve4" parent="MarginContainer/LeftPanel/ReservePanelContainer/MarginContainer/ReservePanel/ReserveSlots" unique_id=1386414279 instance=ExtResource("reserve")]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_g3vpv")
+material = SubResource("ShaderMaterial_nkvni")
 layout_mode = 2
 ignore_texture_size = true
 stretch_mode = 3

@@ -1,7 +1,9 @@
 class_name BountyRun
 extends RefCounted
 
-const MIN_POUCH := 12
+const MIN_POUCH := 15
+const MAX_POUCH := 24
+
 var encounter := 0
 var pouch: Array[BulletDefinition] = DuelCatalog.starting_pouch()
 var rewards: Array[BulletDefinition] = []
@@ -21,6 +23,8 @@ func open_rewards(duel: Duel) -> void:
 
 func choose(index: int) -> bool:
 	if not claimed or reward_chosen:
+		return false
+	if index != AmmunitionRewards.SKIP and pouch.size() >= MAX_POUCH:
 		return false
 	reward_chosen = AmmunitionRewards.apply_choice(index, rewards, pouch)
 	return reward_chosen

@@ -7,8 +7,8 @@ extends CanvasLayer
 ## Lessons (tutorial_lesson.gd) run in order per fight. Only lessons with
 ## Continue lock the fight's controls, and only during preparation; the rest
 ## are notes that close on their own. Two spins are staged, using rounds the
-## player actually packed: Fight 1 opens on two Standard Rounds (Double Tap)
-## and Fight 2 opens on Wild + Guard (Iron Wall).
+## player actually packed: Fight 1 opens on three Standard Rounds (Critical Shot)
+## and Fight 2 opens on Wild + Guard + Guard (Iron Fortress).
 
 signal skip_requested
 
@@ -151,14 +151,14 @@ func _drifter_lessons() -> Array[TutorialLesson]:
 	return [
 		TutorialLesson.make(&"intent", "Every turn starts with the enemy's intent: what they will do after you fire. Here Drifter plans to shoot you. Hover an intent for details.", _turn_prep.bind(1), true) \
 			.pointing(func() -> Control: return combat.intent) \
-			.then(_stage.bind([standard, standard])),
+			.then(_stage.bind([standard, standard, standard])),
 		TutorialLesson.make(&"golden", "This is the golden chamber. A round fired from it counts %s: damage, Block, healing, all of it. Your first spin starts here." % _golden_word(), _turn_prep.bind(1), true) \
 			.pointing(func() -> Control: return _chamber_control(_golden_index())) \
 			.unless(func() -> bool: return _golden_index() < 0),
 		TutorialLesson.make(&"spin", "Your revolver fires 3 chambers a turn. SPIN & FIRE picks a starting chamber, then fires clockwise. Press SPIN & FIRE.", _turn_prep.bind(1)) \
 			.pointing(func() -> Control: return combat.fire) \
 			.until(func() -> bool: return not _prep()),
-		TutorialLesson.make(&"double_tap", "Two Standard Rounds in a row: Double Tap, +3 damage! Matching rounds fired in a row make combos. The volley tracker shows each shot.", func() -> bool: return combos_seen.has("Double Tap")) \
+		TutorialLesson.make(&"critical_shot", "Three Attack rounds in a row trigger Critical Shot. The final shot deals triple damage. Follow the shots on the volley tracker.", func() -> bool: return combos_seen.has("Critical Shot")) \
 			.pointing(func() -> Control: return combat.volley_hud) \
 			.until(_next_turn) \
 			.unless(_next_turn),
@@ -167,7 +167,7 @@ func _drifter_lessons() -> Array[TutorialLesson]:
 			.until(func() -> bool: return combo_list_opened or not _prep()),
 		TutorialLesson.make(&"guard", "Drifter will shoot again. A Guard Round gives Block, and Block soaks damage before your HP. Fire one before he shoots.", func() -> bool: return _prep() and _turn() >= 2 and _intent() in [Intent.ATTACK, Intent.MULTI_ATTACK] and _loaded_index(Category.GUARD) >= 0, true) \
 			.pointing(func() -> Control: return _chamber_control(_loaded_index(Category.GUARD))),
-		TutorialLesson.make(&"quick_load", "Tricks cost TP, and you get 1 TP back every turn. Quick Load (1 TP) swaps a reserve round with a chamber. Use it to put two Standard Rounds side by side for another Double Tap.", func() -> bool: return _prep() and _turn() >= 2 and combat.duel.tp >= 1 and _trick(&"quick_load") != null, true) \
+		TutorialLesson.make(&"quick_load", "Tricks cost TP, and you get 1 TP back every turn. Quick Load (1 TP) swaps a reserve round with a chamber. Use it to line up three Attack rounds for another Critical Shot.", func() -> bool: return _prep() and _turn() >= 2 and combat.duel.tp >= 1 and _trick(&"quick_load") != null, true) \
 			.pointing(func() -> Control: return _trick(&"quick_load")),
 	]
 
@@ -177,16 +177,16 @@ func _rustler_lessons() -> Array[TutorialLesson]:
 	var wild := func(bullet: BulletDefinition) -> bool: return bullet.category == Category.WILD
 	var guard := func(bullet: BulletDefinition) -> bool: return bullet.category == Category.GUARD
 	return [
-		TutorialLesson.make(&"wild", "This Wild Round counts as any type. Next to a Guard Round it makes Iron Wall: +4 Block. Your first spin starts on it.", _turn_prep.bind(1), true) \
+		TutorialLesson.make(&"wild", "A Wild Round followed by two Guard rounds makes Iron Fortress for 8 extra Block. Your first spin starts on it.", _turn_prep.bind(1), true) \
 			.pointing(func() -> Control: return _chamber_control(0)) \
-			.then(_stage.bind([wild, guard])),
+			.then(_stage.bind([wild, guard, guard])),
 		TutorialLesson.make(&"multi_hit", "3×2 means two hits of 3. Block soaks each hit until it runs out.", func() -> bool: return _prep() and _intent() == Intent.MULTI_ATTACK, true) \
 			.pointing(func() -> Control: return combat.intent),
 		TutorialLesson.make(&"switcheroo", "Switcheroo (1 TP) swaps two neighbouring chambers. Use it to line up matching rounds before you spin.", func() -> bool: return _prep() and _turn() >= 2 and combat.duel.tp >= 1 and _trick(&"switcheroo") != null, true) \
 			.pointing(func() -> Control: return _trick(&"switcheroo")),
 		TutorialLesson.make(&"enemy_block", "Rustler is raising Block. Your shots hit his Block first, so combo bonus damage helps you punch through.", func() -> bool: return _prep() and _intent() == Intent.BLOCK, true) \
 			.pointing(func() -> Control: return combat.intent),
-		TutorialLesson.make(&"focus", "Focus Rounds give back 1 TP. Two in a row make Concentration: +1 TP more.", func() -> bool: return _prep() and _loaded_index(Category.FOCUS) >= 0) \
+		TutorialLesson.make(&"focus", "Focus Rounds give back 1 TP. Three in a row trigger Perfect Focus and make your next Trick free.", func() -> bool: return _prep() and _loaded_index(Category.FOCUS) >= 0) \
 			.pointing(func() -> Control: return _chamber_control(_loaded_index(Category.FOCUS))) \
 			.until(_next_turn),
 	]
@@ -206,7 +206,7 @@ func _status_lessons() -> Array[TutorialLesson]:
 			.pointing(func() -> Control: return combat.intent),
 		TutorialLesson.make(&"burn_intent", "Snakebite can also inflict Burn. It ticks before Poison, hits Block first and halves each turn, rounding down. Three stacks deal 3, then 1.", _turn_prep.bind(1), true) \
 			.pointing(func() -> Control: return combat.player_bar),
-		TutorialLesson.make(&"burn_tick", "You're burning: the ember glow at the screen's edge and the orange part of your health bar show what Burn will take. Two Recovery Rounds in a row (Field Dressing) heal it back.", func() -> bool: return _prep() and burn_ticked, true) \
+		TutorialLesson.make(&"burn_tick", "You're burning: the ember glow at the screen's edge and the orange part of your health bar show what Burn will take. Three Recovery rounds in a row trigger Miracle Cure, restoring 6 HP and clearing Burn and Poison.", func() -> bool: return _prep() and burn_ticked, true) \
 			.pointing(func() -> Control: return combat.player_bar),
 		TutorialLesson.make(&"fire_round", "Your Fire Round burns the enemy the same way. Two Fire Rounds in a row make Ignition.", func() -> bool: return _prep() and _loaded_index(Category.BURN) >= 0) \
 			.pointing(func() -> Control: return _chamber_control(_loaded_index(Category.BURN))) \

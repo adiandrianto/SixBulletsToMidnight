@@ -58,7 +58,7 @@ static func ammunition_ids_for_xp(xp: int) -> PackedStringArray:
 	var defaults := starting_pouch()
 	var ids := PackedStringArray()
 	for bullet in BULLETS:
-		if bullet in defaults or (not bullet.requires_redesign and bullet.minimum_hunter_rank and xp >= bullet.minimum_hunter_rank.xp_threshold):
+		if bullet in defaults or (not Collection.retired(bullet) and bullet.minimum_hunter_rank and xp >= bullet.minimum_hunter_rank.xp_threshold):
 			ids.append(str(bullet.id))
 	return ids
 
@@ -66,7 +66,7 @@ static func ammunition_ids_for_xp(xp: int) -> PackedStringArray:
 static func ammunition_for_ids(ids: PackedStringArray) -> Array[BulletDefinition]:
 	var eligible: Array[BulletDefinition] = []
 	for bullet in BULLETS:
-		if not bullet.requires_redesign and str(bullet.id) in ids:
+		if not Collection.retired(bullet) and str(bullet.id) in ids:
 			eligible.append(bullet)
 	return eligible
 

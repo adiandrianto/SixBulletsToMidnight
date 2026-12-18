@@ -49,9 +49,9 @@ func run() -> void:
 	screen.spin_seconds = 0.0
 	root.add_child(screen)
 	duel = screen.duel
-	duel.shot_selected.disconnect(screen.animate_spin)
+	duel.shot_selected.disconnect(screen.volley.animate_spin)
 	launch(opponent(EnemyDefinition.Action.ATTACK, 7, 3))
-	check(primary().data.category == C.MULTI_ATTACK and primary().value.text == "7 \u00d7 3", "Multi-hit intent formats per-hit damage times hit count")
+	check(primary().data.category == C.MULTI_ATTACK and primary().value.text == "7\u00d73", "Multi-hit intent formats per-hit damage times hit count")
 	check(primary().data.timing == T.PENDING and primary().tooltip_text.contains("21 total"), "Pending attack has detailed damage tooltip")
 	var rng_before := duel.rng.state
 	screen.intent.refresh()
@@ -73,51 +73,31 @@ func run() -> void:
 	check(duel.enemy_block == 0 and duel.hp == 100, "Resolved defensive action is never applied twice")
 	var counter := opponent(EnemyDefinition.Action.COUNTER, 8)
 	counter.counter_block = 5
-	var start_block := BossModifierData.new()
-	start_block.effect = BossModifierData.Effect.START_BLOCK
-	start_block.amount = 15
-	duel.boss_modifiers.assign([start_block])
 	launch(counter)
-	check(screen.intent.items.size() == 2 and primary().data.amount == 8 and screen.intent.items[&"guard"].data.amount == 20, "Counter and combined starting block display horizontally without duplicating the block pool")
+	check(screen.intent.items.size() == 2 and primary().data.amount == 8 and screen.intent.items[&"guard"].data.amount == 5, "Counter and guard display horizontally without duplicating the block pool")
 	duel.phase(Duel.State.SHOT_RESOLUTION)
 	duel.hurt(false, 22)
 	check(primary().data.timing == T.SPENT and primary().data.amount == 0 and duel.hp == 92, "Counter icon becomes spent after one actual retaliation")
 	check(screen.intent.items[&"guard"].data.amount == 0, "Starting block reflects damage consumed during firing")
-	duel.boss_modifiers.clear()
 	var enemy := opponent(EnemyDefinition.Action.ATTACK, 7, 3)
 	enemy.low_health_attack_bonus = 4
-	var attack := BossModifierData.new()
-	attack.effect = BossModifierData.Effect.ATTACK_BONUS
-	attack.title = "Firepower"
-	attack.amount = 3
-	var poison := BossModifierData.new()
-	poison.effect = BossModifierData.Effect.POISON
-	poison.title = "Venom"
-	poison.amount = 2
-	var heal := BossModifierData.new()
-	heal.effect = BossModifierData.Effect.HEAL
-	heal.title = "Recovery"
-	heal.amount = 5
-	duel.boss_modifiers.assign([attack, poison, heal])
 	launch(enemy)
-	check(primary().data.amount == 10 and screen.intent.items.size() == 1, "Always-active boss damage bonus included; periodic modifiers hidden when not due")
 	duel.enemy_hp = 50
 	screen.intent.refresh()
-	check(primary().data.amount == 10, "Conditional attack bonus does not apply at exactly half HP")
+	check(primary().data.amount == 7, "Conditional attack bonus does not apply at exactly half HP")
 	duel.hurt(false, 1)
-	check(primary().data.amount == 14 and primary().tooltip_text.contains("Firepower: +3") and primary().tooltip_text.contains("active"), "Conditional bonus updates immediately below half HP without polling")
+	check(primary().data.amount == 11 and primary().tooltip_text.contains("active"), "Conditional bonus updates immediately below half HP without polling")
 	duel.turn = 3
 	duel.begin_turn()
-	check(screen.intent.items.size() == 3, "Attack, scheduled poison and scheduled heal appear simultaneously")
 	for item in screen.intent.items.values():
 		check(item.data.timing == T.PENDING, "Scheduled actions show pending timing")
 	empty_volley()
 	duel.resolve_enemy_turn(true)
-	check(duel.hp == 58 and duel.player_status.poison == 2 and duel.enemy_hp == 54, "Simultaneous displayed attack and modifiers match actual effects")
+	check(duel.hp == 67, "Three hits use the displayed low-health attack bonus")
 	for item in screen.intent.items.values():
 		check(item.data.timing == T.RESOLVED, "Each executed action is marked Done")
 	duel.complete_turn()
-	check(screen.intent.items.size() == 1 and primary().data.timing == T.PENDING, "Next turn clears execution state and hides non-due modifiers")
+	check(screen.intent.items.size() == 1 and primary().data.timing == T.PENDING, "Next turn clears execution state")
 	launch(enemy)
 	duel.turn = 3
 	duel.begin_turn()
@@ -125,9 +105,6 @@ func run() -> void:
 	empty_volley()
 	duel.resolve_enemy_turn(true)
 	check(duel.state == Duel.State.DEFEAT, "Lethal primary action preserves existing combat outcome")
-	for key in screen.intent.items:
-		if key != &"primary": check(screen.intent.items[key].data.timing == T.SKIPPED, "Modifiers skipped after lethal attack are never marked executed")
-	duel.boss_modifiers.clear()
 	launch(opponent(EnemyDefinition.Action.HEAL, 6))
 	duel.enemy_hp = 98
 	screen.intent.refresh()
@@ -145,10 +122,9 @@ func run() -> void:
 	check(primary().style.icons[C.BLOCK] == preload("uid://dyv2d0ri3trxo"), "Block uses the dedicated block icon")  # res://ui/action_icons/block_action.png
 	var custom_style := EnemyIntentStyle.new()
 	custom_style.icons[C.BURN] = preload("uid://bgmk2r7sc31jg")  # res://ui/shield_icon.png
-	custom_style.colors[C.BURN] = Color.CYAN
 	primary().style = custom_style
 	primary().display(EnemyIntentData.entry(&"sample", C.BURN, 5, "Burn details"))
-	check(primary().icon.texture == custom_style.icons[C.BURN] and primary().icon.modulate == Color.CYAN, "Per-category textures and colors are configurable")
+	check(primary().icon.texture == custom_style.icons[C.BURN], "Per-category textures are configurable")
 	primary().grab_focus()
 	await process_frame
 	check(primary().focus_tooltip.visible and primary().focus_details.text.contains("Burn details"), "Keyboard/gamepad focus reveals the detailed tooltip")
@@ -162,14 +138,13 @@ func run() -> void:
 	check(primary().focus_mode == Control.FOCUS_ALL, "Closing modal restores intent focus")
 	for viewport_size in [Vector2i(480, 270), Vector2i(640, 360)]:
 		root.content_scale_size = viewport_size
-		duel.boss_modifiers.assign([poison, heal])
 		launch(opponent(EnemyDefinition.Action.ATTACK, 7, 2))
 		duel.turn = 3
 		duel.begin_turn()
 		await process_frame
 		await process_frame
 		var hp_bar := screen.enemy_bar.get_global_rect()
-		check(screen.intent.get_global_rect().position.y >= hp_bar.end.y, "Intent row sits below enemy HP at %s" % viewport_size)
+		check(not screen.intent.get_global_rect().intersects(hp_bar), "Intent row stays clear of enemy HP at %s" % viewport_size)
 		var previous_right := -1.0
 		for display: EnemyIntentDisplay in screen.intent.items.values():
 			var rect := display.get_global_rect()

@@ -51,8 +51,12 @@ func _ready() -> void:
 	var hp_before := duel.hp
 	EffectResolver.apply(duel, RECOVERY, ShotRecord.new(), 1.0)
 	check(duel.hp > hp_before and duel.player_status.burn == 5 and duel.player_status.poison == 4, "Ordinary hunter healing preserves statuses")
+	hp_before = duel.hp
+	duel.player_status.counter = 2
 	EffectResolver.apply(duel, MEDIC, ShotRecord.new(), 1.0)
-	check(duel.player_status.poison == 0 and duel.player_status.burn == 5, "Medic still cleanses Poison first")
+	check(duel.hp == hp_before + 4, "Medic restores 4 HP")
+	check(duel.player_status.poison == 4 and duel.player_status.burn == 5, "Medic preserves Poison and Burn")
+	check(duel.player_status.counter == 2, "Medic preserves Counter")
 	duel.foe_status.burn = 5
 	duel.foe_status.poison = 4
 	duel.enemy_hp = 10
@@ -77,8 +81,9 @@ func _ready() -> void:
 	duel.finish_shot_sequence(true)
 	check(duel.enemy_block == 0 and duel.enemy_hp == 5, "Enemy Block expires before its status tick")
 	ticks.clear()
+	hp_before = duel.hp
 	duel.resolve_enemy_turn(true)
-	check(duel.state == Duel.State.VICTORY and duel.hp == 40 and ticks == ["burn 5"]
+	check(duel.state == Duel.State.VICTORY and duel.hp == hp_before and ticks == ["burn 5"]
 		and duel.foe_status.poison == 4, "Lethal enemy Burn skips Poison and the enemy action")
 
 	duel.start(ENEMY, 40, 1)
@@ -88,11 +93,11 @@ func _ready() -> void:
 	check(shot.direct_damage == 0 and duel.enemy_hp == ENEMY.max_hp and duel.enemy_block == 5
 		and duel.foe_status.burn == mini(INCENDIARY.amount * 2, DuelStatuses.BURN_CAP),
 		"Incendiary doubles its Burn stacks at 2x (up to the Burn cap) and leaves HP and Block unchanged until the tick")
-	check(BulletPresentation.effect_values(INCENDIARY) == "7", "Incendiary displays a single stack amount")
+	check(BulletPresentation.effect_values(INCENDIARY) == str(INCENDIARY.amount), "Incendiary displays a single stack amount")
 	duel.trinkets.equipped.clear()
 	duel.start(ENEMY, 40, 1)
 	EffectResolver.apply(duel, VENOM, ShotRecord.new(), 1.0)
-	check(duel.enemy_hp == ENEMY.max_hp and duel.foe_status.poison == 4, "Venom applies 4 Poison without direct damage")
+	check(duel.enemy_hp == ENEMY.max_hp and duel.foe_status.poison == VENOM.amount, "Venom applies Poison without direct damage")
 	check(DuelStatuses.burn_potential(7) == 11 and DuelStatuses.poison_potential(4) == 10, "Simulation potentials match the tick rules")
 
 	duel.start(ENEMY, 40, 1)

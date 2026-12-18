@@ -408,7 +408,7 @@ func smoke() -> int:
 	shop.pack(layout)
 	check.call(trial.loadout_rounds().size() == mini(trial.pouch.size(), trial.pouch_capacity), "Packs legal inventory")
 	trial.max_trinket = 1
-	trial.owned_trinkets.assign([&"horseshoe", &"resolve", &"watch"])
+	trial.owned_trinkets.assign([&"horseshoe", &"flask", &"watch"])
 	shop.wear(shop.best_items(trial.owned_trinkets).ids)
 	check.call(trial.equipped_trinkets == [&"watch"], "Best active trinket under slot limit")
 	var strategic_record: RunRecord = await simulate_run(strategic, 11)

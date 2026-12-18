@@ -36,7 +36,7 @@ func check_slot_options() -> void:
 		var move := slot.options[option]
 		seen[option] = true
 		var state := duel.rng.state
-		var preview := EnemyIntentData.from_duel(duel, {})[0]
+		var preview := EnemyIntentData.from_duel(duel)[0]
 		duel.focus.select_action(duel.turn, duel.rng)
 		check(duel.intent == 0 and duel.focus.intent_option == option and duel.rng.state == state, "Option stays locked during the turn")
 		check(preview.category == EnemyIntentData.category_for(move.action_type, 1) and preview.amount == move.amount, "Preview shows the chosen option")
@@ -63,7 +63,7 @@ func check_burn_action() -> void:
 	enemy.actions = [EnemyActionSlot.new([burn])]
 	var duel := Duel.new()
 	duel.start(enemy, 30, 1)
-	var preview := EnemyIntentData.from_duel(duel, {})[0]
+	var preview := EnemyIntentData.from_duel(duel)[0]
 	check(preview.category == EnemyIntentData.Category.BURN and preview.amount == 3 and "Burn" in preview.details, "Burn intent previews as Burn 3")
 	duel.phase(Duel.State.COMBO_RESOLUTION)
 	duel.resolve_enemy_turn(true)
@@ -113,11 +113,11 @@ func check_combined_slot() -> void:
 		duel.start(enemy, 30, seed_value)
 		seen[duel.focus.intent_option] = true
 		if duel.focus.intent_option == 1:
-			check(EnemyIntentData.from_duel(duel, {}).size() == 1, "Single move excludes combo effects")
+			check(EnemyIntentData.from_duel(duel).size() == 1, "Single move excludes combo effects")
 	check(seen.size() == 2, "The slot rolls both single and combined actions")
 	while duel.focus.intent_option != 0:
 		duel.start(enemy, 30, duel.rng.randi())
-	var preview := EnemyIntentData.from_duel(duel, {})
+	var preview := EnemyIntentData.from_duel(duel)
 	check(preview.size() == 3, "Combined slot previews all three moves")
 	check(preview[0].amount == 5 and preview[1].amount == 4 and preview[2].amount == 1, "Combined amounts match")
 	check(preview[2].timing == EnemyIntentData.Timing.RESOLVED and preview[0].timing == EnemyIntentData.Timing.PENDING, "Jam resolves before attack and heal")
@@ -159,7 +159,7 @@ func _ready() -> void:
 				var slot := duel.intent
 				picks.append(slot)
 				var state := duel.rng.state
-				var displayed := EnemyIntentData.from_duel(duel, {})[0]
+				var displayed := EnemyIntentData.from_duel(duel)[0]
 				duel.focus.select_action(duel.turn, duel.rng)
 				check(duel.intent == slot and duel.rng.state == state, "Same turn keeps the draw")
 				var move := enemy.move_at(slot, duel.focus.intent_option)

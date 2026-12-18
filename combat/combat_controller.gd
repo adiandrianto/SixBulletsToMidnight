@@ -27,7 +27,7 @@ signal automatic_reload(indices: Array[int])
 ## Chambers an enemy just jammed; their rounds remain in place.
 signal chambers_jammed(indices: Array[int])
 ## Presentation notification, emitted only after an action actually executes.
-signal enemy_action_resolved(action: int, amount: int, hits: int, source: BossModifierData)
+signal enemy_action_resolved(action: int, amount: int, hits: int)
 ## Multi-enemy targeting. target_required fires when the selected enemy falls
 ## while living enemies remain and the volley has shots left to fire.
 signal target_changed(index: int)
@@ -100,9 +100,7 @@ var tp: int
 var block: int
 var turn: int
 var logs: Array[String] = []
-var horseshoe_combos := 0
 var trinkets := TrinketManager.new()
-var boss_modifiers: Array[BossModifierData] = []
 var player_status := DuelStatuses.new()
 
 ## Every opponent in this encounter, in deterministic action order.
@@ -222,14 +220,6 @@ func apply_config() -> void:
 	max_trick = config.max_trick
 
 
-func modifier_amount(effect: BossModifierData.Effect) -> int:
-	var total := 0
-	for modifier in boss_modifiers:
-		if modifier.effect == effect:
-			total += modifier.amount
-	return total
-
-
 ## What a chamber contributes to previews: its round (Wild if wild-carded),
 ## the jam marker, or null when empty.
 func preview_definition(chamber: Chamber) -> BulletDefinition:
@@ -290,7 +280,6 @@ func start_group(opponents: Array[EnemyDefinition], health: int, combat_seed: in
 	hp = clampi(health, 1, max_hp)
 	tp = clampi(starting_tp, 0, max_tp)
 	block = 0
-	enemies[0].block = modifier_amount(BossModifierData.Effect.START_BLOCK)
 	selected = -1
 	turn = 1
 	logs.clear()
@@ -309,7 +298,6 @@ func reset_encounter() -> void:
 	resolving_shot = false
 	next_shot_id = 1
 	trinkets.used.clear()
-	horseshoe_combos = 0
 	combos = ComboResolver.new()
 	pending_chambers.clear()
 	best_match = ComboResolver.MatchResult.new()
@@ -367,14 +355,6 @@ func prepare_turn() -> void:
 		foe.select_action(turn, rng)
 		acting_index = foe.index
 		resolve_enemy_actions(foe, true)
-		acting_index = -1
-	# Boss modifiers that jam or arm a Counter act now, before the volley.
-	var leader := first_living_enemy()
-	if leader and hp > 0:
-		acting_index = leader.index
-		for modifier in boss_modifiers:
-			if modifier.due(turn) and modifier.acts_in_preparation():
-				apply_boss_modifier(modifier, leader)
 		acting_index = -1
 	# A target lost outside a volley must be replaced before the next spin.
 	if not target_alive() and not all_defeated():
@@ -592,14 +572,9 @@ func activate_combo(candidate: ComboResolver.MatchResult) -> void:
 	phase(State.COMBO_RESOLUTION)
 	resolved_combo = candidate.combo
 	COMBO_EFFECTS.apply(self, candidate.combo, candidate.shot, candidate.middle)
-	if candidate.combo.id == &"C15":
-		block += trinkets.trigger(&"resolve", turn)
 	pay_contributing_jackpots(candidate)
-	if trinkets.available(&"horseshoe", turn):
-		horseshoe_combos += 1
-		if horseshoe_combos == 3:
-			horseshoe_combos = 0
-			tp = mini(max_tp, tp + trinkets.trigger(&"horseshoe", turn))
+	if trinkets.available(&"horseshoe", turn) and rng.randf() < 0.33:
+		tp = mini(max_tp, tp + trinkets.trigger(&"horseshoe", turn))
 	log_combo(candidate.combo, candidate.shot)
 	phase(State.SHOT_RESOLUTION)
 
@@ -655,7 +630,8 @@ func fire_chamber(index: int) -> ShotRecord:
 	elif chamber.bullet:
 		var definition := chamber.bullet.definition
 		shot.bullet_id = definition.id
-		shot.category = BulletDefinition.Category.WILD if chamber.bullet.wild_card else definition.category
+		var fired := preview_definition(chamber)
+		shot.category = combo_category(fired, previous)
 		chamber.bullet.wild_card = false
 		shot.misfire = false
 		var scale := (golden_multiplier if shot.golden else 1.0) * (1.0 + player_status.loaded / 100.0)
@@ -663,7 +639,7 @@ func fire_chamber(index: int) -> ShotRecord:
 		EffectResolver.apply(self, definition, shot, scale)
 		# Phantom only ever looks back to the latest non-Phantom bullet.
 		if definition.effect != BulletDefinition.Effect.COPY:
-			previous = definition
+			previous = fired
 		ammo.eject(index)
 		var effects := PackedStringArray()
 		for key in shot.values:
@@ -722,11 +698,6 @@ func resolve_enemy_turn(defer_next_turn := false) -> void:
 			break
 		acting_index = foe.index
 		resolve_enemy_actions(foe, false)
-		# Boss modifiers act once per turn, through the first living enemy.
-		if foe.hp > 0 and hp > 0 and foe.index == first_living_index():
-			for modifier in boss_modifiers:
-				if modifier.due(turn) and not modifier.acts_in_preparation():
-					apply_boss_modifier(modifier, foe)
 		acting_index = -1
 	player_status.counter = 0
 	if finish_if_decided():
@@ -786,7 +757,7 @@ func resolve_enemy_intent(foe: EnemyCombatant, effect_index: int = 0) -> void:
 					player_status.counter = 0
 				if hp == 0 or foe.hp == 0:
 					break
-	enemy_action_resolved.emit(action, amount, hits, null)
+	enemy_action_resolved.emit(action, amount, hits)
 
 
 ## Compatibility form for the focused enemy.
@@ -805,24 +776,6 @@ func apply_enemy_support(action: EnemyDefinition.Action, amount: int, foe: Enemy
 		if foe:
 			foe.hp = mini(foe.definition.max_hp, foe.hp + amount)
 
-
-## Fires one periodic boss modifier through the given enemy.
-func apply_boss_modifier(modifier: BossModifierData, foe: EnemyCombatant) -> void:
-	match modifier.effect:
-		BossModifierData.Effect.POISON:
-			player_status.add_poison(modifier.amount)
-		BossModifierData.Effect.BURN:
-			player_status.add_burn(modifier.amount)
-		BossModifierData.Effect.HEAL:
-			apply_enemy_support(EnemyDefinition.Action.HEAL, modifier.amount, foe)
-		BossModifierData.Effect.JAM:
-			jam_chambers(modifier.amount, foe)
-		BossModifierData.Effect.COUNTER:
-			foe.status.counter += modifier.amount
-		_:
-			return
-	log_event("%s · %s %d" % [foe.definition.title, modifier.title, modifier.amount])
-	enemy_action_resolved.emit(modifier.as_action(), modifier.amount, 1, modifier)
 
 
 ## A fallen boss with a next phase rises again: full HP of the new phase,
@@ -844,8 +797,7 @@ func advance_phase(foe: EnemyCombatant) -> void:
 func attack_bonus_for(foe: EnemyCombatant, effect_index: int = 0) -> int:
 	if foe == null or foe.action(effect_index) != EnemyDefinition.Action.ATTACK:
 		return 0
-	var bonus := modifier_amount(BossModifierData.Effect.ATTACK_BONUS)
-	return bonus + (foe.definition.low_health_attack_bonus if foe.hp * 2 < foe.definition.max_hp else 0)
+	return foe.definition.low_health_attack_bonus if foe.hp * 2 < foe.definition.max_hp else 0
 
 
 func intent_amount_for(foe: EnemyCombatant, effect_index: int = 0) -> int:
@@ -900,9 +852,12 @@ func preview_sequence(start_index: int) -> SequencePreview:
 	for chamber in ammo.chambers:
 		initial.remaining.append(preview_definition(chamber))
 	var branches: Array[ForecastBranch] = [initial]
+	var prior := previous
 	for index in preview.chambers:
 		var original := initial.remaining[index]
-		preview.categories.append(original.category if original else BulletDefinition.Category.MISFIRE)
+		preview.categories.append(combo_category(original, prior))
+		if original and original != JAMMED_ROUND and original.effect != BulletDefinition.Effect.COPY:
+			prior = original
 		var next_branches: Array[ForecastBranch] = []
 		for branch in branches:
 			next_branches.append_array(forecast_shot(branch, index))
@@ -955,7 +910,17 @@ func forecast_shot(branch: ForecastBranch, index: int) -> Array[ForecastBranch]:
 	return outcomes
 
 
+## Phantom inherits the last real shot's category. An explicit Wild Card still wins.
+static func combo_category(bullet: BulletDefinition, prior: BulletDefinition) -> BulletDefinition.Category:
+	if bullet == null or bullet == JAMMED_ROUND:
+		return BulletDefinition.Category.MISFIRE
+	if bullet.effect == BulletDefinition.Effect.COPY and prior and bullet.category != BulletDefinition.Category.WILD:
+		return prior.category
+	return bullet.category
+
+
 func forecast_combos(fired: Array[BulletDefinition]) -> Array[ComboDefinition]:
+	var prior := previous
 	var activations: Array[ComboDefinition] = []
 	var forecast := ComboResolver.new()
 	forecast.definitions = combos.definitions
@@ -965,7 +930,9 @@ func forecast_combos(fired: Array[BulletDefinition]) -> Array[ComboDefinition]:
 		shot.shot_id = i + 1
 		shot.misfire = bullet == null or bullet == JAMMED_ROUND
 		shot.jammed = bullet == JAMMED_ROUND
-		shot.category = BulletDefinition.Category.MISFIRE if shot.misfire else bullet.category
+		shot.category = combo_category(bullet, prior)
+		if not shot.misfire and bullet.effect != BulletDefinition.Effect.COPY:
+			prior = bullet
 		var candidate := forecast.record_candidate(shot)
 		if forecast.claim(candidate):
 			activations.append(candidate.combo)
@@ -1009,20 +976,6 @@ func all_defeated() -> bool:
 		if foe.alive:
 			return false
 	return true
-
-
-func first_living_enemy() -> EnemyCombatant:
-	for foe in enemies:
-		if foe.alive:
-			return foe
-	return null
-
-
-func first_living_index() -> int:
-	for foe in enemies:
-		if foe.alive:
-			return foe.index
-	return -1
 
 
 func has_enemy(index: int) -> bool:
@@ -1071,5 +1024,5 @@ func require_retarget() -> void:
 
 
 ## Reads the intent presentation of a specific enemy without changing combat.
-func describe_enemy(index: int, executed: Dictionary[StringName, bool]) -> Array[EnemyIntentData]:
-	return EnemyIntentData.from_enemy(self, enemies[index] if has_enemy(index) else null, executed)
+func describe_enemy(index: int) -> Array[EnemyIntentData]:
+	return EnemyIntentData.from_enemy(self, enemies[index] if has_enemy(index) else null)

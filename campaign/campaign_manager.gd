@@ -63,6 +63,12 @@ func _ready() -> void:
 		data.campaign.starting_loadout["revolver"] = slot
 		needs_save = true
 	if data.campaign.starting_loadout.has("pouch"):
+		# Preserve custom slots from the old 12-round starter.
+		var saved_ids := PackedStringArray(data.campaign.starting_loadout["pouch"])
+		if saved_ids.size() == 12 and saved_ids.size() < BountyRun.MIN_POUCH:
+			saved_ids.append_array(StartingPouch.default_ids().slice(saved_ids.size()))
+			data.campaign.starting_loadout["pouch"] = saved_ids
+			needs_save = true
 		var saved_problem := validate_pouch(data.campaign.starting_loadout["pouch"]).problem
 		if not saved_problem.is_empty():
 			data.campaign.starting_loadout.erase("pouch")

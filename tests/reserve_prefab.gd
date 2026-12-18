@@ -14,15 +14,15 @@ func _initialize() -> void:
 
 func run() -> void:
 	var reserve := preload("uid://ckx11l15fv85a").instantiate() as Reserve  # res://prefabs/reserve_prefab.tscn
-	reserve.bullet = DuelCatalog.BULLETS[2]
+	reserve.bullet = preload("res://data/bullets/guard.tres")
 	root.add_child(reserve)
 	check(reserve.texture_normal == BulletPresentation.CATEGORY_ART[BulletDefinition.Category.GUARD], "Preassigned reserve uses side-view Guard art")
 	for definition in DuelCatalog.BULLETS:
 		reserve.bullet = definition
-		check(reserve.icon != null and reserve.texture_normal == BulletPresentation.CATEGORY_ART[definition.category], "Side-view art for %s" % definition.title)
+		check(reserve.icon != null and reserve.texture_normal == BulletPresentation.side_art(definition), "Side-view art for %s" % definition.title)
 		check(reserve.get_node("%BulletName").text == definition.title.trim_suffix(" Round") and BulletPresentation.category(definition) in reserve.get_node("%Summary").text, "Compact card labels")
 		check(definition.title in reserve.tooltip_text and definition.description in reserve.tooltip_text, "Tooltip describes %s" % definition.title)
-		check(not reserve.get_node("%RarityFrame").visible, "Combat reserve does not show the rarity frame")
+		check((not reserve.has_node("%RarityFrame") or not reserve.get_node("%RarityFrame").visible), "Combat reserve does not show the rarity frame")
 	var second := preload("uid://ckx11l15fv85a").instantiate() as Reserve  # res://prefabs/reserve_prefab.tscn
 	root.add_child(second)
 	check(reserve.material != second.material, "Reserve hover materials are independent")

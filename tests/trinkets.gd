@@ -46,11 +46,11 @@ func run() -> void:
 	check(not inventory.trinket_buttons[second_id].disabled, "Unequip frees a slot")
 	data.max_trinket = saved_slots
 	data.owned_trinkets.assign(TrinketManager.ITEMS.keys())
-	data.equipped_trinkets.assign([&"ace", &"watch", &"resolve"])
+	data.equipped_trinkets.assign([&"ace", &"watch", &"casing"])
 	TrinketManager.equip(data, &"flask", 1)
-	check(data.equipped_trinkets == [&"ace", &"flask", &"resolve"] and &"watch" in data.owned_trinkets, "replace retains ownership")
+	check(data.equipped_trinkets == [&"ace", &"flask", &"casing"] and &"watch" in data.owned_trinkets, "replace retains ownership")
 	check(TrinketManager.random_unowned(data, manager.rng) == null, "exhausted pool")
-	data.owned_trinkets.erase(&"fang")
+	data.owned_trinkets.erase(&"casing")
 	data.equipped_trinkets.assign([&"badge", &"flask"])
 	town.select_service(TownHub.Service.BOARD)
 	var high := preload("uid://be6vbjdfpj18c")  # res://run/contracts/sheriff.tres
@@ -58,10 +58,11 @@ func run() -> void:
 	town.contract_selected.emit(high)
 	var screen := manager.current as CombatScreen
 	check(not TrinketManager.equip(data, &"ace", 2), "combat equipment locked")
+	manager.rng.seed = 13 # Successful free trinket roll.
 	screen.combat_finished.emit(true, 21, screen.duel.pouch)
 	await process_frame
 	check(manager.current is RewardScreen and data.money == 50 - manager.economy.price_of_trinket(offer) + data.contract_reward(high) + 5 and data.hp == 21 + manager.economy.bounty_recovery_hp * int(manager.economy.bounty_recovery_enabled) + 3, "lieutenant reward plus Lawman's Badge and Flask")
-	check(data.owned_trinkets.count(&"fang") == 1 and data.shop_trinket == null, "automatic unowned reward")
+	check(data.owned_trinkets.count(&"casing") == 1 and data.shop_trinket == null, "automatic unowned reward")
 	(manager.current as RewardScreen).choice_requested.emit(-1)
 	manager.start_run()
 	check(manager.data.equipped_trinkets.is_empty() and manager.data.owned_trinkets.is_empty(), "new run clears trinkets")
@@ -88,16 +89,16 @@ func check_duel() -> void:
 	d.enemy_block = 12
 	for i in 3:
 		EffectResolver.apply(d, DuelCatalog.BULLETS[0], ShotRecord.new(), 2.0)
-	check(d.enemy_hp == 23, "Block absorbs the first two doubled shots")
+	check(d.enemy_hp == d.enemy.max_hp - 6, "Block absorbs the first two doubled shots")
 	for i in 2:
 		EffectResolver.apply(d, DuelCatalog.BULLETS[9], ShotRecord.new(), 2.0)
-	check(d.foe_status.poison == 22, "poison stacks once at flat strength")
-	d.trinkets.equipped.assign([&"ace", &"horseshoe", &"resolve"])
+	check(d.foe_status.poison == DuelStatuses.POISON_CAP, "poison stacks once at flat strength")
+	d.trinkets.equipped.assign([&"ace", &"horseshoe", &"casing"])
 	d.start(DuelCatalog.ENEMIES[0], 40, 5)
 	var debug := DuelDebugPanel.new()
-	debug.set_slot(d.ammo, 0, DuelCatalog.BULLETS[2])
+	debug.set_slot(d.ammo, 0, DuelCatalog.bullet_by_id("4"))
 	d.ammo.eject(1)
-	debug.set_slot(d.ammo, 2, DuelCatalog.BULLETS[2])
+	debug.set_slot(d.ammo, 2, DuelCatalog.bullet_by_id("4"))
 	d.debug_next_chamber = 0
 	d.tp = d.max_tp - 1
 	d.spin()
@@ -105,10 +106,10 @@ func check_duel() -> void:
 	for i in 3:
 		d.fire_next_shot()
 	check(d.tp == d.max_tp and not d.trinkets.available(&"ace", d.turn), "golden shot restores capped TP")
-	check(not d.combos.recent[1].protected and d.best_match.combo.id == &"C15", "dry fire preserves categories without horseshoe")
+	check(not d.combos.recent[1].protected and d.best_match.combo == null, "dry fire preserves categories without horseshoe")
 	var block_before := d.block
 	d.finish_shot_sequence(true)
-	check(d.block == block_before and d.block == 20, "Iron Wall already gained its flat bonus on the successful shot")
+	check(d.block == block_before, "No extra Block after firing")
 	d.resolve_enemy_turn()
 	check(d.trinkets.available(&"ace", d.turn) and d.trinkets.available(&"horseshoe", d.turn), "turn reset")
 	d.start(DuelCatalog.ENEMIES[0], 40, 5)

@@ -23,9 +23,9 @@ minimum_chapter_id = &"chapter_01"
 [resource]
 script = ExtResource("1")
 id = &"spur"
-rarity = 0
 title = "Silver Spur"
 description = "First successful Switcheroo each turn costs 0 TP."
 icon = ExtResource("2")
+rarity = 0
 limit = 2
 unlock = SubResource("Resource_043xe")

@@ -16,7 +16,7 @@ func run() -> void:
 	screen.turn_banner_seconds = 0
 	root.add_child(screen)
 	var d := screen.duel
-	check(d.pouch.size() == 12 and d.ammo.hand.count(null) == 0, "opening deal")
+	check(d.pouch.size() == BountyRun.MIN_POUCH and d.ammo.hand.count(null) == 0, "opening deal")
 	screen.show_debug()
 	check(is_instance_valid(screen.dialog) and screen.dialog.body.get_child_count() > 10, "debug controls")
 	screen.close_dialog()
@@ -45,7 +45,7 @@ func run() -> void:
 			check(d.state == Duel.State.PLAYER_PREPARATION and d.hp == mini(d.max_hp, finishing_hp + d.victory_recovery) and d.tp == d.starting_tp, "carry and reset")
 	check(screen.dialog != null and screen.run.bounty > 0, "completed run")
 	screen.initialize_run()
-	check(d.pouch.size() == 12 and d.enemy == DuelCatalog.ENEMIES[0], "new run")
+	check(d.pouch.size() == BountyRun.MIN_POUCH and d.enemy == DuelCatalog.ENEMIES[0], "new run")
 	screen.queue_free()
 	await process_frame
 	print("Progression and launch scene failures: ", failures)

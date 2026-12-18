@@ -32,7 +32,7 @@ func _ready() -> void:
 	check(duel.foe_status.poison == 6, "Snake Fang adds two stacks once")
 	for id in ["casing", "medal", "badge", "horseshoe", "flask", "spur"]:
 		check(TrinketManager.ITEMS[id].rarity == BulletDefinition.Rarity.COMMON, "%s is Common" % id)
-	for id in ["tooth", "cylinder"]:
+	for id in ["tooth", "cylinder", "resolve"]:
 		check(not TrinketManager.ITEMS.has(id), "%s removed from catalog" % id)
 
 	duel.trinkets.equipped.assign([&"spur", &"casing", &"ace"])
@@ -84,8 +84,11 @@ func _ready() -> void:
 	check(revived and missed, "Both roulette outcomes reachable")
 	duel.trinkets.equipped.assign([&"horseshoe"])
 	duel.start(elite, 10, 17)
-	duel.tp = 0
-	for i in 6:
+	var expected := RandomNumberGenerator.new()
+	expected.state = duel.rng.state
+	var payouts := 0
+	for i in 100:
+		duel.tp = 0
 		duel.turn += 1
 		duel.combos.clear_turn()
 		duel.resolving_shot = true
@@ -95,7 +98,9 @@ func _ready() -> void:
 		candidate.combo.reward = ComboDefinition.Reward.BLOCK
 		candidate.shot = ShotRecord.new()
 		duel.activate_combo(candidate)
-		check(duel.tp == floori((i + 1) / 3.0), "Horseshoe pays every third combo across turns")
+		check(duel.tp == int(expected.randf() < 0.33), "Horseshoe rolls independently per combo")
+		payouts += duel.tp
+	check(payouts > 0 and payouts < 100, "Horseshoe can hit or miss")
 	duel.free()
 	check(TrinketManager.ITEMS[&"badge"].amount == 5, "Badge pays five dollars")
 	check(SaveManager.new().migrate_trinkets(["blood_money", "badge"]) == ["badge"], "Old trinkets merge without duplicate badges")
@@ -162,10 +167,15 @@ func _ready() -> void:
 	manager.data.equipped_trinkets.assign([&"blood_money", &"cylinder", &"tooth"])
 	var snapshot := manager.campaign.data.duplicate(true) as CampaignData
 	snapshot.campaign.checkpoint = manager.run_snapshot({}, &"")
+	snapshot.profile.discovered_combo_ids = PackedStringArray(["AA", "PP", "BB", "AAA"])
+	snapshot.campaign.checkpoint.combos = {"PP": 2, "C15": 1}
+	snapshot.campaign.checkpoint.owned_trinkets.append(&"resolve")
 	snapshot.campaign.chapter_checkpoint = snapshot.campaign.checkpoint.duplicate(true)
 	var storage := SaveManager.new(fixture.path)
 	check(storage.save_campaign(snapshot) == OK, "Write legacy trinket fixture")
 	var migrated := storage.read_campaign(fixture.path)
+	check(migrated.profile.discovered_combo_ids == PackedStringArray(["FPP", "FBB", "AAA"]), "Keep status combo discoveries")
+	check(migrated.campaign.chapter_checkpoint.combos == {"FPP": 2}, "Update saved combo totals")
 	check(migrated != null and migrated.campaign.checkpoint.get("owned_trinkets") == ["badge"] and migrated.campaign.checkpoint.get("equipped_trinkets") == ["badge"], "Campaign save merges Blood Money into equipped Badge")
 	manager.data.owned_trinkets.assign([&"badge"])
 	manager.data.equipped_trinkets.assign([&"badge"])

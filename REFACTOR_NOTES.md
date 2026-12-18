@@ -53,8 +53,6 @@ the intro before town unless the profile already has the `intro/<chapter id>` mi
   and a Label. Every `*_placeholder.png` in that folder is stand-in art: replace
   the files, or set other textures on the MidnightClock node's exports.
   Hour icons come from each modifier's `icon` (currently the action icons).
-- New boss modifier effects: Burn, Jam, Counter. Jam and Counter fire at the
-  start of the hunter's turn; Poison, Heal and Burn after the enemy turn.
 - Boss phases: `EnemyDefinition.next_phase` (+ `phase_line`). A boss that
   falls rises as its next phase at full HP.
 
@@ -235,8 +233,8 @@ Only Chapter I uses its boss today; II-VI are ready for their chapters.
   `TutorialLesson`: text, what it points at, when it shows, and whether it waits for
   Continue. Only Continue lessons lock the fight, and only during preparation.
   Seen lessons are saved as `tutorial/<id>` milestones, so a retried chapter skips them.
-- Staged spins use the player's own rounds: Fight 1 opens on two Standard Rounds
-  (Double Tap), Fight 2 on Wild + Guard (Iron Wall).
+- Staged spins use the player's own rounds: Fight 1 opens on three Standard Rounds
+  (Critical Shot), Fight 2 on Wild + Guard + Guard (Iron Fortress).
 - "Skip tutorial" (two clicks) ends it for the profile and restores the normal board.
 - Test fixtures mark the tutorial done (`CampaignFixture.tutorial = false`);
   `tests/campaign_tutorial.gd` plays it.

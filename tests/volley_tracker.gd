@@ -107,17 +107,14 @@ func run() -> void:
 	check(is_equal_approx(icon(1).modulate.a, hud.upcoming_alpha), "Later shots stay dimmed")
 	check(labels().is_empty(), "One Attack shows no combo label")
 
-	# --- AAA: Double Tap then Critical Shot --------------------------------
+	# --- AAA: Critical Shot --------------------------------
 	duel.fire_next_shot()
-	var pair := duel.combos.recent[1].combo
-	check(pair != null and labels() == PackedStringArray([pair.title + " " + VolleyHud.bonus_text(pair, duel.combos.recent[1])]), "Shot 2 appends the resolved pair with its bonus")
-	check(labels()[0].contains("+%d DMG" % pair.amount), "Pair bonus comes from the combo resource amount")
-	check(hud.last_flash.indices == [0, 1] and is_equal_approx(hud.last_flash.scale, hud.basic_punch), "Pair flashes its two contributing tiles with the basic punch")
+	check(duel.combos.recent[1].combo == null and labels().is_empty(), "Two Attacks show no combo")
 	check(border(1) == hud.current_border and border(0) == hud.tile_border and tile(1).get_node("GoldenFrame").visible, "Highlight moves to shot 2; golden frame stays after firing")
 	duel.fire_next_shot()
 	var triple := duel.combos.recent[2].combo
-	check(triple != null and triple.pattern.size() == 3 and labels().size() == 2 and labels()[1].begins_with(triple.title + " "), "Shot 3 appends the advanced combo below the first")
-	check(labels()[1].contains("+%d DMG" % duel.combos.recent[2].direct_damage), "Critical-style bonus reads the resolved shot's direct damage")
+	check(triple != null and triple.pattern.size() == 3 and labels().size() == 1 and labels()[0].begins_with(triple.title + " "), "Shot 3 appends the triple combo")
+	check(labels()[0].contains("+%d DMG" % (2 * duel.combos.recent[2].direct_damage)), "Critical-style bonus reads the resolved shot's direct damage")
 	check(hud.last_flash.indices == [0, 1, 2] and hud.advanced_punch > hud.basic_punch and is_equal_approx(hud.last_flash.scale, hud.advanced_punch), "Advanced combo uses the stronger punch on all contributors")
 	await process_frame
 	await process_frame
@@ -129,13 +126,13 @@ func run() -> void:
 	# --- Duplicate protection ------------------------------------------------
 	duel.combo_resolved.emit(triple)
 	screen.refresh()
-	check(labels().size() == 2, "Re-emitted or refreshed combo does not duplicate its label")
+	check(labels().size() == 1, "Re-emitted or refreshed combo does not duplicate its label")
 
 	# --- Persistence and turn reset ----------------------------------------
 	duel.finish_shot_sequence(true)
-	check(labels().size() == 2 and border(2) != hud.current_border, "Labels stay after the volley and the highlight clears")
+	check(labels().size() == 1 and border(2) != hud.current_border, "Labels stay after the volley and the highlight clears")
 	duel.resolve_enemy_turn(true)
-	check(labels().size() == 2, "Labels persist through the enemy turn")
+	check(labels().size() == 1, "Labels persist through the enemy turn")
 	duel.complete_turn(true)
 	check(labels().is_empty(), "Next player turn clears combo labels")
 	for index in 3:
@@ -161,15 +158,15 @@ func run() -> void:
 	check(icon(1).texture == Bullet.CATEGORY_ART[C.WILD], "Wild tile keeps the Wild category icon")
 	check(resolved_titles().size() > 0 and hud.last_flash.indices == contributors() and 1 in hud.last_flash.indices, "Wild substitute flashes as a contributor")
 
-	# --- Overlapping basic and advanced combos -----------------------------
+	# --- Focus followed by two attacks -----------------------------
 	load_volley([focus, attack, attack])
 	duel.begin_shot_sequence()
 	var flashes: Array = []
 	for index in 3:
 		duel.fire_next_shot()
 		flashes.append(hud.last_flash.duplicate())
-	check(resolved_titles().size() == 2 and label_titles() == resolved_titles(), "Overlapping pair and triple both log once, in order")
-	check(flashes[1].indices == [0, 1] and flashes[2].indices == [0, 1, 2], "Overlapping combos flash their own contributor sets")
+	check(resolved_titles().size() == 1 and label_titles() == resolved_titles(), "Deadeye logs once")
+	check(flashes[2].indices == [0, 1, 2], "Deadeye flashes all three contributors")
 
 	screen.free()
 	await create_timer(0.5, true, false, true).timeout

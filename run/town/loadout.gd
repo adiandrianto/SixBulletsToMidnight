@@ -28,7 +28,7 @@ func display(data: RunData) -> void:
 		var row := BANDOLIER_ROW.instantiate() as PanelContainer
 		%BandolierRows.add_child(row)
 		ammo_rows[bullet.id] = row
-		row.get_node("%Icon").texture = BulletPresentation.CATEGORY_ART.get(bullet.category)
+		row.get_node("%Icon").texture = BulletPresentation.side_art(bullet)
 		row.get_node("%Title").text = bullet.title
 		row.get_node("%Description").text = bullet.description
 		display_rarity(row.get_node("%Rarity"), bullet.rarity)

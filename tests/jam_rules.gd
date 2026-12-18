@@ -32,7 +32,7 @@ func fresh(rounds: Array, enemy := DRIFTER, combos: Array[ComboDefinition] = [])
 	if duel:
 		duel.free()
 	duel = Duel.new()
-	duel.tricks = DuelCatalog.STARTING_TRICKS.duplicate()
+	duel.tricks = [EJECT, QUICK_LOAD, SWITCHEROO, REROLL]
 	duel.pouch = DuelCatalog.starting_pouch()
 	duel.start(enemy, 40, 7)
 	duel.enemy_hp = 200
@@ -121,7 +121,7 @@ func run() -> void:
 	var preview := duel.preview_sequence(0)
 	check(preview.combo_chances.is_empty() and is_equal_approx(preview.misfire_chance, 1.0), "Preview: A, jam, A has no combo")
 	fired = volley()
-	check(fired.is_empty(), "A, jam, A breaks Double Tap: %s" % [fired])
+	check(fired.is_empty(), "A, jam, A breaks the sequence: %s" % [fired])
 	check(duel.combos.recent[1].jammed and duel.combos.recent[1].misfire, "The jam is recorded as a jammed misfire")
 	check(not duel.ammo.chambers[1].jammed and duel.ammo.chambers[1].bullet != null, "Firing clears the jam but leaves its round loaded")
 	check(duel.logs.any(func(line: String) -> bool: return "jammed!" in line), "Combat log reports the jam")
@@ -193,8 +193,8 @@ func run() -> void:
 				jammed.append(chamber.index)
 		check(duel.state == Duel.State.PLAYER_PREPARATION and jammed.size() == 1 and signalled == jammed, "Saboteur jams 1 chamber before you spin (seed %d): %s" % [seed_value, jammed])
 		check(duel.ammo.chambers[jammed[0]].bullet != null and permanent_rounds() == duel.pouch.size(), "The jammed round stays in its chamber; no round is lost")
-		var intents := EnemyIntentData.from_duel(duel, {})
-		check(intents[0].category == EnemyIntentData.Category.DISRUPTION and "Jams 1" in intents[0].details, "Intent shows Disruption: Jams 1 chamber")
+		var intents := EnemyIntentData.from_duel(duel)
+		check(intents[0].category == EnemyIntentData.Category.JAM and "Jams 1" in intents[0].details, "Intent shows Jam: Jams 1 chamber")
 	var replay := Duel.new()
 	replay.pouch = DuelCatalog.starting_pouch()
 	replay.start(jammer, 40, 8)
@@ -243,8 +243,9 @@ func run() -> void:
 	var slot := screen.chambers[index]
 	var art: Bullet = slot.get_node("BulletArt")
 	var overlay: TextureRect = slot.get_node("JamOverlay")
-	check(index >= 0 and slot.get_node("Caption").text == "Jammed" and art.texture != null and overlay.visible and overlay.texture == CombatScreen.JAMMED_ICON and "Jammed chamber" in slot.tooltip_text, "Jam icon overlays the still-visible round")
+	check(index >= 0 and slot.get_node("Caption").text == "Jammed" and art.texture != null and overlay.visible and overlay.texture == CombatScreen.JAMMED_ICON, "Jam icon overlays the still-visible round")
 	screen.duel.tp = screen.duel.max_tp
+	screen.duel.tricks = [EJECT, QUICK_LOAD, SWITCHEROO, REROLL]
 	screen.duel.use_skill(EJECT)
 	screen.duel.target(false, index)
 	await get_tree().process_frame

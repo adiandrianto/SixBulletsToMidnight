@@ -105,7 +105,7 @@ static func parse_effect(text: String) -> Dictionary:
 		var kind := ""
 		if term.contains("final shot damage") or term == "final damage":
 			kind = "final"
-		elif term.contains("percentage repeat") or term.contains("repeat final shot") or term.contains("double tap"):
+		elif term.contains("percentage repeat") or term.contains("repeat final shot"):
 			kind = "percentage_repeat"
 		elif term.contains("repeat status"):
 			kind = "repeat_status"

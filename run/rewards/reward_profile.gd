@@ -4,7 +4,6 @@ extends Resource
 ## Fixed Money for this contract. -1 pays the enemy's bounty (EnemyDefinition.bounty).
 @export_range(-1, 10000, 1, "or_greater") var money := -1
 @export var lieutenant_ammunition := true
-@export var lieutenant_trinket := false
 @export var title := "Balanced"
 @export var rarity_weights: Array[float] = [6.0, 3.0, 1.0]
 @export var category_weights: Dictionary[int, float] = {}

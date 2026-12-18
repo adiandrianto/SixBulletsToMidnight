@@ -50,7 +50,7 @@ func exercise() -> void:
 	won.money_earned = 70
 
 
-	var combo := preload("uid://dqqokh0ilws3j") as ComboDefinition  # res://data/combos/AA.tres
+	var combo := preload("uid://q54503neh1bf") as ComboDefinition  # res://data/combos/AAA.tres
 	won.combo_activations[combo.id] = 3
 	victory.display(won)
 	check((victory.get_node("%Subtitle") as Label).text == "VICTORY", "victory conclusion")
@@ -93,7 +93,7 @@ func check_run_flow() -> void:
 	var town := runs.current as TownHub
 	runs.select_contract(first.chapter.gang_leader, town)
 	var combat := runs.current as CombatScreen
-	var combo := preload("uid://dqqokh0ilws3j") as ComboDefinition  # res://data/combos/AA.tres
+	var combo := preload("uid://q54503neh1bf") as ComboDefinition  # res://data/combos/AAA.tres
 	combat.duel.combo_resolved.emit(combo)
 	check(first.combo_activations.get(combo.id, 0) == 1, "combat combo tracking")
 	combat.combat_finished.emit(true, 7, combat.duel.pouch)

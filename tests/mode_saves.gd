@@ -48,13 +48,13 @@ func prepare() -> void:
 	var file := FileAccess.open(save_path, FileAccess.WRITE)
 	file.store_string(JSON.stringify({"save_version": 7, "hunter_xp": 580,
 		"completed_chapter_ids": ["chapter_01", "chapter_02", "chapter_03"],
-		"unlocked_ammunition_ids": ["1"], "discovered_combo_ids": ["AA"],
+		"unlocked_ammunition_ids": ["1"], "discovered_combo_ids": ["AA", "PP"],
 		"selected_chapter_id": "chapter_02"}))
 	file.close()
 	launch()
 	var profile := runs.campaign.data.profile
 	check(profile.highest_completed_chapter == 3 and "last_stand" in profile.unlock_flags, "Historical milestones migrate")
-	check(profile.hunter_xp == 580 and profile.hunter_rank == 3 and "AA" in profile.discovered_combo_ids, "Profile survives migration")
+	check(profile.hunter_xp == 580 and profile.hunter_rank == 3 and profile.discovered_combo_ids == PackedStringArray(["FPP"]), "Profile survives migration")
 	check(disk().last_stand == null and not disk().profile.has("money") and not disk().profile.has("starting_loadout"), "No gameplay wallet in profile")
 	check(runs.load_mode(Mode.LAST_STAND) == ERR_DOES_NOT_EXIST, "Loading an empty slot does not start one")
 	runs.start_run()
@@ -136,4 +136,4 @@ func restart() -> void:
 	check(runs.start_mode(Mode.CAMPAIGN, true) == OK and runs.data.money == 0 and runs.data.chapter.id == &"chapter_01", "New Campaign starts from Chapter 1")
 	check(disk().last_stand == expected_stand and runs.data.owned_trinkets.is_empty(), "Resetting Campaign preserves Last Stand")
 	var profile := runs.campaign.data.profile
-	check(profile.last_stand_personal_best == 9 and profile.highest_completed_chapter == 3 and profile.hunter_xp == 580 and "AA" in profile.discovered_combo_ids, "Personal best and career survive both resets")
+	check(profile.last_stand_personal_best == 9 and profile.highest_completed_chapter == 3 and profile.hunter_xp == 580 and profile.discovered_combo_ids == PackedStringArray(["FPP"]), "Personal best and career survive both resets")

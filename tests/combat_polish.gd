@@ -100,12 +100,12 @@ func combat_checks() -> void:
 	var start := Time.get_ticks_msec()
 	while fired.size() < 3 and Time.get_ticks_msec() - start < 6000:
 		await process_frame
-		banner_named = banner_named or screen.banner.text.contains("Double Tap")
+		banner_named = banner_named or screen.banner.text.contains("Critical Shot")
 		for number in screen.damage_numbers:
 			impact_icon_seen = impact_icon_seen or number.get_node_or_null("ImpactIcon") != null
 		for label in screen.volley_hud.get_node("ComboLog").get_children():
-			combo_in_volley = combo_in_volley or (label as Label).text.contains("Double Tap")
-	check(d.combos.activated.size() >= 1, "Double Tap resolved")
+			combo_in_volley = combo_in_volley or (label as Label).text.contains("Critical Shot")
+	check(d.combos.activated.size() >= 1, "Critical Shot resolved")
 	check(impact_icon_seen, "Shot icon appears beside damage")
 	check(combo_in_volley, "Combo name appears in the right-side volley log")
 	check(not banner_named, "Combo name no longer goes to the banner")

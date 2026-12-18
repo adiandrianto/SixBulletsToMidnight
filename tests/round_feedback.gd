@@ -91,7 +91,7 @@ func run() -> void:
 	shots.clear()
 	feedback.events.clear()
 	await volley(shown, ["Loaded Round", "Incendiary Round", "Counter Round"])
-	check(feedback.events.has("status player loaded 50"), "Loaded gain shown: %s" % str(feedback.events))
+	check(feedback.events.has("status player loaded 100"), "Loaded gain shown: %s" % str(feedback.events))
 	var burn: int = shots[1].statuses.get("burn", 0)
 	check(burn >= 7 and feedback.events.has("status enemy0 burn %d" % burn), "Burn on the enemy shown: %s" % str(feedback.events))
 	check(feedback.events.has("guard 5") or feedback.events.has("guard 8") or feedback.events.has("guard 7"), "Counter round shows guard: %s" % str(feedback.events))

@@ -92,8 +92,8 @@ func run() -> void:
 	for index in DuelCatalog.BULLETS.size() + 1:
 		prepare(screen)
 		var bullet: BulletDefinition = DuelCatalog.BULLETS[index] if index < DuelCatalog.BULLETS.size() else null
-		# The Wild completes Field Dressing. Other final shots have no combo.
-		screen.debug.set_slot(d.ammo, 1, null)
+		# The Wild completes Miracle Cure. Other final shots have no combo.
+		screen.debug.set_slot(d.ammo, 1, preload("res://data/bullets/recovery.tres") if bullet and bullet.category == BulletDefinition.Category.WILD else null)
 		screen.debug.set_slot(d.ammo, 2, preload("res://data/bullets/guard.tres") if bullet and bullet.category == BulletDefinition.Category.RECOVERY else preload("res://data/bullets/recovery.tres"))
 		screen.debug.set_slot(d.ammo, 3, bullet)
 		timing.shot = 0
@@ -106,14 +106,14 @@ func run() -> void:
 		check(timing.enemy == 0 and d.state == Duel.State.COMBO_RESOLUTION, "%s waits before enemy action" % title)
 		var pause := screen.hit_feedback_duration(0)
 		if bullet and bullet.category == BulletDefinition.Category.WILD:
-			pause = screen.hit_feedback_duration(1) + screen.combo_follow_up_seconds
+			pause = screen.hit_feedback_duration(2) + screen.combo_follow_up_seconds
 		if bullet and bullet.category in [BulletDefinition.Category.BURN, BulletDefinition.Category.POISON]:
 			pause = maxf(pause, screen.status_shot_hold_seconds)
 		await create_timer(pause - 0.04, true, false, true).timeout
 		var gap: int = timing.enemy - timing.shot
 		check(timing.enemy > 0 and absf(gap / 1000.0 - pause) < 0.08, "%s uses the attack response window (got %d ms)" % [title, gap])
 
-	# Two final Guards trigger Iron Wall. Three trigger Iron Fortress.
+	# Only three Guards trigger Iron Fortress.
 	var guard: BulletDefinition
 	for bullet in DuelCatalog.BULLETS:
 		if bullet.category == BulletDefinition.Category.GUARD:
@@ -129,7 +129,7 @@ func run() -> void:
 		while d.state in [Duel.State.SPINNING, Duel.State.SHOT_RESOLUTION]:
 			await process_frame
 		# A combo on the final shot adds the post-combo pause before the enemy acts.
-		var expected: float = screen.hit_feedback_duration(count - 1) + screen.combo_follow_up_seconds
+		var expected: float = screen.hit_feedback_duration(2) + screen.combo_follow_up_seconds if count == 3 else screen.hit_feedback_duration(0)
 		await create_timer(expected - 0.1, true, false, true).timeout
 		check(timing.enemy == 0, "Guard combo %d waits for its full response window" % count)
 		await create_timer(0.16, true, false, true).timeout

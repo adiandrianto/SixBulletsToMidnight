@@ -13,6 +13,13 @@ extends RefCounted
 const REGULAR_AMMO := 2
 
 const LIEUTENANT_CARDS := 3
+## A free trinket is independent of the Lieutenant's card choices.
+const LIEUTENANT_TRINKET_CHANCE := 0.20
+const TRINKET_WEIGHTS := {
+	BulletDefinition.Rarity.COMMON: 60,
+	BulletDefinition.Rarity.UNCOMMON: 30,
+	BulletDefinition.Rarity.RARE: 10,
+}
 const LIEUTENANT_HEAL_CHANCE := 0.5
 const LIEUTENANT_ENGRAVE_CHANCE := 0.5
 const HEAL_FRACTION := 0.15

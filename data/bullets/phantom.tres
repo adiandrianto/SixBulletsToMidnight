@@ -14,4 +14,4 @@ effect = 13
 rarity = 2
 amount = 0
 secondary = 0
-description = "Repeat the previous bullet effect at base strength."
+description = "Copy the last non-Phantom round's effect at base strength and its combo category."

@@ -43,7 +43,7 @@ func run() -> void:
 
 	check(card.get_node("%NameLabel").text == bullet.title.trim_suffix(" Round"), "Name shown")
 	check(card.get_node("%RarityLabel").text == "UNCOMMON", "Rarity label shown")
-	check(card.get_node("%Icon").texture == BulletPresentation.CATEGORY_ART[bullet.category], "Category icon shown")
+	check(card.get_node("%Icon").texture == BulletPresentation.side_art(bullet), "Category icon shown")
 	check(card.get_node("%ActionLabel").text == "BUY" and card.get_node("%PriceLabel").text == "7F", "Action bar shows BUY and price")
 	check(card.text.begins_with(bullet.title) and bullet.description in card.tooltip_text, "Summary text and tooltip")
 
@@ -97,6 +97,25 @@ func run() -> void:
 	card.toggle_mode = true
 	card.set_pressed_no_signal(true)
 	check(card.button_pressed and presses[0] == before + 1, "Toggle cards can be set pressed without a signal")
+
+	var chamber := preload("res://prefabs/bullet_prefab.tscn").instantiate()
+	var reserve := preload("res://prefabs/reserve_prefab.tscn").instantiate() as Reserve
+	add_child(chamber)
+	add_child(reserve)
+	var art := chamber.get_node("BulletArt") as Bullet
+	for round_def: BulletDefinition in [preload("res://data/bullets/phantom.tres"), preload("res://data/bullets/loaded.tres")]:
+		var phantom := round_def.effect == BulletDefinition.Effect.COPY
+		var top := preload("res://assets/bullets_topdown/phantom_topdown.png") if phantom else preload("res://assets/bullets_topdown/loaded_topdown.png")
+		var side := preload("res://assets/bullets_side/bullet_phantom_side.png") if phantom else preload("res://assets/bullets_side/bullet_loaded_side.png")
+		art.setup(round_def)
+		card.setup(round_def)
+		reserve.setup(round_def)
+		check(art.texture == top and not art.amount_label.visible, round_def.title + " chamber art")
+		check(card.get_node("%Icon").texture == side and reserve.texture_normal == side, round_def.title + " card and reserve art")
+		var shot := ShotRecord.new()
+		shot.bullet_id = round_def.id
+		shot.category = BulletDefinition.Category.ATTACK if phantom else round_def.category
+		check(Bullet.shot_art(shot) == top, round_def.title + " keeps its icon after firing")
 
 	# The real screens use the card.
 	var reward_card := preload("uid://c0yipxck6fuwt").instantiate()  # res://run/rewards/bullet_reward_card.tscn

@@ -13,6 +13,24 @@ const CATEGORY_ART := {
 	BulletDefinition.Category.WILD: preload("uid://bvklcveowhe2k"),  # res://ui/bullets_topdown/wild_topdown.png
 }
 
+const EFFECT_ART := {
+	BulletDefinition.Effect.COPY: preload("res://assets/bullets_topdown/phantom_topdown.png"),
+	BulletDefinition.Effect.LOAD: preload("res://assets/bullets_topdown/loaded_topdown.png"),
+}
+
+
+static func top_art(bullet: BulletDefinition) -> Texture2D:
+	return EFFECT_ART.get(bullet.effect, CATEGORY_ART.get(bullet.category)) if bullet else null
+
+
+## A Phantom's combo category can change while its artwork stays the same.
+static func shot_art(shot: ShotRecord) -> Texture2D:
+	var bullet := DuelCatalog.bullet_by_id(str(shot.bullet_id))
+	if bullet and EFFECT_ART.has(bullet.effect):
+		return EFFECT_ART[bullet.effect]
+	return CATEGORY_ART.get(shot.category)
+
+
 @export var def: BulletDefinition:
 	set(value):
 		if def != null and def.changed.is_connected(refresh):
@@ -49,7 +67,7 @@ func setup(definition: BulletDefinition) -> void:
 func refresh() -> void:
 	if not is_node_ready():
 		return
-	texture = CATEGORY_ART.get(def.category) if def != null else null
+	texture = top_art(def)
 	if material is ShaderMaterial:
 		var small_art := def != null and def.category in [
 			BulletDefinition.Category.POISON, BulletDefinition.Category.BURN,

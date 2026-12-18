@@ -98,6 +98,8 @@ func win(runs: RunManager, contract: BountyData) -> void:
 	var combat := runs.current as CombatScreen
 	check(combat != null, "%s fight opens" % contract.id)
 	if combat:
+		if contract in runs.data.lieutenants:
+			runs.rng.seed = 13 # Successful free trinket roll.
 		combat.combat_finished.emit(true, 8, combat.duel.pouch)
 		await get_tree().process_frame
 
@@ -118,7 +120,7 @@ func catalogue_and_defaults() -> void:
 	var runs := launch()
 	var query := runs.campaign.collection
 	check(sorted(query.unlocked_ids(K.AMMUNITION)) == sorted(PackedStringArray(["1", "2", "4", "6", "8", "10", "19", "20"])), "Default ammunition")
-	check(sorted(query.unlocked_ids(K.TRINKET)) == sorted(PackedStringArray(["watch", "casing", "resolve", "flask", "badge"])), "Default trinkets")
+	check(sorted(query.unlocked_ids(K.TRINKET)) == sorted(PackedStringArray(["watch", "casing", "flask", "badge"])), "Default trinkets")
 	check(query.unlocked_ids(K.REVOLVER) == PackedStringArray(["peacemaker"]), "Default revolver")
 	check(sorted(query.unlocked_ids(K.TRICK)) == sorted(PackedStringArray(["switcheroo", "quick_load", "chamber_reroll", "speed_loader"])), "Default Tricks")
 	check("Complete Chapter 3" in query.requirement_text(K.TRICK, "jam_buster"), "Grease unlocks after Chapter 3: %s" % query.requirement_text(K.TRICK, "jam_buster"))
@@ -228,11 +230,8 @@ func campaign_discovery() -> void:
 	# Lieutenant trinket discovery.
 	CH1.reward_pool = pool([STANDARD] as Array[BulletDefinition], [FANG] as Array[TrinketData])
 	var elite: BountyData = run.lieutenants[0]
-	var elite_profile := elite.reward_profile
-	elite.reward_profile = ADVANCED
 	run.regular_bounty_wins = elite.enemy.required_bounty_wins
 	await win(runs, elite)
-	elite.reward_profile = elite_profile
 	check(&"fang" in run.owned_trinkets and career.collection.is_unlocked(K.TRINKET, "fang"), "Lieutenant trinket discovery unlocks it")
 	check("fang" in on_disk().profile.unlocked_trinket_ids and &"fang" in on_disk().campaign.checkpoint.owned_trinkets.map(func(i: String) -> StringName: return StringName(i)), "Trinket unlock saved with the run that owns it")
 	(runs.current as RewardScreen).choice_requested.emit(AmmunitionRewards.SKIP)

@@ -40,23 +40,13 @@ static func category_for(action: int, hit_count: int) -> Category:
 		EnemyDefinition.Action.JAM: return Category.JAM
 	return Category.DISRUPTION
 
-static func modifier_category(modifier: BossModifierData) -> Category:
-	match modifier.effect:
-		BossModifierData.Effect.POISON: return Category.POISON
-		BossModifierData.Effect.BURN: return Category.BURN
-		BossModifierData.Effect.JAM: return Category.JAM
-		BossModifierData.Effect.COUNTER: return Category.COUNTER
-		BossModifierData.Effect.HEAL: return Category.HEAL
-	return Category.BUFF
-
-
 ## Intent of the duel's focused enemy (see Duel focus accessors).
-static func from_duel(duel: Duel, executed: Dictionary[StringName, bool]) -> Array[EnemyIntentData]:
-	return from_enemy(duel, duel.focus, executed)
+static func from_duel(duel: Duel) -> Array[EnemyIntentData]:
+	return from_enemy(duel, duel.focus)
 
 
 ## Intent of one specific enemy, read without changing combat.
-static func from_enemy(duel: Duel, foe: EnemyCombatant, executed: Dictionary[StringName, bool]) -> Array[EnemyIntentData]:
+static func from_enemy(duel: Duel, foe: EnemyCombatant) -> Array[EnemyIntentData]:
 	var items: Array[EnemyIntentData] = []
 	if foe == null or duel.state in [Duel.State.COMBAT_START, Duel.State.TURN_START]:
 		return items
@@ -86,9 +76,6 @@ static func from_enemy(duel: Duel, foe: EnemyCombatant, executed: Dictionary[Str
 					primary.details = "%d damage per hit, %d hit(s), %d total before player block. Base %d, active bonuses +%d per hit." % [amount, hit_count, amount * hit_count, foe.base_amount(effect_index), duel.attack_bonus_for(foe, effect_index)]
 					if definition.low_health_attack_bonus > 0:
 						primary.details += " Low-health bonus +%d applies strictly below half HP (%s)." % [definition.low_health_attack_bonus, "active" if foe.hp * 2 < definition.max_hp else "inactive"]
-					for modifier in duel.boss_modifiers:
-						if modifier.effect == BossModifierData.Effect.ATTACK_BONUS:
-							primary.details += " %s: +%d per hit." % [modifier.title, modifier.amount]
 				EnemyDefinition.Action.HEAL:
 					primary.details = "Heals up to %d enemy HP, capped at %d HP. Currently missing %d HP." % [amount, definition.max_hp, definition.max_hp - foe.hp]
 				EnemyDefinition.Action.POISON:
@@ -97,34 +84,10 @@ static func from_enemy(duel: Duel, foe: EnemyCombatant, executed: Dictionary[Str
 					primary.details = "Adds %d Burn to the hunter. It ticks at the start of the hunter's turn, %d damage in all unless Block soaks it. %s" % [amount, DuelStatuses.burn_potential(amount), DuelStatuses.BURN_RULE]
 			primary.details += " Executes after player firing and enemy status ticks, if both combatants survive."
 		items.append(primary)
-		# Counter's block and starting boss block share the same live block pool.
-		var counter_block := action == EnemyDefinition.Action.COUNTER and definition.counter_block > 0
-		var starting_block := duel.turn == 1 and duel.modifier_amount(BossModifierData.Effect.START_BLOCK) > 0
-		if action != EnemyDefinition.Action.BLOCK and (counter_block or starting_block):
+		if action == EnemyDefinition.Action.COUNTER and definition.counter_block > 0:
 			var guard := entry(&"guard", Category.BLOCK, foe.block, "Already granted defensive block. %d total block remains in the shared enemy block pool; expires after the firing window." % foe.block)
 			guard.timing = Timing.ACTIVE if guard.amount > 0 else Timing.SPENT
 			items.append(guard)
-		if starting_block:
-			for item in items:
-				if item.category == Category.BLOCK:
-					item.details += " Includes %d starting block from active boss modifiers." % duel.modifier_amount(BossModifierData.Effect.START_BLOCK)
-	# Periodic boss modifiers act through the first living enemy only.
-	var modifiers: Array[BossModifierData] = []
-	if foe.index == duel.first_living_index():
-		modifiers = duel.boss_modifiers
-	for modifier in modifiers:
-		if not modifier.due(duel.turn):
-			continue
-		var id := StringName("modifier:%d" % modifier.get_instance_id())
-		var kind := modifier_category(modifier)
-		var when := "Acted at the start of your turn." if modifier.acts_in_preparation() else "Executes after the main action if both combatants survive."
-		var item := entry(id, kind, modifier.amount, "%s: %s Every %d turns; due this turn. %s" % [modifier.title, modifier.description, modifier.interval, when])
-		if kind == Category.POISON:
-			item.details += " " + DuelStatuses.POISON_RULE
-		elif kind == Category.BURN:
-			item.details += " " + DuelStatuses.BURN_RULE
-		item.timing = Timing.RESOLVED if executed.has(id) else Timing.PENDING
-		items.append(item)
 	if duel.state in [Duel.State.VICTORY, Duel.State.DEFEAT]:
 		for item in items:
 			if item.timing == Timing.PENDING:

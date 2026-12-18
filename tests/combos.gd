@@ -120,22 +120,22 @@ func empty_combo_rules() -> void:
 	check(matches(bridge, [C.ATTACK, C.MISFIRE, C.ATTACK]) == "shot 3", "A → E → A matches across a real empty")
 	var roulette := combo(M.ORDERED, [C.MISFIRE, C.MISFIRE, C.ATTACK])
 	check(matches(roulette, [C.MISFIRE, C.MISFIRE, C.ATTACK]) == "shot 3", "E → E → A matches two empties")
-	var double_tap := combo(M.ORDERED, [C.ATTACK, C.ATTACK])
-	double_tap.id = &"DOUBLE"
-	double_tap.priority = 400
+	var attack_pair := combo(M.ORDERED, [C.ATTACK, C.ATTACK])
+	attack_pair.id = &"DOUBLE"
+	attack_pair.priority = 400
 	breath.priority = 300
 	var resolver := ComboResolver.new()
-	resolver.definitions = [breath, double_tap]
+	resolver.definitions = [breath, attack_pair]
 	resolver.record_candidate(record(1, C.ATTACK))
 	resolver.record_candidate(record(2, C.MISFIRE))
-	check(resolver.record_candidate(record(3, C.ATTACK)).combo == breath, "A → E → A completes E → A, not Double Tap")
+	check(resolver.record_candidate(record(3, C.ATTACK)).combo == breath, "A → E → A completes E → A, not the test pair")
 	resolver = ComboResolver.new()
-	resolver.definitions = [bridge, double_tap]
+	resolver.definitions = [bridge, attack_pair]
 	resolver.record_candidate(record(1, C.ATTACK))
 	resolver.record_candidate(record(2, C.MISFIRE))
 	var result := resolver.record_candidate(record(3, C.ATTACK))
 	check(result.combo == bridge and result.contributors[1].misfire and result.shot.matched_categories == [C.ATTACK, C.MISFIRE, C.ATTACK], "Longer E pattern wins and keeps its empty contributor")
-	check(matches(double_tap, [C.ATTACK, C.MISFIRE, C.ATTACK]) == "", "Ordinary combos cannot bridge an Empty")
+	check(matches(attack_pair, [C.ATTACK, C.MISFIRE, C.ATTACK]) == "", "Ordinary combos cannot bridge an Empty")
 	fresh([0, 1])
 	var breath_hold: ComboDefinition = preload("uid://by5ygruqvboir")  # res://data/combos/EA.tres
 	var hp_before := duel.enemy_hp
@@ -148,11 +148,11 @@ func examples() -> void:
 	# Bullet ids: 1 Standard (A), 4 Guard (G), 8 Recovery (R), 6 Focus (F),
 	# 10 Wild (W), 11 Venom (P), 0 empty chamber.
 	var cases: Array[Array] = [
-		[[1, 1, 1], ["", "Double Tap", "Critical Shot"]],
-		[[6, 1, 1], ["", "Steady Aim", "Deadeye"]],
-		[[4, 4, 4], ["", "Iron Wall", "Iron Fortress"]],
-		[[8, 8, 8], ["", "Field Dressing", "Miracle Cure"]],
-		[[6, 6, 6], ["", "Concentration", "Perfect Focus"]],
+		[[1, 1, 1], ["", "", "Critical Shot"]],
+		[[6, 1, 1], ["", "", "Deadeye"]],
+		[[4, 4, 4], ["", "", "Iron Fortress"]],
+		[[8, 8, 8], ["", "", "Miracle Cure"]],
+		[[6, 6, 6], ["", "", "Perfect Focus"]],
 		[[4, 1, 1], ["", "", "Counter Draw"]],
 		# No combo for three different categories.
 		[[1, 4, 8], ["", "", ""]],
@@ -160,17 +160,22 @@ func examples() -> void:
 		[[4, 1, 4], ["", "", ""]],
 		# An Empty takes its own slot; the final Attack can complete E → A.
 		[[1, 0, 1], ["", "", "Breath Hold"]],
-		[[0, 1, 1], ["", "Breath Hold", "Double Tap"]],
-		[[1, 1, 0], ["", "Double Tap", ""]],
+		[[0, 1, 1], ["", "Breath Hold", ""]],
+		[[1, 1, 0], ["", "", ""]],
 		# Wild counts toward any combo; real Wilds make Jackpot.
-		[[10, 10, 10], ["", "Double Tap", "Jackpot"]],
-		[[10, 1, 1], ["", "Double Tap", "Critical Shot"]],
-		[[1, 8, 10], ["", "", "Field Dressing"]],
-		[[8, 8, 10], ["", "Field Dressing", "Miracle Cure"]],
-		[[8, 10, 11], ["", "Field Dressing", preload("res://data/combos/PP.tres").title]],
-		[[6, 10, 1], ["", "Concentration", "Deadeye"]],
+		[[10, 10, 10], ["", "", "Jackpot"]],
+		[[10, 1, 1], ["", "", "Critical Shot"]],
+		[[1, 8, 10], ["", "", ""]],
+		[[8, 8, 10], ["", "", "Miracle Cure"]],
+		[[8, 10, 11], ["", "", ""]],
+		[[6, 11, 11], ["", "", "Toxic"]],
+		[[6, 14, 14], ["", "", "Ignition"]],
+		[[6, 10, 11], ["", "", "Toxic"]],
+		[[1, 11, 11], ["", "", ""]],
+		[[1, 14, 14], ["", "", ""]],
+		[[6, 10, 1], ["", "", "Deadeye"]],
 		# Higher priority wins a tie: Iron Fortress (400) over Counter Draw (300).
-		[[4, 10, 10], ["", "Iron Wall", "Iron Fortress"]],
+		[[4, 10, 10], ["", "", "Iron Fortress"]],
 		[[1, 11, 1], ["", "", ""]],
 	]
 	for test_case in cases:
@@ -203,7 +208,7 @@ func examples() -> void:
 
 func guards_and_integration() -> void:
 	var resolver := ComboResolver.new()
-	resolver.record_candidate(record(1, C.ATTACK))
+	resolver.record_candidate(record(1, C.MISFIRE))
 	var pair := resolver.record_candidate(record(2, C.ATTACK))
 	check(resolver.claim(pair) and not resolver.claim(pair), "Claim before effects prevents duplicate activations")
 	check(resolver.record_candidate(pair.shot).combo == null and resolver.history.size() == 2, "Duplicate shot IDs cannot extend history")
@@ -211,11 +216,12 @@ func guards_and_integration() -> void:
 	resolver.clear_turn()
 	check(resolver.history.is_empty() and resolver.activated.is_empty(), "Resolver clears turn state")
 	for golden in [false, true]:
-		fresh([1, 1], golden)
+		fresh([1, 1, 1], golden)
+		duel.fire_next_shot()
 		duel.fire_next_shot()
 		var before := duel.enemy_hp
 		duel.fire_next_shot()
-		check(duel.enemy_hp == before - duel.combos.recent[1].direct_damage - 3, "Double Tap damage is immediate and Golden does not multiply its bonus")
+		check(duel.enemy_hp == before - 3 * duel.combos.recent[2].direct_damage, "Critical Shot triples final damage including Golden")
 	fresh([1, 1, 1])
 	var tracker := ObjectiveProgress.new()
 	tracker.track(preload("uid://x1oao5h58t4a"), duel)  # res://objectives/combos.tres
@@ -228,26 +234,23 @@ func guards_and_integration() -> void:
 		check(duel.combos.recent.size() == count, "Combo callbacks cannot recursively fire or end the turn")
 	duel.combo_resolved.connect(recursive)
 	for i in 3: duel.fire_next_shot()
-	check(tracker.progress == 2, "Bounty counts both pair and triple activation")
+	check(tracker.progress == 1, "Bounty counts only the triple")
 	var combo_logs := 0
 	for line in duel.logs:
-		if " | " in line and ("Double Tap" in line or "Critical Shot" in line): combo_logs += 1
-	check(combo_logs == 2, "Playtest logger records each immediate activation")
+		if " | " in line and "Critical Shot" in line: combo_logs += 1
+	check(combo_logs == 1, "Playtest logger records each immediate activation")
 	duel.combo_resolved.disconnect(recursive)
 	duel.state_changed.disconnect(tracker.on_phase.bind(duel))
 	duel.combo_resolved.disconnect(tracker.on_combo_resolved)
-	var iron_wall: ComboDefinition = preload("uid://cslgilitgkaax")  # res://data/combos/GG.tres
 	var iron_fortress: ComboDefinition = preload("uid://smffciexp6j5")  # res://data/combos/GGG.tres
-	var resolve_bonus: int = preload("uid://d32scb8gvbw5i").amount  # res://trinkets/resolve.tres
 	fresh([4, 4, 4])
-	duel.trinkets.equipped.assign([&"resolve"])
 	duel.fire_next_shot()
 	var block_before := duel.block
 	duel.fire_next_shot()
-	check(duel.block == block_before + duel.combos.recent[1].values.get("block", 0) + iron_wall.amount + iron_wall.bonus_block + resolve_bonus, "Iron Resolve triggers immediately once with Iron Wall")
+	check(duel.block == block_before + duel.combos.recent[1].values.get("block", 0), "Two Guards only grant their base block")
 	block_before = duel.block
 	duel.fire_next_shot()
-	check(duel.combos.recent[2].combo == iron_fortress and duel.block == block_before + duel.combos.recent[2].values.get("block", 0) + iron_fortress.amount + iron_fortress.bonus_block, "Iron Fortress adds its block without triggering Iron Resolve again")
+	check(duel.combos.recent[2].combo == iron_fortress and duel.block == block_before + duel.combos.recent[2].values.get("block", 0) + iron_fortress.amount + iron_fortress.bonus_block, "Iron Fortress adds its block on shot three")
 	fresh([1, 1, 1])
 	var damage := {"hp": 0, "wins": 0, "enemy": 0}
 	var on_damage := func(player: bool, _absorbed: int, loss: int) -> void:
@@ -257,26 +260,27 @@ func guards_and_integration() -> void:
 		if state == Duel.State.ENEMY_TURN: damage.enemy += 1
 	duel.damage_resolved.connect(on_damage)
 	duel.state_changed.connect(on_phase)
-	duel.enemy_hp = 6
+	duel.enemy_hp = 9
 	duel.fire_next_shot()
 	duel.fire_next_shot()
-	check(duel.enemy_hp == 0 and duel.combos.recent[1].combo.title == "Double Tap" and damage.wins == 0, "Lethal shot completes its combo before victory")
 	duel.fire_next_shot()
-	check(duel.combos.recent.size() == 2 and duel.pending_chambers.is_empty(), "No shot fires after the enemy falls")
+	check(duel.enemy_hp == 0 and duel.combos.recent[2].combo.title == "Critical Shot" and damage.wins == 0, "Lethal shot completes its combo before victory")
+	duel.fire_next_shot()
+	check(duel.combos.recent.size() == 3 and duel.pending_chambers.is_empty(), "No shot fires after the enemy falls")
 	duel.finish_shot_sequence()
 	duel.finish_shot_sequence()
-	check(damage.hp == 6 and damage.wins == 1 and damage.enemy == 0, "Lethal volley reports actual damage and wins once without enemy action")
+	check(damage.hp == 9 and damage.wins == 1 and damage.enemy == 0, "Lethal volley reports actual damage and wins once without enemy action")
 	check(duel.combos.history.is_empty() and duel.combos.activated.is_empty(), "Combat end clears turn tracking")
 	duel.damage_resolved.disconnect(on_damage)
 	duel.state_changed.disconnect(on_phase)
-	# Recovery then a lethal Wild: the Wild completes Field Dressing (R → R).
-	var field_dressing: ComboDefinition = preload("uid://b7aknbx6rrnlh")  # res://data/combos/RR.tres
-	var healed_hp: int = 30 + DuelCatalog.bullet_by_id("8").amount + field_dressing.amount
-	fresh([8, 10])
-	duel.hp = 30
+	# Two Recovery rounds and a lethal Wild complete Miracle Cure.
+	var miracle_cure: ComboDefinition = preload("uid://d3e10j8yhsnxm")  # res://data/combos/RRR.tres
+	var healed_hp: int = 18 + 2 * DuelCatalog.bullet_by_id("8").amount + miracle_cure.amount
+	fresh([8, 8, 10])
+	duel.hp = 18
 	duel.enemy_hp = 1
-	for i in 2: duel.fire_next_shot()
-	check(duel.enemy_hp == 0 and duel.hp == healed_hp and duel.resolved_combo == field_dressing, "Lethal shot resolves healing combo before victory")
+	for i in 3: duel.fire_next_shot()
+	check(duel.enemy_hp == 0 and duel.hp == healed_hp and duel.resolved_combo == miracle_cure, "Lethal shot resolves healing combo before victory")
 	duel.finish_shot_sequence()
 	check(duel.state == Duel.State.VICTORY and duel.hp == healed_hp, "Victory preserves immediate healing reward")
 	fresh([1, 0, 0])
@@ -287,20 +291,47 @@ func guards_and_integration() -> void:
 	check(duel.combos.history.is_empty() and duel.combos.activated.is_empty() and duel.resolved_combo == null, "New turn starts clean")
 	duel.prepare_turn()
 	var debug := DuelDebugPanel.new()
-	for i in 2: debug.set_slot(duel.ammo, i, DuelCatalog.BULLETS[0])
+	for i in 3: debug.set_slot(duel.ammo, i, DuelCatalog.BULLETS[0])
 	duel.debug_next_chamber = 0
 	duel.spin()
 	duel.begin_shot_sequence()
 	duel.fire_next_shot()
 	check(duel.combos.recent[0].combo == null, "No cross-turn matching")
 	duel.fire_next_shot()
-	check(duel.combos.recent[1].combo.title == "Double Tap", "Combo can activate again next turn")
+	duel.fire_next_shot()
+	check(duel.combos.recent[2].combo.title == "Critical Shot", "Combo can activate again next turn")
+
+func special_rounds() -> void:
+	fresh([1, 3, 18])
+	var preview := duel.preview_sequence(0)
+	check(preview.categories == [C.ATTACK, C.ATTACK, C.ATTACK] and preview.any_combo_chance == 1.0, "Preview counts Phantom as Attack")
+	duel.fire_next_shot()
+	duel.fire_next_shot()
+	var copy := duel.fire_next_shot()
+	check(copy.bullet_id == 18 and copy.category == C.ATTACK and copy.direct_damage == 7, "Phantom keeps its identity and copies Deadeye")
+	check(copy.combo != null and copy.combo.id == &"AAA" and duel.enemy_hp == 69, "Phantom completes Critical Shot")
+	fresh([8, 9, 18])
+	duel.hp = 5
+	duel.player_status.poison = 3
+	duel.player_status.burn = 4
+	duel.fire_next_shot()
+	duel.fire_next_shot()
+	check(duel.hp == 12 and duel.player_status.poison == 3 and duel.player_status.burn == 4, "Medic heals without cleansing")
+	copy = duel.fire_next_shot()
+	check(copy.combo != null and copy.combo.id == &"RRR" and duel.hp == 22 and duel.player_status.poison == 0 and duel.player_status.burn == 0, "Miracle Cure cleanses after Phantom copies Medic")
+	for golden in [false, true]:
+		fresh([17, 3, 18], golden)
+		duel.fire_next_shot()
+		check(duel.player_status.loaded == 100, "Loaded grants +100%")
+		check(duel.fire_next_shot().direct_damage == (28 if golden else 14), "Loaded doubles Deadeye")
+		check(duel.fire_next_shot().direct_damage == 7, "Phantom repeats base strength only")
 
 func _initialize() -> void:
 	misfire_and_wild_rules()
 	empty_combo_rules()
 	examples()
 	guards_and_integration()
+	special_rounds()
 	duel.free()
 	print("Combo check ", failures == 0, " - ", checks, " checks")
 	quit(int(failures > 0))

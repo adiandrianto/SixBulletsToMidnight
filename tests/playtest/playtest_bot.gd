@@ -485,7 +485,7 @@ func volley_value(fired: Array[BulletDefinition], golden: Array[bool], ctx: Cont
 	var combo_value := 0.0
 	var combo_count := 0
 	if weights.sees_combos:
-		for combo: ComboDefinition in forecast(fired):
+		for combo: ComboDefinition in forecast(fired, ctx.previous):
 			combo_count += 1
 			var c_damage := 0.0
 			var c_block := float(combo.bonus_block)
@@ -523,10 +523,14 @@ func score(damage: float, block: float, heal: float, tp: float, status: float, c
 		+ w.heal * useful_heal + w.tp * 2.0 * useful_tp + w.status * 0.7 * status
 
 ## Combos activated by these shots, using the production resolver rules.
-func forecast(fired: Array[BulletDefinition]) -> Array:
+func forecast(fired: Array[BulletDefinition], previous: BulletDefinition) -> Array:
+	var prior := previous
 	var key := ""
 	for bullet in fired:
-		key += "j," if bullet == Duel.JAMMED_ROUND else "%d," % (bullet.category if bullet else BulletDefinition.Category.MISFIRE)
+		key += "j," if bullet == Duel.JAMMED_ROUND else "%d," % Duel.combo_category(bullet, prior)
+		if bullet and bullet != Duel.JAMMED_ROUND and bullet.effect != E.COPY:
+			prior = bullet
 	if not combo_cache.has(key):
+		forecaster.previous = previous
 		combo_cache[key] = forecaster.forecast_combos(fired)
 	return combo_cache[key]

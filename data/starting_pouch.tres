@@ -10,4 +10,4 @@
 
 [resource]
 script = ExtResource("deck")
-rounds = Array[ExtResource("type")]([ExtResource("b4"), ExtResource("b3"), ExtResource("b3"), ExtResource("b3"), ExtResource("b4"), ExtResource("b5"), ExtResource("b5"), ExtResource("5_hbkla"), ExtResource("5_hbkla"), ExtResource("5_hbkla"), ExtResource("5_hbkla"), ExtResource("6_f6qch")])
+rounds = Array[ExtResource("type")]([ExtResource("b4"), ExtResource("b3"), ExtResource("b3"), ExtResource("b3"), ExtResource("b4"), ExtResource("b5"), ExtResource("b5"), ExtResource("5_hbkla"), ExtResource("5_hbkla"), ExtResource("5_hbkla"), ExtResource("5_hbkla"), ExtResource("6_f6qch"), ExtResource("5_hbkla"), ExtResource("b3"), ExtResource("b5")])

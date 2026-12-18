@@ -201,20 +201,19 @@ func roulette() -> void:
 	d.spin()
 	d.resolve_spin()
 	var final: ShotRecord = d.combos.recent.back()
-	var double_tap: ComboDefinition = preload("uid://dqqokh0ilws3j")  # res://data/combos/AA.tres
 	var critical: ComboDefinition = preload("uid://q54503neh1bf")  # res://data/combos/AAA.tres
 	var critical_bonus := roundi(final.direct_damage * (critical.amount if critical.amount > 0 else 100) / 100.0)
-	check(final.combo == critical and final.direct_damage == 3 and d.enemy_hp == d.enemy.max_hp - 3 * 3 - double_tap.amount - critical_bonus, "Critical Shot uses the rebalanced final shot")
+	check(final.combo == critical and final.direct_damage == 3 and d.enemy_hp == d.enemy.max_hp - 3 * 3 - critical_bonus, "Critical Shot uses the rebalanced final shot")
 	check(d.combos.recent[0].chamber_index == 5 and d.combos.recent[1].chamber_index == 0 and final.chamber_index == 1, "Sequence wraps from chamber six to one")
-	check(observed.enemy_turns == 1 and observed.shots == 3 and observed.combos == 2, "Pair and triple activate before one enemy action")
-	check(d.combos.recent[1].combo == double_tap and d.combos.history.is_empty(), "Double Tap extends into Critical Shot and history clears at turn end")
+	check(observed.enemy_turns == 1 and observed.shots == 3 and observed.combos == 1, "Triple activates before one enemy action")
+	check(d.combos.recent[1].combo == null and d.combos.history.is_empty(), "Only Critical Shot activates and history clears at turn end")
 	var available_after := d.ammo.draw_pile.size() + d.ammo.discard.size()
 	check(d.tp == 4 and d.ammo.loaded_count() == 6 and available_after == available_before + returned - 3, "Three rounds spent, three refilled and 1 TP restored")
 	fresh()
 	force_sequence(1, [4, 4, 1])
 	d.spin()
 	d.resolve_spin()
-	check(d.combos.recent[1].combo == preload("uid://cslgilitgkaax") and d.combos.recent[2].combo == null, "Prefix pair survives an unmatched third category")  # res://data/combos/GG.tres
+	check(d.combos.recent[1].combo == null and d.combos.recent[2].combo == null, "A pair alone earns no reward")  # res://data/combos/GGG.tres
 	fresh()
 	force_sequence(1, [4, 0, 1])
 	d.spin()
@@ -239,7 +238,7 @@ func roulette() -> void:
 	force_sequence(5, [4, 4, 0])
 	d.spin()
 	d.resolve_spin()
-	check(d.combos.recent.size() == 3 and d.combos.recent[1].chamber_index == 0 and d.combos.recent[1].combo.id == &"C15", "Three-shot volley wraps and can award a pair")
+	check(d.combos.recent.size() == 3 and d.combos.recent[1].chamber_index == 0 and d.combos.recent[1].combo == null, "No guard pair at the wrap")
 
 func defensive_intents() -> void:
 	var enemy := DuelCatalog.ENEMIES[1].duplicate() as EnemyDefinition
@@ -252,7 +251,7 @@ func defensive_intents() -> void:
 	d.fire_next_shot()
 	check(d.enemy_block == 2 and d.enemy_hp == enemy.max_hp, "First shot consumes three block")
 	d.fire_next_shot()
-	check(d.enemy_block == 0 and d.enemy_hp == enemy.max_hp - 4, "Second shot consumes remaining block then applies Double Tap")
+	check(d.enemy_block == 0 and d.enemy_hp == enemy.max_hp - 1, "Second shot consumes remaining block")
 	d.fire_next_shot()
 	d.finish_shot_sequence(true)
 	d.resolve_enemy_turn(true)
@@ -302,10 +301,7 @@ func transmutation_odds() -> void:
 	force_sequence(3, [4, 0, 0])
 	var rng_before := d.rng.state
 	var forecast := d.preview_sequence(0)
-	var double_tap: ComboDefinition = preload("uid://dqqokh0ilws3j")  # res://data/combos/AA.tres
-	# Every branch ends in Double Tap: the Wild either joins the volley and
-	# stands in for an Attack, or lands elsewhere and the two Attacks match.
-	check(forecast.combo_chances.size() == 1 and is_equal_approx(forecast.combo_chances.get(double_tap, 0.0), 1.0), "Alchemist transmutation branches all end in Double Tap")
+	check(forecast.combo_chances.is_empty(), "An unmatched pair cannot trigger a combo")
 	check(d.rng.state == rng_before and d.ammo.chambers[1].bullet.definition.id == 1 and d.ammo.chambers[2].bullet.definition.id == 1, "Branching odds preserve the live cylinder and RNG")
 	check(is_zero_approx(forecast.misfire_chance), "Transmutation never creates an empty chamber")
 

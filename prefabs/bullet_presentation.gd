@@ -15,6 +15,17 @@ const CATEGORY_ART := {
 	BulletDefinition.Category.WILD: preload("uid://da323r6ktfvao"),  # res://ui/bullets_side/bullet_wild_side.png
 }
 
+static func side_art(bullet: BulletDefinition) -> Texture2D:
+	if not bullet:
+		return null
+	match bullet.effect:
+		BulletDefinition.Effect.COPY:
+			return preload("res://assets/bullets_side/bullet_phantom_side.png")
+		BulletDefinition.Effect.LOAD:
+			return preload("res://assets/bullets_side/bullet_loaded_side.png")
+	return CATEGORY_ART.get(bullet.category)
+
+
 static func category(data: BulletDefinition) -> String:
 	return BulletDefinition.Category.keys()[data.category].capitalize()
 
