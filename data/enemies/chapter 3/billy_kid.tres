@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="1_yf4bv"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="2_hf7gi"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_11.tres" id="3_4ki50"]
-[ext_resource type="Resource" uid="uid://4xvo1bimcn84" path="res://data/enemy_actions/heal_6.tres" id="4_hlg6f"]
-[ext_resource type="Resource" path="res://data/enemy_actions/block_8.tres" id="5_pu0mt"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_9.tres" id="3_4ki50"]
+[ext_resource type="Resource" path="res://data/enemy_actions/heal_5.tres" id="4_hlg6f"]
+[ext_resource type="Resource" path="res://data/enemy_actions/block_7.tres" id="5_pu0mt"]
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="6_outfg"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="7_x2lcm"]
 
@@ -29,6 +29,6 @@ tier = 1
 required_bounty_wins = 2
 title = "Billy Kid"
 description = "Blocks and heals between shots."
-max_hp = 66
+max_hp = 56
 bounty = 10
 actions = Array[ExtResource("1_yf4bv")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])

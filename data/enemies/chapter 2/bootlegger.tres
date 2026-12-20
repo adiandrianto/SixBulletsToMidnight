@@ -27,6 +27,6 @@ options = Array[ExtResource("action_script")]([ExtResource("heal_4")])
 script = ExtResource("def_script")
 title = "Bootlegger"
 description = "Poisons you and heals itself."
-max_hp = 48
+max_hp = 46
 bounty = 5
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])

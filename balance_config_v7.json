@@ -1,0 +1,86 @@
+{
+ "chapters": {
+  "1": {
+   "hp": 1.0,
+   "atk": 1.0
+  },
+  "2": {
+   "hp": 0.95,
+   "atk": 0.96
+  },
+  "3": {
+   "hp": 0.9,
+   "atk": 0.9
+  },
+  "4": {
+   "hp": 0.95,
+   "atk": 0.86
+  },
+  "5": {
+   "hp": 0.93,
+   "atk": 0.77
+  },
+  "6": {
+   "hp": 0.95,
+   "atk": 0.78
+  }
+ },
+ "tiers": {
+  "2.1": {
+   "hp": 0.9,
+   "atk": 0.85
+  },
+  "3.1": {
+   "hp": 0.85,
+   "atk": 0.85
+  },
+  "6.1": {
+   "hp": 0.9,
+   "atk": 0.72
+  }
+ },
+ "enemies": {
+  "grave_rider": {
+   "hp": 38,
+   "atk_mult": 0.8
+  },
+  "sister_mercy": {
+   "hp": 70,
+   "atk_mult": 1.09
+  },
+  "marshal_of_ash": {
+   "hp_mult": 0.85,
+   "atk_mult": 0.84
+  },
+  "final_undertaker": {
+   "atk_mult": 0.83
+  },
+  "final_undertaker_phase_2": {
+   "atk_mult": 0.83
+  },
+  "final_undertaker_phase_3": {
+   "atk_mult": 0.83
+  },
+  "laughing_jackal": {
+   "hp_mult": 0.95,
+   "atk_mult": 0.9
+  },
+  "pale_deputy": {
+   "hp_mult": 0.95,
+   "atk_mult": 0.91
+  },
+  "bounty_killer": {
+   "atk_mult": 0.91
+  }
+ },
+ "bullets": {
+  "focus+.tres": {
+   "secondary": 4,
+   "description": "\"Restore 2–4 TP.\""
+  },
+  "recovery+.tres": {
+   "amount": 5,
+   "description": "\"Restore 5 HP.\""
+  }
+ }
+}

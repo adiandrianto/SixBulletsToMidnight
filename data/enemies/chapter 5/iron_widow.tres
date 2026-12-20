@@ -2,8 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="7_22r1u"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_13.tres" id="attack_13"]
-[ext_resource type="Resource" path="res://data/enemy_actions/block_10.tres" id="block_10"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_10.tres" id="attack_13"]
+[ext_resource type="Resource" path="res://data/enemy_actions/block_9.tres" id="block_10"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Resource" uid="uid://4xvo1bimcn84" path="res://data/enemy_actions/heal_6.tres" id="heal_6"]
 [ext_resource type="Resource" path="res://data/enemy_actions/poison_3.tres" id="poison_3"]
@@ -35,7 +35,7 @@ tier = 1
 required_bounty_wins = 2
 title = "Iron Widow"
 description = "Blocks and heals while Poison wears you down."
-max_hp = 76
+max_hp = 71
 bounty = 12
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])
 damage_bonus_percent = 12

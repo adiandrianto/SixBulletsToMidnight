@@ -20,6 +20,7 @@ conditions = Array[ExtResource("3_gsp4q")]([SubResource("Resource_xm0fr"), SubRe
 minimum_chapter_id = &"chapter_03"
 
 [resource]
+secondary = 4
 script = ExtResource("1")
 id = 7
 title = "Gambler's Round"
@@ -27,6 +28,6 @@ category = 3
 effect = 10
 rarity = 1
 amount = 2
-description = "Restore 2 TP."
+description = "Restore 2–4 TP."
 minimum_hunter_rank = ExtResource("rank")
 unlock = SubResource("Resource_h1i35")

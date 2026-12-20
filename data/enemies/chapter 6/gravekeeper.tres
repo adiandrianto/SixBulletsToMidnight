@@ -2,11 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="7_6c0sj"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_10x2.tres" id="attack_10x2"]
-[ext_resource type="Resource" path="res://data/enemy_actions/block_12.tres" id="block_12"]
-[ext_resource type="Resource" path="res://data/enemy_actions/counter_8.tres" id="counter_8"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_7x2.tres" id="attack_10x2"]
+[ext_resource type="Resource" path="res://data/enemy_actions/block_11.tres" id="block_12"]
+[ext_resource type="Resource" path="res://data/enemy_actions/counter_6.tres" id="counter_8"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/heal_8.tres" id="heal_8"]
+[ext_resource type="Resource" path="res://data/enemy_actions/heal_7.tres" id="heal_8"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 
 [sub_resource type="Resource" id="Slot_1"]
@@ -34,7 +34,7 @@ script = ExtResource("def_script")
 tier = 1
 title = "Gravekeeper"
 description = "Blocks, heals, counters and fires double shots."
-max_hp = 76
+max_hp = 68
 bounty = 13
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])
 damage_bonus_percent = 12

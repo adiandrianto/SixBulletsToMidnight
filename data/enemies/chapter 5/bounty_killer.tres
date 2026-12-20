@@ -2,9 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="6_jfj20"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_5x2.tres" id="attack_5x2"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_12.tres" id="attack_12"]
-[ext_resource type="Resource" path="res://data/enemy_actions/block_8.tres" id="block_8"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_4x2.tres" id="attack_5x2"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_8.tres" id="attack_12"]
+[ext_resource type="Resource" path="res://data/enemy_actions/block_7.tres" id="block_8"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 
@@ -29,8 +29,8 @@ tier = 1
 required_bounty_wins = 5
 title = "Bounty Killer"
 description = "Blocks and fires double shots. Hits harder at low HP."
-max_hp = 63
+max_hp = 59
 bounty = 12
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])
 damage_bonus_percent = 12
-low_health_attack_bonus = 2
+low_health_attack_bonus = 1

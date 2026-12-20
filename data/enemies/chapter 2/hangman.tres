@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://hvtcumjavjmm"]
 
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="2_ogci8"]
-[ext_resource type="Resource" path="res://data/enemy_actions/block_6.tres" id="4_rkro3"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_8.tres" id="5_bt7l0"]
+[ext_resource type="Resource" path="res://data/enemy_actions/block_5.tres" id="4_rkro3"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_7.tres" id="5_bt7l0"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_7.tres" id="attack_7"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_6.tres" id="attack_7"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Resource" path="res://data/enemy_actions/heal_5.tres" id="heal_5"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
@@ -35,6 +35,6 @@ tier = 1
 required_bounty_wins = 3
 title = "The Hangman"
 description = "Blocks and heals between shots."
-max_hp = 56
+max_hp = 50
 bounty = 9
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])

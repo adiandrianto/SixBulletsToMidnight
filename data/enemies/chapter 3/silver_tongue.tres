@@ -3,9 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="7_u0ri0"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
 [ext_resource type="Resource" path="res://data/enemy_actions/attack_3x2.tres" id="attack_3x2"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_5.tres" id="attack_5"]
-[ext_resource type="Resource" path="res://data/enemy_actions/block_6.tres" id="block_6"]
-[ext_resource type="Resource" path="res://data/enemy_actions/counter_4.tres" id="counter_4"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_4.tres" id="attack_5"]
+[ext_resource type="Resource" path="res://data/enemy_actions/block_5.tres" id="block_6"]
+[ext_resource type="Resource" path="res://data/enemy_actions/counter_3.tres" id="counter_4"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 
@@ -35,7 +35,7 @@ tier = 1
 required_bounty_wins = 3
 title = "Silver Tongue"
 description = "Talks while his twin draws. Guards, counters and fires double shots."
-max_hp = 30
+max_hp = 26
 bounty = 10
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])
 counter_block = 3

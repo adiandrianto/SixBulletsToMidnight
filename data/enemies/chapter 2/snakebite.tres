@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://crgsg051fjr5m"]
 
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="2_ua20d"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_4.tres" id="4_qh5md"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_3.tres" id="4_qh5md"]
 [ext_resource type="Resource" path="res://data/enemy_actions/block_5.tres" id="5_qh5md"]
 [ext_resource type="Resource" path="res://data/enemy_actions/heal_5.tres" id="6_0k30l"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
@@ -35,7 +35,7 @@ tier = 1
 required_bounty_wins = 2
 title = "Snakebite"
 description = "Opens with Poison."
-max_hp = 55
+max_hp = 50
 bounty = 9
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Resource_2axkr")])
 opening_action = 0

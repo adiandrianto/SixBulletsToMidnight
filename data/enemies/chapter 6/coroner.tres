@@ -2,8 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="7_eafik"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_7x2.tres" id="attack_7x2"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_14.tres" id="attack_14"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_5x2.tres" id="attack_7x2"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_10.tres" id="attack_14"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Resource" path="res://data/enemy_actions/jam_1.tres" id="jam_1"]
 [ext_resource type="Resource" path="res://data/enemy_actions/poison_3.tres" id="poison_3"]
@@ -35,7 +35,7 @@ tier = 1
 required_bounty_wins = 2
 title = "The Coroner"
 description = "Jams chambers, inflicts Poison and fires double shots."
-max_hp = 65
+max_hp = 59
 bounty = 13
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])
 damage_bonus_percent = 12

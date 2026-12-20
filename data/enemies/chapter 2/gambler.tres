@@ -27,6 +27,6 @@ options = Array[ExtResource("action_script")]([ExtResource("attack_10")])
 script = ExtResource("def_script")
 title = "Mad Gambler"
 description = "Mixes single shots with Poison."
-max_hp = 50
+max_hp = 48
 bounty = 7
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])

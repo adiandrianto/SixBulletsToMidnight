@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="6_fqqti"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_13.tres" id="attack_13"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_11.tres" id="attack_13"]
 [ext_resource type="Resource" path="res://data/enemy_actions/block_8.tres" id="block_8"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Resource" uid="uid://n1olv005hyk1" path="res://data/enemy_actions/poison_2.tres" id="poison_2"]
@@ -27,7 +27,7 @@ options = Array[ExtResource("action_script")]([ExtResource("poison_2")])
 script = ExtResource("def_script")
 title = "Mule Skinner"
 description = "Blocks and poisons you between shots."
-max_hp = 65
+max_hp = 62
 bounty = 11
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])
 damage_bonus_percent = 12

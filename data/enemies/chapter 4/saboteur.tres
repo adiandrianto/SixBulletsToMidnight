@@ -2,8 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="2_2r6r3"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_6.tres" id="attack_6"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_10.tres" id="attack_10"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_5.tres" id="attack_6"]
+[ext_resource type="Resource" path="res://data/enemy_actions/attack_9.tres" id="attack_10"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Resource" path="res://data/enemy_actions/jam_1.tres" id="jam_1"]
 [ext_resource type="Resource" uid="uid://n1olv005hyk1" path="res://data/enemy_actions/poison_2.tres" id="poison_2"]
@@ -35,7 +35,7 @@ tier = 1
 required_bounty_wins = 4
 title = "Saboteur"
 description = "Jams chambers and inflicts Poison."
-max_hp = 58
+max_hp = 55
 bounty = 11
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])
 damage_bonus_percent = 12
