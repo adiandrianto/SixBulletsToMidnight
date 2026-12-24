@@ -63,6 +63,8 @@ func _ready() -> void:
 func setup(definition: BulletDefinition) -> void:
 	if def != definition:
 		def = definition
+	elif def and has_node("WildMarker"):
+		tooltip_text = TooltipHelper.colorize(describe(def))
 
 func refresh() -> void:
 	if not is_node_ready():

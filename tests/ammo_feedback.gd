@@ -50,6 +50,9 @@ func fire(screen: CombatScreen, definition: BulletDefinition, wild := false) -> 
 	d.ammo.chambers[0].bullet = RoundInstance.new(definition)
 	d.ammo.chambers[0].jammed = false
 	d.ammo.chambers[0].bullet.wild_card = wild
+	if wild:
+		screen.refresh()
+		check(screen.chambers[0].get_node("BulletArt/WildMarker").visible, "Converted round has Wild marker before firing")
 	d.selected = 0
 	d.phase(Duel.State.SPINNING)
 	d.begin_shot_sequence()
@@ -147,6 +150,8 @@ func categories() -> void:
 	fire(screen, bullet("Guard Round"))
 	var phantom := fire(screen, preload("uid://bj5mqg4uv2a61"))  # res://data/bullets/phantom.tres (was stale path 18.tres)
 	check(phantom.values.has("copied_id") and fx.profile_for(phantom).label == &"guard", "Phantom copying Guard resolves as Guard")
+	screen.refresh()
+	check(not screen.chambers[0].get_node("BulletArt/WildMarker").visible, "Wild marker clears after firing")
 	var lucky := fire(screen, bullet("Wild Round"))
 	check(fx.profile_for(lucky) == FEEDBACK.fallback, "Unlisted categories use the special round fallback")
 	screen.queue_free()

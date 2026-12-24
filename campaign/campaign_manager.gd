@@ -521,6 +521,12 @@ func complete_chapter(chapter: ChapterData, run: RunData = null) -> void:
 	if next and next.id not in data.profile.unlocked_chapter_ids:
 		data.profile.unlocked_chapter_ids.append(next.id)
 	sync_chapter_milestones()
+	# A repeat clear earns the campaign reward even when the profile already owns it.
+	if run and run.campaign_trick_progression:
+		for trick in DuelCatalog.UNLOCKABLE_TRICKS:
+			for condition in Collection.rule_for(trick).conditions:
+				if condition.chapter_id == chapter.id and collection.is_unlocked(Collection.Kind.TRICK, trick.get_id()):
+					_note_run_unlocks(run, Collection.Kind.TRICK, PackedStringArray([trick.get_id()]))
 	reward_first_clear(chapter, run)
 	var unlocks := sync_unlocks(run)
 	if not unlocks.is_empty():

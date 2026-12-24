@@ -15,6 +15,7 @@ const CATEGORY_ART := BulletPresentation.CATEGORY_ART
 
 var icon: Texture2D
 var selected := false
+@onready var amount_origin: Vector2 = %AmountLabel.offset_transform_position
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var target_frame: Panel = %TargetFrame
 
@@ -52,11 +53,15 @@ func refresh_display() -> void:
 	if bullet:
 		%Summary.modulate = get_theme_color(category.to_lower(), &"Bullet")
 	target_frame.visible = selected or not disabled or has_focus()
-	#self_modulate = Color("85d7bc") if selected else Color.WHITE
-	if not selected and duel and duel.ammo and slot_index >= 0 and slot_index < duel.ammo.hand.size():
-		var round := duel.ammo.hand[slot_index]
-		if round and round.wild_card:
-			self_modulate = BulletPresentation.WILD_TINT
+	var round: RoundInstance
+	if duel and duel.ammo and slot_index >= 0 and slot_index < duel.ammo.hand.size():
+		round = duel.ammo.hand[slot_index]
+	self_modulate = BulletPresentation.WILD_TINT if round and round.wild_card else Color.WHITE
+	BulletPresentation.show_wild(self, round)
+	%AmountLabel.offset_transform_position = amount_origin + Vector2(0, -5) if round and round.wild_card else amount_origin
+	if round and round.wild_card:
+		%Summary.text = "WILD"
+		%Summary.modulate = BulletPresentation.WILD_TINT
 
 func _make_custom_tooltip(for_text: String) -> Object:
 	return TooltipHelper.make_tooltip(for_text)

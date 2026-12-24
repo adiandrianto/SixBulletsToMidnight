@@ -105,3 +105,4 @@ func bind_art(actor: Node2D, slot: Control, round: RoundInstance) -> void:
 	art.size = slot.size * relative.get_scale().abs()
 	art.position = -art.size * 0.5
 	art.modulate = BulletPresentation.WILD_TINT if round.wild_card else Color.WHITE
+	BulletPresentation.show_wild(art, round)

@@ -1,6 +1,7 @@
 class_name BulletPresentation
 extends RefCounted
 
+const WildMarker := preload("res://ui/wild_marker.gd")
 const WILD_TINT := Color(0.56, 0.9, 0.84)
 
 const CATEGORY_ART := {
@@ -14,6 +15,17 @@ const CATEGORY_ART := {
 	BulletDefinition.Category.SPECIAL: preload("uid://bycupof5rqmdo"),  # res://ui/bullets_side/bullet_special_side.png
 	BulletDefinition.Category.WILD: preload("uid://da323r6ktfvao"),  # res://ui/bullets_side/bullet_wild_side.png
 }
+
+static func show_wild(art: Control, round: RoundInstance, golden := false, animate := false) -> void:
+	var marker := art.get_node_or_null("WildMarker") as WildMarker
+	var active := round != null and round.wild_card
+	if active and not marker:
+		marker = WildMarker.new()
+		art.add_child(marker)
+	if marker:
+		marker.display(active, golden, animate)
+	if active:
+		art.tooltip_text = TooltipHelper.colorize("%s\n[color=#8fe6d6]WILD · Wild Chamber[/color]\nCounts as any ammo category for combos until fired.\n\nOriginal effect\n%s" % [round.definition.title, round.definition.description])
 
 static func side_art(bullet: BulletDefinition) -> Texture2D:
 	if not bullet:

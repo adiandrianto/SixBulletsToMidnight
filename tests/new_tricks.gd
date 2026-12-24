@@ -197,6 +197,23 @@ func run() -> void:
 	for i in d.ammo.chambers.size():
 		if d.ammo.chambers[i].bullet and d.ammo.chambers[i].bullet.wild_card:
 			wild_shown = screen.chambers[i].get_node("BulletArt").modulate == CombatScreen.WILD_TINT
+			var art := screen.chambers[i].get_node("BulletArt") as Bullet
+			var marker := art.get_node("WildMarker") as BulletPresentation.WildMarker
+			check(marker.visible and marker.size == art.size and marker.mouse_filter == Control.MOUSE_FILTER_IGNORE, "Wild marker covers art without blocking input")
+			check("WILD" in art.tooltip_text and "until fired" in art.tooltip_text and "Original effect" in art.tooltip_text, "Wild tooltip explains conversion")
+			d.ammo.chambers[i].modifier = Chamber.Modifier.GOLDEN
+			screen.refresh()
+			check(marker.golden and screen.chambers[i].get_node("GoldenFrame").visible, "Golden and Wild badges use separate corners")
+			var held := d.ammo.hand[0]
+			d.ammo.hand[0] = d.ammo.chambers[i].bullet
+			d.ammo.chambers[i].bullet = held
+			screen.refresh()
+			check(not marker.visible and "Wild Chamber" not in art.tooltip_text, "Chamber clears after swap")
+			check(screen.hand[0].get_node("WildMarker").visible and "Wild Chamber" in screen.hand[0].tooltip_text, "Reserve inherits Wild")
+			d.ammo.hand[0].wild_card = false
+			screen.refresh()
+			check(not screen.hand[0].get_node("WildMarker").visible and "Wild Chamber" not in screen.hand[0].tooltip_text, "Reserve clears on same definition")
+			break
 	check(wild_shown, "Wild Chamber round is tinted")
 	screen.free()
 

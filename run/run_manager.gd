@@ -264,7 +264,7 @@ func open_reward(contract: BountyData, recovered: int, choices: Array, payout: i
 		offered.append(option if option is RewardChoice else RewardChoice.ammo(option))
 	screen.display(contract, recovered, offered, payout, item, progress)
 	if boss:
-		screen.title.text = "%s Â· Showdown won" % contract.display_name
+		screen.title.text = "%s ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· Showdown won" % contract.display_name
 		screen.add_note("+%d Max HP" % RewardRules.BOSS_MAX_HP)
 		for id in data.new_trick_ids:
 			var trick := Collection.find(Collection.Kind.TRICK, id) as TrickDefinition
@@ -736,7 +736,7 @@ func start_run(chapter_id: StringName = &"") -> void:
 	start_chapter(chapter)
 
 
-func start_chapter(chapter: ChapterData, replay_intros := false) -> bool:
+func start_chapter(chapter: ChapterData, fresh_campaign := false) -> bool:
 	if not chapter or chapter not in campaign.chapters or chapter.id not in campaign.data.profile.unlocked_chapter_ids:
 		return false
 	if not chapter.roster_problem().is_empty():
@@ -748,7 +748,7 @@ func start_chapter(chapter: ChapterData, replay_intros := false) -> bool:
 	if is_active():
 		abandon_run(false)
 	campaign.begin_new_campaign()
-	if replay_intros:
+	if fresh_campaign:
 		var profile := campaign.data.profile
 		for story_chapter in campaign.chapters:
 			var milestone := ChapterIntroScreen.seen_id(story_chapter)
@@ -766,7 +766,8 @@ func start_chapter(chapter: ChapterData, replay_intros := false) -> bool:
 	data.chapter = chapter
 	data.economy = economy
 	data.pouch = loadout.pouch
-	data.starting_tricks = loadout.tricks
+	data.campaign_trick_progression = fresh_campaign
+	data.starting_tricks = DuelCatalog.STARTING_TRICKS.duplicate() if fresh_campaign else loadout.tricks
 	data.total_hunt_stages = chapter.total_hunt_stages
 	# A first Campaign teaches Chapter 1 with a light bandolier: Commons and one Wild.
 	data.tutorial = chapter == campaign.chapters[0] and not CampaignTutorial.is_complete(campaign.data.profile)
@@ -1329,6 +1330,7 @@ func run_snapshot(pending: Dictionary, encounter: StringName) -> Dictionary:
 		"pouch": data.pouch.map(func(b: BulletDefinition): return str(b.id)), "engravings": data.engraving_levels(), "tutorial": data.tutorial,
 		"reserved_ammo": data.loadout_rounds(true).map(func(b: BulletDefinition): return str(b.id)),
 		"assigned_elites": true, "lieutenants": data.lieutenants.map(func(target: BountyData): return target.id),
+		"campaign_trick_progression": data.campaign_trick_progression,
 		"combos": data.combo_activations, "new_tricks": data.new_trick_ids, "new_ammo": data.new_ammunition_ids,
 		"ranks": data.ranks_gained.map(func(rank: HunterRankData): return rank.id),
 		"revolver": data.revolver.id, "tricks": data.starting_tricks.map(func(t: TrickDefinition): return t.get_id()),
@@ -1411,7 +1413,11 @@ func restore_run(state: Dictionary, chapter: ChapterData, stand: LastStandRun = 
 	data.max_trinket = duel_config.max_trinket
 	var revolver := DuelCatalog.revolver_for_id(state.revolver)
 	data.revolver = (revolver if revolver else DuelCatalog.DEFAULT_REVOLVER).duplicate(true)
-	data.starting_tricks = StartingLoadout.restore_tricks(PackedStringArray(state.tricks), campaign.data.profile)
+	data.campaign_trick_progression = state.get("campaign_trick_progression", false)
+	if data.campaign_trick_progression:
+		data.starting_tricks = StartingLoadout.resolve_tricks(PackedStringArray(state.tricks), campaign.data.profile)
+	else:
+		data.starting_tricks = StartingLoadout.restore_tricks(PackedStringArray(state.tricks), campaign.data.profile)
 	if data.starting_tricks.is_empty():
 		data.starting_tricks = DuelCatalog.STARTING_TRICKS.duplicate()
 	data.eligible_ammunition_ids = PackedStringArray(state.eligible)

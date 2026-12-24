@@ -225,6 +225,7 @@ var starting_tricks: Array[TrickDefinition] = []
 var eligible_ammunition_ids := PackedStringArray()
 var eligible_trinket_ids := PackedStringArray()
 ## Permanent unlocks gained during this run (summary only; never added to the run).
+var campaign_trick_progression := false
 var new_trick_ids := PackedStringArray()
 var new_ammunition_ids := PackedStringArray()
 var new_trinket_ids := PackedStringArray()

@@ -218,6 +218,7 @@ static func target(duel: Duel, hand_slot: bool, i: int) -> void:
 			duel.trick_rounds_changed.emit(duel.active_skill.kind, -1, i, [original], [duel.ammo.chambers[i].bullet])
 		TrickDefinition.Kind.WILD_CARD:
 			duel.ammo.chambers[i].bullet.wild_card = true
+			duel.trick_rounds_changed.emit(duel.active_skill.kind, -1, i, [], [duel.ammo.chambers[i].bullet])
 			duel.log_event("Wild Chamber · chamber #%d counts as Wild." % (i + 1))
 		TrickDefinition.Kind.STEADY_HAND:
 			duel.steady_start = i

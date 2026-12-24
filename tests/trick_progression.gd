@@ -52,6 +52,24 @@ func exercise() -> void:
 	check(runs.continue_campaign() == OK and runs.data.starting_tricks == chosen, "Continue keeps swaps")
 	runs.return_to_menu()
 	check(runs.retry_chapter() == OK and runs.data.starting_tricks == entry, "Retry restores entry")
+	runs.return_to_menu()
+	check(runs.new_campaign(true) == OK, "Restart campaign")
+	check(runs.data.starting_tricks == DuelCatalog.STARTING_TRICKS, "Fresh campaign resets veteran tricks")
+	await close(runs)
+	runs = launch()
+	check(runs.continue_campaign() == OK and runs.data.starting_tricks.size() == 4, "Continue keeps four")
+	town = runs.current as TownHub
+	town.select_service(TownHub.Service.LOADOUT)
+	page = town.services.get_child(0)
+	tab = page.get_node("%Tricks")
+	page.get_node("%Tabs").current_tab = 2
+	await get_tree().process_frame
+	check(tab.choices[&"wild_card"].disabled and tab.get_node("%Available").get_child_count() == 4, "Veteran town gates tricks")
+	runs.campaign.complete_chapter(CH1, runs.data)
+	runs.data.chapter = runs.campaign.chapters[1]
+	tab.display(runs.data, runs.campaign.collection)
+	check(tab.can_equip(&"wild_card") and not tab.can_equip(&"fan_the_hammer"), "Chapter two gates")
+	check(runs.data.starting_tricks.size() == 5 and runs.data.starting_tricks[4] == DuelCatalog.WILD_CARD, "Repeat clear earns Wild")
 	await close(runs)
 	fixture.clean()
 	print("Trick progression: %d checks, %d failures" % [checks, failures])

@@ -24,7 +24,7 @@ func display(data: RunData, query: Collection) -> void:
 		for trick in DuelCatalog.all_tricks():
 			var id := trick.get_id()
 			var row := row_scene.instantiate() as Button
-			var unlocked := collection.is_unlocked(Collection.Kind.TRICK, id)
+			var unlocked := can_equip(id)
 			var list: VBoxContainer = %Available if unlocked else %Locked
 			list.add_child(row)
 			row.icon = trick.icon
@@ -32,6 +32,20 @@ func display(data: RunData, query: Collection) -> void:
 			row.pressed.connect(equip.bind(trick))
 			choices[id] = row
 	refresh()
+
+func can_equip(id: StringName) -> bool:
+	if not collection.is_unlocked(Collection.Kind.TRICK, id):
+		return false
+	if not run.campaign_trick_progression:
+		return true
+	var trick := Collection.find(Collection.Kind.TRICK, id)
+	if trick in DuelCatalog.STARTING_TRICKS:
+		return true
+	for condition in Collection.rule_for(trick).conditions:
+		var required := collection.chapter_index(condition.chapter_id)
+		if required >= 0 and required < collection.chapter_index(run.chapter.id):
+			return true
+	return false
 
 func select_slot(index: int) -> void:
 	if index == DuelCatalog.RELOAD_SLOT or index >= run.starting_tricks.size():
@@ -41,6 +55,8 @@ func select_slot(index: int) -> void:
 
 func equip(trick: TrickDefinition) -> void:
 	if not collection or selected >= run.starting_tricks.size() or selected == DuelCatalog.RELOAD_SLOT:
+		return
+	if not can_equip(trick.get_id()):
 		return
 	var next := run.starting_tricks.duplicate()
 	var other := next.find(trick)
@@ -81,11 +97,14 @@ func refresh() -> void:
 		var status := ""
 		if index < 0 and row.get_parent() == %Available:
 			%Available.move_child(row, 0)
-		if not collection.is_unlocked(Collection.Kind.TRICK, id):
-			status = "    " + collection.requirement_text(Collection.Kind.TRICK, id)
+		if not can_equip(id):
+			var ways := PackedStringArray()
+			for requirement in collection.requirements(Collection.Kind.TRICK, id):
+				ways.append(requirement.text)
+			status = "    " + " or ".join(ways)
 		elif index >= 0:
 			status = "    Fixed" if index == DuelCatalog.RELOAD_SLOT else "    Slot %d" % (index + 1)
-		row.disabled = index == selected or index == DuelCatalog.RELOAD_SLOT or not collection.is_unlocked(Collection.Kind.TRICK, id)
+		row.disabled = index == selected or index == DuelCatalog.RELOAD_SLOT or not can_equip(id)
 		row.text = "%s    %d TP%s\n%s" % [trick.title, trick.cost, status, trick.description]
 		row.tooltip_text = row.text
 	%LockedTitle.visible = %Locked.get_child_count() > 0

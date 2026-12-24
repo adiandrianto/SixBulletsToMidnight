@@ -649,6 +649,7 @@ func refresh_chambers(ammo_busy: bool) -> Dictionary:
 			bullet_art.texture = null
 		var tint := WILD_TINT if slot.bullet and slot.bullet.wild_card else Color.WHITE
 		bullet_art.modulate = Color(tint, bullet_art.modulate.a)
+		BulletPresentation.show_wild(bullet_art, slot.bullet, golden)
 		var hovered := get_viewport().gui_get_hovered_control()
 		set_chamber_bullet_outline(i, slot.bullet != null and duel.state == Duel.State.SELECT_SKILL_TARGET
 			and valid and (hovered == b or hovered == bullet_art))
@@ -775,6 +776,11 @@ func refresh_tricks(reloading: bool) -> void:
 
 
 func show_trick_rounds(kind: TrickDefinition.Kind, first: int, destination: int, before: Array, after: Array) -> void:
+	if kind == TrickDefinition.Kind.WILD_CARD:
+		var chamber := chambers[destination]
+		BulletPresentation.show_wild(chamber.get_node("BulletArt"), after[0],
+			chamber.get_node("GoldenFrame").visible, spin_seconds > 0 and shake_strength > 0)
+		return
 	var affected: Array[Control] = []
 	match kind:
 		TrickDefinition.Kind.SPEED_LOADER:
