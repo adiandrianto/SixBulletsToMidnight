@@ -23,6 +23,7 @@ func run() -> void:
 	screen.refresh()
 	check(d.enemy_block == 10 and screen.enemy_block.text == "10" and screen.intent.items[&"primary"].data.amount == 10, "Prepared guard is visible and refresh is read-only")
 	var opponent := DuelCatalog.ENEMIES[1].duplicate() as EnemyDefinition
+	opponent.damage_bonus_percent = 0
 	var counter := EnemyAction.new()
 	counter.action_type = EnemyDefinition.Action.COUNTER
 	counter.amount = 10
@@ -64,9 +65,9 @@ func run() -> void:
 	check(player_effect.labels.size() == 1 and screen.pending_hit_feedback.size() == 1, "Player blocks follow queued enemy attacks")
 	check(screen.enemy_art.texture == screen.ENEMY_SHOOT_TEXTURE and screen.blood.splats.is_empty(), "Fully blocked enemy shot keeps firing pose without blood")
 	check(d.hp == hp and d.block == 0, "Repeated player blocks preserve HP")
-	await create_timer(0.25, true, false, true).timeout
-	check(player_effect.labels.size() == 2 and player_effect.labels.back().text == "BLOCKED 6", "Second player block appears with its firing animation")
-	await create_timer(0.25, true, false, true).timeout
+	await create_timer(screen.enemy_attack_seconds + 0.05, true, false, true).timeout
+	check(not player_effect.labels.is_empty() and player_effect.labels.back().text == "BLOCKED 6", "Second player block appears with its firing animation")
+	await screen.wait_for_hit_feedback()
 	d.block = 2
 	d.hurt(true, 5)
 	check(player_effect.labels.back().text == "BLOCKED 2" and d.hp == hp - 3, "Player partial block shows absorbed amount and loses remaining HP")

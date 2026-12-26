@@ -1,0 +1,343 @@
+{
+    "directory":  "res://assets/enemies/regular",
+    "source":  "OpenAI image generation using the project\u0027s enemy_1, enemy_hurt and enemy_shoot sprites as references",
+    "license":  "AI-generated for this project. No third-party asset pack used.",
+    "processing":  "Separated each character strip into frames, aligned boots, reduced to seven opaque colors and transparency.",
+    "canvas":  [
+                   124,
+                   158
+               ],
+    "baseline":  154,
+    "assets":  [
+                   {
+                       "file":  "bandit_attack.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      25,
+                                      9,
+                                      99,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "bandit_hurt.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      25,
+                                      25,
+                                      98,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "bandit_idle.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      26,
+                                      6,
+                                      98,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "brawler_attack.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      24,
+                                      8,
+                                      99,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "brawler_hurt.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      21,
+                                      23,
+                                      102,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "brawler_idle.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      20,
+                                      6,
+                                      103,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "desperado_attack.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      29,
+                                      6,
+                                      95,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "desperado_hurt.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      29,
+                                      18,
+                                      95,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "desperado_idle.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      28,
+                                      6,
+                                      95,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "drifter_attack.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      26,
+                                      6,
+                                      98,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "drifter_hurt.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      24,
+                                      23,
+                                      99,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "drifter_idle.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      30,
+                                      6,
+                                      94,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "gambler_attack.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      31,
+                                      6,
+                                      93,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "gambler_hurt.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      31,
+                                      25,
+                                      92,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "gambler_idle.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      32,
+                                      6,
+                                      92,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "gunslinger_attack.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      33,
+                                      6,
+                                      91,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "gunslinger_hurt.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      32,
+                                      25,
+                                      92,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "gunslinger_idle.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      34,
+                                      6,
+                                      90,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "rancher_attack.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      27,
+                                      8,
+                                      96,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "rancher_hurt.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      28,
+                                      18,
+                                      96,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "rancher_idle.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      27,
+                                      6,
+                                      97,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "rustler_attack.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      31,
+                                      6,
+                                      93,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "rustler_hurt.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      27,
+                                      23,
+                                      96,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "rustler_idle.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      31,
+                                      6,
+                                      92,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "tracker_attack.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      29,
+                                      6,
+                                      95,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "tracker_hurt.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      24,
+                                      22,
+                                      99,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "tracker_idle.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      25,
+                                      6,
+                                      98,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "widow_attack.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      30,
+                                      6,
+                                      94,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "widow_hurt.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      28,
+                                      21,
+                                      96,
+                                      154
+                                  ]
+                   },
+                   {
+                       "file":  "widow_idle.png",
+                       "technical_checks_passed":  true,
+                       "colors":  8,
+                       "bounds":  [
+                                      30,
+                                      6,
+                                      93,
+                                      154
+                                  ]
+                   }
+               ]
+}

@@ -148,8 +148,17 @@ func campaign_rewards() -> void:
 	check(manager.parse_choices(["trinket:badge"], run.chapter).is_empty(), "No duplicate saved card when the pool is exhausted")
 	# Simulate the next town rolling the same item as a boss card.
 	run.shop_trinket = TrinketManager.ITEMS[&"flask"]
-	screen = manager.open_reward(run.chapter.gang_leader, 0, [RewardChoice.item(run.shop_trinket)], 0, null, null, true)
-	screen.choice_requested.emit(0)
+	var boss_choices := [DuelCatalog.BULLETS[0], DuelCatalog.BULLETS[1], RewardChoice.item(run.shop_trinket)]
+	screen = manager.open_reward(run.chapter.gang_leader, 0, boss_choices, 20, null, null, true)
+	screen.add_note("Trick unlocked: Wild Chamber (2 TP)")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	check(screen.title.text == "%s · Showdown won" % run.chapter.gang_leader.display_name, "Boss reward title uses a clean separator")
+	var bounds := screen.get_viewport_rect()
+	check(bounds.encloses(screen.get_global_rect()), "Boss reward panel fits the viewport")
+	for card: Control in screen.card_container.get_children():
+		check(bounds.encloses(card.get_global_rect()), "Boss reward card fits the viewport")
+	screen.choice_requested.emit(2)
 	check(&"flask" in run.owned_trinkets and run.shop_trinket and run.shop_trinket.id not in run.owned_trinkets, "Boss pickup replaces a conflicting shop offer")
 	run.owned_trinkets.assign(TrinketManager.ITEMS.keys())
 	manager.refresh_shop_trinket()

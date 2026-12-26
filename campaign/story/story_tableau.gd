@@ -14,10 +14,10 @@ var reveal := 0.0:
 		reveal = value
 		queue_redraw()
 
-const INK := Color("100e13")
-const NIGHT := Color("262128")
+const INK := Color("101010")
+const NIGHT := Color("252422")
 const GOLD := Color("ffca69")
-const CREAM := Color("fff2ca")
+const CREAM := Color("efe1c7")
 const RED := Color("ef3931")
 var halo := GradientTexture2D.new()
 
@@ -64,26 +64,3 @@ func dust(count: int, span: float, rise: float, color: Color) -> void:
 		var phase := fposmod(i * 0.618 + time * rise / 12.0, 1.0)
 		var x := 240 + span * sin(i * 71.3) + 6 * sin(i + time * PI / 3)
 		box(x, 152 * (1 - phase), 1.2, 1.8, Color(color, sin(phase * PI) * 0.8))
-
-
-func gambler(x: float, y: float, factor: float, edge: Color, facing_left := false) -> void:
-	draw_set_transform(Vector2(x, y), 0, Vector2(-factor if facing_left else factor, factor))
-	shape([
-		-78, 125, -61, 65, -26, 48, -18, 30, -20, 5, 20, 0,
-		19, 15, 25, 24, 20, 25, 16, 38, 5, 37, 5, 49,
-		34, 65, 49, 125
-	], INK)
-	shape([-58, -8, -23, -6, -16, -33, -10, -35, 15, -30, 23, -5, 53, 4, 58, 9, 4, 4, -38, 1], INK)
-	shape([-22, -13, 21, -9, 23, -5, -23, -8], NIGHT)
-	shape([-27, 37, 10, 46, 22, 62, -5, 55, -34, 72, -22, 49, -39, 51], Color("39282a"))
-	shape([19, 11, 25, 24, 19, 24, 14, 34, 8, 34, 15, 30, 17, 20], edge)
-	stroke(22, -5, 54, 4, edge)
-	stroke(22, 62, 34, 66, edge)
-	draw_set_transform(Vector2.ZERO)
-
-
-func moon(x: float, y: float, radius: float) -> void:
-	glow(x, y, radius * 3, radius * 3, Color("e7cf9b88"))
-	draw_circle(Vector2(x, y), radius, CREAM)
-	for i in 44:
-		box(fposmod(i * 143.3, 480), fposmod(i * 63.1, 102), 1, 1, Color("ffeac066"))

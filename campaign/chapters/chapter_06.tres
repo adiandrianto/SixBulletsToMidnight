@@ -13,8 +13,15 @@
 [ext_resource type="Resource" uid="uid://dx5lfakipwjlr" path="res://campaign/story/chapter_06_intro.tres" id="story_intro"]
 [ext_resource type="Resource" uid="uid://di6rqjbcs87mw" path="res://run/lieutenants/veteran.tres" id="veteran"]
 
+[ext_resource type="Texture2D" path="res://assets/BG/combat/chapter_06_regular.png" id="regular_bg"]
+[ext_resource type="Texture2D" path="res://assets/BG/combat/chapter_06_boss.png" id="boss_bg"]
+[ext_resource type="ShaderMaterial" path="res://assets/BG/combat/layers/chapter_06_regular.tres" id="regular_sky"]
+
 [resource]
 script = ExtResource("1")
+regular_background = ExtResource("regular_bg")
+regular_sky = ExtResource("regular_sky")
+boss_background = ExtResource("boss_bg")
 id = &"chapter_06"
 display_name = "Chapter 6"
 town_name = "Dustwater Chapel"

@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://ui/combat/sky_layers.gdshader" id="sky"]
+[ext_resource type="Texture2D" path="res://assets/BG/combat/layers/chapter_02_regular_far.png" id="far"]
+[ext_resource type="Texture2D" path="res://assets/BG/combat/layers/chapter_02_regular_near.png" id="near"]
+
+[resource]
+shader = ExtResource("sky")
+shader_parameter/sky_color = Color(0.694118, 0.654902, 0.603922, 1)
+shader_parameter/show_celestial = false
+shader_parameter/far_clouds = ExtResource("far")
+shader_parameter/near_clouds = ExtResource("near")
+shader_parameter/show_clouds = false
+shader_parameter/far_cycles_per_hour = 15
+shader_parameter/near_cycles_per_hour = 30

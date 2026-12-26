@@ -8,8 +8,8 @@
 [ext_resource type="FontFile" path="res://ui/font/static/Bitter-Regular.ttf" id="6"]
 
 [sub_resource type="Gradient" id="Fade"]
-offsets = PackedFloat32Array(0, 0.23, 0.51, 0.7, 1)
-colors = PackedColorArray(0,0,0,0.76, 0,0,0,0, 0,0,0,0, 0.04,0.03,0.04,0.92, 0.04,0.03,0.04,1)
+offsets = PackedFloat32Array(0, 0.23, 0.59, 0.715, 1)
+colors = PackedColorArray(0,0,0,0.82, 0,0,0,0, 0,0,0,0, 0.04,0.03,0.04,0.8, 0.04,0.03,0.04,1)
 
 [sub_resource type="GradientTexture2D" id="Shade"]
 gradient = SubResource("Fade")

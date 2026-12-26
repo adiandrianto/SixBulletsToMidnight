@@ -48,7 +48,7 @@ var data: RunData
 var wallet: RunWallet
 var router: ScreenRouter
 var rng := RandomNumberGenerator.new()
-## Created on first use; teaches Chapter 1 while RunData.tutorial is set.
+## Shared by the guided fights and later contextual campaign hints.
 var tutorial_coach: CampaignTutorial
 ## Shows the "tutorial complete" note at the next town.
 var tutorial_done_note := false
@@ -145,6 +145,8 @@ func show_town() -> void:
 	elif tutorial_done_note:
 		tutorial_done_note = false
 		tutorial().town_note(0, true)
+	elif not data.stand and not data.new_trick_ids.is_empty() and CampaignTutorial.SKIPPED not in campaign.data.profile.completed_onboarding_milestones:
+		tutorial().trick_unlock_note()
 	elif tutorial_coach:
 		tutorial_coach.detach()
 
@@ -264,7 +266,7 @@ func open_reward(contract: BountyData, recovered: int, choices: Array, payout: i
 		offered.append(option if option is RewardChoice else RewardChoice.ammo(option))
 	screen.display(contract, recovered, offered, payout, item, progress)
 	if boss:
-		screen.title.text = "%s ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· Showdown won" % contract.display_name
+		screen.title.text = "%s · Showdown won" % contract.display_name
 		screen.add_note("+%d Max HP" % RewardRules.BOSS_MAX_HP)
 		for id in data.new_trick_ids:
 			var trick := Collection.find(Collection.Kind.TRICK, id) as TrickDefinition
@@ -1062,6 +1064,12 @@ func begin_encounter(contract: BountyData) -> void:
 		group = contract.group(data.encounter_enemy(contract))
 	var seed_value := rng.randi()
 	var screen := COMBAT.instantiate() as CombatScreen
+	screen.enemy_sprites.regular_poses = preload("res://ui/combat/regular_enemy_art.gd").for_encounter(data, contract)
+	var scenery := data.chapter.boss_background if showdown else data.chapter.regular_background
+	if scenery:
+		var backdrop := screen.get_node("Background") as TextureRect
+		backdrop.texture = scenery
+		backdrop.material = data.chapter.boss_sky if showdown else data.chapter.regular_sky
 	screen.campaign = campaign
 	screen.cylinder_spin_count = campaign.current_spin_count
 	screen.configure_group(group, data.hp, data.max_hp, data.loadout_rounds(), seed_value)
@@ -1069,8 +1077,8 @@ func begin_encounter(contract: BountyData) -> void:
 	if showdown and not data.stand and play_story:
 		screen.opening_dialogue = data.chapter.before_boss
 	router.show(screen)
-	if data.tutorial or status_tutorial_due(contract):
-		tutorial().attach_combat(screen, contract.id)
+	if not data.stand and CampaignTutorial.SKIPPED not in campaign.data.profile.completed_onboarding_milestones:
+		tutorial().attach_combat(screen, contract.id, data.tutorial or status_tutorial_due(contract))
 
 
 func status_tutorial_due(contract: BountyData) -> bool:
@@ -1259,6 +1267,8 @@ func complete_tutorial() -> void:
 ## bandolier and rewards stay exactly as they are.
 func skip_tutorial() -> void:
 	var milestones := campaign.data.profile.completed_onboarding_milestones
+	if CampaignTutorial.SKIPPED not in milestones:
+		campaign.data.profile.completed_onboarding_milestones.append(CampaignTutorial.SKIPPED)
 	if CampaignTutorial.STATUS_COMPLETE not in milestones:
 		campaign.data.profile.completed_onboarding_milestones.append(CampaignTutorial.STATUS_COMPLETE)
 	if data and not data.tutorial:

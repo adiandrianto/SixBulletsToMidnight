@@ -10,6 +10,10 @@
 [ext_resource type="Resource" path="res://data/enemy_actions/heal_8.tres" id="heal_8"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 
+[ext_resource type="Texture2D" path="res://assets/enemies/bosses/vane_idle.png" id="pose_idle"]
+[ext_resource type="Texture2D" path="res://assets/enemies/bosses/vane_hurt.png" id="pose_hurt"]
+[ext_resource type="Texture2D" path="res://assets/enemies/bosses/vane_attack.png" id="pose_attack"]
+
 [sub_resource type="Resource" id="Slot_1"]
 resource_name = "Slot 1"
 script = ExtResource("slot_script")
@@ -33,6 +37,9 @@ options = Array[ExtResource("action_script")]([ExtResource("attack_12")])
 [resource]
 script = ExtResource("def_script")
 tier = 2
+pose_idle = ExtResource("pose_idle")
+pose_hurt = ExtResource("pose_hurt")
+pose_attack = ExtResource("pose_attack")
 title = "Tobias Vane, The Undertaker"
 description = "Three phases. Blocks and heals, then counters and poisons, then jams chambers."
 max_hp = 46

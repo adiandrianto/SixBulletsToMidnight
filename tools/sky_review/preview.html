@@ -1,0 +1,36 @@
+﻿<!doctype html><meta charset="utf-8"><title>Six Bullets to Midnight | Sky studies</title>
+<style>
+body{margin:4vh auto;width:min(968px,96vw);background:#101010;color:#efe1c7;font:16px monospace}
+h1{font-size:20px}button,select{font:inherit;padding:8px;background:#252422;border:1px solid #77716a;color:inherit;margin:0 4px 8px 0}
+canvas{display:block;width:100%;image-rendering:pixelated;margin:12px 0;background:#46433f}
+label{display:inline-block;margin:8px 18px 8px 0}p{color:#b1a79a}
+</style>
+<h1>SIX BULLETS TO MIDNIGHT &nbsp; / &nbsp; SKY STUDIES</h1>
+<select id="time" aria-label="Chapter"></select><select id="mode" aria-label="Cloud style"><option>A · Drifters</option><option>B · Squall</option><option>C · Wisps</option></select>
+<button id="pause">Pause</button><canvas width="484" height="126"></canvas>
+<label><input id="far" type="checkbox" checked>Far clouds</label><label><input id="near" type="checkbox" checked>Near clouds</label>
+<label><input id="full" type="checkbox">Full canvas</label><label><input id="fast" type="checkbox">Fast loop</label>
+<p>484 × 274 px · The default crop shows the sky above the town. Each cloud layer repeats every 484 px.</p>
+<script>
+const $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const names=['01_dustwater','02_mercy_springs','03_coyote_crossing','04_cinder_gulch','05_hollow_creek','06_dustwater_chapel','midnight'];
+names.forEach((n,i)=>$('time').add(new Option((i===6?'12 AM':(6+i)+' PM')+' · '+n.replace(/^\d+_/,'').replaceAll('_',' ').toUpperCase())));
+$('time').selectedIndex=5;
+let images=[],running=true,t=0,prev=0;
+function load(){
+ const n=names[$('time').selectedIndex],s=['a_drifters','b_squall','c_wisps'][$('mode').selectedIndex];
+ images=[n+'/'+n+'_'+s,'clouds/'+s+'_far','clouds/'+s+'_near'].map(path=>{let im=new Image();im.src='../../assets/BG/skies/'+path+'.png';return im});
+}
+$('time').onchange=$('mode').onchange=load;load();
+$('pause').onclick=()=>{$('pause').textContent=(running=!running)?'Pause':'Play'};
+$('full').onchange=()=>canvas.height=$('full').checked?274:126;
+function frame(now){
+ if(running)t+=Math.min(100,now-prev)*($('fast').checked?0.02:0.001);
+ prev=now;
+ if(images.every(im=>im.naturalWidth)){
+ ctx.drawImage(images[0],0,0);
+ ['far','near'].forEach((key,i)=>{if($(key).checked){let x=Math.floor(t*(i?7:3))%484;ctx.drawImage(images[i+1],-x,0);ctx.drawImage(images[i+1],484-x,0)}});
+ }
+ requestAnimationFrame(frame)
+}requestAnimationFrame(frame)
+</script>

@@ -25,6 +25,8 @@ var masks: Dictionary[Texture2D, Image] = {}
 var rest_position: Vector2
 var idle_texture: Texture2D
 var hit_material: ShaderMaterial
+## Roster index -> pose textures, scoped to this encounter only.
+var regular_poses := {}
 
 var duel: Duel:
 	get: return screen.duel
@@ -91,9 +93,42 @@ func build() -> void:
 		materials.append(flash)
 		attach_particles(art)
 	for i in arts.size():
+		var definition := duel.enemies[i].definition
+		var boss_art := definition.tier == EnemyDefinition.Tier.BOSS and definition.pose_idle != null
+		if i == 0:
+			# The reflected silhouette belongs to the original gunslinger.
+			screen.get_node("Enemy2").visible = not (boss_art or regular_poses.has(i))
+		if regular_poses.has(i) or boss_art:
+			# Leave the group intent icons and counter text clear of the hats.
+			if arts.size() > 1:
+				arts[i].scale = Vector2.ONE * (0.78 if boss_art else 0.70)
+				rests[i].y = rest_position.y + (32.0 if boss_art or i > 0 else 25.0)
+			else:
+				arts[i].scale = Vector2.ONE * (0.84 if boss_art else 0.73)
+			light_figure(i)
 		reset(i)
 		status_particles[i].align_to_sprite(arts[i].size, arts[i].texture.get_size())
 	refresh()
+
+
+func light_figure(index: int) -> void:
+	var art := arts[index]
+	var sky := screen.get_node("Background").material as ShaderMaterial
+	var ambient := Color(0.275, 0.263, 0.247)
+	if sky and sky.get_shader_parameter("sky_color") is Color:
+		ambient = sky.get_shader_parameter("sky_color")
+	materials[index].set_shader_parameter("sky_light", ambient)
+	# The backlight is near the horizon, left of centre on the night sets.
+	materials[index].set_shader_parameter("lit_side", 1.0 if rests[index].x < rest_position.x else -1.0)
+	if not art.has_node("ContactShadow"):
+		var shadow := Polygon2D.new()
+		shadow.name = "ContactShadow"
+		shadow.show_behind_parent = true
+		shadow.position = (art.size * 0.5).floor() + Vector2(0, 74)
+		shadow.color = Color(0.025, 0.02, 0.018, 0.78)
+		shadow.polygon = PackedVector2Array([Vector2(-42, 0), Vector2(-28, -3),
+			Vector2(26, -3), Vector2(42, 0), Vector2(29, 3), Vector2(-29, 3)])
+		art.add_child(shadow)
 
 
 func attach_particles(art: TextureRect) -> void:
@@ -104,12 +139,13 @@ func attach_particles(art: TextureRect) -> void:
 
 func pose(index: int, pose_name: StringName) -> Texture2D:
 	var definition: EnemyDefinition = duel.enemies[index].definition if duel.has_enemy(index) else null
+	var poses: Dictionary = regular_poses.get(index, {}) if definition and definition.tier == EnemyDefinition.Tier.NORMAL else {}
 	match pose_name:
 		&"hurt":
-			return definition.pose_hurt if definition and definition.pose_hurt else ENEMY_HURT_TEXTURE
+			return definition.pose_hurt if definition and definition.pose_hurt else poses.get(&"hurt", ENEMY_HURT_TEXTURE)
 		&"attack":
-			return definition.pose_attack if definition and definition.pose_attack else ENEMY_SHOOT_TEXTURE
-	return definition.pose_idle if definition and definition.pose_idle else idle_texture
+			return definition.pose_attack if definition and definition.pose_attack else poses.get(&"attack", ENEMY_SHOOT_TEXTURE)
+	return definition.pose_idle if definition and definition.pose_idle else poses.get(&"idle", idle_texture)
 
 
 ## Refreshes the status effects, defeat fade and target outline for each sprite.

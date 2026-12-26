@@ -9,5 +9,5 @@ title = "Wilder Round"
 category = 5
 rarity = 2
 amount = 5
-description = "Deal 5 damage. Matches any combo category."
+description = "Deal 5 damage. Matches any ammo category, never an Empty."
 metadata/_custom_type_script = "uid://ci2rjaljlffhf"

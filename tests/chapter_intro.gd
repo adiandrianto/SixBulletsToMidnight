@@ -29,6 +29,10 @@ func check_data() -> void:
 	for n in range(1, 7):
 		chapters.append(load("res://campaign/chapters/chapter_0%d.tres" % n))
 	for n in chapters.size():
+		var chapter := chapters[n]
+		check(chapter.regular_background != chapter.boss_background, "Chapter %d has distinct encounter scenery" % (n + 1))
+		for field in [chapter.regular_background, chapter.boss_background]:
+			check(field != null and field.get_size() == Vector2(484, 274), "Chapter %d preserves the combat canvas" % (n + 1))
 		var intro := chapters[n].intro
 		check(intro != null, "Chapter %d has an intro" % (n + 1))
 		if not intro:
@@ -93,6 +97,8 @@ func check_reveals() -> void:
 		screen.advance()
 		check(screen.index == 0 and screen.clock.display_hour == story.clock_hour and screen._current_line().visible_ratio == 1, "Click completes opening on first line")
 		var art := screen.tableau
+		check(screen.art.visible and screen.art.texture == story.illustration, "Chapter %d shows its art under the animation" % chapter)
+		check(screen.art.position == art.position and screen.art.texture.get_size() == screen.band.size, "Chapter %d aligns art and overlays" % chapter)
 		check(art.ambient.is_playing() and art.reveal == 0, "Chapter %d starts with ambient motion only" % chapter)
 		var cue: int = [6, 3, 6, 3, 3, 7][chapter - 1]
 		for i in cue:

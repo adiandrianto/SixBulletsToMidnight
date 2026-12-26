@@ -13,6 +13,7 @@ extends CanvasLayer
 signal skip_requested
 
 ## Profile milestone set when the tutorial is finished or skipped.
+const SKIPPED := "tutorial_skipped"
 const COMPLETE := "tutorial_complete"
 const STATUS_COMPLETE := "tutorial_status_complete"
 const STATUS_FIGHT := &"snakebite"
@@ -33,6 +34,8 @@ const Intent := EnemyIntentData.Category
 var profile: HunterProfile
 var combat: CombatScreen
 var lessons: Array[TutorialLesson] = []
+var hints: Array[TutorialLesson] = []
+var active_hint: TutorialLesson
 var current: TutorialLesson
 ## Set when a lesson shows: notes close once the duel moves past that turn.
 var current_turn := 0
@@ -48,7 +51,9 @@ var _poll := 0.0
 func _process(_delta: float) -> void:
 	# Some moments (a reload animation ending) emit no duel signal; re-check
 	# a few times a second while lessons are waiting.
-	if is_instance_valid(combat) and (current == null or not current.needs_continue) and (current or not lessons.is_empty()):
+	if not is_instance_valid(combat) or (current and current.needs_continue):
+		return
+	if current or active_hint or not hints.is_empty() or not lessons.is_empty():
 		_poll += _delta
 		if _poll >= 0.2:
 			_poll = 0.0
@@ -59,6 +64,7 @@ func _ready() -> void:
 	layer = 50  # Above the screens, below the PostFX grade (layer 100).
 	continue_button.pressed.connect(_on_continue)
 	skip_button.pressed.connect(_on_skip)
+	%Dismiss.pressed.connect(_dismiss_hint)
 	_hide_prompt()
 
 
@@ -90,18 +96,19 @@ static func pack_starting_bandolier(run: RunData) -> void:
 
 # --- Fights -----------------------------------------------------------------------
 
-## Starts this fight's lessons. Unknown contracts (a skipped board, a later
-## chapter) get none.
-func attach_combat(screen: CombatScreen, contract_id: StringName) -> void:
+## Scripted lessons are opt-in per fight. Context hints can appear throughout a campaign.
+func attach_combat(screen: CombatScreen, contract_id: StringName, guided := true) -> void:
 	detach()
-	if contract_id not in FIGHTS and contract_id != STATUS_FIGHT:
+	if profile and SKIPPED in profile.completed_onboarding_milestones:
 		return
 	combat = screen
 	combos_seen.clear()
 	burn_ticked = false
 	combo_list_opened = false
 	combat.combo_list_button.pressed.connect(_on_combo_list)
-	lessons.assign(_lessons_for(contract_id).filter(func(lesson: TutorialLesson) -> bool: return not _seen(lesson.id)))
+	if guided:
+		lessons.assign(_lessons_for(contract_id).filter(func(lesson: TutorialLesson) -> bool: return not _seen(lesson.id)))
+	hints.assign(_combat_hints().filter(func(hint: TutorialLesson) -> bool: return not _seen(hint.id)))
 	var duel := combat.duel
 	duel.changed.connect(_queue_evaluate)
 	duel.state_changed.connect(_on_state)
@@ -132,6 +139,8 @@ func detach() -> void:
 			combat.combo_list_button.pressed.disconnect(_on_combo_list)
 	combat = null
 	lessons.clear()
+	hints.clear()
+	active_hint = null
 	current = null
 	_hide_prompt()
 
@@ -155,19 +164,21 @@ func _drifter_lessons() -> Array[TutorialLesson]:
 		TutorialLesson.make(&"golden", "This is the golden chamber. A round fired from it counts %s: damage, Block, healing, all of it. Your first spin starts here." % _golden_word(), _turn_prep.bind(1), true) \
 			.pointing(func() -> Control: return _chamber_control(_golden_index())) \
 			.unless(func() -> bool: return _golden_index() < 0),
-		TutorialLesson.make(&"spin", "Your revolver fires 3 chambers a turn. SPIN & FIRE picks a starting chamber, then fires clockwise. Press SPIN & FIRE.", _turn_prep.bind(1)) \
+		TutorialLesson.make(&"spin", "A normal spin starts at random and fires 3 chambers clockwise. Order matters for combos. Press SPIN & FIRE.", _turn_prep.bind(1)) \
 			.pointing(func() -> Control: return combat.fire) \
 			.until(func() -> bool: return not _prep()),
 		TutorialLesson.make(&"critical_shot", "Three Attack rounds in a row trigger Critical Shot. The final shot deals triple damage. Follow the shots on the volley tracker.", func() -> bool: return combos_seen.has("Critical Shot")) \
 			.pointing(func() -> Control: return combat.volley_hud) \
 			.until(_next_turn) \
 			.unless(_next_turn),
-		TutorialLesson.make(&"combo_list", "Every combo and the rounds it needs are in the combo list. Open it any time on your turn.", func() -> bool: return _settled() and _turn() >= 2) \
+		TutorialLesson.make(&"combo_list", "Read each combo from left to right in firing order. Open the combo list to see the recipes.", func() -> bool: return _settled() and _turn() >= 2) \
 			.pointing(func() -> Control: return combat.combo_list_button) \
 			.until(func() -> bool: return combo_list_opened or not _prep()),
 		TutorialLesson.make(&"guard", "Drifter will shoot again. A Guard Round gives Block, and Block soaks damage before your HP. Fire one before he shoots.", func() -> bool: return _prep() and _turn() >= 2 and _intent() in [Intent.ATTACK, Intent.MULTI_ATTACK] and _loaded_index(Category.GUARD) >= 0, true) \
+			.when_available() \
 			.pointing(func() -> Control: return _chamber_control(_loaded_index(Category.GUARD))),
-		TutorialLesson.make(&"quick_load", "Tricks cost TP, and you get 1 TP back every turn. Quick Load (1 TP) swaps a reserve round with a chamber. Use it to line up three Attack rounds for another Critical Shot.", func() -> bool: return _prep() and _turn() >= 2 and combat.duel.tp >= 1 and _trick(&"quick_load") != null, true) \
+		TutorialLesson.make(&"quick_load", "You regain 1 TP each turn. Quick Load costs 1 TP. Try it, then select a reserve round and a chamber to swap them.", func() -> bool: return _prep() and _turn() >= 2 and combat.duel.tp >= 1 and _trick(&"quick_load") != null and _first_reserve() != null, true) \
+			.when_available() \
 			.pointing(func() -> Control: return _trick(&"quick_load")),
 	]
 
@@ -177,16 +188,19 @@ func _rustler_lessons() -> Array[TutorialLesson]:
 	var wild := func(bullet: BulletDefinition) -> bool: return bullet.category == Category.WILD
 	var guard := func(bullet: BulletDefinition) -> bool: return bullet.category == Category.GUARD
 	return [
-		TutorialLesson.make(&"wild", "A Wild Round followed by two Guard rounds makes Iron Fortress for 8 extra Block. Your first spin starts on it.", _turn_prep.bind(1), true) \
+		TutorialLesson.make(&"wild", "Wild can replace a round, never an Empty. Wild followed by two Guards triggers Iron Fortress for 8 extra Block.", _turn_prep.bind(1), true) \
 			.pointing(func() -> Control: return _chamber_control(0)) \
 			.then(_stage.bind([wild, guard, guard])),
 		TutorialLesson.make(&"multi_hit", "3×2 means two hits of 3. Block soaks each hit until it runs out.", func() -> bool: return _prep() and _intent() == Intent.MULTI_ATTACK, true) \
 			.pointing(func() -> Control: return combat.intent),
 		TutorialLesson.make(&"switcheroo", "Switcheroo (1 TP) swaps two neighbouring chambers. Use it to line up matching rounds before you spin.", func() -> bool: return _prep() and _turn() >= 2 and combat.duel.tp >= 1 and _trick(&"switcheroo") != null, true) \
+			.when_available() \
 			.pointing(func() -> Control: return _trick(&"switcheroo")),
 		TutorialLesson.make(&"enemy_block", "Rustler is raising Block. Your shots hit his Block first, so combo bonus damage helps you punch through.", func() -> bool: return _prep() and _intent() == Intent.BLOCK, true) \
+			.when_available() \
 			.pointing(func() -> Control: return combat.intent),
-		TutorialLesson.make(&"focus", "Focus Rounds give back 1 TP. Three in a row trigger Perfect Focus and make your next Trick free.", func() -> bool: return _prep() and _loaded_index(Category.FOCUS) >= 0) \
+		TutorialLesson.make(&"focus", "Focus Rounds give back 1 TP. Three in a row trigger Perfect Focus, refill TP and make your next Trick free.", func() -> bool: return _prep() and _loaded_index(Category.FOCUS) >= 0) \
+			.when_available() \
 			.pointing(func() -> Control: return _chamber_control(_loaded_index(Category.FOCUS))) \
 			.until(_next_turn),
 	]
@@ -195,7 +209,7 @@ func _rustler_lessons() -> Array[TutorialLesson]:
 ## Fight 3 introduces elite bounties.
 func _quickdraw_lessons() -> Array[TutorialLesson]:
 	return [
-		TutorialLesson.make(&"lieutenant", "Quickdraw is this chapter's lieutenant: an elite who guards the way to the boss. Beat him to open the showdown.", _turn_prep.bind(1), true) \
+		TutorialLesson.make(&"lieutenant", "Beat Lieutenant Quickdraw to reach the boss. Try Breath Hold. An Empty chamber followed by Attack doubles that hit.", _turn_prep.bind(1), true) \
 			.pointing(func() -> Control: return combat.get_node_or_null("%EnemyName") as Control),
 	]
 
@@ -206,12 +220,82 @@ func _status_lessons() -> Array[TutorialLesson]:
 			.pointing(func() -> Control: return combat.intent),
 		TutorialLesson.make(&"burn_intent", "Snakebite can also inflict Burn. It ticks before Poison, hits Block first and halves each turn, rounding down. Three stacks deal 3, then 1.", _turn_prep.bind(1), true) \
 			.pointing(func() -> Control: return combat.player_bar),
-		TutorialLesson.make(&"burn_tick", "You're burning: the ember glow at the screen's edge and the orange part of your health bar show what Burn will take. Three Recovery rounds in a row trigger Miracle Cure, restoring 6 HP and clearing Burn and Poison.", func() -> bool: return _prep() and burn_ticked, true) \
+		TutorialLesson.make(&"burn_tick", "You're burning: the ember glow at the screen's edge and the orange part of your health bar show what Burn will take. Three Recovery rounds in a row trigger Miracle Cure, restoring 6 HP and clearing all negative statuses.", func() -> bool: return _prep() and burn_ticked, true) \
 			.pointing(func() -> Control: return combat.player_bar),
-		TutorialLesson.make(&"fire_round", "Your Fire Round burns the enemy the same way. Two Fire Rounds in a row make Ignition.", func() -> bool: return _prep() and _loaded_index(Category.BURN) >= 0) \
+		TutorialLesson.make(&"fire_round", "Your Fire Round burns the enemy the same way. A Focus Round followed by two Fire Rounds triggers Ignition for 2 extra Burn.", func() -> bool: return _prep() and _loaded_index(Category.BURN) >= 0) \
+			.when_available() \
 			.pointing(func() -> Control: return _chamber_control(_loaded_index(Category.BURN))) \
 			.until(_next_turn),
 	]
+
+
+# Context hints use the live cylinder, so an absent Trick or round never stalls a lesson.
+func _combat_hints() -> Array[TutorialLesson]:
+	return [
+		TutorialLesson.make(&"reserve_swap", "Quick Load\nSelect a reserve round, then choose a chamber to exchange them.", _choosing_reserve) \
+			.pointing(_first_reserve),
+		TutorialLesson.make(&"group_target", "Choose your target\nSelect an enemy or HP panel. You can switch between shots.", func() -> bool: return combat.duel.living_enemies().size() > 1) \
+			.pointing(func() -> Control: return combat.enemy_views[combat.duel.target_index]),
+		TutorialLesson.make(&"reverse", "Reverse Spin\nFire counterclockwise this turn. Use the Trick again to switch back.", func() -> bool: return combat.duel.reverse_spin) \
+			.pointing(func() -> Control: return combat.fire),
+		TutorialLesson.make(&"wild_chamber", "Wild Chamber\nThe marked round keeps its effect and counts as Wild for combos until fired.", func() -> bool: return _special_slot(&"wild") != null) \
+			.pointing(_special_slot.bind(&"wild")),
+		TutorialLesson.make(&"jam", "Jammed\nFiring clears the jam but keeps the round. A jam breaks your combo chain.", func() -> bool: return _special_slot(&"jam") != null) \
+			.pointing(_special_slot.bind(&"jam")),
+		TutorialLesson.make(&"empty", "Empty chamber\nAn Empty uses a shot. Follow it with Attack for Breath Hold and double damage.", func() -> bool: return _special_slot(&"empty") != null) \
+			.pointing(_special_slot.bind(&"empty")),
+	]
+
+
+func _first_reserve() -> Control:
+	for i in combat.duel.ammo.hand.size():
+		if combat.duel.ammo.hand[i] and i < combat.hand.size():
+			return combat.hand[i]
+	return null
+
+
+func _choosing_reserve() -> bool:
+	var duel := combat.duel
+	return duel.state == Duel.State.SELECT_SKILL_TARGET and duel.active_skill != null \
+		and duel.active_skill.kind == TrickDefinition.Kind.QUICK_LOAD \
+		and duel.first_target < 0 and _first_reserve() != null
+
+
+func _special_slot(kind: StringName) -> Control:
+	for chamber in combat.duel.ammo.chambers:
+		if (kind == &"empty" and not chamber.bullet and not chamber.jammed) \
+				or (kind == &"jam" and chamber.jammed) \
+				or (kind == &"wild" and chamber.bullet and chamber.bullet.wild_card):
+			return _chamber_control(chamber.index)
+	return null
+
+
+func _dismiss_hint() -> void:
+	active_hint = null
+	%Hint.hide()
+	focus.point_to(null)
+	_queue_evaluate()
+
+
+func _hint_ready(hint: TutorialLesson) -> bool:
+	return (hint.id == &"reserve_swap" or _settled()) and hint.show_when.call()
+
+
+func _update_hints() -> void:
+	if active_hint and not _hint_ready(active_hint):
+		_dismiss_hint()
+	if not active_hint:
+		for i in hints.size():
+			var hint := hints[i]
+			if _hint_ready(hint):
+				active_hint = hint
+				hints.remove_at(i)
+				_mark_seen(hint.id)
+				%HintText.text = hint.text
+				%Hint.show()
+				break
+	if active_hint:
+		focus.point_to(active_hint.focus.call())
 
 
 # --- Town and rewards --------------------------------------------------------------
@@ -221,6 +305,11 @@ func reward_note(wins: int) -> void:
 	detach()
 	if wins == 1:
 		_note(&"reward", "Each bounty pays Money. Pick one round for your pouch, or skip. It's packed for the next fight if your bandolier has room.")
+
+
+func trick_unlock_note() -> void:
+	detach()
+	_note(&"trick_unlock", "New Trick unlocked! Open Loadout > Tricks to swap abilities. Quick Load always stays equipped.")
 
 
 ## A note in town, by tutorial progress: wins so far, and whether it is done.
@@ -249,6 +338,8 @@ func _note(note_id: StringName, message: String) -> void:
 func _on_state(state: Duel.State) -> void:
 	if state in [Duel.State.VICTORY, Duel.State.DEFEAT]:
 		lessons.clear()
+		hints.clear()
+		active_hint = null
 		current = null
 		_hide_prompt()
 		return
@@ -273,6 +364,13 @@ func _evaluate() -> void:
 			_point(current)
 			return
 		_close_current()
+	if combat.dialog or combat.trick_feedback.playing:
+		if active_hint:
+			_dismiss_hint()
+		return
+	# Critical Shot is shown during the volley. Preparation prompts wait for reload.
+	if _prep() and not _settled():
+		return
 	while not lessons.is_empty():
 		var next: TutorialLesson = lessons[0]
 		if next.skip_when.is_valid() and next.skip_when.call():
@@ -282,10 +380,21 @@ func _evaluate() -> void:
 		if next.show_when.call():
 			lessons.pop_front()
 			_present(next)
-		return
+			return
+		# Keep the staged opening in order, but let later situational lessons pass.
+		for i in range(1, lessons.size()):
+			var candidate := lessons[i]
+			if candidate.independent and candidate.show_when.call():
+				lessons.remove_at(i)
+				_present(candidate)
+				return
+		break
+	_update_hints()
 
 
 func _present(lesson: TutorialLesson) -> void:
+	active_hint = null
+	%Hint.hide()
 	current = lesson
 	current_turn = _turn() if is_instance_valid(combat) else 0
 	if lesson.on_show.is_valid():
@@ -339,6 +448,7 @@ func _close_current() -> void:
 func _hide_prompt() -> void:
 	if not is_node_ready():
 		return
+	%Hint.hide()
 	prompt.hide()
 	focus.point_to(null)
 
@@ -348,7 +458,10 @@ func _on_skip() -> void:
 		_skip_armed = true
 		skip_button.text = "Skip? Click again"
 		return
+	var screen := combat
 	detach()
+	if is_instance_valid(screen):
+		screen.refresh()
 	skip_requested.emit()
 
 

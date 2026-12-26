@@ -14,8 +14,17 @@
 [ext_resource type="Resource" uid="uid://booywh0x6ibto" path="res://campaign/story/chapter_04_intro.tres" id="story_intro"]
 [ext_resource type="Resource" uid="uid://di6rqjbcs87mw" path="res://run/lieutenants/veteran.tres" id="veteran"]
 
+[ext_resource type="Texture2D" path="res://assets/BG/combat/chapter_04_regular.png" id="regular_bg"]
+[ext_resource type="Texture2D" path="res://assets/BG/combat/chapter_04_boss.png" id="boss_bg"]
+[ext_resource type="ShaderMaterial" path="res://assets/BG/combat/layers/chapter_04_regular.tres" id="regular_sky"]
+[ext_resource type="ShaderMaterial" path="res://assets/BG/combat/layers/chapter_04_boss.tres" id="boss_sky"]
+
 [resource]
 script = ExtResource("1")
+regular_background = ExtResource("regular_bg")
+regular_sky = ExtResource("regular_sky")
+boss_background = ExtResource("boss_bg")
+boss_sky = ExtResource("boss_sky")
 id = &"chapter_04"
 display_name = "Chapter 4"
 town_name = "Cinder Gulch"

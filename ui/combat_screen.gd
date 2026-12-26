@@ -43,6 +43,9 @@ const PLAYER_ACTION_STATES: Array[Duel.State] = [Duel.State.PLAYER_PREPARATION, 
 @export_range(0.0, 2.0, 0.05, "suffix:s") var status_shot_hold_seconds := CombatMotion.length(&"status_shot_hold")
 @export_range(0.0, 1.0, 0.05) var shake_strength := 1.0
 @export_range(0.0, 1.0, 0.05) var hit_tint_strength := 1.0
+## Minimum pose times, including the initial impact. Longer combo clips play in full.
+@export_range(0.0, 2.0, 0.05, "suffix:s") var enemy_hurt_seconds := 0.40
+@export_range(0.0, 2.0, 0.05, "suffix:s") var enemy_attack_seconds := 0.50
 @export_range(0.0, 5.0, 0.1) var enemy_reload_delay := CombatMotion.length(&"enemy_reload_wait")
 @export_range(0.0, 3.0, 0.05) var turn_banner_seconds := CombatMotion.length(&"turn_banner")
 ## Where extra enemies of a group stand, relative to the main enemy sprite.
@@ -394,16 +397,13 @@ func configure_group(enemies: Array[EnemyDefinition], health: int, maximum: int,
 	current_seed = seed_value
 	run.pouch = pouch.duplicate()
 
-
 func initialize_run() -> void:
 	run = BountyRun.new()
 	duel.pouch = run.pouch
 	launch(DuelCatalog.ENEMIES[0], duel.max_hp, seed_source.randi())
 
-
 func launch(enemy: EnemyDefinition, health: int, seed_value: int) -> void:
 	launch_group([enemy], health, seed_value)
-
 
 func launch_group(enemies: Array[EnemyDefinition], health: int, seed_value: int) -> void:
 	trick_feedback.clear()
@@ -437,19 +437,16 @@ func launch_group(enemies: Array[EnemyDefinition], health: int, seed_value: int)
 	else:
 		volley.announce_player_turn()
 
-
 func request_restart() -> void:
 	if contract_enemy:
 		return
 	restart()
-
 
 func restart() -> void:
 	var group: Array[EnemyDefinition] = []
 	for foe in duel.enemies:
 		group.append(foe.definition)
 	launch_group(group, start_health, current_seed)
-
 
 ## Single-enemy fights keep the original status panel. Groups replace it with
 ## one reusable EnemyView per enemy, each clickable to choose the target.
@@ -479,7 +476,6 @@ func build_enemy_roster() -> void:
 	for slot in order.size():
 		enemy_roster.move_child(enemy_views[order[slot]], slot)
 
-
 # --- Input -------------------------------------------------------------------------
 
 ## Clicks that no panel or button took land here; pick the enemy drawn there.
@@ -495,7 +491,6 @@ func _gui_input(event: InputEvent) -> void:
 		var index := enemy_at(point)
 		if index >= 0 and request_target(index):
 			accept_event()
-
 
 func _input(event: InputEvent) -> void:
 	if reload_tween:
@@ -517,7 +512,6 @@ func _input(event: InputEvent) -> void:
 			close_dialog()
 		return
 
-
 func request_target(index: int) -> bool:
 	if dialogs.is_open() or reload_tween:
 		return false
@@ -528,7 +522,6 @@ func request_target(index: int) -> bool:
 		volley.resume_volley()
 	return true
 
-
 func on_chamber_mouse_entered(index: int) -> void:
 	if duel.state != Duel.State.SELECT_SKILL_TARGET or not duel.valid_target(false, index):
 		return
@@ -537,15 +530,12 @@ func on_chamber_mouse_entered(index: int) -> void:
 	set_chamber_bullet_outline(index, true)
 	bullet_hovered_sfx.play()
 
-
 func on_chamber_mouse_exited(index: int) -> void:
 	set_chamber_bullet_outline(index, false)
-
 
 func set_chamber_bullet_outline(index: int, hovered: bool) -> void:
 	var bullet_art: Bullet = chambers[index].get_node("BulletArt")
 	(bullet_art.material as ShaderMaterial).set_shader_parameter(&"hovered", hovered)
-
 
 # --- Display ---------------------------------------------------------------------
 
@@ -578,6 +568,8 @@ func refresh() -> void:
 	preview.tooltip_text = chamber_odds.tooltip_text
 	if duel.valid_chamber(duel.steady_start):
 		preview.tooltip_text = describe_sequence(duel.preview_sequence(duel.steady_start)) + "\n" + preview.tooltip_text
+	%Direction.visible = duel.state in [Duel.State.PLAYER_PREPARATION, Duel.State.SELECT_SKILL_TARGET]
+	%Direction.scale.x = -1.0 if duel.reverse_spin else 1.0
 	fire.text = ("REVERSE ×%d" if duel.reverse_spin else "SPIN & FIRE ×%d") % duel.shots_this_turn()
 	refresh_result()
 	for b in toolbar:
@@ -615,12 +607,10 @@ func flash_post_fx(player_target: bool, _absorbed: int, loss: int) -> void:
 	if player_target and post_fx:
 		post_fx.flash_hurt(loss, duel.max_hp)
 
-
 ## Status ticks emit damage_resolved first; this recolours that flash.
 func flash_post_fx_status(player_target: bool, status: StringName, loss: int) -> void:
 	if player_target and post_fx:
 		post_fx.flash_hurt(loss, duel.max_hp, status)
-
 
 ## Updates every chamber button and the combo odds line. Returns the summed
 ## per-start odds as {qualifying, misfires}.
@@ -696,7 +686,6 @@ func show_second_chance(chamber: int, restored: int) -> void:
 	spinning_for_life = false
 	refresh()
 
-
 func refresh_result() -> void:
 	if spinning_for_life:
 		return
@@ -718,7 +707,6 @@ func refresh_result() -> void:
 	elif duel.state == Duel.State.DEFEAT and not dialog:
 		dialogs.show_defeat()
 
-
 func refresh_trinket_slots() -> void:
 	while trinket_container.get_child_count() > duel.max_trinket:
 		var extra := trinket_container.get_child(trinket_container.get_child_count() - 1)
@@ -736,7 +724,6 @@ func refresh_trinket_slots() -> void:
 			item = TrinketManager.ITEMS.get(duel.trinkets.equipped[index])
 		trinket_slots[index].display(item)
 
-
 func refresh_tp_bars() -> void:
 	var slot_count := maxi(duel.max_tp, 0)
 	while tp_bars.get_child_count() < slot_count:
@@ -748,7 +735,6 @@ func refresh_tp_bars() -> void:
 	for index in slot_count:
 		(tp_bars.get_child(index) as TPDiamond).filled = index < duel.tp
 	tp_bars.tooltip_text = "%d/%d TP" % [duel.tp, duel.max_tp]
-
 
 func refresh_tricks(reloading: bool) -> void:
 	var equipped := Trick.limit_loadout(duel.tricks, duel.max_trick)

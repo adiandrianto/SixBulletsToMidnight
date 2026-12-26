@@ -11,6 +11,10 @@
 [ext_resource type="Resource" path="res://data/enemy_actions/jam_2.tres" id="jam_2"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 
+[ext_resource type="Texture2D" path="res://assets/enemies/bosses/ash_idle.png" id="pose_idle"]
+[ext_resource type="Texture2D" path="res://assets/enemies/bosses/ash_hurt.png" id="pose_hurt"]
+[ext_resource type="Texture2D" path="res://assets/enemies/bosses/ash_attack.png" id="pose_attack"]
+
 [sub_resource type="Resource" id="Slot_1"]
 resource_name = "Slot 1"
 script = ExtResource("slot_script")
@@ -44,6 +48,9 @@ options = Array[ExtResource("action_script")]([ExtResource("jam_2")])
 [resource]
 script = ExtResource("def_script")
 tier = 2
+pose_idle = ExtResource("pose_idle")
+pose_hurt = ExtResource("pose_hurt")
+pose_attack = ExtResource("pose_attack")
 title = "Marshal Ezekiel Ash"
 description = "Rides with two Ash Deputies. Jams up to two chambers and counters. Hits harder at low HP."
 max_hp = 54

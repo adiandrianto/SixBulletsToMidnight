@@ -40,13 +40,13 @@ func run() -> void:
 	while d.state in [Duel.State.SPINNING, Duel.State.SHOT_RESOLUTION]:
 		await process_frame
 	# The shared response window overlaps attack feedback instead of adding to it.
-	await create_timer(0.26, true, false, true).timeout
+	await create_timer(screen.hit_feedback_duration(0) + 0.04, true, false, true).timeout
 	check(d.state == Duel.State.TURN_END and d.hp == 15 and observed.enemy > 0, "Enemy responds immediately after shot feedback without an added pause")
 	check(not screen.turn_label.visible and screen.fire.disabled, "Turn banner stays hidden during enemy actions")
 	check(observed.reload == 0 and d.ammo.chambers[1].bullet == null and screen.fire.disabled, "Reload cannot overlap enemy hit feedback")
 	await create_timer(0.1, true, false, true).timeout
 	check(observed.reload == 0 and d.turn == 1, "Pause happens after enemy feedback and before reload or the next player turn")
-	await create_timer(0.5, true, false, true).timeout
+	await create_timer(screen.enemy_attack_seconds + screen.enemy_reload_delay, true, false, true).timeout
 	check(d.turn == 2 and d.state == Duel.State.PLAYER_PREPARATION, "Player preparation resumes after delayed reload")
 	check(observed.reload - observed.enemy >= 350, "Reload follows enemy feedback plus the configured pause")
 	# All three spent chambers animate back into place before input unlocks.

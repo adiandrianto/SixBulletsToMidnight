@@ -19,6 +19,8 @@ var done_when: Callable
 ## Waits for Continue and locks the fight's controls meanwhile. Only used
 ## during preparation, so it never pauses an animation.
 var needs_continue := false
+## Situational lessons may pass a pending lesson whose condition is unavailable.
+var independent := false
 ## Optional: runs when the lesson shows (sets up a staged spin, for example).
 var on_show: Callable
 
@@ -49,4 +51,9 @@ func unless(condition: Callable) -> TutorialLesson:
 
 func then(action: Callable) -> TutorialLesson:
 	on_show = action
+	return self
+
+
+func when_available() -> TutorialLesson:
+	independent = true
 	return self

@@ -28,7 +28,7 @@ enum Kind { INTRO, SHOWDOWN, EPILOGUE }
 ## "Dustwater · the Gunsmith's back room".
 @export var place := ""
 @export var layout := Layout.DIALOGUE
-## Dialogue: 960×214 (letterbox). Monologue: 960×540 (full screen).
+## Dialogue uses 480×145. Monologues and the finale use 480×270.
 @export var illustration: Texture2D
 @export var animated_art: PackedScene
 ## Use full-bleed artwork with dialogue for the finale.

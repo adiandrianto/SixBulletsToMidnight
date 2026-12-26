@@ -32,10 +32,23 @@ Compared both embedded Windows release pack directories. All 159 entries below w
 This inventory includes later chapters, their dependencies, the full registries and extra unavailable ammunition. Update the demo catalog and exclusion filters together when adding content.
 
 ```
-assets/story/chapter_03.svg
-assets/story/chapter_04.svg
-assets/story/chapter_05.svg
-assets/story/chapter_06.svg
+assets/BG/combat/layers/chapter_03_*
+assets/BG/combat/layers/chapter_04_*
+assets/BG/combat/layers/chapter_05_*
+assets/BG/combat/layers/chapter_06_*
+assets/BG/combat/chapter_03_regular.png
+assets/BG/combat/chapter_03_boss.png
+assets/story/chapter_03.png
+assets/BG/combat/chapter_04_regular.png
+assets/BG/combat/chapter_04_boss.png
+assets/story/chapter_04.png
+assets/BG/combat/chapter_05_regular.png
+assets/BG/combat/chapter_05_boss.png
+assets/story/chapter_05.png
+assets/BG/combat/chapter_06_regular.png
+assets/BG/combat/chapter_06_boss.png
+assets/story/chapter_06.png
+assets/story/epilogue.png
 assets/trick_icons/jam_buster.png
 assets/trick_icons/jam_buster_hovered.png
 assets/trick_icons/safety_lock.png

@@ -8,6 +8,10 @@
 [ext_resource type="Resource" uid="uid://n1olv005hyk1" path="res://data/enemy_actions/poison_2.tres" id="poison_2"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 
+[ext_resource type="Texture2D" path="res://assets/enemies/bosses/mercy_idle.png" id="pose_idle"]
+[ext_resource type="Texture2D" path="res://assets/enemies/bosses/mercy_hurt.png" id="pose_hurt"]
+[ext_resource type="Texture2D" path="res://assets/enemies/bosses/mercy_attack.png" id="pose_attack"]
+
 [sub_resource type="Resource" id="Slot_1"]
 resource_name = "Slot 1"
 script = ExtResource("slot_script")
@@ -31,6 +35,9 @@ options = Array[ExtResource("action_script")]([ExtResource("6_867uq")])
 [resource]
 script = ExtResource("def_script")
 tier = 2
+pose_idle = ExtResource("pose_idle")
+pose_hurt = ExtResource("pose_hurt")
+pose_attack = ExtResource("pose_attack")
 title = "Sister Mercy"
 description = "Blocks, heals and poisons. Hits harder at low HP."
 max_hp = 70

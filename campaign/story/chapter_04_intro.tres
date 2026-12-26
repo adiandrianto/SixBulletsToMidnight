@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ChapterIntro" format=3 uid="uid://booywh0x6ibto"]
 
 [ext_resource type="Script" uid="uid://dxib11kpduab8" path="res://campaign/story/chapter_intro.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://digulknrxxifg" path="res://assets/story/chapter_04.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/story/chapter_04.png" id="2"]
 [ext_resource type="PackedScene" path="res://campaign/story/ashes.tscn" id="scene"]
 
 [resource]

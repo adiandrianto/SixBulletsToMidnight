@@ -46,6 +46,12 @@ var regular_limit: int:
 ## Curated Campaign rewards. Empty: every unlocked item can be offered.
 @export var reward_pool: ChapterRewardPool
 
+@export_group("Combat scenery")
+@export var regular_background: Texture2D
+@export var regular_sky: ShaderMaterial
+@export var boss_background: Texture2D
+@export var boss_sky: ShaderMaterial
+
 @export_group("Story progression")
 ## Scene shown once, the first time this chapter starts in the Campaign.
 @export var intro: ChapterIntro

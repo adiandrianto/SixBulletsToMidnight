@@ -70,7 +70,9 @@ func run_checks() -> void:
 	check("???" in odds_dialog and not "Critical Shot" in odds_dialog and not "Iron Fortress" in odds_dialog, "Spin-odds dialog leaks an undiscovered combo")
 	screen.close_dialog()
 	screen.combo_list_button.pressed.emit()
-	var rows := screen.dialog.body.get_children().slice(1)
+	var legend := screen.dialog.body.get_node("ComboLegend")
+	check(legend.get_child_count() == 6, "Combo key shows Empty, Wild and Jam")
+	var rows := screen.dialog.body.get_children().slice(3)
 	for i in ComboResolver.ACTIVE_COMBOS.combos.size():
 		var combo := ComboResolver.ACTIVE_COMBOS.combos[i]
 		var row := rows[i * 3] as HBoxContainer

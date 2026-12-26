@@ -65,6 +65,26 @@ func block_focus(control: Control) -> void:
 
 func show_combo_list() -> void:
 	open("Combos · %d/%d discovered" % [screen.discovered_combo_count(), ComboResolver.ACTIVE_COMBOS.combos.size()])
+	var legend := dialog.row()
+	legend.name = "ComboLegend"
+	for category in [BulletDefinition.Category.MISFIRE, BulletDefinition.Category.WILD]:
+		var icon := ComboIconRow.new()
+		legend.add_child(icon)
+		icon.set_pattern([category])
+		var label := Label.new()
+		label.text = ComboIconRow.CATEGORY_NAMES[category]
+		label.add_theme_font_size_override("font_size", 9)
+		legend.add_child(label)
+	var jam := TextureRect.new()
+	jam.texture = CombatHitFeedback.JAMMED_ICON
+	jam.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	jam.custom_minimum_size = Vector2.ONE * ComboIconRow.ICON_SIZE
+	legend.add_child(jam)
+	var jam_label := Label.new()
+	jam_label.text = "Jam breaks the chain"
+	jam_label.add_theme_font_size_override("font_size", 9)
+	legend.add_child(jam_label)
+	dialog.line("Read left to right. Wild can replace a round, never an Empty.")
 	var combos := ComboResolver.ACTIVE_COMBOS.combos
 	for index in combos.size():
 		var combo: ComboDefinition = combos[index]

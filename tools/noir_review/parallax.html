@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six Bullets to Midnight · Combat skies</title>
+<style>
+*{box-sizing:border-box}body{background:#101010;color:#efe1c7;font:15px system-ui;margin:3vh auto;width:min(968px,94vw)}
+h1{font:normal 25px Georgia,serif;margin:6px 0 18px}small{font:12px monospace;letter-spacing:.16em;color:#b1a79a}
+nav,section{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:14px 0}
+select,button{font:inherit;border:1px solid #77716a;color:inherit;background:#252422;padding:7px 12px;border-radius:3px;cursor:pointer}
+button:enabled:hover{border-color:#efe1c7}input{accent-color:#dda863;vertical-align:middle;cursor:pointer}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:repeating-conic-gradient(#67615a 0 25%,#504d48 0 50%) 0/24px 24px}
+#scrub{flex:1;min-width:80px}output{font:13px monospace}p{color:#b1a79a;line-height:1.55}label:has(:disabled),button:disabled{opacity:.45}a{color:#efe1c7}
+</style>
+<small>SIX BULLETS TO MIDNIGHT</small>
+<h1>Combat skies</h1>
+<nav>
+<select id="chapter" aria-label="Chapter">
+<option>6 PM · Dustwater</option><option>7 PM · Mercy Springs</option><option>8 PM · Coyote Crossing</option>
+<option>9 PM · Cinder Gulch</option><option>10 PM · Hollow Creek</option><option>11 PM · Dustwater Chapel</option>
+</select>
+<select id="type" aria-label="Encounter"><option>Regular</option><option>Boss</option></select>
+<button id="reset">Original frame</button>
+</nav>
+<canvas width="484" height="274" aria-label="Layered combat environment"></canvas>
+<section>
+<button id="play">Pause</button><input aria-label="Cloud cycle" type="range" id="scrub" min="0" max="484" value="0">
+<output id="pixels">0 / 484 px</output>
+<select id="speed" aria-label="Preview speed"><option value="1">Game speed</option><option selected value="12">12× speed</option><option value="40">40× speed</option></select>
+</section>
+<section>
+<label><input id="sky" type="checkbox" checked> Sky</label>
+<label><input id="disc" type="checkbox" checked> Sun or moon</label>
+<label><input id="far" type="checkbox" checked> Far clouds</label>
+<label><input id="near" type="checkbox" checked> Near clouds</label>
+<label><input id="front" type="checkbox" checked> Scenery</label>
+<button id="mask">Show cutout</button>
+</section>
+<p id="note"></p>
+<p><a id="original">Approved original</a> &nbsp; · &nbsp; <a id="foreground">Foreground PNG</a> &nbsp; · &nbsp; <a href="../../assets/BG/combat/layers/">All sky layers</a></p>
+<script>
+const $=id=>document.getElementById(id),ctx=document.querySelector('canvas').getContext('2d');
+const ids=['sky','disc','far','near','front'], root='../../assets/BG/combat/';
+let key=0,layers={},t=0,prev=0,playing=true,cut=false;
+function setPlay(flag){playing=flag;$('play').textContent=flag?'Pause':'Play'}
+function defaults(){
+ cut=false;$('mask').textContent='Show cutout';
+ for(const id of ids)$(id).checked=!$(id).disabled && !(key===2 && (id==='far'||id==='near'));
+ t=0;
+}
+function load(){
+ let c=$('chapter').selectedIndex,b=$('type').selectedIndex;
+ key=2*c+b;
+ const n='chapter_0'+(c+1)+'_'+(b?'boss':'regular'),file=n+'.png';
+ $('original').href='opaque/'+file;$('foreground').href=root+file;
+ const art={front:root+file};
+ if(key!==11){
+ for(let id of ['near','far'])art[id]=root+'layers/'+n+'_'+id+'.png';
+ if(c!==1)art.disc=root+'layers/'+n+(c===0?'_sun.png':'_moon.png');
+ }
+ layers={};
+ for(let [id,url] of Object.entries(art)){
+ const im=new Image();im.src=url;layers[id]=im;
+ }
+ for(let id of ids)$(id).disabled=id==='sky'?key===11:!art[id];
+ for(let id of ['play','scrub','speed','mask'])$(id).disabled=key===11;
+ defaults();setPlay(key!==11);
+ $('note').textContent=key===11?'The chapel has stained glass and no exposed sky.':key===2?'This sky is clear in the original. Enable either optional cloud layer to preview it.':key===5?'The saloon sky passes behind the window frame. Hide scenery to see the complete cloud strips.':'The near clouds move twice as fast as the far clouds. Scrub to either end to compare the loop.';
+}
+$('chapter').onchange=$('type').onchange=load;
+$('play').onclick=()=>setPlay(!playing);
+$('scrub').oninput=()=>{setPlay(false);t=Number($('scrub').value)};
+$('reset').onclick=()=>{defaults();setPlay(false)};
+$('mask').onclick=()=>{
+ if(cut){defaults();return}
+ cut=true;$('mask').textContent='Restore layers';
+ for(const id of ids)$(id).checked=id==='front';
+};
+function frame(now){
+ if(playing)t=(t+Math.min(100,now-prev)*Number($('speed').value)*484/240000)%484;
+ prev=now;$('scrub').value=Math.round(t);$('pixels').value=Math.round(t)+' / 484 px';
+ ctx.clearRect(0,0,484,274);
+ if($('sky').checked){ctx.fillStyle=key===2?'#b1a79a':'#46433f';ctx.fillRect(0,0,484,274)}
+ for(const id of ids.slice(1)){
+ const img=layers[id];if(!img?.naturalWidth||!$(id).checked)continue;
+ const x=Math.round(t*(id==='far'?1:id==='near'?2:0))%484;
+ ctx.drawImage(img,-x,0);if(x)ctx.drawImage(img,484-x,0);
+ }
+ requestAnimationFrame(frame)
+}
+load();requestAnimationFrame(frame);
+</script>
+</html>

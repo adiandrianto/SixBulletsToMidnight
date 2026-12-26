@@ -60,7 +60,8 @@ func capture_rest() -> void:
 
 
 func duration(tier: int) -> float:
-	return maxf(CombatMotion.length(HIT_CLIPS[tier]), CombatMotion.length(HIT_STOP_CLIPS[tier]))
+	var impact := maxf(CombatMotion.length(HIT_CLIPS[tier]), CombatMotion.length(HIT_STOP_CLIPS[tier]))
+	return maxf(impact, screen.enemy_hurt_seconds)
 
 
 func wait() -> void:
@@ -131,6 +132,10 @@ func play_next() -> void:
 	else:
 		# A blocked shot still shows the firing pose and plays the gunshot.
 		tween.tween_interval(CombatMotion.length(&"hit_normal"))
+	if feedback.enemy_attack:
+		var hold := screen.enemy_attack_seconds - CombatMotion.length(&"hit_normal")
+		if hold > 0.0:
+			tween.tween_interval(hold)
 	tween.tween_callback(finish)
 
 
@@ -163,9 +168,9 @@ func enemy_take_hit(amount: int, tier: int, enemy_index := 0, shot: ShotRecord =
 		sprites.arts[enemy_index].position = sprites.rests[enemy_index] + offset
 		screen.position = rest_position + offset * 0.45
 		sprites.materials[enemy_index].set_shader_parameter("flash_amount", p.modulate.a * screen.hit_tint_strength))
-	var remaining_freeze := duration(tier) - CombatMotion.length(HIT_CLIPS[tier])
-	if remaining_freeze > 0.0:
-		tween.tween_interval(remaining_freeze)
+	var hold := duration(tier) - CombatMotion.length(HIT_CLIPS[tier])
+	if hold > 0.0:
+		tween.tween_interval(hold)
 	tween.tween_callback(finish)
 	# Present the pose, flash and numbers before freezing gameplay time.
 	start_hit_stop(CombatMotion.length(HIT_STOP_CLIPS[tier]))

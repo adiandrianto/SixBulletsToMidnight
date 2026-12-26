@@ -73,6 +73,7 @@ func press_continue() -> void:
 func exercise() -> void:
 	await full_tutorial()
 	await skip_and_resume()
+	await contextual_hints()
 	print("Campaign tutorial: %d checks, %d failures" % [checks, failures])
 	get_tree().quit(int(failures > 0))
 
@@ -122,6 +123,18 @@ func full_tutorial() -> void:
 	check(coach().focus.target == screen.combo_list_button and not screen.combo_list_button.disabled, "Combo list lesson points at an open combo list button")
 	screen.combo_list_button.pressed.emit()
 	check(await wait_for(func() -> bool: return lesson_id() != &"combo_list", 30), "Opening the combo list closes its lesson")
+	check(not coach().prompt.visible, "No lessons over the combo list")
+	screen.close_dialog()
+	if await wait_for(func() -> bool: return lesson_id() in [&"guard", &"quick_load"], 80):
+		if lesson_id() == &"guard":
+			await press_continue()
+	check(lesson_id() == &"quick_load", "Quick Load does not depend on Guard being available")
+	if lesson_id() == &"quick_load":
+		await press_continue()
+		coach()._trick(&"quick_load").pressed.emit()
+		check(await wait_for(func() -> bool: return coach().active_hint != null, 30), "Reserve selection hint appears")
+		check(coach().focus.target is Reserve, "Quick Load points to a live reserve slot")
+		screen.duel.cancel_target()
 	await win(screen)
 
 	# Reward: picked as usual and packed for the next fight.
@@ -234,4 +247,60 @@ func skip_and_resume() -> void:
 	check(runs.offered.size() > 1, "After a skip the board offers every bounty (%d)" % runs.offered.size())
 	check(data.loadout_rounds().size() == packed_before, "Skipping leaves the bandolier as it was")
 	check(not coach().prompt.visible, "No prompt after skipping")
+	check(CampaignTutorial.SKIPPED in runs.campaign.data.profile.completed_onboarding_milestones, "Skip persists for later hints")
 	shut()
+
+func contextual_hints() -> void:
+	var screen := preload("res://ui/combat_screen.tscn").instantiate() as CombatScreen
+	var twins := preload("res://run/contracts/silver_tongue.tres")
+	screen.configure_group(twins.group(), 32, 40, DuelCatalog.starting_pouch(), 7)
+	screen.turn_banner_seconds = 0.0
+	screen.spin_seconds = 0.0
+	add_child(screen)
+	var guide := preload("res://tutorial/campaign_tutorial.tscn").instantiate() as CampaignTutorial
+	guide.profile = HunterProfile.new()
+	CampaignTutorial.mark_complete(guide.profile)
+	add_child(guide)
+	guide.attach_combat(screen, twins.id, false)
+	check(await wait_for(func() -> bool: return guide.active_hint != null), "Returning players get contextual hints")
+	var direction := screen.get_node("%Direction") as Polygon2D
+	check(direction.is_visible_in_tree() and direction.transform.x.x > 0, "Clockwise arrow points right")
+	var panel := guide.get_node("%Hint") as Control
+	var dismiss := guide.get_node("%Dismiss") as Button
+	var duel := screen.duel
+	check(guide.focus.target == screen.enemy_views[duel.target_index], "Group hint highlights the target")
+	check(not screen.fire.disabled and not panel.get_global_rect().intersects(screen.fire.get_global_rect()), "Hint leaves Fire usable")
+	dismiss.pressed.emit()
+	await get_tree().process_frame
+	check(not panel.visible, "Dismiss closes the hint")
+	for id in [&"reverse", &"wild_chamber", &"jam", &"empty"]:
+		match id:
+			&"reverse": duel.reverse_spin = true
+			&"wild_chamber": duel.ammo.chambers[0].bullet.wild_card = true
+			&"jam": duel.ammo.chambers[1].jammed = true
+			&"empty": duel.ammo.chambers[2].bullet = null
+		duel.changed.emit()
+		check(await wait_for(func() -> bool: return guide.active_hint != null and guide.active_hint.id == id, 30), "Context hint: " + id)
+		check(not screen.fire.disabled and panel.visible, "Nonblocking hint: " + id)
+		dismiss.pressed.emit()
+		await get_tree().process_frame
+	check(direction.transform.x.x < 0, "Reverse Spin arrow points left")
+	guide.attach_combat(screen, twins.id, false)
+	await get_tree().process_frame
+	check(not panel.visible, "Seen hints stay dismissed when the fight restarts")
+	# A missing reserve must not prevent another eligible lesson.
+	duel.ammo.hand.fill(null)
+	guide.lessons.assign([
+		TutorialLesson.make(&"no_reserve", "Unavailable", func() -> bool: return guide._first_reserve() != null),
+		TutorialLesson.make(&"available", "Available", func() -> bool: return true).when_available()
+	])
+	guide._queue_evaluate()
+	await get_tree().process_frame
+	check(guide.current != null and guide.current.id == &"available", "Unavailable ammunition does not stall an independent lesson")
+	guide.trick_unlock_note()
+	check(guide.prompt.visible and "Quick Load" in guide.prompt_text.text, "First unlock explains the fixed slot")
+	guide.continue_button.pressed.emit()
+	guide.trick_unlock_note()
+	check(not guide.prompt.visible, "Unlock note appears once")
+	guide.free()
+	screen.free()

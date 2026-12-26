@@ -87,9 +87,12 @@ func show_intro(scene: ChapterIntro) -> void:
 		tableau.free()
 		tableau = null
 	art.texture = scene.illustration
-	art.visible = not scene.animated_art
+	# Keep the illustrated plate and the animation in the same pixel space.
+	art.visible = true
+	art.position.y = -32 if scene.full_screen and scene.animated_art else 0
 	if scene.animated_art:
 		tableau = scene.animated_art.instantiate()
+		tableau.position = art.position
 		band.add_child(tableau)
 	_finished = false
 	_build_dots()

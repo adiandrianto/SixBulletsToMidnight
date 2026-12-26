@@ -12,6 +12,10 @@ uniform float softness : hint_range(0.0, 1.0) = 0.55;
 group_uniforms Flash;
 uniform float flash_amount : hint_range(0.0, 1.0) = 0.0;
 
+group_uniforms Scenery;
+uniform vec4 sky_light : source_color = vec4(0.0);
+uniform float lit_side = -1.0;
+
 // Past the texture border counts as empty, so on a sprite without padding the
 // ring never wraps the opposite edge back into the outline.
 float samp_a(sampler2D tex, vec2 uv) {
@@ -27,6 +31,13 @@ void vertex() {
 
 void fragment() {
 	vec4 col = texture(TEXTURE, UV);
+	if (sky_light.a > 0.0 && col.a > 0.0) {
+		float daylight = smoothstep(0.26, 0.68, sky_light.g);
+		vec3 light = mix(vec3(0.89, 0.88, 0.86), vec3(1.0, 0.98, 0.94), daylight);
+		col.rgb *= mix(vec3(1.0), light, smoothstep(0.1, 0.75, col.g));
+		float edge_light = 1.0 - samp_a(TEXTURE, UV + vec2(lit_side, -1.0) * TEXTURE_PIXEL_SIZE);
+		col.rgb = max(col.rgb, sky_light.rgb * edge_light * mix(1.45, 0.86, daylight));
+	}
 	col.rgb = mix(col.rgb, vec3(1.0), flash_amount);
 	if (outline_width <= 0.0) {
 		// No outline: draw the sprite untouched, without an edge fringe.

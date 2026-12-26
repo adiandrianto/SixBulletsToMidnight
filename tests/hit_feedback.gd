@@ -12,8 +12,12 @@ func _initialize() -> void:
 
 func run() -> void:
 	var screen := preload("uid://ooj15esij3i").create(root, false)  # res://tests/combat_fixture.gd
-	await create_timer(0.05, true, false, true).timeout
+	# Allow initial rendering to settle before measuring short real-time clips.
+	for frame in 10:
+		await process_frame
 	var d := screen.duel
+	# A randomized opening guard would absorb the test hit.
+	d.enemy_block = 0
 	check(not screen.enemy_hit_material.shader.get_shader_uniform_list().is_empty(), "Enemy flash shader compiles")
 	var rest := screen.enemy_art.position
 	d.hurt(false, 1)
@@ -28,6 +32,8 @@ func run() -> void:
 	check(screen.enemy_art.position != rest, "Enemy shakes during impact")
 	await create_timer(0.25, true, false, true).timeout
 	check(screen.enemy_art.position == rest, "Enemy returns exactly to rest")
+	check(screen.enemy_art.texture == screen.ENEMY_HURT_TEXTURE, "Hurt pose holds after shake ends")
+	await screen.wait_for_hit_feedback()
 	check(screen.enemy_art.texture == screen.enemy_idle_texture, "Hurt pose returns to idle")
 	check(screen.enemy_hit_material.get_shader_parameter("flash_amount") == 0.0, "Enemy flash returns to normal")
 	# A new impact must appear in the same call, even during another hit animation.
@@ -38,13 +44,15 @@ func run() -> void:
 	check(screen.damage_numbers.size() == previous_number_count + 1 and screen.damage_numbers.back().text == "3", "Overlapping enemy damage displays immediately without queuing")
 	check(screen.pending_hit_feedback.is_empty(), "Enemy impacts never wait in the player feedback queue")
 	check(screen.enemy_art.texture == screen.ENEMY_HURT_TEXTURE and screen.enemy_hit_material.get_shader_parameter("flash_amount") == 1.0, "Each new impact immediately refreshes the hurt pose and flash")
-	await create_timer(0.3, true, false, true).timeout
+	await screen.wait_for_hit_feedback()
 	d.state = Duel.State.ENEMY_TURN
 	d.block = 5
 	d.hurt(true, 5)
 	check(screen.enemy_art.texture == screen.ENEMY_SHOOT_TEXTURE, "Blocked enemy attack still shows shooting pose")
 	check(screen.modulate == screen.screen_rest_modulate, "Blocked attack does not apply damage tint")
 	await create_timer(0.3, true, false, true).timeout
+	check(screen.enemy_art.texture == screen.ENEMY_SHOOT_TEXTURE, "Attack remains visible after impact")
+	await screen.wait_for_hit_feedback()
 	check(screen.enemy_art.texture == screen.enemy_idle_texture, "Shooting pose returns to idle")
 
 	var durations: Array[int] = []
@@ -76,28 +84,32 @@ func run() -> void:
 	check(absi(durations[0] - 400000) < 20000 and absi(durations[1] - 1000000) < 20000, "Pairs freeze for 0.4 seconds and triples for 1.0 second")
 
 	# Exercise the real event order: hurt fires before record_candidate.
+	# Drive shots manually without starting the delayed cylinder animation.
+	d.shot_selected.disconnect(screen.volley.animate_spin)
 	screen.restart()
+	d.enemy_block = 0
 	for index in 3:
 		screen.debug.set_slot(d.ammo, index, DuelCatalog.BULLETS[0])
 	d.debug_next_chamber = 0
 	d.spin()
-	screen.spin_tween.kill()
 	d.begin_shot_sequence()
 	for index in 3:
 		d.fire_next_shot()
 		number = screen.damage_numbers.back()
-		check(number.get_theme_color("font_color") == screen.DAMAGE_COLORS[index], "Individual shot, immediate pair and immediate triple feedback")
-		check(number.get_theme_font_size("font_size") == screen.DAMAGE_FONT_SIZES[index], "Immediate combo bonus uses its matching feedback size")
+		# The active AAA combo resolves on the third shot.
+		var tier := 2 if index == 2 else 0
+		check(number.get_theme_color("font_color") == screen.DAMAGE_COLORS[tier], "Attack sequence uses the matching feedback color")
+		check(number.get_theme_font_size("font_size") == screen.DAMAGE_FONT_SIZES[tier], "Immediate combo bonus uses its matching feedback size")
 		check(screen.pending_shot_damage.is_empty(), "Shot damage is presented exactly once after combo matching")
 		await create_timer(maxf(0.35, CombatMotion.length(screen.HIT_STOP_CLIPS[index]) + 0.05), true, false, true).timeout
 	screen.restart()
 	# Recovery, Guard, Attack ends with ordinary shot feedback.
+	d.enemy_block = 0
 	var rounds := [preload("res://data/bullets/recovery.tres"), preload("res://data/bullets/guard.tres"), preload("res://data/bullets/attack.tres")]
 	for index in 3:
 		screen.debug.set_slot(d.ammo, index, rounds[index])
 	d.debug_next_chamber = 0
 	d.spin()
-	screen.spin_tween.kill()
 	d.begin_shot_sequence()
 	for index in 3:
 		d.fire_next_shot()

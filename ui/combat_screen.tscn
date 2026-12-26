@@ -323,7 +323,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("RevolverPanel/Visual/FirstShotMarker:frame")
+tracks/0/path = NodePath("RevolverPanel/Visual/MarkerAnchor/FirstShotMarker:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -631,11 +631,30 @@ mouse_filter = 2
 texture = ExtResource("8_8krra")
 stretch_mode = 2
 
-[node name="FirstShotMarker" type="AnimatedSprite2D" parent="RevolverPanel/Visual" unique_id=958237104]
+[node name="MarkerAnchor" type="Control" parent="RevolverPanel/Visual" unique_id=1460560164]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -122.0
+offset_bottom = -122.0
+mouse_filter = 2
+
+[node name="FirstShotMarker" type="AnimatedSprite2D" parent="RevolverPanel/Visual/MarkerAnchor" unique_id=958237104]
 unique_name_in_owner = true
 texture_filter = 1
-position = Vector2(240, 149)
 sprite_frames = SubResource("SpriteFrames_gnmpg")
+
+[node name="Direction" type="Polygon2D" parent="RevolverPanel/Visual/MarkerAnchor/FirstShotMarker" unique_id=1507839641]
+unique_name_in_owner = true
+color = Color(0.08, 0.05, 0.03, 1)
+polygon = PackedVector2Array(8, -2, 15, -2, 15, -6, 22, 0, 15, 6, 15, 2, 8, 2)
+
+[node name="Gold" type="Polygon2D" parent="RevolverPanel/Visual/MarkerAnchor/FirstShotMarker/Direction" unique_id=1497003309]
+color = Color(0.95, 0.77, 0.44, 1)
+polygon = PackedVector2Array(9, -1, 16, -1, 16, -4, 20, 0, 16, 4, 16, 1, 9, 1)
 
 [node name="Banner" type="Label" parent="RevolverPanel" unique_id=169779945]
 unique_name_in_owner = true
@@ -1116,7 +1135,7 @@ filled = false
 empty_color = Color(0.1254902, 0.15686275, 0.18039216, 1)
 
 [node name="TricksPanelContainer" type="PanelContainer" parent="MarginContainer/LeftPanel" unique_id=2022265874]
-custom_minimum_size = Vector2(96, 0)
+custom_minimum_size = Vector2(78, 0)
 custom_maximum_size = Vector2(120, -1)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -1132,7 +1151,7 @@ theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
 [node name="TricksPanel" type="VBoxContainer" parent="MarginContainer/LeftPanel/TricksPanelContainer/MarginContainer" unique_id=1605522420]
-custom_minimum_size = Vector2(128, 0)
+custom_minimum_size = Vector2(96, 0)
 layout_mode = 2
 size_flags_vertical = 10
 theme_override_constants/separation = 2
@@ -1170,7 +1189,7 @@ offset_transform_position = Vector2(0, 3)
 text = "RESERVE HAND"
 
 [node name="ReservePanelContainer" type="PanelContainer" parent="MarginContainer/LeftPanel" unique_id=1524610422]
-custom_minimum_size = Vector2(96, 0)
+custom_minimum_size = Vector2(80, 0)
 custom_maximum_size = Vector2(120, -1)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -1183,7 +1202,7 @@ theme_override_constants/margin_top = 3
 metadata/_edit_group_ = true
 
 [node name="ReservePanel" type="VBoxContainer" parent="MarginContainer/LeftPanel/ReservePanelContainer/MarginContainer" unique_id=1339100782]
-custom_minimum_size = Vector2(128, 0)
+custom_minimum_size = Vector2(104, 0)
 layout_mode = 2
 size_flags_vertical = 8
 
