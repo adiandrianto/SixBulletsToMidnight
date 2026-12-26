@@ -28,7 +28,7 @@ func is_open() -> bool:
 	return is_instance_valid(dialog)
 
 
-func open(title: String) -> DuelDialog:
+func open(title: String, fixed_header := false) -> DuelDialog:
 	close()
 	for control: Node in screen.find_children("*", "Control", true, false):
 		var b := control as Control
@@ -37,11 +37,14 @@ func open(title: String) -> DuelDialog:
 			b.focus_mode = Control.FOCUS_NONE
 	dialog = DIALOG.instantiate() as DuelDialog
 	screen.add_child(dialog)
-	dialog.line(title, true)
 	# Remove keyboard focus from controls underneath the overlay.
 	var focused := screen.get_viewport().gui_get_focus_owner()
 	if focused:
 		focused.release_focus()
+	if fixed_header:
+		dialog.show_header(title, close)
+	else:
+		dialog.line(title, true)
 	return dialog
 
 
@@ -64,7 +67,7 @@ func block_focus(control: Control) -> void:
 
 
 func show_combo_list() -> void:
-	open("Combos · %d/%d discovered" % [screen.discovered_combo_count(), ComboResolver.ACTIVE_COMBOS.combos.size()])
+	open("Combos · %d/%d discovered" % [screen.discovered_combo_count(), ComboResolver.ACTIVE_COMBOS.combos.size()], true)
 	var legend := dialog.row()
 	legend.name = "ComboLegend"
 	for category in [BulletDefinition.Category.MISFIRE, BulletDefinition.Category.WILD]:

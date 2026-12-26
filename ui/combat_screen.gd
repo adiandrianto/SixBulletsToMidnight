@@ -15,7 +15,6 @@ signal combat_finished(won: bool, remaining_hp: int, pouch: Array[BulletDefiniti
 const Sfx := preload("uid://mbu8saa7k4j3")  # res://sounds/ui_sfx.gd
 const TRICK_PREFAB := preload("uid://d5ffd3mc7w3c")  # res://prefabs/trick_prefab.tscn
 const TRINKET_PREFAB := preload("uid://c1oy03ksatflk")  # res://prefabs/trinket_prefab.tscn
-const TP_DIAMOND := preload("uid://c3wjc315dtb03")  # res://prefabs/tp_diamond.tscn
 const ENEMY_VIEW := preload("uid://bae75p6owu3gy")  # res://ui/enemy_view.tscn
 const StatusEffectsLabel := preload("uid://b0uon62v3ppxm")  # res://ui/status_effects_label.gd
 const TrickFeedback := preload("uid://clloiqn1ld0po")  # res://ui/trick_round_feedback.gd
@@ -121,7 +120,7 @@ var dialogs := CombatDialogs.new(self)
 @onready var enemy_status: Control = $MarginContainer/EnemyStatus
 @onready var enemy_roster: HBoxContainer = %EnemyRoster
 @onready var turn_count_label: Label = %TurnCount
-@onready var tp_bars: HBoxContainer = %TPBars
+@onready var tp_bars: Label = %TPBars
 @onready var wallet: Label = %Wallet
 @onready var preview: Label = %Preview
 @onready var volley_hud: VolleyHud = %VolleyHud
@@ -458,6 +457,8 @@ func build_enemy_roster() -> void:
 	enemy_views.clear()
 	enemy_sprites.build()
 	var group := duel.enemies.size() > 1
+	# Leave room for the leftmost target in the three-enemy roster.
+	%ObjectiveSlot.offset_right = 86 if duel.enemies.size() >= 3 else 129
 	enemy_roster.visible = group
 	enemy_status.visible = not group
 	# Group fights show each intent on that enemy's own panel; the shared row
@@ -715,7 +716,7 @@ func refresh_trinket_slots() -> void:
 		extra.queue_free()
 	while trinket_container.get_child_count() < duel.max_trinket:
 		trinket_container.add_child(TRINKET_PREFAB.instantiate())
-	trinket_container.visible = duel.max_trinket > 0
+	%TrinketContainer.visible = duel.max_trinket > 0 and not duel.trinkets.equipped.is_empty()
 	trinket_slots.clear()
 	for child in trinket_container.get_children():
 		trinket_slots.append(child as CombatTrinket)
@@ -726,16 +727,7 @@ func refresh_trinket_slots() -> void:
 		trinket_slots[index].display(item)
 
 func refresh_tp_bars() -> void:
-	var slot_count := maxi(duel.max_tp, 0)
-	while tp_bars.get_child_count() < slot_count:
-		tp_bars.add_child(TP_DIAMOND.instantiate())
-	while tp_bars.get_child_count() > slot_count:
-		var unit := tp_bars.get_child(tp_bars.get_child_count() - 1)
-		tp_bars.remove_child(unit)
-		unit.queue_free()
-	for index in slot_count:
-		(tp_bars.get_child(index) as TPDiamond).filled = index < duel.tp
-	tp_bars.tooltip_text = "%d/%d TP" % [duel.tp, duel.max_tp]
+	tp_bars.text = "%d/%d TP" % [duel.tp, duel.max_tp]
 
 func refresh_tricks(reloading: bool) -> void:
 	var equipped := Trick.limit_loadout(duel.tricks, duel.max_trick)
@@ -755,6 +747,10 @@ func refresh_tricks(reloading: bool) -> void:
 			trick.reloading = reloading
 			trick.setup(duel, definition)
 			trick_slots.add_child(trick)
+			trick.custom_minimum_size = Vector2.ONE * (19 if equipped.size() > 4 else 23)
+			trick.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+			trick.tp_cost_label.add_theme_font_override("font", tp_bars.get_theme_font("font"))
+			trick.tp_cost_label.add_theme_font_size_override("font_size", 9)
 			tricks.append(trick)
 			dialogs.block_focus(trick)
 	for trick in tricks:

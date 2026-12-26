@@ -7,6 +7,7 @@ var duel: Duel
 var items: Dictionary[StringName, EnemyIntentDisplay] = {}
 # -1 follows the duel focus; otherwise always describes this roster index.
 @export var enemy_index := -1
+@export var show_action_names := false
 
 func bind_duel(value: Duel) -> void:
 	if duel != null:
@@ -38,8 +39,14 @@ func refresh() -> void:
 			var display := DISPLAY.instantiate() as EnemyIntentDisplay
 			display.style = style
 			add_child(display)
+			if show_action_names:
+				display.icon.custom_minimum_size = Vector2(15, 15)
+				display.value.add_theme_font_size_override("font_size", 10)
+				display.value.add_theme_color_override("font_color", Color("fff0d4"))
 			items[entry.key] = display
 		items[entry.key].display(entry)
+		# Keep stacked effects clear of the enemy health panel.
+		items[entry.key].action.visible = show_action_names and entries.size() == 1
 	for key in items.keys():
 		if key not in keep:
 			var display := items[key]

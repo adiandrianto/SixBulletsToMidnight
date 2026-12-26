@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="TrinketData" format=3 uid="uid://2optas2s0xwo"]
 
 [ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://bgmk2r7sc31jg" path="res://assets/shield_icon.png" id="1_7sq2s"]
+[ext_resource type="Texture2D" uid="uid://dhex6dvxenwxm" path="res://assets/trinkets/doctor_medal.png" id="icon"]
 [ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="3_7mxnn"]
 [ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="4_y1odu"]
 
@@ -23,6 +23,7 @@ group = &"sustain"
 [resource]
 script = ExtResource("1")
 id = &"medal"
+icon = ExtResource("icon")
 title = "Doctor's Medal"
 description = "Excess healing is converted into block."
 rarity = 0

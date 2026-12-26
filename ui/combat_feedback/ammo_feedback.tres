@@ -11,26 +11,12 @@ label = &"special"
 color = Color(1, 0.8627451, 0.33333334, 1)
 sound = &"focus"
 
-[sub_resource type="Resource" id="Smoke"]
-script = ExtResource("2_ohsr4")
-shape = 4
-colors = PackedColorArray(0.82, 0.78, 0.71, 0.24, 0.5, 0.47, 0.43, 0.32)
-count = 7
-lifetime = 0.33
-speed_min = 16.0
-speed_max = 46.0
-spread_degrees = 85.0
-gravity = Vector2(28, -32)
-size_min = 2
-size_max = 4
-
 [sub_resource type="Resource" id="Gold"]
 script = ExtResource("2_ohsr4")
-shape = 1
 mode = 2
+shape = 1
 colors = PackedColorArray(1, 0.91, 0.54, 1, 1, 0.61, 0.12, 1, 1, 1, 0.88, 1)
 count = 13
-lifetime = 0.25
 speed_min = 68.0
 speed_max = 142.0
 gravity = Vector2(0, 160)
@@ -50,8 +36,8 @@ size_max = 1
 [sub_resource type="Resource" id="Resource_e65db"]
 script = ExtResource("1_v08qs")
 label = &"attack"
-impact_particles = SubResource("Impact")
 color = Color(1, 0.8627451, 0.33333334, 1)
+impact_particles = SubResource("Impact")
 
 [sub_resource type="Resource" id="Resource_hjs2c"]
 script = ExtResource("2_ohsr4")
@@ -221,6 +207,19 @@ speed_max = 110.0
 drag = 4.0
 emit_radius = 8.0
 size_max = 1
+
+[sub_resource type="Resource" id="Smoke"]
+script = ExtResource("2_ohsr4")
+shape = 4
+colors = PackedColorArray(0.82, 0.78, 0.71, 0.24, 0.5, 0.47, 0.43, 0.32)
+count = 7
+lifetime = 0.33
+speed_min = 16.0
+speed_max = 46.0
+spread_degrees = 85.0
+gravity = Vector2(28, -32)
+size_min = 2
+size_max = 4
 
 [sub_resource type="Resource" id="Resource_hjb77"]
 script = ExtResource("2_ohsr4")

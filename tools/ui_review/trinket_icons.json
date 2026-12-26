@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "technical": {
+    "dimensions": "18x18",
+    "alpha": true,
+    "anchor": "center",
+    "frames": 1,
+    "filtering": "nearest",
+    "max_colors": 10
+  },
+  "assets": [
+    {
+      "id": "badge",
+      "role": "Lawman's Badge",
+      "path": "assets/trinkets/lawman_badge.png",
+      "status": "integrated",
+      "source": {
+        "url_or_tool": "OpenAI ImageGen and Godot",
+        "license": "Original project artwork, no external assets",
+        "prompt_or_source_record": "Western inventory sprite sheet, redrawn on an 18 pixel grid using the existing trinket palette."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "id": "bandolier",
+      "role": "Bandolier",
+      "path": "assets/trinkets/bandolier.png",
+      "status": "integrated",
+      "source": {
+        "url_or_tool": "OpenAI ImageGen and Godot",
+        "license": "Original project artwork, no external assets",
+        "prompt_or_source_record": "Western inventory sprite sheet, redrawn on an 18 pixel grid using the existing trinket palette."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "id": "casing",
+      "role": "Copper Casing",
+      "path": "assets/trinkets/copper_casing.png",
+      "status": "integrated",
+      "source": {
+        "url_or_tool": "OpenAI ImageGen and Godot",
+        "license": "Original project artwork, no external assets",
+        "prompt_or_source_record": "Western inventory sprite sheet, redrawn on an 18 pixel grid using the existing trinket palette."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "id": "fang",
+      "role": "Snake Fang",
+      "path": "assets/trinkets/snake_fang.png",
+      "status": "integrated",
+      "source": {
+        "url_or_tool": "OpenAI ImageGen and Godot",
+        "license": "Original project artwork, no external assets",
+        "prompt_or_source_record": "Western inventory sprite sheet, redrawn on an 18 pixel grid using the existing trinket palette."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "id": "medal",
+      "role": "Doctor's Medal",
+      "path": "assets/trinkets/doctor_medal.png",
+      "status": "integrated",
+      "source": {
+        "url_or_tool": "OpenAI ImageGen and Godot",
+        "license": "Original project artwork, no external assets",
+        "prompt_or_source_record": "Western inventory sprite sheet, redrawn on an 18 pixel grid using the existing trinket palette."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "id": "watch",
+      "role": "Pocket Watch",
+      "path": "assets/trinkets/pocket_watch.png",
+      "status": "integrated",
+      "source": {
+        "url_or_tool": "OpenAI ImageGen and Godot",
+        "license": "Original project artwork, no external assets",
+        "prompt_or_source_record": "Western inventory sprite sheet, redrawn on an 18 pixel grid using the existing trinket palette."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true
+      }
+    }
+  ]
+}

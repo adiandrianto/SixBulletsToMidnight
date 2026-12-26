@@ -73,7 +73,10 @@ func run() -> void:
 	for i in 3:
 		var art := screen.enemy_arts[i]
 		var mask := art.texture.get_image()
-		var size := art.texture.get_size()
+		var size := Vector2(mask.get_size())
+		var origin := (art.size - art.texture.get_size()) * 0.5
+		if art.texture is AtlasTexture:
+			origin += (art.texture as AtlasTexture).margin.position
 		var tried := 0
 		var selected := 0
 		for gx in range(1, 12):
@@ -81,7 +84,7 @@ func run() -> void:
 				var pixel := Vector2(gx, gy) / 12.0 * size
 				if mask.get_pixelv(Vector2i(pixel)).a < 0.5:
 					continue
-				var at := art.get_global_transform() * ((art.size - size) * 0.5 + pixel)
+				var at := art.get_global_transform() * (origin + pixel)
 				if not Rect2(Vector2.ZERO, Vector2(480, 270)).has_point(at) or not reaches_screen(screen, at):
 					continue  # Off screen, or real UI drawn in front of the figure.
 				if i > 0 and screen.enemy_at(at) == 0:
@@ -143,6 +146,10 @@ func run() -> void:
 	var solo: Array[EnemyDefinition] = [load("uid://dyj3bjf1q5m24")]  # res://data/enemies/chapter 1/drifter.tres
 	screen = await screen_for(solo)
 	check(screen.intent.visible, "Shared intent row visible in a single-enemy fight")
+	var center_x := screen.size.x * 0.5
+	check(is_equal_approx(screen.enemy_art.get_global_rect().get_center().x, center_x), "Solo enemy centered in the scene")
+	check(is_equal_approx(screen.wheel.global_position.x, center_x) and is_equal_approx(screen.first_shot_marker.global_position.x, center_x), "Cylinder and marker share the enemy centerline")
+	check(screen.enemy_at(Vector2(center_x, 88)) == 0, "The visible torso on the centerline is targetable")
 	check(outline(screen, 0) == 0.0, "No outline by default in a single-enemy fight")
 	screen.cue_feedback.events.clear()
 	screen.duel.hurt(true, 35)
@@ -158,6 +165,11 @@ func run() -> void:
 	check(screen.cue_feedback.events == ["hurt 20%"], "Then 20%% still voices: %s" % [screen.cue_feedback.events])
 	screen.duel.hurt(false, 999)
 	check(screen.cue_feedback.events.has("enemy_death enemy0"), "Solo enemy death grunt")
+	screen.free()
+
+	screen = await screen_for([trio[0], trio[1]])
+	var midpoint := (screen.enemy_arts[0].get_global_rect().get_center() + screen.enemy_arts[1].get_global_rect().get_center()) * 0.5
+	check(is_equal_approx(midpoint.x, center_x), "Two enemies straddle the centerline equally")
 	screen.free()
 
 	print("Group targeting: %d checks, %d failures" % [checks, failures])

@@ -72,14 +72,23 @@ func run_checks() -> void:
 	screen.combo_list_button.pressed.emit()
 	var legend := screen.dialog.body.get_node("ComboLegend")
 	check(legend.get_child_count() == 6, "Combo key shows Empty, Wild and Jam")
-	var rows := screen.dialog.body.get_children().slice(3)
+	var rows := screen.dialog.body.get_children().slice(legend.get_index() + 2)
 	for i in ComboResolver.ACTIVE_COMBOS.combos.size():
 		var combo := ComboResolver.ACTIVE_COMBOS.combos[i]
 		var row := rows[i * 3] as HBoxContainer
 		check(row != null and row.get_child(0) is ComboIconRow and row.get_child(1).text == combo.title, "Missing recipe for " + combo.title)
 		check(rows[i * 3 + 1].text == combo.description, "Missing effect for " + combo.title)
 	check(screen.discovered_combo_count() == 0, "Reading the list grants discoveries")
-	screen.close_dialog()
+	await get_tree().process_frame
+	var close_button := screen.dialog.close_button
+	var corner := close_button.global_position
+	var scroll := screen.dialog.body.get_parent() as ScrollContainer
+	scroll.scroll_vertical = 1000
+	await get_tree().process_frame
+	check(scroll.scroll_vertical > 0 and close_button.global_position == corner, "Close stays pinned as the combo list scrolls")
+	check(close_button.is_visible_in_tree() and corner.x > screen.size.x * 0.8 and corner.y < screen.size.y * 0.2, "Close button is at the top right")
+	close_button.pressed.emit()
+	check(screen.dialog == null and screen.combo_list_button.focus_mode == Control.FOCUS_ALL, "Top close button dismisses the list and restores controls")
 	screen.duel.practice_next_chamber = 0
 	screen.fire.pressed.emit()
 	check(await wait_for(func() -> bool: return screen.duel.state == Duel.State.DEFEAT), "Discovery duel did not end in defeat")

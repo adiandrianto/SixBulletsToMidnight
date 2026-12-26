@@ -5,6 +5,7 @@ extends PanelContainer
 @export_range(0.0, 1.0) var feedback_seconds := CombatMotion.length(&"intent_pulse")
 @onready var icon: TextureRect = $Content/Value/Icon
 @onready var value: Label = $Content/Value/Amount
+@onready var action: Label = $Content/Value/Action
 @onready var focus_tooltip: PopupPanel = $FocusTooltip
 @onready var focus_details: Label = $FocusTooltip/Details
 var data: EnemyIntentData
@@ -20,11 +21,13 @@ func display(item: EnemyIntentData) -> void:
 	icon.texture = style.icons.get(item.category, style.fallback_icon)
 
 	value.text = item.value_text()
+	action.text = item.title().to_upper()
 	tooltip_text = "%s %s - %s\n%s" % [item.title(), value.text, item.timing_text(), item.details]
 	focus_details.text = tooltip_text
 	var next := "%d:%d:%d:%d" % [item.category, item.amount, item.hits, item.timing]
 	if signature != next:
 		signature = next
+		queue_redraw()
 		pulse(false)
 
 func pulse(executed: bool) -> void:

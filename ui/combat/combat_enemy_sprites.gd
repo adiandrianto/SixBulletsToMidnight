@@ -72,6 +72,12 @@ func build() -> void:
 	materials.resize(1)
 	status_particles.resize(1)
 	var flanks := mini(duel.enemies.size() - 1, screen.flank_offsets.size())
+	# With a single flank, put the midpoint of the pair on the sight line.
+	var pair_shift := Vector2.ZERO
+	if flanks == 1:
+		pair_shift = Vector2(-screen.flank_offsets[0].x * 0.5, screen.flank_offsets[0].y)
+	rests[0] = rest_position + pair_shift
+	screen.get_node("Enemy2").position.x = rests[0].x
 	for slot in flanks:
 		var art := TextureRect.new()
 		art.name = "Enemy%d" % (slot + 2)
@@ -80,7 +86,7 @@ func build() -> void:
 		art.size = main_art.size
 		art.pivot_offset = main_art.size * 0.5
 		art.scale = Vector2.ONE * screen.flank_scale
-		art.position = rest_position + screen.flank_offsets[slot]
+		art.position = rest_position + screen.flank_offsets[slot] + Vector2(pair_shift.x, 0)
 		var flash := new_material()
 		art.material = flash
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -208,6 +214,10 @@ func covers_figure(art: TextureRect, local: Vector2) -> bool:
 	var pixel := local - (art.size - texture_size) * 0.5
 	if not Rect2(Vector2.ZERO, texture_size).has_point(pixel):
 		return false
+	# The idle gunslinger's atlas adds space opposite the trailing scarf.
+	# get_image() returns the source region without that transparent margin.
+	if art.texture is AtlasTexture:
+		pixel -= (art.texture as AtlasTexture).margin.position
 	var mask: Image = masks.get(art.texture)
 	if mask == null:
 		mask = art.texture.get_image()

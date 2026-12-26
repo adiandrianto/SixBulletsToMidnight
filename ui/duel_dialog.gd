@@ -2,6 +2,13 @@ class_name DuelDialog
 extends ColorRect
 
 @onready var body: VBoxContainer = %Body
+@onready var close_button: Button = %CloseButton
+
+func show_header(title: String, on_close: Callable) -> void:
+	%Heading.text = title
+	%Header.show()
+	close_button.pressed.connect(on_close)
+	close_button.grab_focus()
 
 func clear_body() -> void:
 	for child in body.get_children():

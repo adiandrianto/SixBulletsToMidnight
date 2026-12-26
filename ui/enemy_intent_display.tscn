@@ -35,6 +35,14 @@ texture = ExtResource("2_5xofb")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Action" type="Label" parent="Content/Value"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.933, 0.804, 1)
+theme_override_fonts/font = ExtResource("3_10re1")
+theme_override_font_sizes/font_size = 10
+
 [node name="Amount" type="Label" parent="Content/Value" unique_id=459547089]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.92941177, 0.74509805, 0.4509804, 1)

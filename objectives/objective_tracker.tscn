@@ -1,6 +1,86 @@
 [gd_scene format=3 uid="uid://c7qlxnqk6hvie"]
+
 [ext_resource type="Script" uid="uid://bfn8fke4kte1y" path="res://objectives/objective_tracker.gd" id="1"]
-[node name="ObjectiveTracker" type="Label"]
-theme_override_font_sizes/font_size = 10
-mouse_filter = 1
+[ext_resource type="FontFile" path="res://ui/font/static/Bitter-Bold.ttf" id="bold"]
+[ext_resource type="FontFile" path="res://ui/font/static/Bitter-Medium.ttf" id="body"]
+[ext_resource type="Texture2D" path="res://assets/icons/money.png" id="coin"]
+
+[sub_resource type="Theme" id="Type"]
+default_font = ExtResource("bold")
+default_font_size = 9
+Label/colors/font_color = Color(1, 0.933, 0.804, 1)
+Label/constants/line_spacing = -1
+
+[node name="ObjectiveTracker" type="MarginContainer"]
+mouse_filter = 2
+theme = SubResource("Type")
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 7
+theme_override_constants/margin_bottom = 4
 script = ExtResource("1")
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Header" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Category" type="Label" parent="Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.87, 0.69, 0.42, 1)
+theme_override_font_sizes/font_size = 8
+text = "SIDE JOB"
+
+[node name="Coin" type="TextureRect" parent="Content/Header"]
+texture_filter = 1
+custom_minimum_size = Vector2(11, 11)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Reward" type="Label" parent="Content/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.38, 1)
+text = "+$5"
+
+[node name="Rule" type="ColorRect" parent="Content"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.36, 0.28, 0.17, 1)
+
+[node name="Title" type="Label" parent="Content"]
+layout_mode = 2
+text = "Combo Discipline"
+autowrap_mode = 3
+
+[node name="Description" type="Label" parent="Content"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("body")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.88, 0.84, 0.77, 1)
+text = "Trigger at least 3 different combos."
+autowrap_mode = 3
+
+[node name="Footer" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Meter" type="Control" parent="Content/Footer"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[node name="Status" type="Label" parent="Content/Footer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "1 / 3"

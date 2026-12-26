@@ -38,7 +38,11 @@ func exercise() -> void:
 	for restricted in [preload("uid://uasw8xxmevqr"), preload("uid://5dduu6y1lupf"), preload("uid://bs5q0piel2fcq")]:  # res://objectives/tricks.tres, res://objectives/golden.tres, res://objectives/block.tres
 		check(not restricted.eligible(enemy, pouch, probe), "Incompatible loadout filtered")
 	var passive := enemy.duplicate() as EnemyDefinition
-	passive.actions.assign([EnemyActionSlot.new([preload("res://data/enemy_actions/heal_6.tres")])])
+	# The catalog's Heal 6 also attacks, so use a pure heal for this check.
+	var heal := EnemyAction.new()
+	heal.action_type = EnemyDefinition.Action.HEAL
+	heal.amount = 6
+	passive.actions.assign([EnemyActionSlot.new([heal])])
 	check(not preload("uid://bs5q0piel2fcq").eligible(passive, runs.data.pouch, probe), "Enemy cannot trigger block objective")  # res://objectives/block.tres
 	probe.free()
 	var success := ObjectiveProgress.Status.COMPLETE
@@ -50,7 +54,11 @@ func exercise() -> void:
 		runs.current.contract_selected.emit(offer)
 		var screen := runs.current as CombatScreen
 		var objective_slot := screen.get_node("%ObjectiveSlot")
-		check(objective_slot.get_child_count() == 1 and objective_slot.get_child(0).text.contains(definition.title), "Contract objective appears in its slot without LeftPanel")
+		check(objective_slot.get_child_count() == 1, "One side job per contract")
+		var card := objective_slot.get_child(0)
+		check(card.get_node("Content/Title").text == definition.title, "Side job shows its name")
+		check(card.get_node("Content/Description").text == definition.description, "Side job explains the condition")
+		check(card.get_node("Content/Header/Reward").text == "+$%d" % definition.bonus_money, "Side job shows the bonus")
 		screen.spin_seconds = 0
 		var duel := screen.duel
 		var tracker := data.active_objective
@@ -105,6 +113,13 @@ func exercise() -> void:
 				check(tracker.status == ObjectiveProgress.Status.ACTIVE, "Restart clears progress")
 				duel.turn = 5
 				duel.begin_turn()
+		var status := card.get_node("Content/Footer/Status") as Label
+		if tracker.status == ObjectiveProgress.Status.FAILED:
+			check(status.text == "FAILED" and card.get_node("Content/Header/Reward").text == "$0", "Failed job clears the bonus")
+		elif tracker.status == success:
+			check(status.text == "COMPLETE", "Finished job shows completion")
+		elif definition.metric == BountyObjectiveData.Metric.TURNS:
+			check(status.text == "LAST TURN", "Deadline warns on the last turn")
 		var money_before := data.money
 		screen.combat_finished.emit(true, duel.hp, duel.pouch)
 		screen.combat_finished.emit(true, duel.hp, duel.pouch)
