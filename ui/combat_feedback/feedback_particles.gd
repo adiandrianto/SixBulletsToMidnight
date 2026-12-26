@@ -152,4 +152,21 @@ func _draw() -> void:
 		var alpha := 1.0 if t < 0.5 else 1.0 - (t - 0.5) * 2.0
 		if p.spec.flicker:
 			alpha *= 0.55 + 0.45 * absf(sin(p.age * 40.0 + p.seed))
-		draw_rect(Rect2(p.position.round(), Vector2(p.size, p.size)), Color(p.color, p.color.a * alpha))
+		var pos := p.position.round()
+		var color := Color(p.color, p.color.a * alpha)
+		var side := float(p.size)
+		match p.spec.shape:
+			PixelParticleSpec.Shape.SPARK:
+				draw_line(pos, pos - (p.velocity * 0.045).round(), color, side)
+			PixelParticleSpec.Shape.DROPLET:
+				draw_rect(Rect2(pos, Vector2(side, side + 1)), color)
+				draw_rect(Rect2(pos + Vector2.UP, Vector2.ONE), Color("e5ffac", alpha))
+			PixelParticleSpec.Shape.FLAME:
+				var tip := roundf(2.0 * sin(p.seed + t * 9.0))
+				draw_rect(Rect2(pos, Vector2(side, side * 2.0)), color)
+				draw_rect(Rect2(pos + Vector2(tip, -side), Vector2(1, side)), color)
+			PixelParticleSpec.Shape.SMOKE:
+				var width := side + floorf(t * 5.0)
+				draw_rect(Rect2(pos, Vector2(width, width - 1)), color)
+			_:
+				draw_rect(Rect2(pos, Vector2(side, side)), color)

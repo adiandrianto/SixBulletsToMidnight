@@ -117,8 +117,10 @@ func categories() -> void:
 			var voices := screen.cue_feedback.players.filter(func(player: AudioStreamPlayer) -> bool:
 				return player.stream != null and player.stream.resource_path == expected)
 			check(voices.size() == 1 and voices[0].playing, "%s plays %s once" % [title, sound_file])
-		# Attack keeps exactly the existing flash and impact; others add particles.
-		check(fx.layer.active() == (label not in [&"attack", &"special"]), "%s pixel particles: %s" % [title, fx.layer.active()])
+		check(fx.layer.active(), "%s shows category feedback" % title)
+		if fires:
+			check(fx.layer.particles.any(func(p): return p.spec == FEEDBACK.smoke), "%s leaves muzzle smoke" % title)
+			check(fx.layer.particles.any(func(p): return p.spec == FEEDBACK.golden_sparks), "%s fires from gold" % title)
 		check(screen.volley_hud.last_highlight.get("index", -1) == 0 and screen.volley_hud.last_highlight.get("color") == profile.color, "%s highlights its ammunition tile" % title)
 		var damaged := screen.duel.enemy_hp < enemy_before
 		var hurt_pose := screen.enemy_art.texture == screen.enemy_pose(0, &"hurt")
@@ -139,8 +141,8 @@ func categories() -> void:
 			check(screen.revolver_panel.texture != CombatScreen.REVOLVER_FLASH_TEXTURE, "%s never flashes mid-motion" % title)
 			await wait(profile.motion_seconds)
 			check(screen.revolver_panel.position == screen.revolver_rest_position or screen.revolver_panel.position == base_revolver, "%s returns the revolver" % title)
-		# Feedback stays short: every particle is gone well within a third of a second.
-		await wait(0.36)
+		# Let audio finish and allow for the particle layer's initial frame cap.
+		await wait(0.45)
 		check(not fx.layer.active(), "%s effects finish quickly" % title)
 
 	# The round's real category decides, not the combo marks.
@@ -207,6 +209,9 @@ func statuses() -> void:
 
 func counters() -> void:
 	var screen := await make_screen()
+	var attacker := DRIFTER.duplicate() as EnemyDefinition
+	attacker.opening_action = 0
+	screen.launch(attacker, 40, 5)
 	var d := screen.duel
 	var feedback := screen.cue_feedback
 	d.player_status.counter = 3

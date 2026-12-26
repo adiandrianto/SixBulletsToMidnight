@@ -406,6 +406,7 @@ func launch(enemy: EnemyDefinition, health: int, seed_value: int) -> void:
 	launch_group([enemy], health, seed_value)
 
 func launch_group(enemies: Array[EnemyDefinition], health: int, seed_value: int) -> void:
+	cylinder_art.texture = duel.revolver.cylinder_art if duel.revolver.cylinder_art else preload("res://assets/cylinder_only.png")
 	trick_feedback.clear()
 	result_id += 1
 	result_pending = false

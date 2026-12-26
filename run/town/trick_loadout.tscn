@@ -4,108 +4,83 @@
 [ext_resource type="PackedScene" path="res://run/town/trick_loadout_row.tscn" id="row"]
 
 [node name="Tricks" type="VBoxContainer"]
-offset_right = 326.0
-offset_bottom = 170.0
+theme_override_constants/separation = 3
 script = ExtResource("script")
 row_scene = ExtResource("row")
 
 [node name="Heading" type="Label" parent="."]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.77, 0.44, 1)
-theme_override_font_sizes/font_size = 11
-text = "EQUIPPED TRICKS"
 clip_text = true
-
-[node name="SwapHelp" type="Label" parent="."]
-layout_mode = 2
-theme_override_font_sizes/font_size = 9
-text = "Select a slot, then an available Trick. Quick Load is fixed."
 
 [node name="Slots" type="HBoxContainer" parent="."]
 unique_name_in_owner = true
-layout_mode = 2
+theme_override_constants/separation = 3
 
-[node name="Slot1" type="Button" parent="Slots"]
-layout_mode = 2
-custom_minimum_size = Vector2(32, 26)
+[node name="Body" type="HBoxContainer" parent="."]
+size_flags_vertical = 3
+theme_override_constants/separation = 5
+
+[node name="Choices" type="PanelContainer" parent="Body"]
 size_flags_horizontal = 3
-toggle_mode = true
-expand_icon = true
-theme_override_font_sizes/font_size = 10
-theme_override_constants/icon_max_width = 20
-text = "1"
 
-[node name="Slot2" type="Button" parent="Slots"]
-layout_mode = 2
-custom_minimum_size = Vector2(32, 26)
-size_flags_horizontal = 3
-toggle_mode = true
-expand_icon = true
-theme_override_font_sizes/font_size = 10
-theme_override_constants/icon_max_width = 20
-text = "2"
+[node name="Column" type="VBoxContainer" parent="Body/Choices"]
+theme_override_constants/separation = 2
 
-[node name="Slot3" type="Button" parent="Slots"]
-layout_mode = 2
-custom_minimum_size = Vector2(32, 26)
-size_flags_horizontal = 3
-toggle_mode = true
-expand_icon = true
-theme_override_font_sizes/font_size = 10
-theme_override_constants/icon_max_width = 20
-text = "3"
-
-[node name="Slot4" type="Button" parent="Slots"]
-layout_mode = 2
-custom_minimum_size = Vector2(32, 26)
-size_flags_horizontal = 3
-toggle_mode = true
-expand_icon = true
-theme_override_font_sizes/font_size = 10
-theme_override_constants/icon_max_width = 20
-text = "4"
-
-[node name="Slot5" type="Button" parent="Slots"]
-layout_mode = 2
-custom_minimum_size = Vector2(32, 26)
-size_flags_horizontal = 3
-toggle_mode = true
-expand_icon = true
-theme_override_font_sizes/font_size = 10
-theme_override_constants/icon_max_width = 20
-text = "5"
-
-[node name="List" type="ScrollContainer" parent="."]
+[node name="Swap" type="Label" parent="Body/Choices/Column"]
 unique_name_in_owner = true
-layout_mode = 2
+text = "Swap with"
+
+[node name="List" type="ScrollContainer" parent="Body/Choices/Column"]
+unique_name_in_owner = true
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 follow_focus = true
 
-[node name="Rows" type="VBoxContainer" parent="List"]
-layout_mode = 2
+[node name="Rows" type="VBoxContainer" parent="Body/Choices/Column/List"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Available" type="VBoxContainer" parent="Body/Choices/Column/List/Rows"]
+unique_name_in_owner = true
+theme_override_constants/separation = 2
+
+[node name="Locked" type="VBoxContainer" parent="Body/Choices/Column/List/Rows"]
+unique_name_in_owner = true
+theme_override_constants/separation = 2
+
+[node name="Comparison" type="PanelContainer" parent="Body"]
 size_flags_horizontal = 3
 
-[node name="AvailableTitle" type="Label" parent="List/Rows"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.77, 0.44, 1)
-theme_override_font_sizes/font_size = 10
-text = "AVAILABLE"
+[node name="Column" type="VBoxContainer" parent="Body/Comparison"]
+theme_override_constants/separation = 3
 
-[node name="Available" type="VBoxContainer" parent="List/Rows"]
+[node name="Details" type="ScrollContainer" parent="Body/Comparison/Column"]
 unique_name_in_owner = true
-layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
 
-[node name="LockedTitle" type="Label" parent="List/Rows"]
+[node name="Summary" type="VBoxContainer" parent="Body/Comparison/Column/Details"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Contents" type="Label" parent="Body/Comparison/Column/Details/Summary"]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.77, 0.44, 1)
-theme_override_font_sizes/font_size = 10
-text = "LOCKED"
+autowrap_mode = 3
 
-[node name="Locked" type="VBoxContainer" parent="List/Rows"]
+[node name="CurrentEffect" type="Label" parent="Body/Comparison/Column/Details/Summary"]
 unique_name_in_owner = true
-layout_mode = 2
+autowrap_mode = 3
 
+[node name="Divider" type="HSeparator" parent="Body/Comparison/Column/Details/Summary"]
+
+[node name="Candidate" type="Label" parent="Body/Comparison/Column/Details/Summary"]
+unique_name_in_owner = true
+autowrap_mode = 3
+
+[node name="Effect" type="Label" parent="Body/Comparison/Column/Details/Summary"]
+unique_name_in_owner = true
+autowrap_mode = 3
+
+[node name="Apply" type="Button" parent="Body/Comparison/Column"]
+unique_name_in_owner = true
+text = "Swap"

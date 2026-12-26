@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Burn &amp; Poison • Six Bullets to Midnight</title>
+<style>
+@font-face{font-family:Rye;src:url("../../../ui/font/Rye-Regular.ttf")}
+@font-face{font-family:Bitter;src:url("../../../ui/font/static/Bitter-Regular.ttf")}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(15px,3vw,50px);background:#110f0f;color:#f8e8ce;font:16px/1.5 Bitter,Georgia,serif;max-width:2100px}
+h1{font:clamp(22px,3vw,38px) Rye,Georgia,serif;margin:5px 0 18px}
+small{letter-spacing:.17em;text-transform:uppercase;color:#caaa76}
+header,nav,section,footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-top:1px solid #745532;padding:16px 0}
+button{background:#1f1916;color:inherit;cursor:pointer;border:1px solid #825f40;padding:7px 13px;font:inherit}
+button:hover,button:focus-visible{outline:1px solid #ebb865}
+button[aria-pressed=true]{color:#1c120a;background:#e8b966}
+main{max-width:100%;margin:0 auto}
+main.single{max-width:min(110vh,100%)}
+section{gap:0;margin:2px 0 6px}
+section b{width:50%;padding-left:6px;color:#edd3aa}
+.single b{width:100%}
+#clip{overflow:hidden;outline:1px solid #78512e}
+video{display:block;width:100%}
+.single video{width:200%}
+.alt video{transform:translateX(-50%)}
+footer{margin:15px 0 18px}
+input{flex:1;min-width:70px;accent-color:#eabd6d}
+p{max-width:82ch;margin:6px 0}
+#note{color:#eec478}
+@media(max-width:700px){body{font-size:14px}button{padding:5px 8px}}
+</style>
+<small>Six Bullets to Midnight &nbsp; / &nbsp; Player status</small>
+<h1>Burn &amp; Poison</h1>
+<p style="margin-bottom:16px">Same palette, softer edges. The brightest moments coincide with damage.</p>
+<header>
+<nav id="states" aria-label="Status">
+<button data-clip="burn">Burn</button><button data-clip="poison">Poison</button><button data-clip="both">Both</button><button data-clip="critical">Both at low HP</button>
+</nav>
+<nav id="views" aria-label="View">
+<button>Side by side</button><button>First version</button><button>Subtle revision</button>
+</nav>
+</header>
+<main>
+<section><b>First prototype</b><b>Subtle revision</b></section>
+<div id="clip"><video muted loop playsinline preload="auto"></video></div>
+<footer><button id="toggle">Play</button><input aria-label="Timeline" type="range" step="0.01" min="0" max="4" value="0"><button id="impact">Jump to damage</button></footer>
+</main>
+<p id="note"></p>
+<p>Each four-second clip shows the same encounter twice. The status starts at 0.27 seconds and deals damage at 2.33 seconds. The clips use the combat rules and a staged turn. Motion and timing outside the status effects may vary.</p>
+<script>
+const v=document.querySelector("video")
+const play=document.querySelector("#toggle"), seek=document.querySelector("input")
+const notes={
+burn:"Three stacks. Watch the HP bar and Spin & Fire as the lower edge warms. One stack remains after the hit.",
+poison:"Three stacks. Watch the turn counter and enemy name as the green glow builds. Two stacks remain after the hit.",
+both:"Three stacks of each. Both versions show heat first and venom a quarter second later. Damage still resolves on the same turn.",
+critical:"Both statuses at 7 HP. Watch the red heartbeat at the sides and the remaining 1 HP after the hit."
+}
+let running=!matchMedia("(prefers-reduced-motion: reduce)").matches
+function start(){v.play().catch(()=>{play.textContent="Play"})}
+function group(id,select){
+ const buttons=Array.from(document.querySelectorAll(id+" button"))
+ buttons.forEach((btn,i)=>btn.onclick=()=>{
+  buttons.forEach(b=>b.setAttribute("aria-pressed",b===btn))
+  select(i,btn.dataset.clip)
+ })
+ buttons[id==="#states" ? 2 : 0].click()
+}
+group("#views",i=>{
+ document.querySelector("main").className=["","single","single alt"][i]
+ const labels=document.querySelectorAll("b")
+ labels[0].hidden=i===2
+ labels[1].hidden=i===1
+})
+group("#states",(i,name)=>{
+ document.querySelector("#note").textContent=notes[name]
+ v.src=name+".mp4"
+ if(running)start()
+ else v.currentTime=1.4
+})
+v.onplay=()=>play.textContent="Pause"
+v.onpause=()=>play.textContent="Play"
+v.ontimeupdate=()=>seek.value=v.currentTime
+play.onclick=()=>{running=v.paused;if(running)start();else v.pause()}
+seek.oninput=()=>{v.currentTime=Number(seek.value)}
+document.querySelector("#impact").onclick=()=>{v.currentTime=2.2;running=true;start()}
+</script>
+</html>

@@ -10,6 +10,10 @@ var run: RunData
 var ammo_rows: Dictionary[int, PanelContainer] = {}
 var trinket_buttons: Dictionary[StringName, Button] = {}
 
+func _ready() -> void:
+	%Tabs.tab_changed.connect(func(_index: int) -> void:
+		$MarginContainer/Columns/MarginContainer.visible = %Tabs.get_current_tab_control() != %Tricks)
+
 func display(data: RunData, collection: Collection = null) -> void:
 	%Tricks.display(data, collection)
 	if not %Tricks.changed.is_connected(changed.emit):

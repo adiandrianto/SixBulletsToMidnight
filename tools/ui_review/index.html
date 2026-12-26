@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six Bullets to Midnight • UI review</title>
+<style>
+  @font-face {font-family:Rye;src:url("../../ui/font/Rye-Regular.ttf")}
+  @font-face {font-family:Bitter;src:url("../../ui/font/static/Bitter-Regular.ttf")}
+  * {box-sizing:border-box}
+  body {background:#121110;color:#f6e8d0;font:16px/1.5 Bitter,Georgia,serif;margin:0 auto;padding:20px 4vw 36px;max-width:1500px}
+  header,nav,section {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  header {justify-content:space-between;border-bottom:1px solid #725334;margin-bottom:16px;padding-bottom:12px}
+  h1 {font:clamp(20px,2.4vw,32px) Rye,Georgia,serif;margin:0}
+  h2 {font-size:1.2em;margin:.5em 0 .25em;color:#eebf74}
+  small {color:#dcbe8d;letter-spacing:.12em;text-transform:uppercase}
+  button {background:#221e1b;color:inherit;font:inherit;border:1px solid #685640;padding:7px 14px;cursor:pointer}
+  button:is(:hover,:focus-visible) {outline:2px solid #eab769}
+  button[aria-pressed=true] {background:#ebbd70;color:#1b140d;border-color:#f8d49c}
+  section {margin:14px 0 8px;justify-content:center}
+  #switcher[hidden] {display:none}
+  #switcher {display:flex}
+  #switcher button {font-size:.9em}
+  figure {margin:0 auto;max-width:min(100%,111vh)}
+  img {width:100%;aspect-ratio:16/9;display:block;object-fit:contain;outline:1px solid #715637}
+  p {margin:0;color:#d9d0c1;max-width:85ch}
+  a {color:#eebf74}
+</style>
+<header>
+  <h1>Six Bullets to Midnight</h1>
+  <small>Interface review</small>
+</header>
+<nav aria-label="Screens"></nav>
+<main>
+  <section>
+    <div id="switcher" role="group" aria-label="Compare layouts">
+      <button id="original">Before</button><button id="current">In game</button><button id="concept">Concept</button>
+    </div>
+    <small id="status"></small>
+  </section>
+  <figure>
+    <a id="full" title="Open full-size image"><img id="screen" alt=""></a>
+    <figcaption aria-live="polite"><h2></h2><p></p></figcaption>
+  </figure>
+</main>
+<script>
+const screens = [
+  ["Title","title",null,"One entrance to the Hideout",
+   "The game opens with the supplied logo. Enter Hideout leads to the existing menu, where players can see their campaign progress before they choose how to play."],
+  ["Collection","collection","before4","Make browsing feel different from claiming a reward",
+   "The gold TAKE strip suggests an action that the collection cannot perform. A short list shows more rounds at once. Keep the selected round’s effect and unlock requirement visible while the player moves through the list with a pointer or keyboard."],
+  ["Starting Tricks","starting_tricks","before3","Make the starting loadout predictable",
+   "Quick Load occupies slot 2, although the current heading says slot 3. Put Fixed directly on its slot. Keep the fifth slot visible with its Chapter 1 requirement. Show what will change before the player saves the starting loadout."],
+  ["Town Tricks","tricks","before_town","Show both sides of a swap",
+   "The current Available list starts with two disabled rows. Lead with valid choices. Use the right column to compare effects and TP costs, then name both affected slots on the action. In town the change applies to this run immediately."],
+  ["Combat","combat","before_combat","Make the threat and the response easy to read",
+   "The crosshair above the enemy also appears on attack rounds. Adding Attack to the intent makes incoming damage explicit. Group remaining TP, tricks and reserve on the left. Keep trinkets clear of the cylinder and preserve the open space around the enemy for hits and status effects."]
+]
+const find = selector => document.querySelector(selector)
+const implemented = {collection:"live4", starting_tricks:"live3", tricks:"live_town"}
+let selected = 0
+function show(index, view = "current") {
+  selected = index
+  const [label, concept, original, heading, note] = screens[index]
+  const current = implemented[concept] || original || concept
+  const file = {original,current,concept}[view] + ".png"
+  find("#full").href = file
+  find("#screen").src = file
+  find("#screen").alt = label + " • " + view
+  find("#status").textContent = {original:"Previous layout",current:"Godot capture",concept:"Generated mockup"}[view]
+  find("#switcher").hidden = !original
+  find("#original").hidden = !implemented[concept]
+  find("#switcher").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.id === view))
+  find("h2").textContent = heading
+  find("p").textContent = note
+  document.querySelectorAll("nav button").forEach((button,i) => button.setAttribute("aria-pressed",i===index))
+}
+screens.forEach(([label],index) => {
+  const button = document.createElement("button")
+  button.textContent = label
+  button.onclick = () => show(index)
+  find("nav").append(button)
+})
+find("#switcher").querySelectorAll("button").forEach(b => b.onclick = () => show(selected,b.id))
+show(1)
+</script>
+</html>

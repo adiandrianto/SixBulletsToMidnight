@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="RevolverData" format=3 uid="uid://rxfgwase3pb3"]
 
 [ext_resource type="Script" uid="uid://dinlfj723nuyy" path="res://data/revolver_data.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://bfwyudgbnwiyw" path="res://assets/revolver_shoot.png" id="1_jmr6l"]
+[ext_resource type="Texture2D" path="res://assets/revolver/peacemaker.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/revolver/peacemaker_cylinder.svg" id="wheel"]
 [ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="3_odx6c"]
 [ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="4_c3xp2"]
 
@@ -15,6 +16,8 @@ conditions = Array[ExtResource("3_odx6c")]([SubResource("Resource_q2qwm")])
 [resource]
 script = ExtResource("1")
 id = &"peacemaker"
+icon = ExtResource("art")
+cylinder_art = ExtResource("wheel")
 display_name = "Peacemaker"
 description = "A balanced six-shooter for the bounty trail."
 golden_indices = PackedInt32Array(0)

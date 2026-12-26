@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="94" height="94" viewBox="-47 -47 94 94">
+  <defs>
+    <linearGradient id="steel" x2="45%" y2="100%">
+      <stop stop-color="#e1ddd5"/><stop offset=".3" stop-color="#585661"/>
+      <stop offset=".52" stop-color="#e1ddd5"/><stop offset=".65" stop-color="#585661"/>
+      <stop offset="1" stop-color="#e1ddd5"/>
+    </linearGradient>
+  </defs>
+  <circle r="47" fill="#100e0e"/>
+  <circle r="46" fill="url(#steel)"/>
+  <circle r="44" fill="#585661" stroke="#26232c"/>
+  <g transform="rotate(0)">
+    <path d="M16 -42 L16 -32 Q14 -21 22 -29 L28 -35 L26 -38" fill="#201923" stroke="#bfc1cc"/>
+    <path d="M18 -35 L21 -40 L24 -38 L19 -32 Z" fill="#8e2939"/>
+    <circle cy="-28" r="14" fill="#ffcb61" stroke="#110f14"/>
+    <circle cy="-28" r="12" fill="#080707"/>
+    <path d="M0 -14 L4 -11 L0 -8 L-4 -11 Z" fill="#ffd471"/>
+  </g>
+  <g transform="rotate(60)">
+    <path d="M16 -42 L16 -32 Q14 -21 22 -29 L28 -35 L26 -38" fill="#201923" stroke="#bfc1cc"/>
+    <path d="M18 -35 L21 -40 L24 -38 L19 -32 Z" fill="#8e2939"/>
+    <circle cy="-28" r="14" fill="url(#steel)" stroke="#110f14"/>
+    <circle cy="-28" r="12" fill="#080707"/>
+    <path d="M0 -14 L4 -11 L0 -8 L-4 -11 Z" fill="#e1ddd5"/>
+  </g>
+  <g transform="rotate(120)">
+    <path d="M16 -42 L16 -32 Q14 -21 22 -29 L28 -35 L26 -38" fill="#201923" stroke="#bfc1cc"/>
+    <path d="M18 -35 L21 -40 L24 -38 L19 -32 Z" fill="#8e2939"/>
+    <circle cy="-28" r="14" fill="url(#steel)" stroke="#110f14"/>
+    <circle cy="-28" r="12" fill="#080707"/>
+    <path d="M0 -14 L4 -11 L0 -8 L-4 -11 Z" fill="#e1ddd5"/>
+  </g>
+  <g transform="rotate(180)">
+    <path d="M16 -42 L16 -32 Q14 -21 22 -29 L28 -35 L26 -38" fill="#201923" stroke="#bfc1cc"/>
+    <path d="M18 -35 L21 -40 L24 -38 L19 -32 Z" fill="#8e2939"/>
+    <circle cy="-28" r="14" fill="url(#steel)" stroke="#110f14"/>
+    <circle cy="-28" r="12" fill="#080707"/>
+    <path d="M0 -14 L4 -11 L0 -8 L-4 -11 Z" fill="#e1ddd5"/>
+  </g>
+  <g transform="rotate(240)">
+    <path d="M16 -42 L16 -32 Q14 -21 22 -29 L28 -35 L26 -38" fill="#201923" stroke="#bfc1cc"/>
+    <path d="M18 -35 L21 -40 L24 -38 L19 -32 Z" fill="#8e2939"/>
+    <circle cy="-28" r="14" fill="url(#steel)" stroke="#110f14"/>
+    <circle cy="-28" r="12" fill="#080707"/>
+    <path d="M0 -14 L4 -11 L0 -8 L-4 -11 Z" fill="#e1ddd5"/>
+  </g>
+  <g transform="rotate(300)">
+    <path d="M16 -42 L16 -32 Q14 -21 22 -29 L28 -35 L26 -38" fill="#201923" stroke="#bfc1cc"/>
+    <path d="M18 -35 L21 -40 L24 -38 L19 -32 Z" fill="#8e2939"/>
+    <circle cy="-28" r="14" fill="url(#steel)" stroke="#110f14"/>
+    <circle cy="-28" r="12" fill="#080707"/>
+    <path d="M0 -14 L4 -11 L0 -8 L-4 -11 Z" fill="#e1ddd5"/>
+  </g>
+  <circle r="10" fill="#19161a" stroke="#e1ddd5"/>
+  <circle r="8" fill="#8e2939" stroke="#e1ddd5"/>
+  <path d="M-6 -2 L6 -5 L0 1 L4 0 L-6 6 L-1 0 Z" fill="#f8ede5"/>
+</svg>

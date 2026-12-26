@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="RevolverData" format=3 uid="uid://bx64n5u3b4gax"]
 
 [ext_resource type="Script" uid="uid://dinlfj723nuyy" path="res://data/revolver_data.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://bfwyudgbnwiyw" path="res://assets/revolver_shoot.png" id="1_ptj4k"]
+[ext_resource type="Texture2D" path="res://assets/revolver/longshot.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/revolver/longshot_cylinder.svg" id="wheel"]
 [ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="4_5hbw6"]
 [ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="5_5mvut"]
 [ext_resource type="Resource" uid="uid://3x7qlqyere5y" path="res://data/bosses/grave_rider/grave_rider.tres" id="enemy"]
@@ -19,6 +20,11 @@ conditions = Array[ExtResource("4_5hbw6")]([SubResource("Resource_ee4qj")])
 [resource]
 script = ExtResource("1")
 id = &"longshot"
+icon = ExtResource("art")
+cylinder_art = ExtResource("wheel")
+finish = 2
+recoil_pixels = 16.0
+recoil_seconds = 0.27
 display_name = "Longshot"
 description = "A stronger Golden Chamber with less room for spare rounds."
 golden_indices = PackedInt32Array(0)

@@ -8,10 +8,8 @@ render_mode unshaded;
 //    (cool ink shadows, warm parchment highlights) that keeps overall brightness. Blood red survives in full, the
 //    other saturated colours (gold UI, status icons) keep part of their colour, so
 //    the screen reads as black-and-white film with one ink colour, Sin City style.
-// 2. Vitals: Burn licks up from the bottom edge, Poison drips from the top and
-//    sickens the edges, critical HP beats a red vignette and drains the colour,
-//    and a hit flashes the edges. All overlays are dithered on the 480x270 art grid
-//    so they look painted in the same pixels as the art, like combat_fog.
+// 2. Vitals: low amber heat and upper green haze leave the centre clear.
+//    Status hits pulse independently, even when the last stack expires.
 // 3. Film: a stepped vignette, a slight projector flicker and grain on the art grid.
 
 uniform sampler2D screen_tex : hint_screen_texture, filter_nearest;
@@ -46,9 +44,8 @@ uniform float poison : hint_range(0.0, 1.0) = 0.0;
 uniform float critical : hint_range(0.0, 1.0) = 0.0;
 uniform float heart_rate = 1.2;          // beats per second
 uniform float hurt : hint_range(0.0, 1.0) = 0.0;
-uniform vec4 burn_color : source_color = vec4(1.0, 0.608, 0.259, 1.0);
-uniform vec4 poison_color : source_color = vec4(0.420, 0.576, 0.220, 1.0);
-uniform vec4 blood_color : source_color = vec4(0.722, 0.227, 0.180, 1.0);
+uniform float burn_pulse : hint_range(0.0, 1.0) = 0.0;
+uniform float poison_pulse : hint_range(0.0, 1.0) = 0.0;
 uniform vec4 hurt_color : source_color = vec4(0.722, 0.227, 0.180, 1.0);
 
 float luma(vec3 c) {
@@ -102,6 +99,83 @@ float heartbeat(float t) {
 	return clamp(lub + dub, 0.0, 1.0);
 }
 
+// All masks use the same 480 x 270 art grid as the combat HUD.
+vec3 apply_vitals(vec3 col, vec2 px, float edge) {
+	float x = px.x;
+	float y = px.y;
+	float side = min(x, virtual_size.x - 1.0 - x);
+	float bottom = virtual_size.y - 1.0 - y;
+	float t = floor(TIME * 10.0) / 10.0;
+
+	// Leave room for turn, enemy name, intent, cylinder and the lower controls.
+	float top_free = smoothstep(39.0, 65.0, x) * (1.0 - smoothstep(310.0, 344.0, x));
+	float foot = smoothstep(135.0, 157.0, x) * (1.0 - smoothstep(287.0, 325.0, x));
+	float gap = smoothstep(280.0, 304.0, x) * (1.0 - smoothstep(310.0, 324.0, x));
+	float right_side = smoothstep(255.0, 340.0, x) * (1.0 - smoothstep(211.0, 242.0, y));
+	float lower_free = max(mix(foot, gap, smoothstep(1.0, 12.0, bottom)),
+		max(1.0 - smoothstep(105.0, 142.0, y), right_side));
+	float intent = (1.0 - smoothstep(15.0, 40.0, abs(x - 240.0))) * smoothstep(7.0, 21.0, y);
+	float hud_clear = min(mix(top_free, 1.0, smoothstep(36.0, 55.0, y)), lower_free) * (1.0 - intent);
+	float rim = 1.0 - smoothstep(0.0, 46.0, side);
+
+	if (critical > 0.0) {
+		float beat = heartbeat(TIME * heart_rate);
+		float red = (1.0 - smoothstep(0.0, 48.0 + beat * 38.0, side)) * (0.44 + 0.56 * beat);
+		col = mix(col, vec3(0.68, 0.045, 0.025), red * critical * (0.17 + 0.83 * hud_clear) * 0.54);
+	}
+
+	// Light existing shadows and let the film pass supply the grain.
+	float shadow = 1.0 - smoothstep(0.21, 0.75, luma(col));
+	if (burn + burn_pulse > 0.0) {
+		float level = max(burn, 0.57 * burn_pulse);
+		float warmth = 0.76 + 0.13 * sin(t * 3.4 + x * 0.033) + 0.11 * sin(t * 2.2 - y * 0.055);
+		float bank = smoothstep(77.0, 155.0, y);
+		float border = max((1.0 - smoothstep(0.0, 20.0 + burn_pulse * 11.0, side)) * bank,
+			1.0 - smoothstep(0.0, 14.0 + burn_pulse * 6.0, bottom));
+		float pool = max(rim * bank, 1.0 - smoothstep(0.0, 31.0, bottom));
+		float mask = max(lower_free, 0.18 * (1.0 - smoothstep(0.0, 4.0, min(side, bottom))));
+		float light = (0.33 * border + 0.13 * pool) * warmth + burn_pulse * (0.22 * pool + 0.11 * border);
+		vec3 flame = mix(vec3(0.78, 0.155, 0.032), vec3(1.0, 0.40, 0.045), border);
+		col += flame * light * level * mask * shadow;
+
+		// Broken ember line and occasional single-pixel sparks.
+		float flick = value_noise(vec2(x * 0.051 + t * 0.26, y * 0.061 + t * 0.82));
+		float ash = max((1.0 - smoothstep(0.0, 5.0, side)) * bank, 1.0 - smoothstep(0.0, 4.0, bottom));
+		float wick = smoothstep(0.25, 0.86, flick) * ash;
+		col = mix(col, vec3(1.0, 0.80, 0.27), level * mask * wick * (0.41 + 0.23 * burn_pulse));
+		vec2 mote = px + floor(vec2(2.0 * sin(t * 1.6 + y * 0.03), 15.0 * t));
+		vec2 cell = floor(mote / 18.0);
+		vec2 offset = mod(mote, 18.0) - floor(vec2(hash(cell), hash(cell + 78.0)) * 17.0);
+		float ember = step(0.62 - 0.22 * burn_pulse, hash(cell + 12.0)) * step(length(offset), 0.35);
+		float reach = max(1.0 - smoothstep(0.0, 62.0, bottom), rim * bank);
+		col += vec3(1.0, 0.61, 0.16) * ember * reach * level * mask * (0.78 + 0.2 * burn_pulse);
+	}
+
+	if (poison + poison_pulse > 0.0) {
+		float level = max(poison, 0.57 * poison_pulse);
+		float breath = 0.82 + 0.18 * sin(t * 1.8 + x * 0.022);
+		float high = 1.0 - smoothstep(60.0, 125.0, y);
+		float distance_px = min(y, side * 1.25 + max(0.0, y - 62.0) * 0.4);
+		float halo = 1.0 - smoothstep(0.0, 33.0 + poison_pulse * 17.0, distance_px);
+		float border = 1.0 - smoothstep(0.0, 11.0 + poison_pulse * 6.0, distance_px);
+		float falloff = (0.34 * halo + 0.15 * border) * breath + 0.31 * poison_pulse * halo;
+		vec3 vapor = mix(vec3(0.055, 0.20, 0.105), vec3(0.55, 0.82, 0.15), 0.35 + 0.53 * border);
+		col += vapor * falloff * level * shadow * hud_clear * high;
+
+		// Sparse traces gather and fade along the top.
+		float seed = hash(vec2(floor(x / 64.0), 19.0));
+		float dx = abs(mod(x, 64.0) - floor(12.0 + 40.0 * seed));
+		float cycle = 0.5 + 0.5 * sin(t * (1.0 + seed) + seed * 22.0);
+		float tip = floor(1.0 + cycle * cycle * (3.0 + seed * 3.0 + poison_pulse * 3.0));
+		float bead = (1.0 - smoothstep(0.25, 1.8, dx)) * (1.0 - smoothstep(tip - 1.0, tip + 1.0, y));
+		float stain = (1.0 - smoothstep(0.0, 3.0, y)) * (0.46 + 0.35 * sin(x * 0.089 + t * 0.45));
+		vec3 liquid = mix(vec3(0.22, 0.42, 0.062), vec3(0.61, 0.86, 0.13), cycle);
+		float ink = max(stain, bead * cycle) * top_free * level;
+		col = mix(col, liquid, ink * (0.51 + 0.23 * poison_pulse));
+	}
+	return mix(col, hurt_color.rgb, 0.65 * hurt * smoothstep(0.72, 1.09, edge) * hud_clear);
+}
+
 void fragment() {
 	vec2 uv = SCREEN_UV;
 	vec2 px = floor(uv * virtual_size);          // art-grid pixel
@@ -133,65 +207,8 @@ void fragment() {
 	col = mix(src, col, grade_strength);
 
 	// --- Vitals ----------------------------------------------------------------
-	// Burn: flames lick up from the bottom, flickering at 10 fps, with rising embers.
-	if (burn > 0.0) {
-		float ftick = floor(TIME * 10.0);
-		float rise = 1.0 - uv.y;
-		float tongues = value_noise(vec2(px.x / 9.0, px.y / 6.0 + ftick * 0.9));
-		tongues = mix(tongues, value_noise(vec2(px.x / 4.0, px.y / 3.0 + ftick * 1.7)), 0.35);
-		float height = 0.015 + 0.045 * burn;
-		float flame = smoothstep(height + 0.06, 0.0, rise - tongues * 0.07 * (0.5 + burn));
-		// A warm glow hugs the edges, strongest in the bottom corners.
-		float side = smoothstep(0.80, 1.10, edge) * mix(0.0, 0.8, uv.y * uv.y) * burn;
-		float m = clamp(max(flame * (0.6 + 0.4 * burn), side), 0.0, 1.0);
-		float d = dithered(m, px, 4.0);
-		// Glow, not paint: light the dark pixels, leave bright UI text standing.
-		vec3 hot = mix(burn_color.rgb * 0.6, mix(burn_color.rgb, vec3(1.0, 0.92, 0.70), 0.4), d);
-		float dark = 1.0 - smoothstep(0.35, 0.75, luma(col));
-		col = mix(col, max(col, hot), d * mix(0.15, 0.65, dark));
-		// Embers: one bright pixel in some cells of a grid that drifts upward.
-		vec2 cell_px = px + vec2(0.0, floor(TIME * 18.0));
-		vec2 cell = floor(cell_px / 7.0);
-		float h = hash(cell + 17.0);
-		vec2 spot = floor(vec2(hash(cell + 3.0), hash(cell + 9.0)) * 6.0);
-		float ember = step(0.90, h) * float(all(equal(mod(cell_px, 7.0), spot)));
-		ember *= smoothstep(0.40, 0.0, rise) * burn;
-		col = mix(col, vec3(1.0, 0.86, 0.55), ember);
-	}
-
-	// Poison: green sickness at the edges that breathes slowly, and drips from the top.
-	if (poison > 0.0) {
-		float breath = 0.5 + 0.5 * sin(TIME * 2.1);
-		breath = floor(breath * 4.0) / 4.0;
-		float m = smoothstep(0.70 - 0.10 * poison, 1.10, edge) * (0.65 + 0.35 * breath);
-		float d = dithered(m * (0.55 + 0.45 * poison), px, 4.0);
-		vec3 sick = mix(col * poison_color.rgb * 1.5, poison_color.rgb * 0.45, 0.5);
-		col = mix(col, sick, d * 0.85);
-		// Drips: three-pixel columns whose length grows and shrinks with the breath.
-		float column = floor(px.x / 3.0);
-		float h = hash(vec2(column, 4.0));
-		float len = (0.025 + 0.11 * h * h) * (0.75 + 0.25 * breath) * (0.5 + 0.5 * poison);
-		float drip = step(0.62, h) * step(uv.y, len);
-		float tip = step(uv.y, len) * step(len - 2.0 / virtual_size.y, uv.y);
-		col = mix(col, poison_color.rgb * 0.55, drip * 0.9);
-		col = mix(col, poison_color.rgb * 1.25, tip * step(0.62, h));
-	}
-
-	// Critical HP: a red vignette that beats like a heart.
-	if (critical > 0.0) {
-		float beat = heartbeat(TIME * heart_rate);
-		float reach = 0.68 - 0.10 * beat;
-		float m = smoothstep(reach, 1.12, edge) * (0.55 + 0.45 * beat);
-		float d = dithered(m * critical, px, 5.0);
-		col = mix(col, blood_color.rgb * mix(0.35, 0.9, d), d * 0.9);
-		col *= 1.0 - 0.08 * beat * critical;   // the whole frame dims on the thump
-	}
-
-	// Hit: a short flash at the edges in the colour of what hurt.
-	if (hurt > 0.0) {
-		float m = smoothstep(0.60, 1.08, edge) * hurt;
-		float d = dithered(m, px, 4.0);
-		col = mix(col, hurt_color.rgb, d * 0.75);
+	if (burn + poison + critical + hurt + burn_pulse + poison_pulse > 0.0) {
+		col = apply_vitals(col, px, edge);
 	}
 
 	// --- Film ------------------------------------------------------------------

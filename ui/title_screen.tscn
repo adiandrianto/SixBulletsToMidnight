@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/title_screen.gd" id="1"]
+[ext_resource type="Texture2D" path="res://title.jpeg" id="2"]
+[ext_resource type="FontFile" path="res://ui/font/Rye-Regular.ttf" id="3"]
+
+[sub_resource type="Gradient" id="Fade"]
+colors = PackedColorArray(0.07, 0.06, 0.06, 0, 0.07, 0.06, 0.06, 1)
+
+[sub_resource type="GradientTexture2D" id="Shadow"]
+gradient = SubResource("Fade")
+fill_to = Vector2(0, 0.8)
+
+[sub_resource type="StyleBoxFlat" id="Idle"]
+bg_color = Color(0.32, 0.075, 0.07, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.78, 0.57, 0.33, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+bg_color = Color(0.55, 0.12, 0.1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.87, 0.62, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+anti_aliasing = false
+
+[node name="TitleScreen" type="Control" groups=["ui_sfx_scope"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Art" type="ColorRect" parent="."]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.07, 0.06, 0.06, 1)
+
+[node name="Logo" type="TextureRect" parent="Art"]
+texture_filter = 2
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -14.0
+offset_bottom = -14.0
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Shade" type="TextureRect" parent="Art"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -67.0
+texture = SubResource("Shadow")
+expand_mode = 1
+
+[node name="Enter" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -74.0
+offset_top = -47.0
+offset_right = 74.0
+offset_bottom = -19.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.92, 0.76, 1)
+theme_override_styles/normal = SubResource("Idle")
+theme_override_styles/hover = SubResource("Hover")
+theme_override_styles/pressed = SubResource("Idle")
+text = "Enter Hideout"

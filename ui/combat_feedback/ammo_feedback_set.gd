@@ -8,6 +8,8 @@ extends Resource
 @export var profiles: Dictionary[BulletDefinition.Category, AmmoFeedbackProfile] = {}
 ## Used for categories without a dedicated profile, including Wild and Special.
 @export var fallback: AmmoFeedbackProfile
+@export var smoke: PixelParticleSpec
+@export var golden_sparks: PixelParticleSpec
 ## Status feedback keyed by DuelStatuses field (&"poison", &"burn").
 @export var statuses: Dictionary[StringName, StatusFeedback] = {}
 

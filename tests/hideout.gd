@@ -42,7 +42,7 @@ func exercise() -> void:
 		if i == 2:
 			check(home.module.get_node("%Slots").get_child_count() == 12 and DuelCatalog.starting_pouch()[0].title in home.module.get_node("%Details").text, "Pouch lists ammunition")
 		if i == 3:
-			check(DuelCatalog.STARTING_TRICKS[0].title in home.module.get_node("%Contents").text, "Tricks list matches starter")
+			check(DuelCatalog.STARTING_TRICKS[0].title in home.module.get_node("%Picker/%Contents").text, "Tricks list matches starter")
 		if i == 5:
 			check("Victories    0" in home.module.get_node("%Contents").text, "Journal shows career totals")
 	await process_frame

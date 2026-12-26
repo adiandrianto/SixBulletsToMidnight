@@ -5,6 +5,11 @@ extends Resource
 @export var display_name: String
 @export_multiline var description: String
 @export var icon: Texture2D = preload("uid://bfwyudgbnwiyw")  # res://ui/revolver_shoot.png
+## Optional wheel face. Combat retains the original cylinder when unset.
+@export var cylinder_art: Texture2D
+@export_enum("Gunmetal", "Silver", "Black and gold") var finish := 0
+@export var recoil_pixels := 11.0
+@export var recoil_seconds := 0.22
 @export var chamber_count := 6
 @export var golden_indices := PackedInt32Array([0])
 @export var golden_multiplier := 2.0

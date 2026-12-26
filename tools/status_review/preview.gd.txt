@@ -1,0 +1,66 @@
+extends Node
+const OUT := "res://tools/status_review/"
+func _ready():
+	review.call_deferred()
+
+func review():
+	var fixture := CampaignFixture.new()
+	var game := fixture.game()
+	add_child(game)
+	var runs: RunManager = game.get_node("RunManager")
+	runs.start_run(runs.campaign.chapters[0].id)
+	var town := runs.current as TownHub
+	town.contract_selected.emit(runs.offered[0])
+	await get_tree().create_timer(1.8).timeout
+	var fight := runs.current as CombatScreen
+	var d := fight.duel
+	print(d.enemy.title," post active ",fight.post_fx != null)
+	var post := fight.post_fx
+	var old := post.material
+	var base := old.shader.code
+	var alt := ShaderMaterial.new()
+	var shader := Shader.new()
+	var replacement := FileAccess.get_file_as_string("res://tools/status_review/vitals.gdshaderinc")
+	shader.code = (base.left(base.find("// Burn: flames")) + replacement + base.substr(base.find("// --- Film"))).replace("void fragment()", "uniform float flare_b; uniform float flare_p; void fragment()")
+	alt.shader = shader
+	for uniform in old.shader.get_shader_uniform_list():
+		var value = old.get_shader_parameter(uniform.name)
+		if value != null:
+			alt.set_shader_parameter(uniform.name,value)
+	var serial := 0
+	for state in [["burn",3,0,26],["poison",0,3,26],["both",3,3,26],["critical",3,3,7]]:
+		for version in [old,alt]:
+			post.material = version
+			post.rect.material = version
+			post.clear_vitals()
+			for key in post.current:
+				post.current[key] = 0.
+			d.hp = state[3]
+			d.player_status.burn = 0
+			d.player_status.poison = 0
+			fight.refresh_vitals()
+			for frame in 60:
+				if frame == 4:
+					d.player_status.burn = state[1]
+					d.player_status.poison = state[2]
+					fight.refresh_vitals()
+				if frame == 35:
+					d.tick_player_status()
+					fight.refresh_vitals()
+				if version == alt:
+					var power := maxf(0., 1.-float(frame-35)/6.) if frame >= 35 else maxf(0.,.65-float(frame-4)/10.) if frame >= 4 else 0.
+					alt.set_shader_parameter("flare_b", power if state[1] else 0.)
+					if state[1] and state[2] and frame >= 35:
+						power = maxf(0.,1.-float(frame-39)/6.) if frame >= 39 else 0.
+					alt.set_shader_parameter("flare_p", power if state[2] else 0.)
+				await RenderingServer.frame_post_draw
+				var img := get_viewport().get_texture().get_image()
+				img.save_png("res://.godot/status_video/%04d.png" % serial)
+				if frame == 22:
+					img.save_png(OUT+("new_" if version == alt else "")+state[0]+".png")
+				serial+=1
+			print(state[0]," ",serial)
+	game.free()
+	fixture.clean()
+	get_tree().quit()
+

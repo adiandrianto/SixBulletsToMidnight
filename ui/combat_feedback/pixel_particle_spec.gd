@@ -14,6 +14,8 @@ enum Mode {
 }
 
 @export var mode := Mode.BURST
+enum Shape { PIXEL, SPARK, DROPLET, FLAME, SMOKE }
+@export var shape := Shape.PIXEL
 ## Each particle picks one of these colours at random.
 @export var colors := PackedColorArray([Color.WHITE])
 @export_range(1, 64, 1) var count := 10

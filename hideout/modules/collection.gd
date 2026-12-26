@@ -1,48 +1,47 @@
 extends HideoutModule
 
-## Every collectible by category, unlocked or locked with its requirement,
-## with completion counts. Ammunition reuses the bullet reward card.
-
-const CARD := preload("uid://c0yipxck6fuwt")  # res://run/rewards/bullet_reward_card.tscn
-const BULLET_THEME := preload("uid://d4kuy1n0ww4b2")  # res://prefabs/bullet_theme.tres
+const Style := preload("res://ui/loadout_style.gd")
 const K := Collection.Kind
-const TABS: Array[Collection.Kind] = [Collection.Kind.AMMUNITION, Collection.Kind.TRINKET, Collection.Kind.REVOLVER, Collection.Kind.TRICK]
-const TAB_NAMES := {Collection.Kind.AMMUNITION: "Ammunition", Collection.Kind.TRINKET: "Trinkets", Collection.Kind.REVOLVER: "Revolvers", Collection.Kind.TRICK: "Tricks"}
+const TABS: Array[Collection.Kind] = [K.AMMUNITION, K.TRINKET, K.REVOLVER, K.TRICK]
+const TAB_NAMES := ["Ammo", "Trinkets", "Revolvers", "Tricks"]
 
-var tabs: TabBar
 var manager: CampaignManager
-var kind: Collection.Kind = Collection.Kind.AMMUNITION
+var selected: CollectionEntry
+var kind: Collection.Kind = K.AMMUNITION
+
 
 func _ready() -> void:
-	tabs = TabBar.new()
-	tabs.name = "Tabs"
-	tabs.unique_name_in_owner = true
-	tabs.clip_tabs = false
-	tabs.add_theme_font_size_override("font_size", 10)
-	for category in TABS:
-		tabs.add_tab(TAB_NAMES[category])
-	$Heading.add_sibling(tabs)
-	tabs.owner = self
-	tabs.tab_changed.connect(func(index: int) -> void:
+	Style.label($Heading, 14, Style.GOLD)
+	Style.panel($Body/Inspector)
+	Style.label(%Title, 12)
+	Style.label(%Value, 13, Style.GOLD)
+	Style.label(%Status, 9)
+	%Status.add_theme_constant_override("line_spacing", -2)
+	%Description.add_theme_font_override("font", preload("res://ui/font/static/Bitter-Medium.ttf"))
+	%Description.add_theme_font_size_override("font_size", 10)
+	%Description.add_theme_constant_override("line_spacing", -2)
+	for title in TAB_NAMES:
+		%Tabs.add_tab(title)
+	%Tabs.tab_changed.connect(func(index: int) -> void:
 		kind = TABS[index]
 		if manager:
 			fill())
+
 
 func display(campaign: CampaignManager, _loadout: StartingLoadout) -> void:
 	manager = campaign
 	fill()
 
-## Unlocked and total collectibles of a kind (retired items excluded).
+
 static func completion(query: Collection, category: Collection.Kind) -> Vector2i:
-	var total := 0
-	var owned := 0
+	var count := Vector2i.ZERO
 	for item: Resource in Collection.items(category):
-		if Collection.retired(item):
-			continue
-		total += 1
-		if query.is_unlocked(category, Collection.id_of(item)):
-			owned += 1
-	return Vector2i(owned, total)
+		if not Collection.retired(item):
+			count.y += 1
+			if query.is_unlocked(category, Collection.id_of(item)):
+				count.x += 1
+	return count
+
 
 func fill() -> void:
 	var query := manager.collection
@@ -50,49 +49,50 @@ func fill() -> void:
 	for i in TABS.size():
 		var count := completion(query, TABS[i])
 		all += count
-		tabs.set_tab_title(i, "%s %d/%d" % [TAB_NAMES[TABS[i]], count.x, count.y])
+		%Tabs.set_tab_title(i, "%s %d/%d" % [TAB_NAMES[i], count.x, count.y])
 	$Heading.text = "Collection  %d/%d" % [all.x, all.y]
-	$Heading.tooltip_text = "Unlocked collectibles across every category."
+	$Progress.max_value = maxi(1, all.y)
+	$Progress.value = all.x
+	var previous := selected.item if selected else null
+	selected = null
 	for child in %Contents.get_children():
 		%Contents.remove_child(child)
 		child.queue_free()
+	var choice: CollectionEntry
 	for item: Resource in Collection.items(kind):
-		if kind == K.AMMUNITION:
-			add_round(query, item)
-		elif not Collection.retired(item):
-			add_entry(query, item)
+		if Collection.retired(item) and kind != K.AMMUNITION:
+			continue
+		var entry := CollectionEntry.new()
+		%Contents.add_child(entry)
+		entry.show_entry(item, query)
+		entry.pressed.connect(inspect.bind(entry))
+		entry.focus_entered.connect(inspect.bind(entry))
+		if not choice or previous == item:
+			choice = entry
+	%Details.visible = choice != null
+	if choice:
+		inspect(choice)
+		if previous != choice.item:
+			%List.scroll_vertical = 0
 
-func add_round(query: Collection, bullet: BulletDefinition) -> void:
-	var card := CARD.instantiate() as BulletRewardCard
-	card.interactive = false
-	%Contents.add_child(card)
-	card.display(bullet)
-	var id := str(bullet.id)
-	var requirement := query.requirement_text(K.AMMUNITION, id)
-	var locked := not query.is_unlocked(K.AMMUNITION, id)
-	var availability := "Locked  /  %s" % requirement if locked and not Collection.retired(bullet) else requirement
-	card.set_context(availability, locked)
-	card.set_action("", availability)
 
-func add_entry(query: Collection, item: Resource) -> void:
-	var id := Collection.id_of(item)
-	var locked := not query.is_unlocked(kind, id)
-	var status := ("Locked  -  " + query.requirement_short(kind, id)) if locked else "Unlocked"
-	var entry := CollectionEntry.new()
-	%Contents.add_child(entry)
-	var accent := Color(0, 0, 0, 0)
-	var description := ""
-	var art: Texture2D
-	if item is TrinketData:
-		accent = BULLET_THEME.get_color(["common", "uncommon", "rare"][clampi(item.rarity, 0, 2)], &"Bullet")
-		description = "%s  -  %s" % [BulletDefinition.Rarity.keys()[item.rarity].capitalize(), item.description]
-		art = item.icon
-	elif item is RevolverData:
-		description = item.description
-		art = item.icon
-	elif item is TrickDefinition:
-		description = "%d TP  -  %s" % [item.cost, item.description]
-		art = item.icon
-	entry.show_entry(art, Collection.title_of(item), status, description, locked, accent)
-	if locked:
-		entry.detail += "\n" + query.requirement_text(kind, id)
+func inspect(entry: CollectionEntry) -> void:
+	if selected:
+		selected.set_pressed_no_signal(false)
+	selected = entry
+	entry.set_pressed_no_signal(true)
+	var item := entry.item
+	%Art.texture = entry.icon
+	%Art.custom_minimum_size.x = 62 if item is RevolverData else 40
+	%Title.text = entry.text
+	Style.label(%Tag, 10, entry.accent)
+	%Tag.text = entry.tag
+	%Value.visible = item is BulletDefinition
+	if item is BulletDefinition:
+		%Value.text = ("%s %s" % [BulletPresentation.effect_values(item), BulletPresentation.category(item)]).strip_edges()
+	%Description.text = item.description
+	%Status.text = entry.requirement.replace("Claim it as a Campaign reward", "Campaign reward")
+	if entry.locked and entry.requirement != "Locked":
+		%Status.text = "Locked - " + %Status.text
+	%Status.add_theme_color_override("font_color", Style.MUTED if entry.locked else Style.GOLD)
+	%Details.scroll_vertical = 0

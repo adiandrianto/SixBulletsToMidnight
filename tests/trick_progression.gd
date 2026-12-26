@@ -41,6 +41,8 @@ func exercise() -> void:
 	var entry := runs.data.starting_tricks.duplicate()
 	tab.get_node("%Slots").get_child(2).pressed.emit()
 	tab.choices[&"fan_the_hammer"].pressed.emit()
+	check(runs.data.starting_tricks == entry and tab.get_node("%Apply").text == "Equip in slot 3", "Preview leaves the run unchanged")
+	tab.get_node("%Apply").pressed.emit()
 	var chosen := runs.data.starting_tricks.duplicate()
 	check(chosen[2] == DuelCatalog.FAN_THE_HAMMER, "Swap for Fan the Hammer")
 	check(career.data.campaign.chapter_checkpoint.tricks[2] == "chamber_reroll", "Chapter kit unchanged")

@@ -11,9 +11,46 @@ label = &"special"
 color = Color(1, 0.8627451, 0.33333334, 1)
 sound = &"focus"
 
+[sub_resource type="Resource" id="Smoke"]
+script = ExtResource("2_ohsr4")
+shape = 4
+colors = PackedColorArray(0.82, 0.78, 0.71, 0.24, 0.5, 0.47, 0.43, 0.32)
+count = 7
+lifetime = 0.33
+speed_min = 16.0
+speed_max = 46.0
+spread_degrees = 85.0
+gravity = Vector2(28, -32)
+size_min = 2
+size_max = 4
+
+[sub_resource type="Resource" id="Gold"]
+script = ExtResource("2_ohsr4")
+shape = 1
+mode = 2
+colors = PackedColorArray(1, 0.91, 0.54, 1, 1, 0.61, 0.12, 1, 1, 1, 0.88, 1)
+count = 13
+lifetime = 0.25
+speed_min = 68.0
+speed_max = 142.0
+gravity = Vector2(0, 160)
+size_max = 1
+
+[sub_resource type="Resource" id="Impact"]
+script = ExtResource("2_ohsr4")
+shape = 1
+colors = PackedColorArray(1, 0.9, 0.74, 1, 0.66, 0.49, 0.37, 1, 0.26, 0.19, 0.17, 1)
+count = 11
+lifetime = 0.19
+speed_min = 58.0
+speed_max = 125.0
+gravity = Vector2(0, 155)
+size_max = 1
+
 [sub_resource type="Resource" id="Resource_e65db"]
 script = ExtResource("1_v08qs")
 label = &"attack"
+impact_particles = SubResource("Impact")
 color = Color(1, 0.8627451, 0.33333334, 1)
 
 [sub_resource type="Resource" id="Resource_hjs2c"]
@@ -105,13 +142,14 @@ sound = &"focus"
 
 [sub_resource type="Resource" id="Resource_7py15"]
 script = ExtResource("2_ohsr4")
+shape = 2
 colors = PackedColorArray(0.56078434, 0.7490196, 0.2901961, 1, 0.3647059, 0.49803922, 0.20392157, 1, 0.7137255, 0.8392157, 0.47843137, 1, 0.23921569, 0.32156864, 0.15686275, 1)
-count = 24
+count = 19
 lifetime = 0.3
-speed_min = 15.0
-speed_max = 50.0
+speed_min = 32.0
+speed_max = 84.0
 spread_degrees = 220.0
-gravity = Vector2(0, -25)
+gravity = Vector2(0, 415)
 emit_radius = 12.0
 size_min = 2
 size_max = 3
@@ -138,13 +176,14 @@ applies_status = &"poison"
 
 [sub_resource type="Resource" id="Resource_tejin"]
 script = ExtResource("2_ohsr4")
+shape = 3
 colors = PackedColorArray(1, 0.8627451, 0.33333334, 1, 1, 0.47843137, 0.23921569, 1, 0.83137256, 0.22745098, 0.16470589, 1, 0.47843137, 0.16470589, 0.11764706, 1)
-count = 28
+count = 22
 lifetime = 0.3
 speed_min = 30.0
-speed_max = 85.0
-spread_degrees = 200.0
-gravity = Vector2(0, -40)
+speed_max = 90.0
+spread_degrees = 130.0
+gravity = Vector2(0, -85)
 emit_radius = 10.0
 size_max = 3
 flicker = true
@@ -197,6 +236,7 @@ flicker = true
 
 [sub_resource type="Resource" id="Resource_rmiww"]
 script = ExtResource("2_ohsr4")
+shape = 3
 colors = PackedColorArray(1, 0.8627451, 0.33333334, 1, 1, 0.47843137, 0.23921569, 1, 0.83137256, 0.22745098, 0.16470589, 1)
 lifetime = 0.22
 speed_min = 25.0
@@ -228,6 +268,7 @@ size_max = 3
 
 [sub_resource type="Resource" id="Resource_g5o61"]
 script = ExtResource("2_ohsr4")
+shape = 2
 colors = PackedColorArray(0.7137255, 0.8392157, 0.47843137, 1, 0.56078434, 0.7490196, 0.2901961, 1)
 count = 6
 lifetime = 0.24
@@ -256,6 +297,8 @@ profiles = Dictionary[int, ExtResource("1_v08qs")]({
 8: SubResource("Resource_3d8vg")
 })
 fallback = SubResource("Resource_fallback")
+smoke = SubResource("Smoke")
+golden_sparks = SubResource("Gold")
 statuses = Dictionary[StringName, ExtResource("8_f1wku")]({
 &"burn": SubResource("Resource_fmlrc"),
 &"poison": SubResource("Resource_5gk80")

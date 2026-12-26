@@ -81,9 +81,19 @@ func activate(shot: ShotRecord) -> AmmoFeedbackProfile:
 		play_motion(profile)
 	layer.emit(profile.muzzle_particles, muzzle)
 	layer.emit(profile.revolver_particles, body)
+	if profile.fires:
+		layer.emit(feedback.smoke, muzzle)
+		if shot.golden:
+			layer.emit(feedback.golden_sparks, muzzle, Vector2.INF, 0.65)
 	if profile.impact_particles:
 		var target := maxi(duel.focus_index, 0)
-		layer.emit(profile.impact_particles, screen.enemy_point(target, Vector2(0.5, 0.42)))
+		var hit := screen.enemy_point(target, Vector2(0.5, 0.45))
+		if profile.label != &"attack" or shot.direct_damage > 0:
+			layer.emit(profile.impact_particles, hit)
+			if shot.golden:
+				layer.emit(feedback.golden_sparks, hit)
+		if profile.applies_status == &"burn":
+			layer.emit(profile.muzzle_particles, hit)
 		if not profile.applies_status.is_empty():
 			presented["enemy%d:%s" % [target, profile.applies_status]] = Engine.get_process_frames()
 	if profile.player_particles and profile.player_anchor != AmmoFeedbackProfile.PlayerAnchor.NONE:
@@ -191,7 +201,10 @@ func _on_status_tick(by_player: bool, status_name: StringName, _hp_damage: int) 
 	var status := feedback.statuses[status_name]
 	var side: Variant = &"player" if by_player else maxi(duel.focus_index, 0)
 	events.append("tick %s %s" % ["player" if by_player else "enemy%d" % side, status_name])
-	layer.emit(status.tick_particles, side_point(side))
+	var point := side_point(side)
+	if status_name == &"burn" and _hp_damage == 0 and not by_player:
+		point = screen.enemy_point(int(side), Vector2(0.5, 0.62))
+	layer.emit(status.tick_particles, point)
 	play(status.apply_sound)
 
 ## Sparks off a shield at a point in CombatScreen space (Block absorbed damage).

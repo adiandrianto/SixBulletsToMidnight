@@ -14,6 +14,7 @@ var tween: Tween
 var last_max := 0.0
 var poison := 0
 var burn := 0
+var fill_texture: Texture2D
 
 static func attach(target: Range) -> HealthTrail:
 	var trail := HealthTrail.new()
@@ -31,6 +32,13 @@ func show_status_damage(status: DuelStatuses) -> void:
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if bar is TextureProgressBar and bar.texture_progress:
+		# Draw all segments with the same pointed cap, beneath the HP label.
+		fill_texture = bar.texture_progress
+		bar.tint_progress.a = 0.0
+		var fill_material := ShaderMaterial.new()
+		fill_material.shader = preload("res://ui/health_fill.gdshader")
+		material = fill_material
 	trail_value = bar.value
 	last_max = bar.max_value
 	bar.value_changed.connect(_on_value_changed)
@@ -66,6 +74,16 @@ func fill_x(value: float) -> float:
 	return size.x * (clampf((value - bar.min_value) / span, 0.0, 1.0) if span > 0.0 else 0.0)
 
 func _draw() -> void:
+	if fill_texture:
+		var fill_material := material as ShaderMaterial
+		fill_material.set_shader_parameter(&"bar_width", size.x)
+		fill_material.set_shader_parameter(&"ends", Vector4(
+			fill_x(bar.value - burn - poison), fill_x(bar.value - burn),
+			fill_x(bar.value), fill_x(trail_value)))
+		fill_material.set_shader_parameter(&"trail_color", color)
+		draw_texture_rect(fill_texture, Rect2(Vector2.ZERO, size), false)
+		return
+	# Group enemy panels use ordinary rectangular ProgressBars.
 	var inset := 0.0
 	var back := bar.get_theme_stylebox("background") as StyleBoxFlat
 	if back:

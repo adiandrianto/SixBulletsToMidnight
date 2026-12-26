@@ -33,6 +33,9 @@ var revolver_flash_tween: Tween
 var revolver_flash_player: AnimationPlayer
 var revolver_firing := false
 var revolver_rest_position: Vector2
+var finish_material := ShaderMaterial.new()
+var wheel_material := ShaderMaterial.new()
+var recoil := Vector2.ZERO
 
 var duel: Duel:
 	get: return screen.duel
@@ -48,11 +51,18 @@ func _init(owner_screen: CombatScreen) -> void:
 ## Captures the revolver's resting look. Called from the screen's _ready,
 ## which also connects the Duel signals in their presentation order.
 func setup() -> void:
+	finish_material.shader = preload("res://ui/combat/revolver_finish.gdshader")
+	screen.revolver_panel.material = finish_material
+	wheel_material.shader = preload("res://ui/combat/cylinder_glint.gdshader")
+	screen.cylinder_art.material = wheel_material
 	revolver_idle_texture = screen.revolver_panel.texture
 	revolver_rest_position = screen.revolver_panel.position
 
 ## Cancels everything queued for the current turn and returns to rest.
 func reset_for_launch() -> void:
+	finish_material.set_shader_parameter("finish", duel.revolver.finish)
+	wheel_material.set_shader_parameter("sweep", -90.0)
+	wheel_material.set_shader_parameter("lock_light", 0.0)
 	set_attack_presentation(false, true)
 	turn_sequence_id += 1
 	reset_revolver()
@@ -177,9 +187,13 @@ func start_cylinder_spin() -> void:
 	var angles := pending_spin_angles.duplicate()
 	pending_spin_angles.clear()
 	spin_tween = screen.create_tween()
+	wheel_material.set_shader_parameter("slot", screen.chambers[duel.selected].position + screen.chambers[duel.selected].pivot_offset)
 	append_wheel_motion(&"wheel_spin", pending_spin_start_angle, angles[0], TAU, screen.spin_seconds / CombatMotion.length(&"wheel_spin"))
 	spin_tween.tween_callback(finish_spin_rotation)
-	spin_tween.tween_interval(CombatMotion.length(&"spin_settle"))
+	var direction := signf(angles[0] - pending_spin_start_angle)
+	spin_tween.tween_method(func(t: float) -> void:
+		set_wheel_angle(angles[0] + direction * 0.095 * sin(t * TAU) * (1.0 - t))
+		wheel_material.set_shader_parameter("lock_light", sin(t * PI)), 0.0, 1.0, CombatMotion.length(&"spin_settle"))
 	spin_tween.tween_callback(screen.pointer.hide)
 	spin_tween.tween_callback(play_shoot_transition)
 	spin_tween.tween_callback(begin_player_shooting)
@@ -199,6 +213,8 @@ func start_cylinder_spin() -> void:
 
 func append_wheel_motion(clip: StringName, start: float, end: float, preview_angle: float, duration_scale: float) -> void:
 	CombatMotion.append(spin_tween, screen.wheel, clip, func(p: Node2D) -> void:
+		if clip == &"wheel_spin":
+			wheel_material.set_shader_parameter("sweep", lerpf(-80.0, 80.0, p.rotation / preview_angle))
 		set_wheel_angle(lerpf(start, end, p.rotation / preview_angle)), duration_scale)
 
 
@@ -295,10 +311,17 @@ func show_shot(shot: ShotRecord, _candidate: ComboDefinition) -> void:
 		return
 	# Guard, Recovery and Focus use their own motions. Poison and Burn use
 	# coloured muzzle flashes, and each category has its own activation audio.
+	clear_recoil()
+	screen.ammo_feedback.stop_motion()
 	var profile := screen.ammo_feedback.activate(shot)
 	var fires := profile == null or profile.fires
 	if fires:
-		show_revolver_shot(shot.misfire, screen.ammo_feedback.flash_texture(profile))
+		var heavy := shot.bullet_id == preload("res://data/bullets/attack+.tres").id
+		var tint := profile.flash_tint if profile and profile.flash_tint.a > 0.0 else Color("ffda90")
+		finish_material.set_shader_parameter("light_color", tint)
+		# Elemental rounds retain their identifying colour under the gold sparks.
+		finish_material.set_shader_parameter("golden", shot.golden and (not profile or profile.applies_status.is_empty()))
+		show_revolver_shot(shot.misfire, screen.ammo_feedback.flash_texture(profile), (1.25 if heavy else 1.0) * (1.3 if shot.golden else 1.0))
 	else:
 		show_revolver_aim()
 	# Ammunition damage is presented once; combo feedback waits for resolution.
@@ -315,6 +338,12 @@ func show_shot(shot: ShotRecord, _candidate: ComboDefinition) -> void:
 
 func show_combo(combo: ComboDefinition) -> void:
 	var tier := clampi(combo.pattern.size() - 1, 1, 2)
+	if screen.spin_seconds > 0 and duel.best_match.shot and duel.best_match.shot.direct_damage > 0:
+		var impact := screen.enemy_point(maxi(0, duel.focus_index), Vector2(0.5, 0.45))
+		var fx := screen.ammo_feedback
+		fx.layer.emit(fx.feedback.golden_sparks, impact, Vector2.INF, 0.65 if tier == 1 else 1.4)
+		if tier == 2:
+			fx.layer.edge_pulse(Color("fff0ba"), 0.38 if duel.best_match.shot.golden else 0.20, 0.14)
 	screen.hit_feedback.start_hit_stop(CombatMotion.length(CombatHitFeedback.HIT_STOP_CLIPS[tier]))
 	screen.combo_sfx.play()
 	if screen.spin_seconds > 0:
@@ -355,7 +384,8 @@ func resume_volley() -> void:
 
 ## Firing pose and muzzle flash. flash_override replaces the flash frame
 ## (e.g. the green Poison or red Burn flash) for the same duration.
-func show_revolver_shot(misfire: bool, flash_override: Texture2D = null) -> void:
+func show_revolver_shot(misfire: bool, flash_override: Texture2D = null, strength := 1.0) -> void:
+	clear_recoil()
 	if revolver_flash_tween:
 		revolver_flash_tween.kill()
 		revolver_flash_tween = null
@@ -371,11 +401,21 @@ func show_revolver_shot(misfire: bool, flash_override: Texture2D = null) -> void
 	if flash_override and panel.texture == REVOLVER_FLASH_TEXTURE:
 		panel.texture = flash_override
 	var length := player.get_animation(&"muzzle_flash").length
+	var duration := maxf(length, duel.revolver.recoil_seconds)
+	var kick := duel.revolver.recoil_pixels * strength * screen.shake_strength
+	finish_material.set_shader_parameter("ignition", 1.0)
 	revolver_flash_tween = screen.create_tween().set_ignore_time_scale(true)
 	revolver_flash_tween.tween_method(func(time: float) -> void:
-		player.seek(time, true)
+		player.seek(minf(time, length), true)
+		var t := time / duration
+		var lift := ease(t / 0.24, 0.45) if t < 0.24 else pow((1.0 - t) / 0.76, 2.0)
+		panel.position -= recoil
+		recoil = Vector2(kick * 0.12, -kick).round() * lift
+		recoil = recoil.round()
+		panel.position += recoil
+		finish_material.set_shader_parameter("ignition", maxf(0.0, 1.0 - time / length))
 		if flash_override and panel.texture == REVOLVER_FLASH_TEXTURE:
-			panel.texture = flash_override, 0.0, length, length)
+			panel.texture = flash_override, 0.0, duration, duration)
 	revolver_flash_tween.tween_callback(func() -> void:
 		revolver_flash_tween = null
 		if duel.pending_chambers.is_empty():
@@ -391,7 +431,14 @@ func show_revolver_aim() -> void:
 	screen.revolver_panel.texture = REVOLVER_SHOOT_TEXTURE
 
 
+func clear_recoil() -> void:
+	screen.revolver_panel.position -= recoil
+	recoil = Vector2.ZERO
+	finish_material.set_shader_parameter("ignition", 0.0)
+
+
 func reset_revolver() -> void:
+	clear_recoil()
 	if screen.ammo_feedback:
 		screen.ammo_feedback.stop_motion()
 	hand_animation.play(&"RESET")

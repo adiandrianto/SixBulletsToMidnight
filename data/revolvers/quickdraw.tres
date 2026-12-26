@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="RevolverData" format=3 uid="uid://bpvvbht4j22lg"]
 
 [ext_resource type="Script" uid="uid://dinlfj723nuyy" path="res://data/revolver_data.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://bfwyudgbnwiyw" path="res://assets/revolver_shoot.png" id="2_l58xy"]
+[ext_resource type="Texture2D" path="res://assets/revolver/quickdraw.png" id="art"]
+[ext_resource type="Texture2D" path="res://assets/revolver/quickdraw_cylinder.svg" id="wheel"]
 [ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="5_4vrfm"]
 [ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="6_l3ktm"]
 [ext_resource type="Resource" uid="uid://d36dmnxh8htx2" path="res://campaign/ranks/gunslinger.tres" id="rank"]
@@ -20,6 +21,11 @@ minimum_chapter_id = &"chapter_02"
 [resource]
 script = ExtResource("1")
 id = &"quickdraw"
+icon = ExtResource("art")
+cylinder_art = ExtResource("wheel")
+finish = 1
+recoil_pixels = 7.0
+recoil_seconds = 0.16
 display_name = "Quickdraw"
 description = "A fast reload at the cost of Trick Point capacity."
 golden_indices = PackedInt32Array(0)

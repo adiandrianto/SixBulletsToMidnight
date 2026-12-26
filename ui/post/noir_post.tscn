@@ -26,9 +26,6 @@ shader_parameter/poison = 0.0
 shader_parameter/critical = 0.0
 shader_parameter/heart_rate = 1.2
 shader_parameter/hurt = 0.0
-shader_parameter/burn_color = Color(1, 0.608, 0.259, 1)
-shader_parameter/poison_color = Color(0.42, 0.576, 0.22, 1)
-shader_parameter/blood_color = Color(0.722, 0.227, 0.18, 1)
 shader_parameter/hurt_color = Color(0.722, 0.227, 0.18, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gnmpg"]

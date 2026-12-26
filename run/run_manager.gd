@@ -14,6 +14,7 @@ const STOCK_COUNTS: Dictionary[BulletDefinition.Rarity, int] = {
 	BulletDefinition.Rarity.RARE: 1,
 }
 const UiSfxPlayer := preload("uid://mbu8saa7k4j3")  # res://sounds/ui_sfx.gd
+const TITLE := preload("res://ui/title_screen.tscn")
 const HIDEOUT := preload("uid://cm52u13dnl680")  # res://hideout/hideout.tscn
 const TOWN := preload("uid://6y8pnvtsngoi")  # res://run/town/town_hub.tscn
 const COMBAT := preload("uid://7vp1qae610lr")  # res://ui/combat_screen.tscn
@@ -66,9 +67,18 @@ func _ready() -> void:
 	router = ScreenRouter.new(container)
 	FeedbackManager.quit_confirmed.connect(save_before_quit)
 	if container.is_node_ready():
-		open_campaign()
+		open_start_screen()
 	else:
-		container.ready.connect(open_campaign, CONNECT_ONE_SHOT)
+		container.ready.connect(open_start_screen, CONNECT_ONE_SHOT)
+
+
+func open_start_screen() -> void:
+	# Only the standalone game shows the title. Embedded games open at the Hideout.
+	if get_parent() == get_tree().current_scene:
+		var title := router.open(TITLE)
+		title.enter_requested.connect(open_campaign, CONNECT_ONE_SHOT)
+	else:
+		open_campaign()
 
 
 func _process(delta: float) -> void:

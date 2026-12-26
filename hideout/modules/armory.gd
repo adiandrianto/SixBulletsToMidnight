@@ -34,19 +34,18 @@ func show_details(equipped: RevolverData) -> void:
 	var r := inspected
 	%Contents.text = r.display_name
 	%Artwork.texture = r.icon
-	var chambers := PackedStringArray()
-	for i in r.chamber_count:
-		var number := str(i + 1)
-		chambers.append("[color=#ffd991][b]%s*[/b][/color]" % number if i in r.golden_indices else number)
-	var passive := "No passive"
-	if r.free_trick_each_turn:
-		passive = "[color=#a3e2b9]+ First %s each turn costs 0 TP[/color]" % r.free_trick_each_turn.title
-	details.text = "%s\n%s chambers   %s\n* Golden Chamber   %s\n%s   |   %s\n%s\n%s" % [
-		r.description, r.chamber_count, "   ".join(chambers),
+	var golden := PackedStringArray()
+	for index in r.golden_indices:
+		golden.append(str(index + 1))
+	%Stats.text = "%d chambers\nGolden #%s   %s\n%s\n%s" % [
+		r.chamber_count, ", ".join(golden),
 		stat("%sx" % r.golden_multiplier, r.golden_multiplier - base.golden_multiplier),
 		stat("%d max TP" % r.max_tp, r.max_tp - base.max_tp),
-		stat("%d reserve" % r.reserve_capacity, r.reserve_capacity - base.reserve_capacity),
-		passive, campaign.collection.requirement_text(Collection.Kind.REVOLVER, String(r.id))]
+		stat("%d reserve" % r.reserve_capacity, r.reserve_capacity - base.reserve_capacity)]
+	details.text = r.description
+	if r.free_trick_each_turn:
+		details.text += "\n[color=#a3e2b9]First %s each turn costs 0 TP[/color]" % r.free_trick_each_turn.title
+	details.text += "\n[color=#ffd991]%s[/color]" % campaign.collection.requirement_text(Collection.Kind.REVOLVER, String(r.id))
 	var unlocked := r.id in campaign.data.profile.unlocked_revolver_ids
 	equip.disabled = r == equipped or not unlocked
 	equip.text = "Equipped" if r == equipped else ("Equip" if unlocked else "Locked")

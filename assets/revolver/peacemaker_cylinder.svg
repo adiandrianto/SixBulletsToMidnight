@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="94" height="94" viewBox="-47 -47 94 94">
+  <defs>
+    <linearGradient id="steel" x2="35%" y2="100%">
+      <stop stop-color="#ebdcc6"/><stop offset=".25" stop-color="#72695f"/>
+      <stop offset=".5" stop-color="#342f2e"/><stop offset=".8" stop-color="#a19480"/><stop offset="1" stop-color="#55483a"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="45%" y2="100%">
+      <stop stop-color="#fff0b2"/><stop offset=".35" stop-color="#e1ad52"/>
+      <stop offset=".72" stop-color="#845022"/><stop offset="1" stop-color="#f2c16f"/>
+    </linearGradient>
+  </defs>
+  <circle r="47" fill="#100e0e"/>
+  <circle r="46" fill="url(#steel)"/>
+  <circle r="44" fill="#211d1c"/>
+  <circle r="42.5" fill="#413933" stroke="#8f8372"/>
+  <g transform="rotate(0)">
+    <path fill="#191615" stroke="#736454" d="M16 -41 L15 -34 L20 -34 L23 -29 L30 -32 L27 -36 Z"/>
+    <path fill="#ad8248" d="M16 -28 L18 -31 L19 -27 L15 -21 Z"/>
+    <path fill="#171517" stroke="#766959" d="M5 -10 L9 -19 L15 -16 L11 -8 Z"/>
+    <circle cy="-28" r="14" fill="url(#gold)" stroke="#171314"/>
+    <circle cy="-28" r="12" fill="#080707"/>
+    <path fill="none" stroke="#413732" d="M-10 -24 Q0 -10 10 -24"/>
+  </g>
+  <g transform="rotate(60)">
+    <path fill="#191615" stroke="#736454" d="M16 -41 L15 -34 L20 -34 L23 -29 L30 -32 L27 -36 Z"/>
+    <path fill="#ad8248" d="M16 -28 L18 -31 L19 -27 L15 -21 Z"/>
+    <path fill="#171517" stroke="#766959" d="M5 -10 L9 -19 L15 -16 L11 -8 Z"/>
+    <circle cy="-28" r="14" fill="url(#steel)" stroke="#171314"/>
+    <circle cy="-28" r="12" fill="#080707"/>
+    <path fill="none" stroke="#413732" d="M-10 -24 Q0 -10 10 -24"/>
+  </g>
+  <g transform="rotate(120)">
+    <path fill="#191615" stroke="#736454" d="M16 -41 L15 -34 L20 -34 L23 -29 L30 -32 L27 -36 Z"/>
+    <path fill="#ad8248" d="M16 -28 L18 -31 L19 -27 L15 -21 Z"/>
+    <path fill="#171517" stroke="#766959" d="M5 -10 L9 -19 L15 -16 L11 -8 Z"/>
+    <circle cy="-28" r="14" fill="url(#steel)" stroke="#171314"/>
+    <circle cy="-28" r="12" fill="#080707"/>
+    <path fill="none" stroke="#413732" d="M-10 -24 Q0 -10 10 -24"/>
+  </g>
+  <g transform="rotate(180)">
+    <path fill="#191615" stroke="#736454" d="M16 -41 L15 -34 L20 -34 L23 -29 L30 -32 L27 -36 Z"/>
+    <path fill="#ad8248" d="M16 -28 L18 -31 L19 -27 L15 -21 Z"/>
+    <path fill="#171517" stroke="#766959" d="M5 -10 L9 -19 L15 -16 L11 -8 Z"/>
+    <circle cy="-28" r="14" fill="url(#steel)" stroke="#171314"/>
+    <circle cy="-28" r="12" fill="#080707"/>
+    <path fill="none" stroke="#413732" d="M-10 -24 Q0 -10 10 -24"/>
+  </g>
+  <g transform="rotate(240)">
+    <path fill="#191615" stroke="#736454" d="M16 -41 L15 -34 L20 -34 L23 -29 L30 -32 L27 -36 Z"/>
+    <path fill="#ad8248" d="M16 -28 L18 -31 L19 -27 L15 -21 Z"/>
+    <path fill="#171517" stroke="#766959" d="M5 -10 L9 -19 L15 -16 L11 -8 Z"/>
+    <circle cy="-28" r="14" fill="url(#steel)" stroke="#171314"/>
+    <circle cy="-28" r="12" fill="#080707"/>
+    <path fill="none" stroke="#413732" d="M-10 -24 Q0 -10 10 -24"/>
+  </g>
+  <g transform="rotate(300)">
+    <path fill="#191615" stroke="#736454" d="M16 -41 L15 -34 L20 -34 L23 -29 L30 -32 L27 -36 Z"/>
+    <path fill="#ad8248" d="M16 -28 L18 -31 L19 -27 L15 -21 Z"/>
+    <path fill="#171517" stroke="#766959" d="M5 -10 L9 -19 L15 -16 L11 -8 Z"/>
+    <circle cy="-28" r="14" fill="url(#steel)" stroke="#171314"/>
+    <circle cy="-28" r="12" fill="#080707"/>
+    <path fill="none" stroke="#413732" d="M-10 -24 Q0 -10 10 -24"/>
+  </g>
+  <circle r="12" fill="url(#steel)" stroke="#181412"/>
+  <circle r="10" fill="#181518"/>
+  <circle r="8.5" fill="url(#gold)"/>
+  <circle r="7" fill="#483426"/>
+  <path fill="#f8eee0" d="M-1 -6 H1 V-3 H5 V-1 H1 V6 H-1 V-1 H-5 V-3 H-1 Z"/>
+</svg>

@@ -156,7 +156,7 @@ func refresh() -> void:
 		var foe := duel.enemies[i] if i < duel.enemies.size() else null
 		art.tooltip_text = foe.definition.title if foe and group else ""
 		var alive := foe != null and foe.alive
-		status_particles[i].show_statuses(alive and foe.status.burn > 0, alive and foe.status.poison > 0)
+		status_particles[i].show_statuses(foe.status.burn if alive else 0, foe.status.poison if alive else 0)
 		var defeated := group and foe != null and not alive
 		if not defeated:
 			if fades.has(i):
