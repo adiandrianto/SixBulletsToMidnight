@@ -30,7 +30,7 @@ func display(data: RunData, collection: Collection = null) -> void:
 	for bullet in bullets:
 		if ammo_rows.has(bullet.id):
 			continue
-		var limit: int = RunData.COPY_LIMITS.get(bullet.rarity, -1)
+		var limit: int = run.copy_limit(bullet)
 		var limit_text := "No copy limit" if limit < 0 else "Limit %d" % limit
 		var row := BANDOLIER_ROW.instantiate() as PanelContainer
 		%BandolierRows.add_child(row)

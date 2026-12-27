@@ -943,8 +943,7 @@ func selection_allowed(offers: Array[AmmunitionOffer], trinket: bool) -> bool:
 		if offer == null or offer not in data.shop_stock or offer.sold or offers.find(offer) != i:
 			return false
 		copies[offer.bullet.id] = copies.get(offer.bullet.id, 0) + 1
-		var limit: int = RunData.COPY_LIMITS.get(offer.bullet.rarity, -1)
-		if limit >= 0 and data.copies_of(offer.bullet) + copies[offer.bullet.id] > limit:
+		if not data.can_add_copies(offer.bullet, copies[offer.bullet.id]):
 			return false
 	return true
 

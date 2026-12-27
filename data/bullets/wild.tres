@@ -22,4 +22,3 @@ amount = 3
 description = "Deal 3 damage. Matches any ammo category, never an Empty."
 minimum_hunter_rank = ExtResource("1_s2wi6")
 unlock = SubResource("Resource_qubrx")
-starting_copy_limit = 2

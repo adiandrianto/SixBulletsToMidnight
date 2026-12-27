@@ -2,13 +2,13 @@
 
 [ext_resource type="Resource" uid="uid://c877lr0bvxq6k" path="res://data/bosses/final_undertaker/final_undertaker_phase_2.tres" id="2"]
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="2_nqwvf"]
+[ext_resource type="Script" uid="uid://c3f378ajbb1b4" path="res://data/enemy_actions/enemy_action_effect.gd" id="3_ofnoj"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
+[ext_resource type="Texture2D" uid="uid://u3aattfvcban" path="res://assets/enemies/bosses/vane_attack.png" id="pose_attack"]
+[ext_resource type="Texture2D" uid="uid://cw8i2an21yiay" path="res://assets/enemies/bosses/vane_hurt.png" id="pose_hurt"]
+[ext_resource type="Texture2D" uid="uid://dcb8rrultu604" path="res://assets/enemies/bosses/vane_idle.png" id="pose_idle"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
-
-[ext_resource type="Texture2D" path="res://assets/enemies/bosses/vane_idle.png" id="pose_idle"]
-[ext_resource type="Texture2D" path="res://assets/enemies/bosses/vane_hurt.png" id="pose_hurt"]
-[ext_resource type="Texture2D" path="res://assets/enemies/bosses/vane_attack.png" id="pose_attack"]
 
 [sub_resource type="Resource" id="Move_1"]
 resource_name = "Strike"
@@ -55,14 +55,14 @@ options = Array[ExtResource("action_script")]([SubResource("Move_4")])
 [resource]
 script = ExtResource("def_script")
 tier = 2
-pose_idle = ExtResource("pose_idle")
-pose_hurt = ExtResource("pose_hurt")
-pose_attack = ExtResource("pose_attack")
-title = "Tobias Vane, The Undertaker"
+title = "Tobias Vane"
 description = "Three phases, each with a set pattern. Drains HP, then counters and poisons, then tolls Midnight."
-max_hp = 38
+max_hp = 40
 bounty = 45
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])
 fixed_order = true
 damage_bonus_percent = 35
+pose_idle = ExtResource("pose_idle")
+pose_hurt = ExtResource("pose_hurt")
+pose_attack = ExtResource("pose_attack")
 next_phase = ExtResource("2")

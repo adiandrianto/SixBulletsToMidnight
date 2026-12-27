@@ -2,13 +2,13 @@
 
 [ext_resource type="Resource" uid="uid://dj48f25dgh8sv" path="res://data/bosses/final_undertaker/final_undertaker_phase_3.tres" id="2"]
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="2_v53sm"]
+[ext_resource type="Script" uid="uid://c3f378ajbb1b4" path="res://data/enemy_actions/enemy_action_effect.gd" id="3_7nirw"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
+[ext_resource type="Texture2D" uid="uid://fkudl0uk6s35" path="res://assets/enemies/bosses/grave_attack.png" id="pose_attack"]
+[ext_resource type="Texture2D" uid="uid://j365wrslamq7" path="res://assets/enemies/bosses/grave_hurt.png" id="pose_hurt"]
+[ext_resource type="Texture2D" uid="uid://cj50fafutgj5p" path="res://assets/enemies/bosses/grave_idle.png" id="pose_idle"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
-
-[ext_resource type="Texture2D" path="res://assets/enemies/bosses/grave_idle.png" id="pose_idle"]
-[ext_resource type="Texture2D" path="res://assets/enemies/bosses/grave_hurt.png" id="pose_hurt"]
-[ext_resource type="Texture2D" path="res://assets/enemies/bosses/grave_attack.png" id="pose_attack"]
 
 [sub_resource type="Resource" id="Move_1"]
 resource_name = "Counter"
@@ -57,15 +57,15 @@ options = Array[ExtResource("action_script")]([SubResource("Move_4")])
 [resource]
 script = ExtResource("def_script")
 tier = 2
-pose_idle = ExtResource("pose_idle")
-pose_hurt = ExtResource("pose_hurt")
-pose_attack = ExtResource("pose_attack")
 title = "Tobias Vane · Open Grave"
 description = "Counters, fires double shots, poisons and drains HP."
-max_hp = 40
+max_hp = 44
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])
 fixed_order = true
 damage_bonus_percent = 35
 counter_block = 4
+pose_idle = ExtResource("pose_idle")
+pose_hurt = ExtResource("pose_hurt")
+pose_attack = ExtResource("pose_attack")
 next_phase = ExtResource("2")
 phase_line = "The Undertaker climbs out of the grave he dug for you."

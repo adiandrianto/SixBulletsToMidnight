@@ -6,15 +6,13 @@ var replacements := 0
 var cost := 0
 var problem := ""
 
-# Starting-loadout copy limits. During a run RunData.COPY_LIMITS and the
-# bandolier capacity apply to rewards and the Gunsmith.
 ## Basic (zero-cost) starter ammunition: max(default starter copies, BASIC_COPY_FLOOR).
 const BASIC_COPY_FLOOR := 3
-## Everything else, by rarity. Wild Round overrides this with starting_copy_limit = 2.
+## Starting limits per ammunition type.
 const RARITY_COPY_LIMITS: Dictionary[BulletDefinition.Rarity, int] = {
 	BulletDefinition.Rarity.COMMON: 3,
-	BulletDefinition.Rarity.UNCOMMON: 2,
-	BulletDefinition.Rarity.RARE: 1,
+	BulletDefinition.Rarity.UNCOMMON: 5,
+	BulletDefinition.Rarity.RARE: 3,
 }
 
 ## Copies of this type allowed in the starting pouch. The default pouch is always valid.

@@ -101,9 +101,8 @@ var hp := max_hp
 var pouch: Array[BulletDefinition] = DuelCatalog.starting_pouch()
 ## A first Campaign teaching Chapter 1 (see CampaignTutorial). Saved with checkpoints.
 var tutorial := false
-## Copies of one round a run's pouch may hold, by rarity. Common rounds are
-## limited only by the pouch capacity.
-const COPY_LIMITS: Dictionary[BulletDefinition.Rarity, int] = {
+## Campaign ownership is unrestricted. Only Last Stand caps individual types.
+const LAST_STAND_COPY_LIMITS: Dictionary[BulletDefinition.Rarity, int] = {
 	BulletDefinition.Rarity.UNCOMMON: 3,
 	BulletDefinition.Rarity.RARE: 2,
 }
@@ -217,14 +216,17 @@ func remove_owned_round(index: int) -> void:
 	pouch.remove_at(index)
 	set_packed_quantity(bullet, maxi(0, packed - 1))
 
-func copy_limit_reached(bullet: BulletDefinition) -> bool:
-	var limit: int = COPY_LIMITS.get(bullet.rarity, -1)
-	return limit >= 0 and copies_of(bullet) >= limit
+func copy_limit(bullet: BulletDefinition) -> int:
+	return LAST_STAND_COPY_LIMITS.get(bullet.rarity, -1) if stand else -1
+
+func can_add_copies(bullet: BulletDefinition, count := 1) -> bool:
+	var limit := copy_limit(bullet)
+	return limit < 0 or copies_of(bullet) + count <= limit
 
 ## Rounds that may still be added to this pouch (copy limits only; past the
 ## bandolier's capacity a new round is held back in town).
 func addable(bullets: Array[BulletDefinition]) -> Array[BulletDefinition]:
-	return bullets.filter(func(bullet: BulletDefinition) -> bool: return bullet and not copy_limit_reached(bullet))
+	return bullets.filter(func(bullet: BulletDefinition) -> bool: return bullet and can_add_copies(bullet))
 var starting_tricks: Array[TrickDefinition] = []
 ## Reward eligibility snapshot: permanent unlocks when the run started. Items
 ## unlocked later join this run only through Campaign Discovery offers.

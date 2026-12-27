@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://dj48f25dgh8sv"]
 
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="1_vav62"]
+[ext_resource type="Script" uid="uid://c3f378ajbb1b4" path="res://data/enemy_actions/enemy_action_effect.gd" id="3_yxmf1"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
+[ext_resource type="Texture2D" uid="uid://cd86v4sxtcpxv" path="res://assets/enemies/bosses/rites_attack.png" id="pose_attack"]
+[ext_resource type="Texture2D" uid="uid://bs88fentgt64j" path="res://assets/enemies/bosses/rites_hurt.png" id="pose_hurt"]
+[ext_resource type="Texture2D" uid="uid://ck3601rm7osit" path="res://assets/enemies/bosses/rites_idle.png" id="pose_idle"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
-
-[ext_resource type="Texture2D" path="res://assets/enemies/bosses/rites_idle.png" id="pose_idle"]
-[ext_resource type="Texture2D" path="res://assets/enemies/bosses/rites_hurt.png" id="pose_hurt"]
-[ext_resource type="Texture2D" path="res://assets/enemies/bosses/rites_attack.png" id="pose_attack"]
 
 [sub_resource type="Resource" id="Move_1"]
 resource_name = "Jam"
@@ -23,9 +23,9 @@ options = Array[ExtResource("action_script")]([SubResource("Move_1")])
 [sub_resource type="Resource" id="Move_2"]
 resource_name = "Midnight"
 script = ExtResource("action_script")
+title = "Midnight"
 amount = 17
 combo_weakens = 8
-title = "Midnight"
 
 [sub_resource type="Resource" id="Slot_2"]
 resource_name = "Slot 2"
@@ -56,13 +56,13 @@ options = Array[ExtResource("action_script")]([SubResource("Move_4")])
 [resource]
 script = ExtResource("def_script")
 tier = 2
-pose_idle = ExtResource("pose_idle")
-pose_hurt = ExtResource("pose_hurt")
-pose_attack = ExtResource("pose_attack")
 title = "Tobias Vane · Last Rites"
 description = "Jams a chamber, then tolls Midnight. Every combo you land weakens the blow."
-max_hp = 44
+max_hp = 50
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])
 fixed_order = true
 damage_bonus_percent = 35
+pose_idle = ExtResource("pose_idle")
+pose_hurt = ExtResource("pose_hurt")
+pose_attack = ExtResource("pose_attack")
 phase_line = "The bell has yet to toll. Vane reads your last rites."

@@ -404,6 +404,8 @@ func configure_group(enemies: Array[EnemyDefinition], health: int, maximum: int,
 func initialize_run() -> void:
 	run = BountyRun.new()
 	duel.pouch = run.pouch
+	## TEst Vane
+	#launch(preload("res://data/bosses/final_undertaker/final_undertaker.tres"), duel.max_hp, seed_source.randi())
 	launch(DuelCatalog.ENEMIES[0], duel.max_hp, seed_source.randi())
 
 func launch(enemy: EnemyDefinition, health: int, seed_value: int) -> void:

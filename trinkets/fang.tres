@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="TrinketData" format=3 uid="uid://bi730bmsjiq1v"]
 
 [ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://cjfgkdb2yd6o" path="res://assets/trinkets/snake_fang.png" id="icon"]
 [ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="3_3t2mr"]
 [ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="4_7nmpi"]
+[ext_resource type="Texture2D" uid="uid://cjfgkdb2yd6o" path="res://assets/trinkets/snake_fang.png" id="icon"]
 
 [sub_resource type="Resource" id="Resource_wc7cw"]
 script = ExtResource("3_3t2mr")
@@ -23,9 +23,9 @@ group = &"status"
 [resource]
 script = ExtResource("1")
 id = &"fang"
-icon = ExtResource("icon")
 title = "Snake Fang"
 description = "Your first Poison application each combat adds 2 stacks. Poison ticks bypass Block and lose 1 stack."
+icon = ExtResource("icon")
 amount = 2
 limit = 1
 unlock = SubResource("Resource_hrxc6")

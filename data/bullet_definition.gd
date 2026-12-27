@@ -30,7 +30,7 @@ enum Rarity { COMMON, UNCOMMON, RARE }
 ## Leave at -1 to use the rarity cost (Common 1, Uncommon 2, Rare 3).
 @export_range(-1, 10, 1, "or_greater") var loadout_cost := -1
 ## Most copies allowed in the starting pouch. Leave at -1 to use the rarity limit
-## (Common 3, Uncommon 2, Rare 1). A type never drops below its default-pouch count.
+## (Common 3, Uncommon 5, Rare 3). A type never drops below its default-pouch count.
 @export_range(-1, 12, 1) var starting_copy_limit := -1
 
 func replacement_cost() -> int:

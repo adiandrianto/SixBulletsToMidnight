@@ -40,7 +40,7 @@ func exercise() -> void:
 	check(longshot.pouch_capacity == 24, "Longshot shares the same limit")
 	check(runs.economy.removal_price == 4, "Removal costs $4")
 
-	# Copy limits filter rewards and block Gunsmith purchases.
+	# Campaign ignores copy limits for both rewards and purchases.
 	var rare: BulletDefinition
 	var uncommon: BulletDefinition
 	for bullet in DuelCatalog.BULLETS:
@@ -48,17 +48,21 @@ func exercise() -> void:
 			rare = bullet
 		if bullet.rarity == BulletDefinition.Rarity.UNCOMMON and not uncommon:
 			uncommon = bullet
-	data.pouch.append_array([rare, rare])
-	check(data.copy_limit_reached(rare) and rare not in data.addable([rare, uncommon]) and uncommon in data.addable([rare, uncommon]), "Two Rare copies reach the limit")
+	var original_size := data.pouch.size()
+	data.pouch.append_array([rare, rare, rare, uncommon, uncommon, uncommon, uncommon, uncommon])
+	check(data.addable([rare, uncommon]).size() == 2, "Campaign allows repeated rewards")
+	var survival := RunData.new()
+	survival.stand = LastStandRun.new(LastStandConfig.new(), LastStandState.new())
+	survival.pouch.assign([rare, rare, uncommon, uncommon, uncommon])
+	check(survival.addable([rare, uncommon]).is_empty(), "Last Stand keeps rarity limits")
 	var offer := AmmunitionOffer.new()
 	offer.bullet = rare
 	offer.price = 1
 	data.shop_stock.append(offer)
 	data.money = 99
-	check(not runs.can_buy_ammunition(offer), "Gunsmith refuses a third Rare copy")
-	data.pouch.erase(rare)
-	data.pouch.erase(rare)
-	check(runs.can_buy_ammunition(offer), "Gunsmith sells below the limit")
+	check(runs.can_buy_ammunition(offer), "Campaign Gunsmith allows a fourth Rare copy")
+	data.pouch.resize(original_size)
+	check(runs.can_buy_ammunition(offer), "Gunsmith sells a first copy")
 
 	var town := runs.current as TownHub
 	town.select_service(TownHub.Service.GUNSMITH)

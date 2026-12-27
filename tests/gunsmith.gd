@@ -103,17 +103,18 @@ func exercise_shop() -> void:
 	check(not manager.try_buy_ammunition(stock[0], shop), "sold offer cannot be bought again")
 	check(SaveManager.new(fixture.path).load_campaign().campaign.checkpoint.money == 0, "purchase saved in the checkpoint")
 
-	# Copy limit: a Rare round already owned twice can't be selected.
+	# Campaign purchases remain available even with duplicate rares.
 	var rare_offer: AmmunitionOffer = stock.filter(func(o: AmmunitionOffer) -> bool: return o.bullet.rarity == BulletDefinition.Rarity.RARE).front()
 	var rare := item_for(shop, rare_offer)
 	data.pouch.append_array([rare_offer.bullet, rare_offer.bullet])
 	shop.refresh()
 	rare.button.pressed.emit()
-	check(not rare.selected and rare.button.disabled and not manager.selection_allowed([rare_offer], false), "Copy limit blocks a third Rare copy")
+	check(rare.selected and manager.selection_allowed([rare_offer], false), "Campaign allows a third Rare copy")
+	rare.button.pressed.emit()
 	data.pouch.erase(rare_offer.bullet)
 	data.pouch.erase(rare_offer.bullet)
 	shop.refresh()
-	check(not rare.button.disabled, "Below the limit it can be picked again")
+	check(not rare.button.disabled, "Deselected offer stays available")
 	check(not manager.selection_allowed([stock[1], stock[1]], false), "An offer can't be bought twice in one selection")
 
 	# A round and the trinket together; a full bandolier still buys.

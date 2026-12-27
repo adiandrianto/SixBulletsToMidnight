@@ -30,5 +30,4 @@ description = "Poisons you and counters hits."
 max_hp = 50
 bounty = 9
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])
-damage_bonus_percent = 0
 counter_block = 4

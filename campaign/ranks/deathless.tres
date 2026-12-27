@@ -9,5 +9,5 @@ display_name = "Deathless"
 xp_threshold = 2500
 description = "They say midnight came for this hunter and left empty-handed."
 legacy_ids = PackedStringArray("legend")
-pouch_replacements = 4
-pouch_budget = 6
+pouch_replacements = 5
+pouch_budget = 10
