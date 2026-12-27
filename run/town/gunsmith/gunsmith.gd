@@ -3,14 +3,19 @@ extends PanelContainer
 ## The Gunsmith: a three-tier shelf (Common rounds, Uncommon and Rare rounds,
 ## trinkets). Click items to select or deselect them, then buy the whole
 ## selection at once. RunManager checks and charges it (try_buy_selection).
+## "Engrave a round" opens the EngravingBench: +1 to a round you own, for money.
 
 signal purchase_requested(offers: Array[AmmunitionOffer], trinket: bool)
+## The player paid to engrave the round in this pouch slot.
+signal engraving_requested(slot: int)
 
 const ITEM := preload("res://run/town/gunsmith/shelf_item.tscn")
 const MUTED := Color(0.616, 0.569, 0.486)
 const PAPER := Color(0.81, 0.76, 0.663)
 const SHORT := Color(0.88, 0.48, 0.42)
 const GOLD := Color(0.91, 0.76, 0.48)
+const SHELF_LABEL_SIZE := 7
+const SHELF_LABEL_INSET := 18
 
 ## The cabinet's art (237×219). Empty shows the placeholder and plank guides.
 @export var cabinet_texture: Texture2D:
@@ -30,11 +35,16 @@ var _bought := ""
 var _pending: Array[ShelfItem] = []
 
 @onready var buy: Button = %Buy
+@onready var engrave: Button = %Engrave
+@onready var bench: EngravingBench = %EngravingBench
 
 
 func _ready() -> void:
 	buy.pressed.connect(_on_buy)
 	buy.set_meta(&"sfx", &"")
+	engrave.pressed.connect(open_bench)
+	bench.closed.connect(close_bench)
+	bench.engrave_requested.connect(engraving_requested.emit)
 	_apply_cabinet()
 
 
@@ -62,6 +72,23 @@ func refresh() -> void:
 		_bought = "Bought %d %s for $%d" % [_pending.size(), "item" if _pending.size() == 1 else "items", _pending.reduce(func(sum: int, item: ShelfItem) -> int: return sum + item.price, 0)]
 		_pending.clear()
 	_update()
+	engrave.text = "Engrave a round · $%d" % data.economy.engraving_price
+	engrave.disabled = data.engravable_slots().is_empty() and not bench.visible
+	if bench.visible:
+		bench.refresh()
+
+
+func open_bench() -> void:
+	bench.show()
+	bench.display(data)
+	$MarginContainer.hide()
+
+
+func close_bench() -> void:
+	bench.hide()
+	$MarginContainer.show()
+	refresh()
+	(engrave if not engrave.disabled else buy).grab_focus()
 
 
 func selected_items() -> Array[ShelfItem]:
@@ -120,12 +147,14 @@ func _fill_shelf(shelf: VBoxContainer, label: String, note: String, stock: Array
 		child.queue_free()
 	var header := HBoxContainer.new()
 	header.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	header.add_child(_label(label.to_upper(), 6, Color(0.66, 0.58, 0.42)))
+	header.add_child(_header_margin())
+	header.add_child(_label(label.to_upper(), SHELF_LABEL_SIZE, GOLD))
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	header.add_child(spacer)
-	header.add_child(_label("Sold out" if stock.is_empty() else note, 6, Color(0.5, 0.45, 0.37)))
+	header.add_child(_label("Sold out" if stock.is_empty() else note, SHELF_LABEL_SIZE, PAPER))
+	header.add_child(_header_margin())
 	shelf.add_child(header)
 	var row := Control.new()
 	row.custom_minimum_size = Vector2(0, 47)
@@ -160,6 +189,14 @@ func _fill_shelf(shelf: VBoxContainer, label: String, note: String, stock: Array
 		item.toggled_item.connect(toggle)
 		item.hovered.connect(_show_details)
 		items.append(item)
+
+
+## Keeps the shelf labels clear of the cabinet's corner brackets.
+func _header_margin() -> Control:
+	var margin := Control.new()
+	margin.custom_minimum_size.x = SHELF_LABEL_INSET
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return margin
 
 
 func _label(text: String, size: int, color: Color) -> Label:

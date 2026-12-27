@@ -41,6 +41,10 @@ class Context:
 	var target_effective := 1
 	var total_effective := 1
 	var incoming := 0
+	## The incoming hit heals the enemy, so each point of Block counts twice.
+	var drained := false
+	## Damage each combo takes off the incoming hit (Midnight).
+	var combo_relief := 0
 	var missing_hp := 0
 	var tp_room := 0
 	## Steady Hand already chose the volley's first chamber (-1 = random spin).
@@ -53,7 +57,7 @@ class Context:
 	func copy() -> Context:
 		var other := Context.new()
 		for property in ["golden", "golden_multiplier", "loaded", "previous", "shots", "step", "target_effective", "total_effective",
-				"incoming", "missing_hp", "tp_room", "fixed_start", "block_lost", "tag"]:
+				"incoming", "drained", "combo_relief", "missing_hp", "tp_room", "fixed_start", "block_lost", "tag"]:
 			other.set(property, get(property))
 		return other
 
@@ -442,6 +446,10 @@ func context(view: PlaytestView) -> Context:
 	for info in view.living():
 		ctx.total_effective += info.hp + info.block
 	ctx.incoming = maxi(0, view.incoming_damage() - view.block)
+	for info in view.living():
+		if info.action == EnemyDefinition.Action.ATTACK:
+			ctx.drained = ctx.drained or info.drain
+			ctx.combo_relief = maxi(ctx.combo_relief, info.combo_weakens)
 	ctx.missing_hp = view.max_hp - view.hp
 	ctx.tp_room = view.max_tp - view.tp
 	ctx.fixed_start = view.steady_start
@@ -559,6 +567,8 @@ func volley_value(fired: Array[BulletDefinition], golden: Array[bool], ctx: Cont
 						c_damage = combo.amount
 				R.BURN: c_status = DuelStatuses.burn_potential(combo.amount)
 			combo_value += score(c_damage, c_block, c_heal, c_tp, c_status, ctx, false)
+	if weights.sees_intent and ctx.combo_relief > 0:
+		combo_value += weights.block * minf(combo_count * ctx.combo_relief, ctx.incoming)
 	var total_damage := damage
 	if ctx.block_lost:
 		block = 0.0
@@ -575,6 +585,8 @@ func score(damage: float, block: float, heal: float, tp: float, status: float, c
 	var useful_block := minf(block, ctx.incoming) if w.sees_intent else block * 0.6
 	var useful_heal := minf(heal, ctx.missing_hp) if w.sees_intent else heal * 0.7
 	var useful_tp := minf(tp, ctx.tp_room)
+	if w.sees_intent and ctx.drained:
+		useful_block *= 2.0
 	return w.damage * useful_damage + w.block * useful_block + 0.05 * (block - useful_block) \
 		+ w.heal * useful_heal + w.tp * 2.0 * useful_tp + w.status * 0.7 * status
 

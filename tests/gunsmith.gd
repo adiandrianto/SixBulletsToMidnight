@@ -49,8 +49,8 @@ func exercise_shop() -> void:
 	SaveManager.new(fixture.path).save_campaign(career)
 	add_child(game)
 	var manager: RunManager = game.get_node("RunManager")
-	# Chapter 1 sells Common rounds only; Chapter 4 allows every rarity.
-	check(manager.data.shop_stock.all(func(o: AmmunitionOffer) -> bool: return o.bullet.rarity == BulletDefinition.Rarity.COMMON), "Chapter 1 Gunsmith sells Common rounds only")
+	# Chapter 1 sells no Rare rounds; Chapter 4 allows every rarity.
+	check(manager.data.shop_stock.all(func(o: AmmunitionOffer) -> bool: return o.bullet.rarity <= BulletDefinition.Rarity.UNCOMMON), "Chapter 1 Gunsmith sells no Rare rounds")
 	manager.start_chapter(manager.campaign.find_chapter(&"chapter_04"))
 	var data := manager.data
 	var town := manager.current as TownHub

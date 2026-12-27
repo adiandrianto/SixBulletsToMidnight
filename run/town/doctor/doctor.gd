@@ -43,7 +43,6 @@ func _update_buy_button() -> void:
 		buy_button.tooltip_text = "Your health is already full."
 	elif data.money < card.treatment.price:
 		buy_button.tooltip_text = "You need $%d more for this treatment." % (card.treatment.price - data.money)
-	print(buy_button.disabled)
 
 func _buy_selected() -> void:
 	_update_buy_button()

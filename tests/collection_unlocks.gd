@@ -124,7 +124,7 @@ func catalogue_and_defaults() -> void:
 	check(query.unlocked_ids(K.REVOLVER) == PackedStringArray(["peacemaker"]), "Default revolver")
 	check(sorted(query.unlocked_ids(K.TRICK)) == sorted(PackedStringArray(["switcheroo", "quick_load", "chamber_reroll", "speed_loader"])), "Default Tricks")
 	check("Complete Chapter 3" in query.requirement_text(K.TRICK, "jam_buster"), "Grease unlocks after Chapter 3: %s" % query.requirement_text(K.TRICK, "jam_buster"))
-	check("Complete Chapter 6" in query.requirement_text(K.TRICK, "steady_hand"), "Steady Hand unlocks after Chapter 6: %s" % query.requirement_text(K.TRICK, "steady_hand"))
+	check("Complete Chapter 4" in query.requirement_text(K.TRICK, "steady_hand"), "Steady Hand unlocks after Chapter 4: %s" % query.requirement_text(K.TRICK, "steady_hand"))
 	check(notices.is_empty(), "Load-time defaults are silent")
 	check("horseshoe" not in query.unlocked_ids(K.TRINKET), "Horseshoe starts locked")
 	var venom := query.requirement_text(K.AMMUNITION, "11")
@@ -178,7 +178,7 @@ func campaign_discovery() -> void:
 	var query := career.collection
 	var snapshot := career.data.profile.unlocked_ammunition_ids.duplicate()
 	var ch1 := ids(query.campaign_rewards(K.AMMUNITION, CH1, snapshot))
-	check("1" in ch1 and "11" not in ch1 and "14" not in ch1 and "19" not in ch1, "Chapter 1 offers Common, non-status rounds only")
+	check("1" in ch1 and "11" not in ch1 and "14" not in ch1 and "3" not in ch1, "Chapter 1 offers no Rare or status rounds")
 	check("5" not in ch1 and "3" not in ch1, "Chapter 1 never offers rounds gated to later chapters")
 	var ch2 := ids(query.campaign_rewards(K.AMMUNITION, CH2, snapshot))
 	check("5" in ch2 and "3" not in ch2 and "11" not in ch2, "Chapter 2 pool adds Fortified; status and Deadeye stay out")

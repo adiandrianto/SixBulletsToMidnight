@@ -118,7 +118,12 @@ grow_vertical = 2
 texture = ExtResource("card_icon")
 stretch_mode = 3
 
-[node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="Heading" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/Heading"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -126,18 +131,18 @@ text = "Trinket"
 clip_text = true
 text_overrun_behavior = 3
 
-[node name="RarityBadge" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="RarityBadge" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/Heading"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 10
+size_flags_horizontal = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_gnmpg")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/RarityBadge"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/Heading/RarityBadge"]
 layout_mode = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_right = 4
 
-[node name="RarityLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/RarityBadge/MarginContainer"]
+[node name="RarityLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/Heading/RarityBadge/MarginContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 text = ""
@@ -166,11 +171,12 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.82, 0.78, 0.7, 1)
+theme_override_constants/line_spacing = -5
 theme_override_font_sizes/font_size = 9
 text = "A random trinket."
 autowrap_mode = 3
 text_overrun_behavior = 3
-max_lines_visible = 2
+max_lines_visible = 3
 
 [node name="ActionBar" type="PanelContainer" parent="MarginContainer/VBoxContainer"]
 unique_name_in_owner = true

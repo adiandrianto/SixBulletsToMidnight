@@ -1,6 +1,8 @@
 class_name BountyCard
 extends PanelContainer
 
+const PortraitArt := preload("res://run/bounty_portrait_art.gd")
+
 @export var bounty: BountyData
 
 @onready var portrait: TextureRect = %Portrait
@@ -46,7 +48,7 @@ func display(contract: BountyData, lock_threshold: int = 0, unowned_available :=
 	if not is_node_ready():
 		return
 
-	portrait.texture = _enemy.portrait
+	portrait.texture = PortraitArt.for_contract(contract, _enemy, run)
 	var members := contract.group(_enemy)
 	name_label.text = (run.encounter_name(contract) if run else contract.display_name) if members.size() > 1 else _enemy.title
 	description_label.text = _enemy.description

@@ -3,36 +3,54 @@
 [ext_resource type="Resource" uid="uid://c877lr0bvxq6k" path="res://data/bosses/final_undertaker/final_undertaker_phase_2.tres" id="2"]
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="2_nqwvf"]
 [ext_resource type="Script" uid="uid://c7p862achw0hc" path="res://data/enemy_actions/enemy_action.gd" id="action_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_6.tres" id="attack_10"]
-[ext_resource type="Resource" path="res://data/enemy_actions/attack_8.tres" id="attack_12"]
-[ext_resource type="Resource" path="res://data/enemy_actions/block_11.tres" id="block_12"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
-[ext_resource type="Resource" path="res://data/enemy_actions/heal_8.tres" id="heal_8"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 
 [ext_resource type="Texture2D" path="res://assets/enemies/bosses/vane_idle.png" id="pose_idle"]
 [ext_resource type="Texture2D" path="res://assets/enemies/bosses/vane_hurt.png" id="pose_hurt"]
 [ext_resource type="Texture2D" path="res://assets/enemies/bosses/vane_attack.png" id="pose_attack"]
 
+[sub_resource type="Resource" id="Move_1"]
+resource_name = "Strike"
+script = ExtResource("action_script")
+amount = 7
+
 [sub_resource type="Resource" id="Slot_1"]
 resource_name = "Slot 1"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("block_12")])
+options = Array[ExtResource("action_script")]([SubResource("Move_1")])
+
+[sub_resource type="Resource" id="Move_2"]
+resource_name = "Coffin Lid"
+script = ExtResource("action_script")
+action_type = 1
+amount = 11
 
 [sub_resource type="Resource" id="Slot_2"]
 resource_name = "Slot 2"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("attack_10")])
+options = Array[ExtResource("action_script")]([SubResource("Move_2")])
+
+[sub_resource type="Resource" id="Move_3"]
+resource_name = "Drain"
+script = ExtResource("action_script")
+amount = 7
+drain = true
 
 [sub_resource type="Resource" id="Slot_3"]
 resource_name = "Slot 3"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("heal_8")])
+options = Array[ExtResource("action_script")]([SubResource("Move_3")])
+
+[sub_resource type="Resource" id="Move_4"]
+resource_name = "Heavy Strike"
+script = ExtResource("action_script")
+amount = 9
 
 [sub_resource type="Resource" id="Slot_4"]
 resource_name = "Slot 4"
 script = ExtResource("slot_script")
-options = Array[ExtResource("action_script")]([ExtResource("attack_12")])
+options = Array[ExtResource("action_script")]([SubResource("Move_4")])
 
 [resource]
 script = ExtResource("def_script")
@@ -41,8 +59,10 @@ pose_idle = ExtResource("pose_idle")
 pose_hurt = ExtResource("pose_hurt")
 pose_attack = ExtResource("pose_attack")
 title = "Tobias Vane, The Undertaker"
-description = "Three phases. Blocks and heals, then counters and poisons, then jams chambers."
-max_hp = 46
+description = "Three phases, each with a set pattern. Drains HP, then counters and poisons, then tolls Midnight."
+max_hp = 38
 bounty = 45
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])
+fixed_order = true
+damage_bonus_percent = 35
 next_phase = ExtResource("2")

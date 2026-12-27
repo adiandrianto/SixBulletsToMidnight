@@ -6,8 +6,8 @@ func exercise() -> void:
 	var career := runs.campaign
 	runs.start_run(CH1.id)
 	var data := runs.data
-	var rewards := ["wild_card", "fan_the_hammer", "jam_buster", "eject", "reverse_spin", "steady_hand"]
-	var costs := [2, 2, 1, 1, 2, 4]
+	var rewards := ["wild_card", "eject", "jam_buster", "steady_hand", "fan_the_hammer", "reverse_spin"]
+	var costs := [2, 1, 1, 4, 2, 2]
 	check(data.starting_tricks.size() == 4 and career.data.profile.unlocked_trick_ids.size() == 4, "Four starters")
 	check(data.starting_tricks[DuelCatalog.RELOAD_SLOT].kind == TrickDefinition.Kind.QUICK_LOAD, "Quick Load fixed")
 	for i in rewards.size():
@@ -26,7 +26,7 @@ func exercise() -> void:
 		p.unlocked_chapter_ids = PackedStringArray(["chapter_01", "chapter_02", "chapter_03"]))
 	runs = launch()
 	career = runs.campaign
-	check(career.collection.is_unlocked(K.TRICK, "fan_the_hammer"), "Retroactive grant")
+	check(career.collection.is_unlocked(K.TRICK, "eject"), "Retroactive grant")
 	runs.start_run(CH3.id)
 	var town := runs.current as TownHub
 	town.select_service(TownHub.Service.LOADOUT)
@@ -36,17 +36,17 @@ func exercise() -> void:
 	await get_tree().process_frame
 	check(tab.get_node("%Slots").get_child_count() == 5, "Scene owns five slots")
 	check(tab.get_node("%Slots").get_child(DuelCatalog.RELOAD_SLOT).disabled, "Quick Load cannot be replaced")
-	check(tab.choices[&"eject"].disabled, "Locked entry")
+	check(tab.choices[&"fan_the_hammer"].disabled, "Locked entry")
 	check(tab.get_node("%Available").get_child_count() == 6, "Available list")
 	var entry := runs.data.starting_tricks.duplicate()
 	tab.get_node("%Slots").get_child(2).pressed.emit()
-	tab.choices[&"fan_the_hammer"].pressed.emit()
+	tab.choices[&"eject"].pressed.emit()
 	check(runs.data.starting_tricks == entry and tab.get_node("%Apply").text == "Equip in slot 3", "Preview leaves the run unchanged")
 	tab.get_node("%Apply").pressed.emit()
 	var chosen := runs.data.starting_tricks.duplicate()
-	check(chosen[2] == DuelCatalog.FAN_THE_HAMMER, "Swap for Fan the Hammer")
+	check(chosen[2].get_id() == &"eject", "Swap for Eject")
 	check(career.data.campaign.chapter_checkpoint.tricks[2] == "chamber_reroll", "Chapter kit unchanged")
-	check(on_disk().campaign.checkpoint.tricks[2] == "fan_the_hammer", "Town kit saved")
+	check(on_disk().campaign.checkpoint.tricks[2] == "eject", "Town kit saved")
 	check(not career.data.campaign.starting_loadout.has("tricks"), "Hideout defaults untouched")
 	check(runs.return_to_menu(town) == OK, "Return to Hideout")
 	await close(runs)
@@ -70,7 +70,7 @@ func exercise() -> void:
 	runs.campaign.complete_chapter(CH1, runs.data)
 	runs.data.chapter = runs.campaign.chapters[1]
 	tab.display(runs.data, runs.campaign.collection)
-	check(tab.can_equip(&"wild_card") and not tab.can_equip(&"fan_the_hammer"), "Chapter two gates")
+	check(tab.can_equip(&"wild_card") and not tab.can_equip(&"eject"), "Chapter two gates")
 	check(runs.data.starting_tricks.size() == 5 and runs.data.starting_tricks[4] == DuelCatalog.WILD_CARD, "Repeat clear earns Wild")
 	await close(runs)
 	fixture.clean()

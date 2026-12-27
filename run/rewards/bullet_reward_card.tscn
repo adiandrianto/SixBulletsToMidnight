@@ -5,3 +5,16 @@
 
 [node name="BulletRewardCard" instance=ExtResource("scene")]
 script = ExtResource("script")
+custom_minimum_size = Vector2(0, 112)
+
+[node name="Description" type="Label" parent="MarginContainer/VBoxContainer" index="2"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.82, 0.78, 0.7, 1)
+theme_override_constants/line_spacing = -5
+theme_override_font_sizes/font_size = 9
+autowrap_mode = 3
+text_overrun_behavior = 3
+max_lines_visible = 4

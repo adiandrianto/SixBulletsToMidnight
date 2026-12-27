@@ -52,6 +52,15 @@ theme_override_constants/shadow_offset_y = 1
 theme_override_fonts/font = ExtResource("3_10re1")
 theme_override_font_sizes/font_size = 12
 
+[node name="Note" type="Label" parent="Content"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.55, 0.45, 1)
+theme_override_fonts/font = ExtResource("3_10re1")
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
 [node name="FocusTooltip" type="PopupPanel" parent="." unique_id=1387669427]
 oversampling_override = 1.0
 size = Vector2i(220, 100)

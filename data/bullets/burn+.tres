@@ -1,6 +1,23 @@
 [gd_resource type="Resource" script_class="BulletDefinition" format=3 uid="uid://dx27m5sjhnu32"]
 
 [ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="1_efauy"]
+[ext_resource type="Resource" uid="uid://c4jyoj4ek51jh" path="res://campaign/ranks/deadeye.tres" id="rank"]
+[ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="condition"]
+[ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="rule"]
+
+[sub_resource type="Resource" id="discovery"]
+script = ExtResource("condition")
+kind = 2
+
+[sub_resource type="Resource" id="reach_rank"]
+script = ExtResource("condition")
+kind = 3
+rank = ExtResource("rank")
+
+[sub_resource type="Resource" id="unlock"]
+script = ExtResource("rule")
+conditions = Array[ExtResource("condition")]([SubResource("discovery"), SubResource("reach_rank")])
+minimum_chapter_id = &"chapter_04"
 
 [resource]
 script = ExtResource("1_efauy")
@@ -11,4 +28,6 @@ effect = 6
 rarity = 2
 amount = 6
 description = "Apply 6 Burn. Consumes Block first, then halves its stacks, rounded down. Max 10 stacks"
+minimum_hunter_rank = ExtResource("rank")
+unlock = SubResource("unlock")
 metadata/_custom_type_script = "uid://ci2rjaljlffhf"

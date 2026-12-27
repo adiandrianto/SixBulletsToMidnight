@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cb5twwl0ul7br"]
 
+[ext_resource type="AudioStream" path="res://sounds/ui/midnight_bell.wav" id="midnight_bell"]
 [ext_resource type="AudioStream" uid="uid://dtnq3rsutpq8c" path="res://sounds/sfx/Flinttock Pistol Impact 001.ogg" id="counter_impact"]
 [ext_resource type="AudioStream" uid="uid://b7u101m2hk4w3" path="res://sounds/ui/hovered.ogg" id="3_cn16q"]
 [ext_resource type="AudioStream" uid="uid://chksvjy2bn7op" path="res://sounds/ui/clicked.ogg" id="4_y5qq8"]
@@ -184,6 +185,12 @@ volume_db = -4.0
 pitch_variance = 0.05
 cooldown = 0.06
 
+[sub_resource type="Resource" id="cue_midnight_bell"]
+script = ExtResource("cue")
+stream = ExtResource("midnight_bell")
+volume_db = -6.0
+cooldown = 0.5
+
 [sub_resource type="Resource" id="combat_guard"]
 script = ExtResource("cue")
 stream = ExtResource("26_w3y35")
@@ -284,6 +291,7 @@ stream_2/stream = ExtResource("30_1mmtw")
 [node name="UiSfx" type="Node" unique_id=781274340]
 script = ExtResource("script")
 cues = Dictionary[StringName, ExtResource("cue")]({
+&"midnight_bell": SubResource("cue_midnight_bell"),
 &"contract_accepted": SubResource("contract_accepted"),
 &"heal": SubResource("heal"),
 &"purchase": SubResource("purchase"),

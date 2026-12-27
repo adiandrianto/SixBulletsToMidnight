@@ -8,7 +8,7 @@
 [sub_resource type="Resource" id="Resource_7kwuv"]
 script = ExtResource("4_tht2e")
 kind = 1
-chapter_id = &"chapter_06"
+chapter_id = &"chapter_04"
 
 [sub_resource type="Resource" id="Resource_jfacn"]
 script = ExtResource("5_gwk1j")

@@ -194,15 +194,21 @@ func set_packed_quantity(bullet: BulletDefinition, quantity: int) -> void:
 func packed_quantity(bullet: BulletDefinition) -> int:
 	return maxi(0, copies_of(bullet) - held_back.get(bullet.id, 0))
 
+## Rounds in the bandolier, or the ones waiting in town. Among copies of the same
+## round the least engraved wait in town, so a paid engraving is always packed.
 func loadout_rounds(in_town := false) -> Array[BulletDefinition]:
 	var remaining := held_back.duplicate()
+	var reserved := {}
+	for level in MAX_ENGRAVING + 1:
+		for i in pouch.size():
+			var id := pouch[i].id
+			if engraving(pouch[i]) == level and remaining.get(id, 0) > 0:
+				remaining[id] -= 1
+				reserved[i] = true
 	var rounds: Array[BulletDefinition] = []
-	for bullet in pouch:
-		var reserved: bool = remaining.get(bullet.id, 0) > 0
-		if reserved:
-			remaining[bullet.id] -= 1
-		if reserved == in_town:
-			rounds.append(bullet)
+	for i in pouch.size():
+		if reserved.has(i) == in_town:
+			rounds.append(pouch[i])
 	return rounds
 
 func remove_owned_round(index: int) -> void:
@@ -233,6 +239,13 @@ var new_revolver_ids := PackedStringArray()
 var shop_stock: Array[AmmunitionOffer] = []
 var money := 0
 var money_earned := 0
+## Max HP lent by the Doctor after several defeats in this chapter (EconomyData,
+## Retry help). Already part of max_hp; handed back when the chapter's boss falls.
+var chapter_help := 0
+## Set when this retry brought the Doctor's help: the town shows a note once.
+var help_note := false
+## Set on a defeat when the next retry brings the Doctor's help.
+var help_next := false
 var economy: EconomyData
 var xp_encounters := 0
 var xp_breakdown: Dictionary[String, int] = {}

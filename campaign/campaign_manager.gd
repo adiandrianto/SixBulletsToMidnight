@@ -348,6 +348,21 @@ func unfinished_chapter() -> ChapterData:
 func is_final_chapter(chapter: ChapterData) -> bool:
 	return chapter != null and find_chapter(chapter.next_chapter_id) == null
 
+## Counts a defeat against the chapter checkpoint, so it survives closing the
+## game. Returns true when the next retry brings the Doctor's help.
+func record_chapter_defeat(economy: EconomyData) -> bool:
+	var entry := data.campaign.chapter_checkpoint
+	if entry.is_empty():
+		return false
+	entry["deaths"] = int(entry.get("deaths", 0)) + 1
+	return help_due(entry, economy)
+
+func help_due(entry: Dictionary, economy: EconomyData) -> bool:
+	if economy.retry_help_deaths <= 0 or economy.retry_help_max_hp <= 0:
+		return false
+	var given := int(entry.get("help", 0)) / economy.retry_help_max_hp
+	return given < economy.retry_help_times and int(entry.get("deaths", 0)) >= economy.retry_help_deaths * (given + 1)
+
 ## Counts a retry from the chapter checkpoint as a new attempt.
 func count_attempt() -> void:
 	data.profile.total_attempts = mini(GameLimits.MAX_SAFE_INT, data.profile.total_attempts + 1)

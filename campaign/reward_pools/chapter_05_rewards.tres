@@ -32,8 +32,11 @@
 [ext_resource type="Resource" uid="uid://dkupinvsf1fvo" path="res://trinkets/bandolier.tres" id="29_gc4r1"]
 [ext_resource type="Resource" uid="uid://vmi5vd6p5si4" path="res://data/bullets/loaded.tres" id="ammo_loaded"]
 [ext_resource type="Resource" uid="uid://bj5mqg4uv2a61" path="res://data/bullets/phantom.tres" id="ammo_phantom"]
+[ext_resource type="Resource" uid="uid://yetaosw3gb8s" path="res://data/bullets/wilder.tres" id="ammo_wilder"]
+[ext_resource type="Resource" uid="uid://cms4a3bpqe1g8" path="res://data/bullets/poison+.tres" id="ammo_acid"]
+[ext_resource type="Resource" uid="uid://dx27m5sjhnu32" path="res://data/bullets/burn+.tres" id="ammo_incendiary"]
 
 [resource]
 script = ExtResource("16_vmyir")
-ammunition = Array[ExtResource("1_0ot14")]([ExtResource("2_i4x62"), ExtResource("3_x8ykq"), ExtResource("4_2l7qc"), ExtResource("5_87clp"), ExtResource("6_b5uej"), ExtResource("7_f7enc"), ExtResource("8_1x1wo"), ExtResource("9_sfdoq"), ExtResource("10_21g3f"), ExtResource("11_fo4ys"), ExtResource("12_udpf6"), ExtResource("13_8732v"), ExtResource("14_shgiq"), ExtResource("15_wrpip"), ExtResource("ammo_loaded"), ExtResource("ammo_phantom")])
+ammunition = Array[ExtResource("1_0ot14")]([ExtResource("2_i4x62"), ExtResource("3_x8ykq"), ExtResource("4_2l7qc"), ExtResource("5_87clp"), ExtResource("6_b5uej"), ExtResource("7_f7enc"), ExtResource("8_1x1wo"), ExtResource("9_sfdoq"), ExtResource("10_21g3f"), ExtResource("11_fo4ys"), ExtResource("12_udpf6"), ExtResource("13_8732v"), ExtResource("14_shgiq"), ExtResource("15_wrpip"), ExtResource("ammo_loaded"), ExtResource("ammo_phantom"), ExtResource("ammo_wilder"), ExtResource("ammo_acid"), ExtResource("ammo_incendiary")])
 trinkets = Array[ExtResource("17_l00hw")]([ExtResource("18_xcjsw"), ExtResource("20_axos6"), ExtResource("22_keslb"), ExtResource("23_rkj75"), ExtResource("24_qj012"), ExtResource("item_horseshoe"), ExtResource("item_coin"), ExtResource("item_ledger"), ExtResource("item_second_chance"), ExtResource("26_ef25s"), ExtResource("27_ems40"), ExtResource("28_q3o1o"), ExtResource("29_gc4r1")])

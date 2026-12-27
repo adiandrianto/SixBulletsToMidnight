@@ -117,7 +117,12 @@ grow_vertical = 2
 texture = ExtResource("card_icon")
 stretch_mode = 3
 
-[node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1683251405]
+[node name="Heading" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/Heading" unique_id=1683251405]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -125,18 +130,18 @@ text = "Engraving"
 clip_text = true
 text_overrun_behavior = 3
 
-[node name="RarityBadge" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=51107819]
+[node name="RarityBadge" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/Heading" unique_id=51107819]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 10
+size_flags_horizontal = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_gnmpg")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/RarityBadge" unique_id=1909950960]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/Heading/RarityBadge" unique_id=1909950960]
 layout_mode = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_right = 4
 
-[node name="RarityLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/RarityBadge/MarginContainer" unique_id=1375020152]
+[node name="RarityLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/Heading/RarityBadge/MarginContainer" unique_id=1375020152]
 unique_name_in_owner = true
 layout_mode = 2
 text = "GUNSMITH"
@@ -170,7 +175,7 @@ theme_override_font_sizes/font_size = 8
 text = "Engrave Attack, Guard or Recovery round: +1 value. Up to +2 per round."
 autowrap_mode = 3
 text_overrun_behavior = 3
-max_lines_visible = 2
+max_lines_visible = 3
 
 [node name="ActionBar" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=176481651]
 unique_name_in_owner = true

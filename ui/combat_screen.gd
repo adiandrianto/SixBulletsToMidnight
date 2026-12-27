@@ -136,6 +136,8 @@ var golden_feedback: GoldenShotFeedback
 @onready var player_bar: TextureProgressBar = %PlayerBar
 @onready var enemy_bar: TextureProgressBar = %EnemyBar
 @onready var fire: Button = %Fire
+## Last turn that opened with the bell (see toll_when_due).
+var tolled_turn := -1
 @onready var weapon_sfx: Node = (UiSfx as Sfx).create_weapon_players(self)
 @onready var spin_sfx: AudioStreamPlayer = weapon_sfx.get_node("SpinSfx")
 @onready var hand_animation: AnimationPlayer = $AnimationPlayer
@@ -312,6 +314,9 @@ func _ready() -> void:
 	duel.target_required.connect(volley.pause_for_target)
 	# A boss rising into its next phase takes that phase's look at once.
 	duel.enemy_phase_changed.connect(enemy_sprites.reset)
+	# Midnight's bell: once when the blow is due this turn, again when it lands.
+	duel.state_changed.connect(toll_when_due)
+	duel.named_move_resolved.connect(func(_title: String) -> void: UiSfx.play(&"midnight_bell"))
 	seed_source.randomize()
 	if contract_enemy:
 		duel.max_hp = contract_max_hp
@@ -408,6 +413,7 @@ func launch_group(enemies: Array[EnemyDefinition], health: int, seed_value: int)
 	cylinder_art.texture = duel.revolver.cylinder_art if duel.revolver.cylinder_art else preload("res://assets/cylinder_only.png")
 	trick_feedback.clear()
 	result_id += 1
+	tolled_turn = -1
 	result_pending = false
 	result_revealed = false
 	Music.start_combat(self)
@@ -608,6 +614,12 @@ var post_fx: NoirPostProcess:
 func flash_post_fx(player_target: bool, _absorbed: int, loss: int) -> void:
 	if player_target and post_fx:
 		post_fx.flash_hurt(loss, duel.max_hp)
+
+func toll_when_due(_state: Duel.State = Duel.State.PLAYER_PREPARATION) -> void:
+	if duel.state != Duel.State.PLAYER_PREPARATION or duel.turn == tolled_turn or duel.focus == null or duel.focus.turns_to_named_move() != 0:
+		return
+	tolled_turn = duel.turn
+	UiSfx.play(&"midnight_bell")
 
 ## Status ticks emit damage_resolved first; this recolours that flash.
 func flash_post_fx_status(player_target: bool, status: StringName, loss: int) -> void:

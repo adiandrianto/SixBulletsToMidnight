@@ -6,6 +6,7 @@ extends PanelContainer
 @onready var icon: TextureRect = $Content/Value/Icon
 @onready var value: Label = $Content/Value/Amount
 @onready var action: Label = $Content/Value/Action
+@onready var note: Label = $Content/Note
 @onready var focus_tooltip: PopupPanel = $FocusTooltip
 @onready var focus_details: Label = $FocusTooltip/Details
 var data: EnemyIntentData
@@ -22,6 +23,8 @@ func display(item: EnemyIntentData) -> void:
 
 	value.text = item.value_text()
 	action.text = item.title().to_upper()
+	note.text = item.note
+	note.visible = not item.note.is_empty()
 	tooltip_text = "%s %s - %s\n%s" % [item.title(), value.text, item.timing_text(), item.details]
 	focus_details.text = tooltip_text
 	var next := "%d:%d:%d:%d" % [item.category, item.amount, item.hits, item.timing]

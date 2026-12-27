@@ -139,7 +139,7 @@ func chapter_data() -> void:
 		ordered.sort()
 		check(thresholds == ordered and chapter.regular_limit == ordered.back(), "%s elite thresholds are cumulative" % chapter.id)
 	var C := BulletDefinition.Rarity
-	check(chapters.map(func(c: ChapterData) -> int: return c.max_ammunition_rarity) == [C.COMMON, C.UNCOMMON, C.UNCOMMON, C.RARE, C.RARE, C.RARE], "Rarity ceilings by chapter")
+	check(chapters.map(func(c: ChapterData) -> int: return c.max_ammunition_rarity) == [C.UNCOMMON, C.UNCOMMON, C.UNCOMMON, C.RARE, C.RARE, C.RARE], "Rarity ceilings by chapter")
 	var status := [BulletDefinition.Category.POISON, BulletDefinition.Category.BURN]
 	for i in 6:
 		var blocked := status.all(func(cat: int) -> bool: return cat in chapters[i].restricted_ammunition_categories)
@@ -316,14 +316,15 @@ func reward_limits() -> void:
 	var run := runs.data
 	check("3" in run.eligible_ammunition_ids and "11" in run.eligible_ammunition_ids, "Rare and status rounds are permanently unlocked")
 	var chapter := run.chapter
-	var allowed := func(b: BulletDefinition) -> bool: return b.rarity == BulletDefinition.Rarity.COMMON and b.category not in [BulletDefinition.Category.POISON, BulletDefinition.Category.BURN]
+	# Elites, the boss and the Gunsmith may offer Uncommon rounds; regular bounties stay Common.
+	var allowed := func(b: BulletDefinition) -> bool: return b.rarity <= BulletDefinition.Rarity.UNCOMMON and b.category not in [BulletDefinition.Category.POISON, BulletDefinition.Category.BURN]
 	check(runs.campaign.collection.campaign_ammunition(chapter, run.eligible_ammunition_ids).all(allowed), "Chapter 1 reward pool respects its limits")
 	for i in 30:
 		for bullet in AmmunitionRewards.draw(runs.rng, null, runs.campaign.collection.campaign_ammunition(chapter, run.eligible_ammunition_ids), 3, chapter):
-			check(allowed.call(bullet), "Chapter 1 reward offer is Common and non-status")
+			check(allowed.call(bullet) and bullet.rarity == BulletDefinition.Rarity.COMMON, "Chapter 1 reward offer is Common and non-status")
 		runs.refresh_shop_stock()
 		for offer in run.shop_stock:
-			check(allowed.call(offer.bullet), "Chapter 1 Gunsmith offer is Common and non-status")
+			check(allowed.call(offer.bullet), "Chapter 1 Gunsmith offer is never Rare or status")
 	var ch4 := runs.campaign.find_chapter(&"chapter_04")
 	check(runs.campaign.collection.campaign_ammunition(ch4, run.eligible_ammunition_ids).any(func(b: BulletDefinition) -> bool: return b.rarity == BulletDefinition.Rarity.RARE), "Chapter 4 offers Rare rounds")
 	await close(runs)

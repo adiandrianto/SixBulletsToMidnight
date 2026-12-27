@@ -53,6 +53,8 @@ var rng := RandomNumberGenerator.new()
 var tutorial_coach: CampaignTutorial
 ## Shows the "tutorial complete" note at the next town.
 var tutorial_done_note := false
+## The retry being restored just earned the Doctor's help (see retry_chapter).
+var retry_helped := false
 ## The screen currently shown (see ScreenRouter).
 var current: Node:
 	get: return router.current if router else null
@@ -150,7 +152,10 @@ func show_town() -> void:
 		generate_offers()
 	router.open(TOWN, Callable(), bind_town)
 	checkpoint()
-	if data.tutorial:
+	if data.help_note:
+		data.help_note = false
+		tutorial().doctor_help_note(data.chapter_help)
+	elif data.tutorial:
 		tutorial().town_note(data.regular_bounty_wins, false)
 	elif tutorial_done_note:
 		tutorial_done_note = false
@@ -245,12 +250,20 @@ func campaign_trinket(chapter: ChapterData) -> TrinketData:
 
 
 ## Boss reward: Uncommon rounds (Rare from chapter 4) or a random trinket.
+## The first boss offers two trinkets, so the first one is a real choice.
 func boss_choices(chapter: ChapterData) -> Array[RewardChoice]:
 	var number := chapter_number(chapter)
 	var pool := data.addable(campaign.collection.campaign_ammunition(chapter, data.eligible_ammunition_ids))
-	var choices := RewardChoice.from_bullets(AmmunitionRewards.draw_by_rarity(rng, pool, RewardRules.BOSS_AMMO, RewardRules.boss_rare_chance(number)))
-	var trinket := campaign_trinket(chapter)
-	if trinket:
+	var trinkets: Array[TrinketData] = []
+	var owned := data.owned_trinkets.duplicate()
+	for i in RewardRules.boss_trinkets(number):
+		var trinket := TrinketManager.campaign_draw(rng, campaign.collection.campaign_trinkets(chapter, data.eligible_trinket_ids), owned)
+		if trinket:
+			trinkets.append(trinket)
+			owned.append(trinket.id)
+	var rounds := RewardRules.boss_ammo(trinkets.size())
+	var choices := RewardChoice.from_bullets(AmmunitionRewards.draw_by_rarity(rng, pool, rounds, RewardRules.boss_rare_chance(number)))
+	for trinket in trinkets:
 		choices.append(RewardChoice.item(trinket))
 	return choices
 
@@ -708,7 +721,9 @@ func continue_campaign() -> Error:
 
 
 ## Restores the chapter checkpoint: that moment's Money, HP, inventory and
-## progress. Hunt XP, Hunt Rank and unlocks stay as they are now, and encounters
+## progress. The luck is new each time: bounties, shop stock and fights are
+## rolled again. After several defeats in the chapter the Doctor lends Max HP.
+## Hunt XP, Hunt Rank and unlocks stay as they are now, and encounters
 ## already paid in this Campaign pay no XP again.
 func retry_chapter() -> Error:
 	var entry := campaign.data.campaign.chapter_checkpoint
@@ -718,10 +733,32 @@ func retry_chapter() -> Error:
 		return ERR_BUSY
 	if not activate_campaign():
 		return FAILED
-	campaign.data.campaign.checkpoint = entry.duplicate(true)
 	campaign.count_attempt()
+	reroll_entry(entry)
+	var helped := campaign.help_due(entry, economy)
+	if helped:
+		entry["help"] = int(entry.get("help", 0)) + economy.retry_help_max_hp
+		entry.max_hp = int(entry.get("max_hp", duel_config.max_hp)) + economy.retry_help_max_hp
+		entry.hp = int(entry.hp) + economy.retry_help_max_hp
+	retry_helped = helped
+	campaign.data.campaign.checkpoint = entry.duplicate(true)
+	campaign.data.emit_changed()
 	resume_campaign()
 	return OK if is_active() else FAILED
+
+
+## Gives a chapter entry fresh luck. Derived from the previous seed, so quitting
+## and continuing after a retry still shows the same bounties and stock.
+func reroll_entry(entry: Dictionary) -> void:
+	var fresh := RandomNumberGenerator.new()
+	fresh.seed = hash("%s/%d" % [entry.rng, campaign.data.profile.total_attempts])
+	# Neighbouring seeds start with near-identical rolls; step past them.
+	for i in 8:
+		fresh.randi()
+	entry.rng = str(fresh.state)
+	entry.offers = []
+	entry.objectives = {}
+	entry["reroll"] = true
 
 
 ## Back to the Hideout without losing anything: the town is checkpointed and
@@ -850,7 +887,7 @@ func sound(ok: bool, cue: StringName = &"") -> bool:
 func refresh_shop_trinket() -> void:
 	# The Gunsmith sells unlocked items only: buying never unlocks anything.
 	var pool := TrinketManager.ITEMS.values().filter(
-		func(item: TrinketData) -> bool: return String(item.id) in data.eligible_trinket_ids)
+		func(item: TrinketData) -> bool: return String(item.id) in data.eligible_trinket_ids and (data.stand or campaign.collection.chapter_allows(item, data.chapter)))
 	if data.stand:
 		data.shop_trinket = TrinketManager.random_unowned(data, rng, pool)
 	else:
@@ -885,6 +922,7 @@ func fit_bandolier() -> void:
 func open_gunsmith(shop: Gunsmith) -> void:
 	shop.display(data, selection_allowed)
 	shop.purchase_requested.connect(try_buy_selection.bind(shop))
+	shop.engraving_requested.connect(try_buy_engraving.bind(shop))
 
 
 ## The gunsmith only acts while it is the open service of the town currently shown.
@@ -936,6 +974,19 @@ func try_buy_selection(offers: Array[AmmunitionOffer], trinket: bool, shop: Guns
 	fit_bandolier()
 	refresh_town()
 	return sound(true, &"trinket_purchase" if trinket and offers.is_empty() else &"purchase")
+
+
+func can_buy_engraving(slot: int) -> bool:
+	return slot in data.engravable_slots() and can_pay(economy.engraving_price)
+
+
+## Engraves the round in this pouch slot for money: the same +1 as the reward card.
+func try_buy_engraving(slot: int, shop: Gunsmith) -> bool:
+	if not active_shop(shop) or not can_buy_engraving(slot) or not pay(economy.engraving_price):
+		return sound(false)
+	data.engrave(slot)
+	refresh_town()
+	return sound(true, &"purchase")
 
 
 func can_buy_trinket() -> bool:
@@ -1180,6 +1231,10 @@ func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition],
 				data.showdown_roster_ids.clear()
 				data.lieutenants = next.lieutenant_pool.duplicate()
 				data.offers_generated = false
+				# The Doctor's help was for the chapter just finished.
+				data.max_hp -= data.chapter_help
+				data.chapter_help = 0
+				health = mini(health, data.max_hp)
 				# Beating a boss always raises max HP (and heals as much).
 				data.max_hp += RewardRules.BOSS_MAX_HP
 				set_hp(mini(data.max_hp, health + RewardRules.BOSS_MAX_HP))
@@ -1200,6 +1255,8 @@ func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition],
 			return
 	set_hp(health)
 	data.status = RunData.Status.VICTORY if won else RunData.Status.DEFEAT
+	if not won:
+		data.help_next = campaign.record_chapter_defeat(economy)
 	close_run(not won)
 	campaign.resolving_encounter = false
 	run_finished.emit(data)
@@ -1350,7 +1407,7 @@ func run_snapshot(pending: Dictionary, encounter: StringName) -> Dictionary:
 		"pouch": data.pouch.map(func(b: BulletDefinition): return str(b.id)), "engravings": data.engraving_levels(), "tutorial": data.tutorial,
 		"reserved_ammo": data.loadout_rounds(true).map(func(b: BulletDefinition): return str(b.id)),
 		"assigned_elites": true, "lieutenants": data.lieutenants.map(func(target: BountyData): return target.id),
-		"campaign_trick_progression": data.campaign_trick_progression,
+		"campaign_trick_progression": data.campaign_trick_progression, "help": data.chapter_help,
 		"combos": data.combo_activations, "new_tricks": data.new_trick_ids, "new_ammo": data.new_ammunition_ids,
 		"ranks": data.ranks_gained.map(func(rank: HunterRankData): return rank.id),
 		"revolver": data.revolver.id, "tricks": data.starting_tricks.map(func(t: TrickDefinition): return t.get_id()),
@@ -1413,6 +1470,9 @@ func resume_campaign() -> void:
 func restore_run(state: Dictionary, chapter: ChapterData, stand: LastStandRun = null) -> void:
 	data = RunData.new()
 	data.stand = stand
+	data.chapter_help = int(state.get("help", 0))
+	data.help_note = retry_helped
+	retry_helped = false
 	if stand:
 		data.boss_completed = bool(state.stand.get("boss_completed", false))
 	data.chapter = chapter
@@ -1491,7 +1551,8 @@ func restore_run(state: Dictionary, chapter: ChapterData, stand: LastStandRun = 
 		data.set_packed_quantity(bullet, data.packed_quantity(bullet) + 1)
 	if data.pouch.size() < BountyRun.MIN_POUCH:
 		data.pouch.append_array(DuelCatalog.starting_pouch().slice(data.pouch.size(), BountyRun.MIN_POUCH))
-	for row: Array in state.stock:
+	var reroll := bool(state.get("reroll", false)) and not stand
+	for row: Array in ([] if reroll else state.stock):
 		var offer := AmmunitionOffer.new()
 		offer.bullet = DuelCatalog.bullet_by_id(row[0])
 		if not offer.bullet:
@@ -1501,7 +1562,9 @@ func restore_run(state: Dictionary, chapter: ChapterData, stand: LastStandRun = 
 		data.shop_stock.append(offer)
 	data.shop_trinket = TrinketManager.ITEMS.get(StringName(state.shop_item))
 	data.shop_trinket_sold = state.sold
-	if not stand and not data.shop_trinket_sold and data.shop_trinket and data.shop_trinket.id in data.owned_trinkets:
+	if reroll:
+		refresh_shop_stock()
+	elif not stand and not data.shop_trinket_sold and data.shop_trinket and data.shop_trinket.id in data.owned_trinkets:
 		refresh_shop_trinket()
 	bind_wallet()
 	if not stand:

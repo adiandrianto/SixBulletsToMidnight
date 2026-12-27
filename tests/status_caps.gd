@@ -47,13 +47,15 @@ func _ready() -> void:
 		trinket.rarity = rarity
 		check(economy.price_of_trinket(trinket) == expected[rarity], "Trinket price by rarity: $%d" % expected[rarity])
 	check(economy.price_of_trinket(null) == 0, "No trinket costs nothing")
-	# Later chapters hit harder through damage_bonus_percent, Vane excepted.
+	# Later chapters hit harder through damage_bonus_percent, the final boss included. Chapter 4 eases new players in.
 	var marshal := load("res://data/bosses/marshal_of_ash/marshal_of_ash.tres") as EnemyDefinition
-	check(marshal.damage_bonus_percent == 12 and marshal.scaled_amount(EnemyAction.Type.ATTACK, 9) == 10 and marshal.scaled_amount(EnemyAction.Type.BLOCK, 10) == 10,
+	check(marshal.damage_bonus_percent == 0, "Chapter 4 has no damage bonus")
+	var crowe := load("res://data/bosses/pale_deputy/pale_deputy.tres") as EnemyDefinition
+	check(crowe.damage_bonus_percent == 12 and crowe.scaled_amount(EnemyAction.Type.ATTACK, 9) == 10 and crowe.scaled_amount(EnemyAction.Type.BLOCK, 10) == 10,
 		"Damage bonus raises Attack (9 -> 10) and leaves Block alone")
-	check(marshal.scaled_amount(EnemyAction.Type.COUNTER, 6) == 7, "Damage bonus raises Counter (6 -> 7)")
+	check(crowe.scaled_amount(EnemyAction.Type.COUNTER, 6) == 7, "Damage bonus raises Counter (6 -> 7)")
 	var vane := load("res://data/bosses/final_undertaker/final_undertaker.tres") as EnemyDefinition
-	check(vane.damage_bonus_percent == 0, "Tobias Vane keeps his damage")
+	check(vane.damage_bonus_percent == 35, "Tobias Vane hits harder than anyone else")
 	var early := load("res://data/enemies/chapter 3/silver_tongue.tres") as EnemyDefinition
 	check(early.damage_bonus_percent == 0, "Chapter 3 enemies are unchanged")
 	print("Status caps: %d checks, %d failures" % [checks, failures])

@@ -264,6 +264,12 @@ func can_discover(item: Resource, chapter: ChapterData) -> bool:
 	var here := chapter_index(chapter.id)
 	return gate < 0 or (here >= gate)
 
+## False while a chapter is earlier than the item's minimum chapter.
+func chapter_allows(item: Resource, chapter: ChapterData) -> bool:
+	var gate := chapter_index(rule_for(item).minimum_chapter_id)
+	var here := chapter_index(chapter.id) if chapter else -1
+	return gate < 0 or here < 0 or here >= gate
+
 ## Campaign reward candidates for a chapter. run_unlocked is the run's snapshot
 ## of permanent unlocks (taken at run start); locked items join only through Discovery.
 func campaign_rewards(kind: Kind, chapter: ChapterData, run_unlocked: PackedStringArray) -> Array:

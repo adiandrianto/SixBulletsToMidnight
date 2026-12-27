@@ -34,6 +34,8 @@ signal target_changed(index: int)
 signal target_required
 ## A boss with a next phase fell and rose again as a new definition.
 signal enemy_phase_changed(index: int)
+## A signature move (EnemyAction.title, such as Midnight) just struck.
+signal named_move_resolved(title: String)
 
 enum State { COMBAT_START, TURN_START, PLAYER_PREPARATION, SELECT_SKILL_TARGET, SPINNING, SHOT_RESOLUTION, COMBO_RESOLUTION, ENEMY_TURN, TURN_END, VICTORY, DEFEAT }
 
@@ -308,6 +310,8 @@ func reset_encounter() -> void:
 		foe.status = DuelStatuses.new()
 		foe.intent = 0
 		foe.selected_turn = -1
+		foe.pattern_step = 0
+		foe.combos_taken = 0
 		foe.resolved_intent_turn = 0
 	previous = null
 	debug_next_chamber = -1
@@ -574,6 +578,9 @@ func activate_combo(candidate: ComboResolver.MatchResult) -> void:
 		return
 	phase(State.COMBO_RESOLUTION)
 	resolved_combo = candidate.combo
+	var struck := targeted_enemy()
+	if struck:
+		struck.combos_taken += 1
 	COMBO_EFFECTS.apply(self, candidate.combo, candidate.shot, candidate.middle)
 	pay_contributing_jackpots(candidate)
 	if trinkets.available(&"horseshoe", turn) and rng.randf() < 0.33:
@@ -740,7 +747,8 @@ func resolve_enemy_intent(foe: EnemyCombatant, effect_index: int = 0) -> void:
 	var action := foe.action(effect_index)
 	var amount := intent_amount_for(foe, effect_index)
 	var hits := foe.hit_count(effect_index)
-	log_event("%s · %s %d × %d" % [foe.definition.title, EnemyDefinition.Action.keys()[action].capitalize(), amount, hits])
+	var move: String = foe.named_move() if effect_index == 0 and foe.turns_to_named_move() == 0 else EnemyDefinition.Action.keys()[action].capitalize()
+	log_event("%s · %s %d × %d" % [foe.definition.title, move, amount, hits])
 	match action:
 		EnemyDefinition.Action.BLOCK:
 			foe.block += amount
@@ -753,7 +761,10 @@ func resolve_enemy_intent(foe: EnemyCombatant, effect_index: int = 0) -> void:
 			jam_chambers(amount, foe)
 		EnemyDefinition.Action.ATTACK:
 			for hit in hits:
-				hurt_player(amount)
+				var taken := hurt_player(amount)
+				if foe.selected_effects[effect_index].drain and taken > 0:
+					foe.hp = mini(foe.definition.max_hp, foe.hp + taken)
+					log_event("%s drains %d HP." % [foe.definition.title, taken])
 				if player_status.counter:
 					counter_triggered.emit()
 					hurt_enemy(foe, player_status.counter)
@@ -761,6 +772,8 @@ func resolve_enemy_intent(foe: EnemyCombatant, effect_index: int = 0) -> void:
 				if hp == 0 or foe.hp == 0:
 					break
 	enemy_action_resolved.emit(action, amount, hits)
+	if effect_index == 0 and foe.turns_to_named_move() == 0:
+		named_move_resolved.emit(foe.named_move())
 
 
 ## Compatibility form for the focused enemy.
@@ -786,12 +799,10 @@ func apply_enemy_support(action: EnemyDefinition.Action, amount: int, foe: Enemy
 func advance_phase(foe: EnemyCombatant) -> void:
 	var previous := foe.definition
 	var next := previous.next_phase
-	foe.definition = next
-	foe.selected_turn = -1
 	foe.hp = next.max_hp
 	foe.block = 0
 	foe.status = DuelStatuses.new()
-	foe.select_action(turn, rng)
+	foe.enter_phase(next, turn, rng)
 	foe.resolved_intent_turn = 0
 	log_event(next.phase_line if not next.phase_line.is_empty() else "%s rises again as %s." % [previous.title, next.title])
 	enemy_phase_changed.emit(foe.index)
@@ -804,7 +815,16 @@ func attack_bonus_for(foe: EnemyCombatant, effect_index: int = 0) -> int:
 
 
 func intent_amount_for(foe: EnemyCombatant, effect_index: int = 0) -> int:
-	return foe.base_amount(effect_index) + attack_bonus_for(foe, effect_index) if foe else 0
+	if foe == null:
+		return 0
+	return maxi(0, foe.base_amount(effect_index) + attack_bonus_for(foe, effect_index) - combo_relief_for(foe, effect_index))
+
+
+## How much this turn's combos have taken off an attack that combos weaken.
+func combo_relief_for(foe: EnemyCombatant, effect_index: int = 0) -> int:
+	if foe == null or foe.selected_effects.is_empty() or foe.action(effect_index) != EnemyDefinition.Action.ATTACK:
+		return 0
+	return foe.selected_effects[effect_index].combo_weakens * foe.combos_taken
 
 
 # --- Tricks ------------------------------------------------------------------------------

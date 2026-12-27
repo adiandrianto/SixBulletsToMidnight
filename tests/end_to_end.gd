@@ -221,7 +221,14 @@ func campaign_journey() -> void:
 	await fight(regular(), true)
 	await fight(regular(), true)
 	check(profile().hunter_xp == xp_paid, "Replayed checkpoint encounters pay no XP")
-	check([profile().unlocked_ammunition_ids, profile().unlocked_trinket_ids, profile().unlocked_trick_ids, profile().unlocked_revolver_ids] == unlocks and profile().first_clear_bonus_chapter_ids == bonuses, "No duplicate permanent rewards on retry")
+	# A retry rolls new rewards, so it may discover something new, but never repeats one.
+	var now := [profile().unlocked_ammunition_ids, profile().unlocked_trinket_ids, profile().unlocked_trick_ids, profile().unlocked_revolver_ids]
+	for i in now.size():
+		var unique := {}
+		for id: String in now[i]:
+			unique[id] = true
+		check(unique.size() == now[i].size() and unique.has_all(Array(unlocks[i])), "No duplicate permanent rewards on retry (%d)" % i)
+	check(now[2] == unlocks[2] and profile().first_clear_bonus_chapter_ids == bonuses, "Tricks and first-clear bonuses are not paid again")
 	# Restart the application mid-chapter.
 	await relaunch()
 	(hideout().get_node("%StartHunt") as Button).pressed.emit()

@@ -17,6 +17,7 @@ const SKIPPED := "tutorial_skipped"
 const COMPLETE := "tutorial_complete"
 const STATUS_COMPLETE := "tutorial_status_complete"
 const STATUS_FIGHT := &"snakebite"
+const HELP_NOTE := &"doctor_help"
 ## Prefix of the per-lesson milestones, so a retried chapter skips seen lessons.
 const SEEN := "tutorial/"
 ## Contract IDs of the three tutorial fights, in order.
@@ -222,7 +223,7 @@ func _status_lessons() -> Array[TutorialLesson]:
 			.pointing(func() -> Control: return combat.player_bar),
 		TutorialLesson.make(&"burn_tick", "You're burning: the ember glow at the screen's edge and the orange part of your health bar show what Burn will take. Three Recovery rounds in a row trigger Miracle Cure, restoring 6 HP and clearing all negative statuses.", func() -> bool: return _prep() and burn_ticked, true) \
 			.pointing(func() -> Control: return combat.player_bar),
-		TutorialLesson.make(&"fire_round", "Your Fire Round burns the enemy the same way. A Focus Round followed by two Fire Rounds triggers Ignition for 2 extra Burn.", func() -> bool: return _prep() and _loaded_index(Category.BURN) >= 0) \
+		TutorialLesson.make(&"fire_round", "Your Fire Round burns the enemy the same way. A Focus Round followed by two Fire Rounds triggers Ignition for 4 extra Burn.", func() -> bool: return _prep() and _loaded_index(Category.BURN) >= 0) \
 			.when_available() \
 			.pointing(func() -> Control: return _chamber_control(_loaded_index(Category.BURN))) \
 			.until(_next_turn),
@@ -310,6 +311,12 @@ func reward_note(wins: int) -> void:
 func trick_unlock_note() -> void:
 	detach()
 	_note(&"trick_unlock", "New Trick unlocked! Open Loadout > Tricks to swap abilities. Quick Load always stays equipped.")
+
+
+## The Doctor's help after several defeats. Shown even with the tutorial skipped.
+func doctor_help_note(max_hp: int) -> void:
+	detach()
+	_present(TutorialLesson.make(HELP_NOTE, "The Doctor: \"You keep crawling back in here. Take this, on the house.\" +%d Max HP until this chapter's boss falls." % max_hp, func() -> bool: return true, true))
 
 
 ## A note in town, by tutorial progress: wins so far, and whether it is done.
@@ -405,7 +412,7 @@ func _present(lesson: TutorialLesson) -> void:
 	prompt.show()
 	_skip_armed = false
 	skip_button.text = "Skip tutorial"
-	skip_button.visible = lesson.id != &"done"
+	skip_button.visible = lesson.id not in [&"done", HELP_NOTE]
 	_point(lesson)
 	if is_instance_valid(combat):
 		combat.refresh()

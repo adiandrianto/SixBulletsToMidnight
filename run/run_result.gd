@@ -70,7 +70,9 @@ func show_campaign_run(data: RunData, won: bool) -> void:
 	%DefeatedBy.text = "%s  -  Defeated by  %s" % [data.chapter.display_name, opponent(data)]
 	show_signature(data)
 	%Retry.text = "Retry Chapter"
-	%Retry.tooltip_text = "Restart %s from its checkpoint: Money, HP and inventory as the chapter began." % data.chapter.display_name
+	%Retry.tooltip_text = "Restart %s from its checkpoint: Money, HP and inventory as the chapter began, with new bounties and stock." % data.chapter.display_name
+	if data.help_next:
+		%DefeatedBy.text += "\nThe Doctor will help on your next try: +%d Max HP this chapter." % data.economy.retry_help_max_hp
 	focus_target = %Return if won else %Retry
 
 ## Chapter 6 complete: the Campaign summary and what it unlocked for good.
@@ -149,8 +151,9 @@ static func progression_summary(data: RunData, limit := 3) -> String:
 	if not data.ranks_gained.is_empty():
 		parts.append("Rank %s" % data.ranks_gained.back().display_name)
 	var names := PackedStringArray()
-	if "steady_hand" in data.new_trick_ids:
-		names.append("Steady Hand")
+	# The last boss's Trick is the headline of a finished Campaign.
+	if "reverse_spin" in data.new_trick_ids:
+		names.append("Reverse Spin")
 	for pair: Array in [[Collection.Kind.AMMUNITION, data.new_ammunition_ids], [Collection.Kind.TRINKET, data.new_trinket_ids],
 			[Collection.Kind.REVOLVER, data.new_revolver_ids], [Collection.Kind.TRICK, data.new_trick_ids]]:
 		for id: String in pair[1]:

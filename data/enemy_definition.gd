@@ -19,6 +19,11 @@ enum Tier { NORMAL, ELITE, BOSS }
 ## Slot this enemy always opens with on turn 1 (an intro move, such as
 ## Snakebite's Poison). -1 picks turn 1 at random like every other turn.
 @export var opening_action := -1
+## Plays the slots in order and repeats, instead of picking one at random, so
+## the player can learn and plan around the pattern. Rising into a phase never
+## uses up its first slot: put a Block, Counter or Jam there and the turn of the
+## change is a breather.
+@export var fixed_order := false
 ## Runtime Veteran bonuses by slot; shared EnemyAction resources stay reusable.
 var action_amount_bonuses: Array[int] = []
 ## Raises this enemy's Attack and Counter values by this percent, rounded

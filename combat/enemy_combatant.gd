@@ -16,6 +16,10 @@ var selected_turn := -1
 var resolved_intent_turn := 0
 var selected_effects: Array[EnemyActionEffect] = []
 var resolved_effects: Dictionary[int, bool] = {}
+## Next slot of a fixed_order enemy.
+var pattern_step := 0
+## Combos landed on this enemy this turn (see EnemyActionEffect.combo_weakens).
+var combos_taken := 0
 
 var alive: bool:
 	get: return hp > 0
@@ -37,8 +41,13 @@ func select_action(turn: int, rng: RandomNumberGenerator) -> void:
 		return
 	selected_turn = turn
 	resolved_effects.clear()
+	combos_taken = 0
 	var count := definition.actions.size()
-	intent = rng.randi_range(0, count - 1) if count > 1 else 0
+	if definition.fixed_order and count > 0:
+		intent = pattern_step % count
+		pattern_step += 1
+	else:
+		intent = rng.randi_range(0, count - 1) if count > 1 else 0
 	# The draw above still happens, so an opening move leaves later turns' rolls unchanged.
 	if turn == 1 and definition.opening_action >= 0 and definition.opening_action < count:
 		intent = definition.opening_action
@@ -47,6 +56,33 @@ func select_action(turn: int, rng: RandomNumberGenerator) -> void:
 	intent_option = rng.randi_range(0, option_count - 1) if option_count > 1 else 0
 	var move := definition.move_at(intent, intent_option)
 	selected_effects = move.effects() if move else []
+
+
+## Takes over a new phase in the middle of a turn: the pattern starts with the
+## first slot on the next turn, whatever the change itself showed.
+func enter_phase(next: EnemyDefinition, turn: int, rng: RandomNumberGenerator) -> void:
+	definition = next
+	selected_turn = -1
+	pattern_step = 0
+	select_action(turn, rng)
+	pattern_step = 0
+
+
+## The named move this turn, or the next one in the pattern. Empty when none.
+func named_move() -> String:
+	var turns := turns_to_named_move()
+	return definition.move_at((intent + turns) % definition.actions.size()).title if turns >= 0 else ""
+
+
+## Turns until a fixed_order enemy's named move: 0 = this turn, -1 = none coming.
+func turns_to_named_move() -> int:
+	if not definition.fixed_order:
+		return -1
+	for ahead in definition.actions.size():
+		var move := definition.move_at((intent + ahead) % definition.actions.size())
+		if move and not move.title.is_empty():
+			return ahead
+	return -1
 
 
 func action(effect_index: int = 0) -> int:

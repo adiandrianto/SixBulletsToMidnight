@@ -11,8 +11,14 @@ var amount: int
 var hits := 1
 var timing := Timing.PENDING
 var details: String
+## A signature move's own name, shown instead of the category.
+var move_name := ""
+## Small line under the intent, such as the countdown to Midnight.
+var note := ""
 
 func title() -> String:
+	if not move_name.is_empty():
+		return move_name
 	return Category.keys()[category].capitalize().replace("_", " ")
 
 func value_text() -> String:
@@ -76,6 +82,13 @@ static func from_enemy(duel: Duel, foe: EnemyCombatant) -> Array[EnemyIntentData
 					primary.details = "%d damage per hit, %d hit(s), %d total before player block. Base %d, active bonuses +%d per hit." % [amount, hit_count, amount * hit_count, foe.base_amount(effect_index), duel.attack_bonus_for(foe, effect_index)]
 					if definition.low_health_attack_bonus > 0:
 						primary.details += " Low-health bonus +%d applies strictly below half HP (%s)." % [definition.low_health_attack_bonus, "active" if foe.hp * 2 < definition.max_hp else "inactive"]
+					var effect := foe.selected_effects[effect_index]
+					if effect.drain:
+						primary.move_name = "Drain"
+						primary.details += " Heals the enemy by the HP it takes: Block denies it."
+					if effect.combo_weakens > 0:
+						primary.details += " Every combo you land this turn takes %d off (%d so far)." % [effect.combo_weakens, duel.combo_relief_for(foe, effect_index)]
+						primary.note = "Each combo: -%d damage" % effect.combo_weakens
 				EnemyDefinition.Action.HEAL:
 					primary.details = "Heals up to %d enemy HP, capped at %d HP. Currently missing %d HP." % [amount, definition.max_hp, definition.max_hp - foe.hp]
 				EnemyDefinition.Action.POISON:
@@ -83,6 +96,12 @@ static func from_enemy(duel: Duel, foe: EnemyCombatant) -> Array[EnemyIntentData
 				EnemyDefinition.Action.BURN:
 					primary.details = "Adds %d Burn to the hunter. It ticks at the start of the hunter's turn, %d damage in all unless Block soaks it. %s" % [amount, DuelStatuses.burn_potential(amount), DuelStatuses.BURN_RULE]
 			primary.details += " Executes after player firing and enemy status ticks, if both combatants survive."
+		if effect_index == 0:
+			var ahead := foe.turns_to_named_move()
+			if ahead == 0:
+				primary.move_name = foe.named_move()
+			elif ahead > 0:
+				primary.note = "%s in %d" % [foe.named_move(), ahead]
 		items.append(primary)
 		if action == EnemyDefinition.Action.COUNTER and definition.counter_block > 0:
 			var guard := entry(&"guard", Category.BLOCK, foe.block, "Already granted defensive block. %d total block remains in the shared enemy block pool; expires after the firing window." % foe.block)

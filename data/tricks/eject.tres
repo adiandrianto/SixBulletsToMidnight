@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="boss"]
 script = ExtResource("condition")
 kind = 1
-chapter_id = &"chapter_04"
+chapter_id = &"chapter_02"
 
 [sub_resource type="Resource" id="unlock"]
 script = ExtResource("rule")

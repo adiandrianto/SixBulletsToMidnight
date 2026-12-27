@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://comipetctkpjw" path="res://run/town/gunsmith/gunsmith.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://0wc4jps2povs" path="res://assets/BG/hub_gunsmith.png" id="1_qvl16"]
+[ext_resource type="PackedScene" path="res://run/town/gunsmith/engraving_bench.tscn" id="bench"]
 [ext_resource type="FontFile" uid="uid://cgumqgeqss84w" path="res://ui/font/Rye-Regular.ttf" id="2_rye"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qeodn"]
@@ -101,6 +102,17 @@ theme_override_colors/font_color = Color(0.81, 0.76, 0.663, 1)
 theme_override_font_sizes/font_size = 8
 text = "Click items to add them. Click again to put one back."
 autowrap_mode = 3
+
+[node name="Engrave" type="Button" parent="MarginContainer/HboxContainer/Details"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+tooltip_text = "Pick a round you own and raise its value by 1."
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 12
+text = "Engrave a round · $45"
 
 [node name="Cabinet" type="Control" parent="MarginContainer/HboxContainer" unique_id=1303731575]
 unique_name_in_owner = true
@@ -216,3 +228,8 @@ layout_mode = 2
 theme_type_variation = &"PrimaryButton"
 theme_override_font_sizes/font_size = 9
 text = "Buy selected"
+
+[node name="EngravingBench" parent="." instance=ExtResource("bench")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2

@@ -53,7 +53,7 @@ func run() -> void:
 		check(parsed.ok and parsed.reward == combo.reward and parsed.amount == combo.amount
 			and parsed.bonus_block == 1 and parsed.bonus_tp == 1, "Lab round-trips the status reward and bonuses")
 		status_effects.apply(status_duel, combo, ShotRecord.new(), null)
-	check(status_duel.foe_status.poison == 2 and status_duel.foe_status.burn == 2,
+	check(status_duel.foe_status.poison == 4 and status_duel.foe_status.burn == 4,
 		"Status combo rewards apply stacks directly to the target")
 	check(status_duel.player_status.counter == 6, "Riposte grants Counter to the player")
 	status_duel.free()

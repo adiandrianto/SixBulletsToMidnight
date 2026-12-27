@@ -20,6 +20,9 @@ class EnemyInfo:
 	var action := EnemyDefinition.Action.ATTACK
 	var amount := 0
 	var hits := 1
+	## Life drain and the signature hit that combos weaken, as the intent shows them.
+	var drain := false
+	var combo_weakens := 0
 
 var turn := 0
 var hp := 0
@@ -107,6 +110,9 @@ static func capture(duel: Duel) -> PlaytestView:
 			info.action = duel.focus.action() as EnemyDefinition.Action
 			info.amount = duel.intent_amount
 			info.hits = duel.focus.hit_count()
+			if not duel.focus.selected_effects.is_empty():
+				info.drain = duel.focus.selected_effects[0].drain
+				info.combo_weakens = duel.focus.selected_effects[0].combo_weakens
 		view.enemies.append(info)
 	duel.inspect_index = previous_inspect
 	for trick in Trick.limit_loadout(duel.tricks, duel.max_trick):

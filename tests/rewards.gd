@@ -136,16 +136,17 @@ func campaign_rewards() -> void:
 	var state := manager.run_snapshot({}, &"")
 	check(int(state.engravings[slot]) == 1, "Engraving is saved with the run")
 
-	# Leave only Copper Casing in the chapter 1 pool for the free drop.
-	run.owned_trinkets.assign([&"badge"])
+	# Leave only Silver Spur in the chapter 1 pool for the free drop.
+	run.owned_trinkets.assign([&"badge", &"flask"])
 	var restored := manager.parse_choices(["trinket:badge"], run.chapter)
-	check(restored.size() == 1 and restored[0].trinket.id == &"casing", "Saved boss cards cannot duplicate owned trinkets")
+	check(restored.size() == 1 and restored[0].trinket.id == &"spur", "Saved boss cards cannot duplicate owned trinkets")
 	manager.rng.seed = 13
 	manager.show_reward(run.lieutenants[0], 0, 0, null)
-	check(run.owned_trinkets == [&"badge", &"casing"], "Lieutenant grants an unowned trinket alongside the cards")
+	check(run.owned_trinkets == [&"badge", &"flask", &"spur"], "Lieutenant grants an unowned trinket alongside the cards")
 	check(not run.shop_trinket or run.shop_trinket.id not in run.owned_trinkets, "Shop excludes free drops")
 	check(manager.campaign_trinket(run.chapter) == null, "Exhausted chapter pool never repeats")
 	check(manager.parse_choices(["trinket:badge"], run.chapter).is_empty(), "No duplicate saved card when the pool is exhausted")
+	run.owned_trinkets.erase(&"flask")
 	# Simulate the next town rolling the same item as a boss card.
 	run.shop_trinket = TrinketManager.ITEMS[&"flask"]
 	var boss_choices := [DuelCatalog.BULLETS[0], DuelCatalog.BULLETS[1], RewardChoice.item(run.shop_trinket)]

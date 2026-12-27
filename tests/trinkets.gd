@@ -50,7 +50,7 @@ func run() -> void:
 	TrinketManager.equip(data, &"flask", 1)
 	check(data.equipped_trinkets == [&"ace", &"flask", &"casing"] and &"watch" in data.owned_trinkets, "replace retains ownership")
 	check(TrinketManager.random_unowned(data, manager.rng) == null, "exhausted pool")
-	data.owned_trinkets.erase(&"casing")
+	data.owned_trinkets.erase(&"spur")
 	data.equipped_trinkets.assign([&"badge", &"flask"])
 	town.select_service(TownHub.Service.BOARD)
 	var high := preload("uid://be6vbjdfpj18c")  # res://run/contracts/sheriff.tres
@@ -62,7 +62,7 @@ func run() -> void:
 	screen.combat_finished.emit(true, 21, screen.duel.pouch)
 	await process_frame
 	check(manager.current is RewardScreen and data.money == 50 - manager.economy.price_of_trinket(offer) + data.contract_reward(high) + 5 and data.hp == 21 + manager.economy.bounty_recovery_hp * int(manager.economy.bounty_recovery_enabled) + 3, "lieutenant reward plus Lawman's Badge and Flask")
-	check(data.owned_trinkets.count(&"casing") == 1 and data.shop_trinket == null, "automatic unowned reward")
+	check(data.owned_trinkets.count(&"spur") == 1 and data.shop_trinket == null, "automatic unowned reward")
 	(manager.current as RewardScreen).choice_requested.emit(-1)
 	manager.start_run()
 	check(manager.data.equipped_trinkets.is_empty() and manager.data.owned_trinkets.is_empty(), "new run clears trinkets")

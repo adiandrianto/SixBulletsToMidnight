@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/gunsmith_engraving.gd" id="1"]
+
+[node name="gunsmith_engraving" type="Node"]
+script = ExtResource("1")
