@@ -42,11 +42,24 @@ func choices_and_draws() -> void:
 	check(RewardRules.heal_amount(30) == 4 and RewardRules.heal_amount(33) == 4 and RewardRules.heal_amount(40) == 6, "Heal is 15% of max HP rounded down")
 
 func engraving_rules() -> void:
+	for base in DuelCatalog.BULLETS:
+		var sample := RunData.new()
+		sample.pouch.assign([base, base])
+		if base.category == BulletDefinition.Category.FOCUS:
+			check(not sample.engrave(0), "Exclude " + base.title)
+			continue
+		check(sample.engrave(0) and sample.engrave(0) and not sample.engrave(0), "Two levels for " + base.title)
+		var saved := sample.engraving_levels()
+		sample.pouch[0] = base
+		sample.restore_engravings(saved)
+		var bonus := 50 if base.effect == BulletDefinition.Effect.LOAD else 2
+		var secondary := 2 if base.effect in [BulletDefinition.Effect.COUNTER, BulletDefinition.Effect.LUCKY] else 0
+		check(sample.pouch[0].amount == base.amount + bonus and sample.pouch[0].secondary == base.secondary + secondary and sample.pouch[1] == base, "Restore one " + base.title)
 	var run := RunData.new()
 	var attack: BulletDefinition = DuelCatalog.BULLETS.filter(func(b: BulletDefinition) -> bool: return RunData.can_engrave(b)).front()
 	var focus: BulletDefinition = DuelCatalog.BULLETS.filter(func(b: BulletDefinition) -> bool: return b.category == BulletDefinition.Category.FOCUS).front()
 	run.pouch.assign([attack, attack, focus])
-	check(run.engravable_slots() == [0, 1], "Only Attack, Guard and Recovery value rounds can be engraved")
+	check(run.engravable_slots() == [0, 1], "Exclude Focus from the picker")
 	check(run.engrave(0) and run.pouch[0].amount == attack.amount + 1 and run.pouch[1] == attack, "Engraving raises one round by 1")
 	check(attack.amount == DuelCatalog.bullet_by_id(str(attack.id)).amount and RunData.engraving(attack) == 0, "The catalog round is untouched")
 	check(run.engrave(0) and run.pouch[0].amount == attack.amount + 2 and RunData.engraving(run.pouch[0]) == 2, "A second engraving stacks to +2")

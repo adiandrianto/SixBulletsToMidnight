@@ -49,7 +49,7 @@ stretch_mode = 5
 [node name="Reward" type="Label" parent="Content/Header"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.8, 0.38, 1)
-text = "+$5"
+text = "+$50"
 
 [node name="Rule" type="ColorRect" parent="Content"]
 custom_minimum_size = Vector2(0, 1)

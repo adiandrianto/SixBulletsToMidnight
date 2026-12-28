@@ -28,5 +28,5 @@ script = ExtResource("def_script")
 title = "Claim Jumper"
 description = "Jams chambers and fires double shots."
 max_hp = 53
-bounty = 7
+bounty = 70
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])

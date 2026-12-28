@@ -44,14 +44,13 @@ func exercise() -> void:
 	var regular := runs.offered[0]
 	# Content authors can give any contract a fixed payout, including zero.
 	var profile := RewardProfile.new()
-	profile.money = 11
+	profile.money = 110
 	var original := regular.reward_profile
 	regular.reward_profile = profile
 	await finish(regular, true)
 	regular.reward_profile = original
-	check(runs.data.money == 11 and fields().campaign.checkpoint.money == 11, "One credit per regular victory")
-	ride()
-	check(runs.current is RewardScreen and runs.data.money == 11, "Pending reward resumes without duplicate credit")
+	check(runs.data.money == 110 and fields().campaign.checkpoint.money == 0, "One credit without changing the chapter entry")
+	check(runs.current is RewardScreen and runs.current.get_node("%MoneyLabel").text.begins_with("+110"), "Receipt matches the payout")
 	(runs.current as RewardScreen).choice_requested.emit(-1)
 	while runs.data.regular_bounty_wins < runs.data.chapter.regular_limit:
 		await finish(runs.offered[0], true)
@@ -77,8 +76,13 @@ func exercise() -> void:
 	runs.start_run()
 	check(runs.data.money == 0, "Restart discards unspent balance")
 
-	await finish(runs.offered[0], true)
+	var target := runs.offered[0]
+	await finish(target, true)
+	# Version 6 stored a pending reward instead of a separate chapter entry.
 	var current := fields()
+	current.campaign.erase("chapter_checkpoint")
+	var receipt := runs.reward_pending(target, (runs.current as RewardScreen).choices, 0, 2, null, null)
+	current.campaign.checkpoint = runs.run_snapshot(receipt, &"")
 	var legacy: Dictionary = current.profile.duplicate(true)
 	legacy.merge(current.campaign)
 	legacy.save_version = 6
@@ -96,12 +100,12 @@ func exercise() -> void:
 	state.pending.favor = 3
 	write_fields(legacy)
 	ride()
-	check(runs.current is RewardScreen and runs.data.money == 16 and runs.data.money_earned == 9, "Migration includes only matched run balances")
-	check(runs.current.get_node("%MoneyLabel").text.begins_with("+5"), "Legacy pending receipt converts without paying again")
+	check(runs.current is RewardScreen and runs.data.money == 160 and runs.data.money_earned == 90, "Migration includes only matched run balances")
+	check(runs.current.get_node("%MoneyLabel").text.begins_with("+50"), "Legacy pending receipt converts without paying again")
 	var migrated := fields()
 	check(migrated.save_version == CampaignData.VERSION and not migrated.has("money") and not migrated.has("expedition_cash") and not migrated.campaign.checkpoint.has("favors"), "Migrated snapshot has only run Money")
 	ride()
-	check(runs.data.money == 16, "Migration is idempotent across restart")
+	check(runs.data.money == 160, "Migration is idempotent across restart")
 	state.expedition_id = 3
 	write_fields(legacy)
 	ride()

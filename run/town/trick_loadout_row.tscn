@@ -1,14 +1,41 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://qbq16eodkpx8"]
 
-[node name="TrickRow" type="Button"]
-custom_minimum_size = Vector2(0, 21)
+[ext_resource type="Texture2D" uid="uid://qr30mg7acjnv" path="res://ui/loadout_lock.svg" id="lock"]
 
-[node name="Cost" type="Label" parent="."]
-anchor_left = 1.0
+[node name="TrickRow" type="Button" unique_id=1475112538]
+custom_minimum_size = Vector2(0, 22)
+size_flags_horizontal = 3
+toggle_mode = true
+
+[node name="Line" type="HBoxContainer" parent="." unique_id=742193332]
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -60.0
-offset_right = -4.0
-horizontal_alignment = 2
-vertical_alignment = 1
+offset_left = 4.0
+offset_right = -5.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Icon" type="TextureRect" parent="Line" unique_id=2020260864]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("lock")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Line" unique_id=502760356]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Trick"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Cost" type="Label" parent="Line" unique_id=1174334878]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "1 TP"
+horizontal_alignment = 2

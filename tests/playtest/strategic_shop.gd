@@ -147,7 +147,12 @@ func visit(runs: RunManager, town: TownHub, ledger: PlaytestShopper.Ledger, log:
 	for treatment: TreatmentData in Doctor.TREATMENTS:
 		if treatment.healing == 12 and not finale:
 			reserve = treatment.price
-	PlaytestShopper.heal(runs, town, ledger, 0.9 if boss else 0.7)
+	log["hp_before"] = data.hp
+	log["max_hp"] = data.max_hp
+	var treatments := ledger.heals_bought
+	PlaytestShopper.heal(runs, town, ledger, 1.0 if boss else 0.8)
+	log["treatments"] = ledger.heals_bought - treatments
+	log["hp_restored"] = data.hp - log.hp_before
 	town.select_service(TownHub.Service.GUNSMITH)
 	var shop := town.services.get_child(0) as Gunsmith
 	log["purchases"] = []
@@ -201,4 +206,20 @@ func visit(runs: RunManager, town: TownHub, ledger: PlaytestShopper.Ledger, log:
 			break
 	wear(best_items(data.owned_trinkets).ids)
 	pack(plan())
+	# Spend surplus on strong rounds that are actually packed.
+	log["engravings"] = []
+	var price := runs.economy.engraving_price
+	while shop and data.money - reserve >= price:
+		var packed := data.loadout_rounds()
+		var slot := -1
+		var best_value := -INF
+		for i in data.engravable_slots():
+			var bullet := data.pouch[i]
+			if bullet in packed and value(bullet, 0) > best_value:
+				best_value = value(bullet, 0)
+				slot = i
+		if slot < 0 or not runs.try_buy_engraving(slot, shop):
+			break
+		log.engravings.append(data.pouch[slot].id)
+	log["engraving_cost"] = log.engravings.size() * price
 	town.select_service(TownHub.Service.BOARD)

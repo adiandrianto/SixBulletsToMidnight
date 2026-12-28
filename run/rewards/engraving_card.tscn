@@ -1,0 +1,243 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/styles/frontier_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://run/rewards/engraving_card.gd" id="script"]
+
+[sub_resource type="StyleBoxFlat" id="Idle"]
+bg_color = Color(0.0902,0.0745,0.0627,1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4745,0.3843,0.2667,1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+bg_color = Color(0.1882,0.1333,0.102,1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8588,0.6863,0.3922,1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="Selected"]
+bg_color = Color(0.2039,0.1373,0.0902,1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1.0,0.8314,0.4667,1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="Max"]
+bg_color = Color(0.0941,0.0902,0.0863,1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3137,0.2784,0.2235,1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="EngravingCard" type="Button"]
+custom_minimum_size = Vector2(0, 112)
+size_flags_horizontal = 3
+theme = ExtResource("theme")
+theme_override_styles/normal = SubResource("Idle")
+theme_override_styles/hover = SubResource("Hover")
+theme_override_styles/pressed = SubResource("Selected")
+theme_override_styles/hover_pressed = SubResource("Selected")
+theme_override_styles/disabled = SubResource("Max")
+toggle_mode = true
+script = ExtResource("script")
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.0
+anchor_right = 0.0
+offset_left = 6.0
+offset_top = 5.0
+offset_right = 27.0
+offset_bottom = 31.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.0
+anchor_right = 1.0
+offset_left = 31.0
+offset_top = 3.0
+offset_right = -27.0
+offset_bottom = 18.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9608,0.902,0.7882,1)
+theme_override_font_sizes/font_size = 11
+text = "Standard"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Count" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -32.0
+offset_top = 3.0
+offset_right = -5.0
+offset_bottom = 18.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0,0.8314,0.4667,1)
+theme_override_font_sizes/font_size = 10
+text = "×6"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="Rarity" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.0
+anchor_right = 1.0
+offset_left = 31.0
+offset_top = 17.0
+offset_right = -5.0
+offset_bottom = 30.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7725,0.6824,0.549,1)
+theme_override_font_sizes/font_size = 8
+text = "COMMON"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Attribute" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.0
+anchor_right = 1.0
+offset_left = 4.0
+offset_top = 32.0
+offset_right = -4.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9608,0.902,0.7882,1)
+theme_override_font_sizes/font_size = 10
+text = "Attack"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Before" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.0
+anchor_right = 0.41
+offset_left = 2.0
+offset_top = 46.0
+offset_right = 0.0
+offset_bottom = 65.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9608,0.902,0.7882,1)
+theme_override_font_sizes/font_size = 14
+text = "3"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="Arrow" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.0
+anchor_right = 1.0
+offset_left = 0.0
+offset_top = 46.0
+offset_right = 0.0
+offset_bottom = 65.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7725,0.6824,0.549,1)
+theme_override_font_sizes/font_size = 12
+text = "→"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="After" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.59
+anchor_right = 1.0
+offset_left = 0.0
+offset_top = 46.0
+offset_right = -2.0
+offset_bottom = 65.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.0,0.8314,0.4667,1)
+theme_override_font_sizes/font_size = 14
+text = "4"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Progress" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.0
+anchor_right = 1.0
+offset_left = 0.0
+offset_top = 66.0
+offset_right = 0.0
+offset_bottom = 80.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8627,0.7137,0.4588,1)
+theme_override_font_sizes/font_size = 9
+text = "◇ ◇   Level 0/2"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Strip" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_left = 0.0
+anchor_right = 1.0
+offset_left = 5.0
+offset_top = 86.0
+offset_right = -5.0
+offset_bottom = 107.0
+mouse_filter = 2
+color = Color(0.8314,0.6392,0.3255,1)
+
+[node name="MaxStrip" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_left = 0.0
+anchor_right = 1.0
+offset_left = 5.0
+offset_top = 86.0
+offset_right = -5.0
+offset_bottom = 107.0
+mouse_filter = 2
+visible = false
+color = Color(0.62,0.55,0.43,1)
+
+[node name="Action" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.0
+anchor_right = 1.0
+offset_left = 5.0
+offset_top = 86.0
+offset_right = -5.0
+offset_bottom = 107.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.1294,0.0784,0.0471,1)
+theme_override_font_sizes/font_size = 11
+text = "SELECT"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true

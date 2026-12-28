@@ -15,18 +15,20 @@ func exercise() -> void:
 	var defeat := scene.instantiate() as RunResult
 	get_tree().root.add_child(defeat)
 	var lost := RunData.new()
+	lost.chapter = preload("res://campaign/chapters/chapter_02.tres")
 	lost.status = RunData.Status.DEFEAT
 	lost.hunt_stage = 3
 	lost.total_hunt_stages = 6
 	lost.completed_ids.assign([&"first", &"second"])
 	lost.elapsed_seconds = 3661.9
 
-	lost.money_earned = 40
+	lost.money_earned = 400
 
 
 	lost.final_opponent = "The Undertaker"
 	defeat.display(lost)
-	check((defeat.get_node("%Subtitle") as Label).text == "- DEFEAT -", "defeat conclusion")
+	await get_tree().create_timer(RunResult.INPUT_GRACE_SECONDS + 0.1).timeout
+	check((defeat.get_node("%Subtitle") as Label).text == "DEFEAT", "defeat conclusion")
 	check((defeat.get_node("%Progress") as Label).text == "3 / 7", "stage progress")
 	check((defeat.get_node("%Bounties") as Label).text.ends_with("2"), "bounty count")
 	check((defeat.get_node("%Duration") as Label).text.ends_with("01:01:01"), "duration")
@@ -45,20 +47,22 @@ func exercise() -> void:
 	var victory := scene.instantiate() as RunResult
 	get_tree().root.add_child(victory)
 	var won := RunData.new()
+	won.chapter = lost.chapter
 	won.status = RunData.Status.VICTORY
 	won.total_hunt_stages = 6
-	won.money_earned = 70
+	won.money_earned = 700
 
 
 	var combo := preload("uid://q54503neh1bf") as ComboDefinition  # res://data/combos/AAA.tres
 	won.combo_activations[combo.id] = 3
 	victory.display(won)
+	await get_tree().create_timer(RunResult.INPUT_GRACE_SECONDS + 0.1).timeout
 	check((victory.get_node("%Subtitle") as Label).text == "VICTORY", "victory conclusion")
 	check(not (victory.get_node("%DefeatedBy") as Label).visible, "victory hides opponent")
 	check((victory.get_node("%Return") as Button).has_focus(), "return focus on victory")
 	check((victory.get_node("%SignatureName") as Label).text.contains("x3"), "signature count")
 	check((victory.get_node("%SignatureIcons") as HBoxContainer).get_child_count() > 0, "signature icons")
-	check((victory.get_node("%EarnedMoney") as Label).text.contains("$70"), "earned money")
+	check((victory.get_node("%EarnedMoney") as Label).text.contains("$700"), "earned money")
 	await get_tree().create_timer(0.45).timeout
 	check((victory.get_node("%Jingle") as AudioStreamPlayer).playing, "victory jingle plays")
 	check((victory.get_node("%Jingle") as AudioStreamPlayer).stream == victory.victory_jingle, "victory selects its jingle")

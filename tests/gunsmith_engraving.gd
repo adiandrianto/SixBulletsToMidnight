@@ -23,7 +23,7 @@ func run() -> void:
 	check(runs.new_campaign(true) == OK, "Campaign starts")
 	var data := runs.data
 	var price := runs.economy.engraving_price
-	check(price == 45, "An engraving costs $45")
+	check(price == 450, "An engraving costs $450")
 	var town := runs.current as TownHub
 	town.select_service(TownHub.Service.GUNSMITH)
 	var shop := town.services.get_child(0) as Gunsmith
@@ -34,12 +34,12 @@ func run() -> void:
 	data.money = price * 3
 	shop.refresh()
 	# Through the screen, as a player does it.
-	check(not shop.engrave.disabled and "$45" in shop.engrave.text, "The service shows its price")
+	check(not shop.engrave.disabled and "$450" in shop.engrave.text, "The service shows its price")
 	shop.engrave.pressed.emit()
 	check(shop.bench.visible and shop.bench.confirm.disabled, "The bench opens with nothing chosen")
 	var shown := shop.bench.get_node("%Cards").get_child_count()
 	check(shown > 0 and shown < data.engravable_slots().size(), "Same rounds share one card")
-	(shop.bench.get_node("%Cards").get_child(0) as BulletRewardCard).pressed.emit()
+	(shop.bench.get_node("%Cards").get_child(0) as Button).pressed.emit()
 	check(shop.bench.chosen == slot and not shop.bench.confirm.disabled, "Picking a round readies the button")
 	shop.bench.confirm.pressed.emit()
 	check(data.money == price * 2 and data.pouch[slot].amount == amount + 1 and RunData.engraving(data.pouch[slot]) == 1, "Paid once, +1 once")
@@ -48,11 +48,10 @@ func run() -> void:
 	check(data.money == price * 2, "No accidental second purchase")
 	check(shop.bench.get_node("%Cards").get_child_count() == shown + 1, "The engraved copy has its own card")
 	check(runs.try_buy_engraving(slot, shop) and not runs.try_buy_engraving(slot, shop) and data.money == price, "A round stops at +2")
-	var wild := -1
-	for i in data.pouch.size():
-		if data.pouch[i].category not in RunData.ENGRAVABLE_CATEGORIES:
-			wild = i
-	check(wild >= 0 and not runs.try_buy_engraving(wild, shop) and data.money == price, "Focus and Wild rounds can't be engraved")
+	var focus := DuelCatalog.BULLETS.filter(func(b): return b.category == BulletDefinition.Category.FOCUS).front() as BulletDefinition
+	data.pouch.append(focus)
+	check(not runs.try_buy_engraving(data.pouch.size()-1, shop) and data.money == price, "Focus cannot be engraved")
+	data.pouch.pop_back()
 	shop.bench.closed.emit()
 	check(not shop.bench.visible and shop.get_node("MarginContainer").visible, "Back to the shelf")
 	# The paid round stays packed when a plain copy can wait in town instead.

@@ -21,11 +21,17 @@ func run_checks() -> void:
 	add_child(card)
 	check(card.portrait.texture == CONTRACT.enemy.portrait, "Bounty card ignores its enemy portrait")
 	var variant := CONTRACT.enemy.duplicate() as EnemyDefinition
-	variant.portrait = preload("uid://co4g25d6r10hx")  # res://ui/enemy.png
+	const ELITE_SPRITE := preload("res://assets/enemy_1.png")
+	variant.portrait = ELITE_SPRITE
 	card.display(CONTRACT, 0, true, 0, variant)
 	check(card.portrait.texture == variant.portrait, "Bounty card ignores the encounter variant portrait")
+	variant.tier = EnemyDefinition.Tier.ELITE
+	variant.portrait = BountyCard.PortraitArt.SILHOUETTE
+	variant.pose_idle = null
+	var bust := BountyCard.PortraitArt.for_contract(CONTRACT, variant, RunData.new()) as AtlasTexture
+	check(bust != null and bust.atlas == ELITE_SPRITE, "Elite poster needs the shared combat sprite")
 	var enemy_count := check_portraits("res://data/enemies")
-	check(enemy_count == 16, "Expected all 16 enemy resources to be checked")
+	check(enemy_count == 37, "Expected 36 chapter enemies and one escort, found %d" % enemy_count)
 	card.queue_free()
 	await get_tree().process_frame
 	print("Bounty portrait checks: %d, %d failures" % [checks, failures])

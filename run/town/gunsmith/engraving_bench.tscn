@@ -1,11 +1,13 @@
 [gd_scene format=3]
 
+[ext_resource type="Theme" path="res://ui/styles/frontier_theme.tres" id="theme"]
 [ext_resource type="Script" path="res://run/town/gunsmith/engraving_bench.gd" id="1"]
 
 [sub_resource type="StyleBoxFlat" id="Back"]
 bg_color = Color(0.035, 0.03, 0.027, 0.93)
 
 [node name="EngravingBench" type="PanelContainer"]
+theme = ExtResource("theme")
 theme_override_styles/panel = SubResource("Back")
 script = ExtResource("1")
 
@@ -35,7 +37,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.81, 0.76, 0.663, 1)
 theme_override_font_sizes/font_size = 8
-text = "+1 to one round's value. Up to +2 per round."
+text = "Upgrade one round at a time. Two levels per round."
 
 [node name="Close" type="Button" parent="Margin/Box/Header"]
 unique_name_in_owner = true

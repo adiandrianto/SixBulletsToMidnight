@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="FontFile" uid="uid://dh2ecxp0pmrrd" path="res://ui/font/static/Bitter-Bold.ttf" id="4_3f5ng"]
-[ext_resource type="Texture2D" path="res://assets/reserve_bullet_icon.png" id="card_icon"]
+[ext_resource type="Texture2D" path="res://assets/trinkets/lawman_badge.png" id="card_icon"]
 [ext_resource type="Script" path="res://run/rewards/reward_option_card.gd" id="script"]
 [ext_resource type="Theme" uid="uid://d4kuy1n0ww4b2" path="res://prefabs/bullet_theme.tres" id="theme"]
 

@@ -1,6 +1,15 @@
 extends "res://tests/collection_unlocks.gd"
 
 func exercise() -> void:
+	# Inspect before _ready so runtime-created controls cannot pass this check.
+	var picker := preload("res://run/town/trick_loadout.tscn").instantiate()
+	check(picker.theme == preload("res://ui/styles/frontier_theme.tres"), "Picker inherits Frontier from its root")
+	check(picker.get_node("%Slots").get_child_count() == DuelCatalog.MAX_TRICKS, "Editor owns the trick slots")
+	for trick in DuelCatalog.all_tricks():
+		var row := picker.find_child(trick.get_id()) as Button
+		check(row != null and row.has_node("Line/Cost"), "Editor owns row for " + trick.title)
+	picker.free()
+
 	seed_save(func(_p: HunterProfile) -> void: pass)
 	var runs := launch()
 	var career := runs.campaign

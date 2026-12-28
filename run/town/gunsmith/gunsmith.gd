@@ -73,7 +73,7 @@ func refresh() -> void:
 		_pending.clear()
 	_update()
 	engrave.text = "Engrave a round · $%d" % data.economy.engraving_price
-	engrave.disabled = data.engravable_slots().is_empty() and not bench.visible
+	engrave.disabled = not data.pouch.any(RunData.supports_engraving) and not bench.visible
 	if bench.visible:
 		bench.refresh()
 

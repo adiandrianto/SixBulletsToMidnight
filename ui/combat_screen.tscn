@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://caw0h4r3h54d" path="res://ui/combat_screen.gd" id="1"]
 [ext_resource type="Script" uid="uid://cvqatm2fg3bd0" path="res://combat/combat_controller.gd" id="2"]
-[ext_resource type="Texture2D" uid="uid://co4g25d6r10hx" path="res://assets/enemy.png" id="4_4bgde"]
 [ext_resource type="Script" uid="uid://bwt2etfnxknwn" path="res://trinkets/trinket_data.gd" id="4_5ujqd"]
 [ext_resource type="Resource" uid="uid://dca6hn2e6ba88" path="res://data/tricks/switcheroo.tres" id="4_wbv4s"]
 [ext_resource type="Texture2D" uid="uid://bjg8iyp3eh53n" path="res://assets/cylinder_only.png" id="5_1m7p1"]
@@ -509,7 +508,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.8, -0.22)
 pivot_offset = Vector2(102, 0)
-texture = ExtResource("4_4bgde")
+texture = SubResource("CenteredGunslinger")
 stretch_mode = 3
 
 [node name="CombatFog" type="ColorRect" parent="." unique_id=1631931177]

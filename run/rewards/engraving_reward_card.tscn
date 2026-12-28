@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://fq1j7imad0at"]
 
 [ext_resource type="FontFile" uid="uid://dh2ecxp0pmrrd" path="res://ui/font/static/Bitter-Bold.ttf" id="4_3f5ng"]
-[ext_resource type="Texture2D" uid="uid://dhdin0sn4oykf" path="res://assets/reserve_bullet_icon.png" id="card_icon"]
+[ext_resource type="Texture2D" uid="uid://ep2shcr2rgum" path="res://assets/bullets_side/bullet_attack_side.png" id="card_icon"]
 [ext_resource type="Script" uid="uid://o82r2rlkasp" path="res://run/rewards/reward_option_card.gd" id="script"]
 [ext_resource type="Theme" uid="uid://d4kuy1n0ww4b2" path="res://prefabs/bullet_theme.tres" id="theme"]
 
@@ -80,7 +80,7 @@ title = "Engraving"
 badge = "Gunsmith"
 amount_text = "+1"
 effect_text = "Power"
-description = "Engrave one Attack, Guard or Recovery round: +1 value. Up to +2 per round."
+description = "Upgrade one non-Focus round. Two levels per round."
 icon = ExtResource("card_icon")
 action = "ENGRAVE"
 
@@ -172,7 +172,7 @@ size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.82, 0.78, 0.7, 1)
 theme_override_constants/line_spacing = 0
 theme_override_font_sizes/font_size = 8
-text = "Engrave Attack, Guard or Recovery round: +1 value. Up to +2 per round."
+text = "Upgrade one non-Focus round. Two levels per round."
 autowrap_mode = 3
 text_overrun_behavior = 3
 max_lines_visible = 3

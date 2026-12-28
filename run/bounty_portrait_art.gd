@@ -6,7 +6,7 @@ extends RefCounted
 const RegularArt := preload("res://ui/combat/regular_enemy_art.gd")
 const SILHOUETTE := preload("uid://drg1mkpdwkm52")  # res://assets/icons/bounty_portrait_01.png
 ## The gunslinger every elite uses in combat until elites get their own sprites.
-const ELITE_ART := preload("uid://co4g25d6r10hx")
+const ELITE_ART := preload("uid://ciiiho3d76y55")
 ## Poster cut-out in sprite pixels: head and shoulders, centred on the figure.
 const BUST_SIZE := 52
 const BUST_TOP := 2
@@ -25,5 +25,7 @@ static func for_contract(contract: BountyData, enemy: EnemyDefinition, run: RunD
 		return enemy.portrait
 	var bust := AtlasTexture.new()
 	bust.atlas = sprite
-	bust.region = Rect2(floorf((sprite.get_width() - BUST_SIZE) * 0.5), BUST_TOP, BUST_SIZE, BUST_SIZE)
+	# The shared gunslinger has a long cape extending to the right.
+	var center_x := 40.0 if sprite == ELITE_ART else sprite.get_width() * 0.5
+	bust.region = Rect2(floorf(center_x - BUST_SIZE * 0.5), BUST_TOP, BUST_SIZE, BUST_SIZE)
 	return bust

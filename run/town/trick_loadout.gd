@@ -4,8 +4,16 @@ extends VBoxContainer
 signal changed
 signal draft_changed(ids: PackedStringArray)
 
-const Style := preload("res://ui/loadout_style.gd")
-@export var row_scene: PackedScene
+@export var lock_icon: Texture2D
+@export_group("Loadout text")
+@export var equipped_heading := "Equipped Tricks"
+@export var starting_heading := "Starting Tricks"
+@export var no_swaps := "No swaps available"
+@export var swap_text := "Swap slots %d & %d"
+@export var equip_text := "Equip in slot %d"
+@export var locked_caption := "Clear Ch. 1"
+@export var locked_hint := "Complete Chapter 1 to equip Wild Chamber."
+
 var run: RunData
 var collection: Collection
 var selected := 0
@@ -16,33 +24,25 @@ var starting := false
 
 
 func _ready() -> void:
-	Style.panel($Body/Choices)
-	Style.panel($Body/Comparison)
-	Style.action(%Apply)
-	Style.label(%Heading, 13, Style.GOLD)
-	Style.label(%Swap, 11, Style.GOLD)
-	Style.label(%Contents, 10, Style.IVORY)
-	Style.label(%Candidate, 10, Style.GOLD)
-	for label: Label in [%CurrentEffect, %Effect]:
-		label.add_theme_font_override("font", preload("res://ui/font/static/Bitter-Medium.ttf"))
-		label.add_theme_color_override("font_color", Style.IVORY)
-	%Apply.pressed.connect(apply_choice)
-	for i in DuelCatalog.MAX_TRICKS:
-		var slot := Button.new()
-		Style.row(slot, true)
-		slot.custom_minimum_size.y = 35
-		slot.add_theme_color_override("icon_disabled_color", Color.WHITE)
-		slot.pressed.connect(select_slot.bind(i))
-		%Slots.add_child(slot)
-		var nameplate := Label.new()
-		Style.label(nameplate, 9)
-		slot.add_child(nameplate)
-		nameplate.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-		nameplate.offset_top = -16
-		nameplate.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		nameplate.clip_text = true
-		for state in ["normal", "pressed", "hover_pressed", "disabled", "hover"]:
-			slot.get_theme_stylebox(state).content_margin_bottom = 15
+	for slot: Button in %Slots.get_children():
+		slot.pressed.connect(select_slot.bind(slot.get_index()))
+
+	# The scene owns every row. Its node name matches the catalogue ID so
+	# the demo can omit trick resources without loading them from the scene.
+	for list: VBoxContainer in [%Available, %Locked]:
+		for row: Button in list.get_children():
+			choices[row.name] = row
+	for trick in DuelCatalog.all_tricks():
+		var row := choices[trick.get_id()]
+		row.get_node("Line/Title").text = trick.title
+		row.pressed.connect(choose.bind(trick))
+		row.focus_entered.connect(preview.bind(trick))
+		row.mouse_entered.connect(hover_choice.bind(trick))
+
+
+func hover_choice(trick: TrickDefinition) -> void:
+	if starting:
+		preview(trick)
 
 
 func display(data: RunData, query: Collection) -> void:
@@ -61,30 +61,17 @@ func configure(query: Collection, tricks: Array[TrickDefinition]) -> void:
 	equipped = tricks.duplicate()
 	selected = 0
 	%Apply.visible = not starting
-	for label: Label in [%CurrentEffect, %Effect]:
-		label.add_theme_font_size_override("font_size", 9 if starting else 10)
-		label.add_theme_constant_override("line_spacing", -2)
 	for row in choices.values():
-		row.get_parent().remove_child(row)
-		row.queue_free()
-	choices.clear()
-	if collection:
-		for trick in DuelCatalog.all_tricks():
-			var id := trick.get_id()
-			var row := row_scene.instantiate() as Button
-			var list: VBoxContainer = %Available if can_equip(id) else %Locked
-			list.add_child(row)
-			Style.row(row)
-			row.text = trick.title
-			row.add_theme_font_size_override("font_size", 9 if starting else 11)
-			Style.label(row.get_node("Cost"), 9, Style.GOLD)
-			row.pressed.connect(choose.bind(trick))
-			row.focus_entered.connect(preview.bind(trick))
-			for state in ["normal", "pressed", "hover_pressed", "disabled", "hover"]:
-				row.get_theme_stylebox(state).content_margin_right = 28 if starting else 63
-			if starting:
-				row.mouse_entered.connect(preview.bind(trick))
-			choices[id] = row
+		row.hide()
+	if not collection:
+		refresh()
+		return
+	for trick in DuelCatalog.all_tricks():
+		var id := trick.get_id()
+		var row := choices[id]
+		var list: VBoxContainer = %Available if can_equip(id) else %Locked
+		if row.get_parent() != list:
+			row.reparent(list, false)
 	refresh()
 
 
@@ -130,7 +117,7 @@ func preview(trick: TrickDefinition) -> void:
 	%Effect.text = trick.description
 	%Details.scroll_vertical = 0
 	%Apply.disabled = false
-	%Apply.text = "Swap slots %d & %d" % [selected + 1, other + 1] if other >= 0 else "Equip in slot %d" % (selected + 1)
+	%Apply.text = swap_text % [selected + 1, other + 1] if other >= 0 else equip_text % (selected + 1)
 
 
 func apply_choice() -> void:
@@ -159,55 +146,42 @@ func apply_choice() -> void:
 
 
 func refresh() -> void:
-	%Heading.text = "%s Tricks    %d / %d" % ["Starting" if starting else "Equipped", equipped.size(), DuelCatalog.MAX_TRICKS]
+	%Heading.text = "%s    %d / %d" % [starting_heading if starting else equipped_heading, equipped.size(), DuelCatalog.MAX_TRICKS]
 	for slot: Button in %Slots.get_children():
 		var i := slot.get_index()
 		var fixed := i == DuelCatalog.RELOAD_SLOT
 		var filled := i < equipped.size()
 		slot.disabled = fixed or not filled
 		slot.set_pressed_no_signal(i == selected and filled)
-		slot.text = str(i + 1) + ("  FIXED" if fixed else "")
-		slot.add_theme_font_size_override("font_size", 8 if fixed and starting else 10)
-		var nameplate := slot.get_child(0) as Label
-		var font_size := 9 if starting else 10
-		nameplate.add_theme_font_size_override("font_size", font_size)
+		var nameplate: Label = slot.get_node("Nameplate")
+		var icon: TextureRect = slot.get_node("Header/Icon")
 		if filled:
 			var trick := equipped[i]
-			slot.icon = trick.icon
+			icon.texture = trick.icon
 			nameplate.text = trick.title
 			slot.tooltip_text = "%s   %d TP%s\n%s" % [trick.title, trick.cost, " (fixed)" if fixed else "", trick.description]
 		else:
-			slot.icon = Style.LOCK
-			nameplate.text = "Clear Ch. 1"
-			slot.tooltip_text = "Complete Chapter 1 to equip Wild Chamber."
-		# Center the full caption in the narrowest slot, including Fan the Hammer.
-		var width := ceilf(Style.BODY.get_string_size(nameplate.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x) + 2
-		nameplate.anchor_left = 0.5
-		nameplate.anchor_right = 0.5
-		nameplate.offset_left = -width / 2
-		nameplate.offset_right = width / 2
-		nameplate.pivot_offset.x = width / 2
-		nameplate.scale.x = minf(1.0, (58.0 if starting else 88.0) / width)
+			icon.texture = lock_icon
+			nameplate.text = locked_caption
+			slot.tooltip_text = locked_hint
 	if selected < equipped.size():
 		var current := equipped[selected]
 		%Contents.text = "Slot %d  /  %s   %d TP" % [selected + 1, current.title, current.cost]
 		%CurrentEffect.text = current.description
 	candidate = null
 	%Apply.disabled = true
-	%Candidate.text = "No swaps available"
+	%Candidate.text = no_swaps
 	%Effect.text = ""
+	if not collection:
+		return
 	for trick in DuelCatalog.all_tricks():
 		var id := trick.get_id()
-		if not choices.has(id):
-			continue
 		var row := choices[id]
 		var index := equipped.find(trick)
 		row.visible = index != selected and index != DuelCatalog.RELOAD_SLOT
 		var locked := not can_equip(id)
 		row.disabled = not row.visible or locked
-		row.icon = Style.LOCK if locked else trick.icon
-		row.modulate.a = 0.78 if locked else 1.0
-		row.add_theme_color_override("icon_disabled_color", Color.WHITE)
+		row.get_node("Line/Icon").texture = lock_icon if locked else trick.icon
 		var cost := "%d TP" % trick.cost
 		var status := ""
 		if locked:
@@ -225,12 +199,12 @@ func refresh() -> void:
 			%Available.move_child(row, 0)
 		elif not starting:
 			cost += "    Slot %d" % (index + 1)
-		row.get_node("Cost").text = cost
+		row.get_node("Line/Cost").text = cost
 		row.tooltip_text = "%s   %d TP\n%s" % [trick.title, trick.cost, trick.description]
 		if status:
 			row.tooltip_text += "\n" + status
 	%List.scroll_vertical = 0
 	for row: Button in %Available.get_children():
 		if row.visible:
-			preview(Collection.find(Collection.Kind.TRICK, choices.find_key(row)))
+			preview(Collection.find(Collection.Kind.TRICK, row.name))
 			break

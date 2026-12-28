@@ -7,13 +7,13 @@ extends PanelContainer
 signal engrave_requested(slot: int)
 signal closed
 
-const CARD := preload("uid://c0yipxck6fuwt")  # res://run/rewards/bullet_reward_card.tscn
+const CARD := preload("res://run/rewards/engraving_card.tscn")  # res://run/rewards/bullet_reward_card.tscn
 
 var data: RunData
 ## Pouch slot of the chosen round, -1 for none.
 var chosen := -1
-var _cards: Dictionary[int, BulletRewardCard] = {}
-var _counts: Dictionary[int, int] = {}
+var _cards: Dictionary[int, Button] = {}
+const Card := preload("res://run/rewards/engraving_card.gd")
 var _requested: BulletDefinition
 
 @onready var confirm: Button = %Confirm
@@ -31,8 +31,6 @@ func display(run_data: RunData) -> void:
 	_requested = null
 	%Status.text = ""
 	_build()
-	if %Cards.get_child_count() > 0:
-		%Cards.get_child(0).grab_focus()
 
 
 ## Called after the town refreshes, also right after a purchase went through.
@@ -41,7 +39,7 @@ func refresh() -> void:
 		return
 	if _requested and chosen >= 0 and chosen < data.pouch.size() and data.pouch[chosen] != _requested:
 		var round := data.pouch[chosen]
-		%Status.text = "%s engraved: now %s" % [round.title, BulletPresentation.effect_values(round)]
+		%Status.text = "%s engraved to level %d" % [round.title, RunData.engraving(round)]
 		_requested = null
 		chosen = -1
 		_build()
@@ -51,24 +49,20 @@ func refresh() -> void:
 
 func _build() -> void:
 	_cards.clear()
-	_counts.clear()
 	for card in %Cards.get_children():
 		%Cards.remove_child(card)
 		card.queue_free()
-	var seen := {}
-	for slot in data.engravable_slots():
-		var bullet := data.pouch[slot]
-		var key := "%d/%d" % [bullet.id, RunData.engraving(bullet)]
-		if seen.has(key):
-			_counts[seen[key]] += 1
-			continue
-		seen[key] = slot
-		_counts[slot] = 1
-		var card := CARD.instantiate() as BulletRewardCard
+	var first: Control = %Close
+	for group in Card.groups(data.pouch):
+		var slot: int = group.slot
+		var card := CARD.instantiate() as Card
 		%Cards.add_child(card)
-		card.display(bullet)
+		card.display(data.pouch[slot], group.count)
 		card.pressed.connect(_choose.bind(slot))
 		_cards[slot] = card
+		if first == %Close and not card.disabled:
+			first = card
+	first.grab_focus()
 	_update()
 
 
@@ -81,18 +75,13 @@ func _choose(slot: int) -> void:
 func _update() -> void:
 	var price := data.economy.engraving_price
 	for slot in _cards:
-		var bullet := data.pouch[slot]
-		var detail := "%d → %d" % [bullet.amount, bullet.amount + 1]
-		if _counts[slot] > 1:
-			detail += " · ×%d" % _counts[slot]
-		_cards[slot].set_action("SELECTED" if slot == chosen else "ENGRAVE", ("✓ " if slot == chosen else "") + detail)
-		_cards[slot].self_modulate = Color(1.5, 1.35, 1.0) if slot == chosen else Color.WHITE
+		_cards[slot].select(slot == chosen)
 	var short := price - data.money
 	%Money.text = "Money $%d" % data.money if short <= 0 else "Need $%d more" % short
 	confirm.text = "Pick a round" if chosen < 0 else "Engrave · $%d" % price
 	confirm.disabled = chosen < 0 or short > 0
 	if _cards.is_empty():
-		%Status.text = "Every round is fully engraved."
+		%Status.text = "No non-Focus rounds in your pouch."
 
 
 func _on_confirm() -> void:

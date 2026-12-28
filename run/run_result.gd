@@ -8,7 +8,7 @@ signal hideout_requested
 @export var defeat_jingle: AudioStream = preload("uid://dsaa3eawprwat")  # res://sounds/music/results/defeated.ogg
 
 const VICTORY_COLOR := Color(0.77, 0.58, 0.29)
-const DEFEAT_COLOR := Color(0.63, 0.31, 0.30)
+const DEFEAT_COLOR := Color(0.95, 0.39, 0.31)
 
 var displayed := false
 ## Chapters in the Campaign, for the completion figure.
@@ -55,11 +55,12 @@ func display(data: RunData) -> void:
 		show_campaign_victory(data)
 	else:
 		show_campaign_run(data, won)
+	%DefeatedBy.tooltip_text = %DefeatedBy.text
 	play_jingle(won)
 
 ## Campaign defeat (or a single-chapter victory): retry from the chapter checkpoint.
 func show_campaign_run(data: RunData, won: bool) -> void:
-	%Subtitle.text = "VICTORY" if won else "- DEFEAT -"
+	%Subtitle.text = "VICTORY" if won else "DEFEAT"
 	captions("STAGE", "BOUNTIES", "DURATION")
 	var stage := data.total_hunt_stages + 1 if won else mini(data.hunt_stage, data.total_hunt_stages + 1)
 	%Progress.text = "%d / %d" % [stage, data.total_hunt_stages + 1]
@@ -67,12 +68,12 @@ func show_campaign_run(data: RunData, won: bool) -> void:
 	%Duration.text = "%s" % format_duration(data.elapsed_seconds)
 	show_money(data)
 	%DefeatedBy.visible = not won
-	%DefeatedBy.text = "%s  -  Defeated by  %s" % [data.chapter.display_name, opponent(data)]
+	%DefeatedBy.text = "%s   ·   Defeated by %s" % [data.chapter.display_name, opponent(data)]
 	show_signature(data)
 	%Retry.text = "Retry Chapter"
 	%Retry.tooltip_text = "Restart %s from its checkpoint: Money, HP and inventory as the chapter began, with new bounties and stock." % data.chapter.display_name
 	if data.help_next:
-		%DefeatedBy.text += "\nThe Doctor will help on your next try: +%d Max HP this chapter." % data.economy.retry_help_max_hp
+		%DefeatedBy.text += "\nDoctor’s aid on retry   +%d Max HP this chapter" % data.economy.retry_help_max_hp
 	focus_target = %Return if won else %Retry
 
 ## Chapter 6 complete: the Campaign summary and what it unlocked for good.
@@ -97,7 +98,7 @@ func show_campaign_victory(data: RunData) -> void:
 ## Last Stand over: encounters, bosses, personal best, Hunt XP, ranks and unlocks.
 func show_last_stand(data: RunData) -> void:
 	var stats := data.stand.final_summary if not data.stand.final_summary.is_empty() else data.stand.summary()
-	%Subtitle.text = "- LAST STAND OVER -"
+	%Subtitle.text = "LAST STAND OVER"
 	captions("ENCOUNTERS", "BOSSES", "BEST")
 	%Progress.text = "%d" % int(stats.encounters_cleared)
 	%Bounties.text = "%d" % int(stats.bosses_defeated)
@@ -108,7 +109,7 @@ func show_last_stand(data: RunData) -> void:
 	%EarnedMoney.text = "+%d Hunt XP  ·  $%d earned" % [int(stats.hunt_xp_earned), int(stats.money_earned)]
 	%EarnedMoney.tooltip_text = "Run Money and inventory are gone. Hunt XP and unlocks are kept."
 	%DefeatedBy.visible = true
-	%DefeatedBy.text = "Cycle %d  -  Defeated by  %s  -  %s" % [int(stats.cycle), opponent(data), format_duration(data.elapsed_seconds)]
+	%DefeatedBy.text = "Cycle %d   ·   Defeated by %s   ·   %s" % [int(stats.cycle), opponent(data), format_duration(data.elapsed_seconds)]
 	show_progression(data)
 	%Retry.text = "Hunt Again"
 	%Retry.tooltip_text = "Start a fresh Last Stand."
@@ -120,8 +121,7 @@ func captions(first: String, second: String, third: String) -> void:
 	%DurationCaption.text = third
 
 func show_money(data: RunData) -> void:
-	%RewardsHeading.text = "- EARNINGS -"
-	%EarnedMoney.text = "$%d earned this run" % data.money_earned
+	%EarnedMoney.text = "$%d earned" % data.money_earned
 	%EarnedMoney.tooltip_text = "Unspent Money expires at the end of the run."
 	var xp := 0
 	for amount: int in data.xp_breakdown.values():
@@ -134,7 +134,7 @@ static func opponent(data: RunData) -> String:
 
 ## The signature panel shows rank increases and new permanent unlocks instead.
 func show_progression(data: RunData) -> void:
-	%SignatureHeading.text = "- RANKS & UNLOCKS -"
+	%SignatureHeading.text = "RANKS & UNLOCKS"
 	%SignatureIcons.set_pattern([])
 	%SignatureIcons.visible = false
 	var text := progression_summary(data)
@@ -143,7 +143,7 @@ func show_progression(data: RunData) -> void:
 	%SignatureName.clip_text = true
 	%SignatureName.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	%SignatureName.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	%SignatureName.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	%SignatureName.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
 ## "Rank Gunslinger  ·  New: Fire Round, Snake Fang +2" (at most limit names).
 static func progression_summary(data: RunData, limit := 3) -> String:
@@ -183,6 +183,7 @@ func show_signature(data: RunData) -> void:
 		%SignatureIcons.set_pattern(best.pattern)
 	else:
 		%SignatureName.text = "None"
+		%SignatureIcons.hide()
 		%SignatureIcons.set_pattern([])
 
 func play_jingle(won: bool) -> void:

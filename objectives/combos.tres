@@ -8,4 +8,4 @@ id = &"combos"
 title = "Combo Specialist"
 description = "Activate 3 combos."
 target = 3
-bonus_money = 5
+bonus_money = 50

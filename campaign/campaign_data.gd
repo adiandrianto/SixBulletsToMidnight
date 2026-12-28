@@ -3,7 +3,7 @@ extends Resource
 
 ## All three sections commit together so a checkpoint and its XP cannot diverge.
 ## 9: first-clear Hunt XP bonuses and Last Stand XP claims.
-const VERSION := 9
+const VERSION := 10
 var save_version: int:
 	get: return VERSION
 

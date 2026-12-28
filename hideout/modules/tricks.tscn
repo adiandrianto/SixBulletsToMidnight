@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://cobprmnkk6ul4"]
 
+[ext_resource type="Theme" uid="uid://ctdwby4cs3rwd" path="res://ui/styles/frontier_theme.tres" id="theme"]
 [ext_resource type="Script" uid="uid://bspgo0sl526gk" path="res://hideout/modules/tricks.gd" id="1"]
 [ext_resource type="PackedScene" path="res://run/town/trick_loadout.tscn" id="2"]
 
 [node name="Tricks" type="VBoxContainer"]
+theme = ExtResource("theme")
 theme_override_constants/separation = 3
 script = ExtResource("1")
 
@@ -16,9 +18,11 @@ size_flags_vertical = 3
 [node name="Restore" type="Button" parent="Actions"]
 unique_name_in_owner = true
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
 text = "Restore Defaults"
 
 [node name="Save" type="Button" parent="Actions"]
 unique_name_in_owner = true
 size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
 text = "Save Loadout"

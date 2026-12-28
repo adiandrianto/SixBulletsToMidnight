@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bdf2w8ogac78j"]
+
+[ext_resource type="Texture2D" uid="uid://qr30mg7acjnv" path="res://ui/loadout_lock.svg" id="lock"]
+
+[node name="Slot" type="Button" unique_id=1377604110]
+custom_minimum_size = Vector2(0, 36)
+size_flags_horizontal = 3
+toggle_mode = true
+
+[node name="Header" type="HBoxContainer" parent="." unique_id=1255800480]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 3.0
+offset_bottom = 19.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Header" unique_id=227852279]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("lock")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Number" type="Label" parent="Header" unique_id=1615923446]
+layout_mode = 2
+text = "1"
+
+[node name="Nameplate" type="Label" parent="." unique_id=2121942591]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -39.0
+offset_top = -17.0
+offset_right = 39.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.78, 1)
+pivot_offset = Vector2(39, 0)
+text = "Clear Ch. 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true

@@ -1,15 +1,10 @@
 extends HideoutModule
 
-const Style := preload("res://ui/loadout_style.gd")
 var campaign: CampaignManager
 var draft := PackedStringArray()
 
 
 func _ready() -> void:
-	Style.action(%Save)
-	Style.row(%Restore)
-	%Restore.toggle_mode = false
-	%Restore.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	%Picker.draft_changed.connect(update_draft)
 	%Save.pressed.connect(save)
 	%Restore.pressed.connect(restore)

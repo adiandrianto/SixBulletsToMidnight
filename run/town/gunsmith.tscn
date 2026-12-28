@@ -112,7 +112,7 @@ size_flags_horizontal = 0
 size_flags_vertical = 8
 theme_type_variation = &"PrimaryButton"
 theme_override_font_sizes/font_size = 12
-text = "Engrave a round · $45"
+text = "Engrave a round · $450"
 
 [node name="Cabinet" type="Control" parent="MarginContainer/HboxContainer" unique_id=1303731575]
 unique_name_in_owner = true

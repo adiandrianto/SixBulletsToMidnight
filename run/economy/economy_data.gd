@@ -2,20 +2,20 @@ class_name EconomyData
 extends Resource
 
 @export var ammunition_prices: Dictionary[BulletDefinition.Rarity, int] = {
-	BulletDefinition.Rarity.COMMON: 7,
-	BulletDefinition.Rarity.UNCOMMON: 15,
-	BulletDefinition.Rarity.RARE: 25,
+	BulletDefinition.Rarity.COMMON: 70,
+	BulletDefinition.Rarity.UNCOMMON: 150,
+	BulletDefinition.Rarity.RARE: 250,
 }
-@export var removal_price := 4
+@export var removal_price := 40
 ## Gunsmith trinket price by the trinket's rarity.
 @export var trinket_prices: Dictionary[BulletDefinition.Rarity, int] = {
-	BulletDefinition.Rarity.COMMON: 25,
-	BulletDefinition.Rarity.UNCOMMON: 35,
-	BulletDefinition.Rarity.RARE: 45,
+	BulletDefinition.Rarity.COMMON: 250,
+	BulletDefinition.Rarity.UNCOMMON: 350,
+	BulletDefinition.Rarity.RARE: 450,
 }
 
 ## Engraving at the Gunsmith: +1 to one round's value (RunData.MAX_ENGRAVING per round).
-@export_range(0, 200, 1, "or_greater") var engraving_price := 45
+@export_range(0, 2000, 1, "or_greater") var engraving_price := 450
 
 ## Price of a trinket at the Gunsmith (0 for none).
 func price_of_trinket(trinket: TrinketData) -> int:

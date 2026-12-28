@@ -1,86 +1,282 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b6lhy41pd6dkl"]
 
-[ext_resource type="Script" path="res://run/town/trick_loadout.gd" id="script"]
-[ext_resource type="PackedScene" path="res://run/town/trick_loadout_row.tscn" id="row"]
+[ext_resource type="Theme" uid="uid://ctdwby4cs3rwd" path="res://ui/styles/frontier_theme.tres" id="1_etc0r"]
+[ext_resource type="FontFile" uid="uid://dh2ecxp0pmrrd" path="res://ui/font/static/Bitter-Bold.ttf" id="bold"]
+[ext_resource type="Texture2D" uid="uid://ou0vx5fagcdl" path="res://assets/trick_icons/switcheroo.png" id="icon1"]
+[ext_resource type="Texture2D" uid="uid://lio0pa2aggcx" path="res://assets/trick_icons/quick_load.png" id="icon2"]
+[ext_resource type="Texture2D" uid="uid://b0aqk32fufpqa" path="res://assets/trick_icons/chamber_reroll.png" id="icon3"]
+[ext_resource type="Texture2D" uid="uid://cuwd0s7wjrkvs" path="res://assets/trick_icons/mulligan.png" id="icon4"]
+[ext_resource type="Texture2D" uid="uid://qr30mg7acjnv" path="res://ui/loadout_lock.svg" id="lock"]
+[ext_resource type="PackedScene" uid="uid://qbq16eodkpx8" path="res://run/town/trick_loadout_row.tscn" id="row"]
+[ext_resource type="Script" uid="uid://r4kt4ecn34f4" path="res://run/town/trick_loadout.gd" id="script"]
+[ext_resource type="PackedScene" uid="uid://bdf2w8ogac78j" path="res://run/town/trick_loadout_slot.tscn" id="slot"]
 
-[node name="Tricks" type="VBoxContainer"]
-theme_override_constants/separation = 3
+[node name="Tricks" type="VBoxContainer" unique_id=1041436957]
+offset_right = 460.0
+offset_bottom = 182.0
+theme = ExtResource("1_etc0r")
 script = ExtResource("script")
-row_scene = ExtResource("row")
+lock_icon = ExtResource("lock")
 
-[node name="Heading" type="Label" parent="."]
+[node name="Heading" type="Label" parent="." unique_id=663781993]
 unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "Equipped Tricks    4 / 5"
 clip_text = true
 
-[node name="Slots" type="HBoxContainer" parent="."]
+[node name="Slots" type="HBoxContainer" parent="." unique_id=1917149474]
 unique_name_in_owner = true
+layout_mode = 2
 theme_override_constants/separation = 3
 
-[node name="Body" type="HBoxContainer" parent="."]
-size_flags_vertical = 3
-theme_override_constants/separation = 5
+[node name="Slot1" parent="Slots" unique_id=531996345 instance=ExtResource("slot")]
+layout_mode = 2
+button_pressed = true
 
-[node name="Choices" type="PanelContainer" parent="Body"]
+[node name="Icon" parent="Slots/Slot1/Header" parent_id_path=PackedInt32Array(531996345, 1255800480) index="0" unique_id=227852279]
+texture = ExtResource("icon1")
+
+[node name="Nameplate" parent="Slots/Slot1" index="1" unique_id=2121942591]
+text = "Switcheroo"
+
+[node name="Slot2" parent="Slots" unique_id=422478299 instance=ExtResource("slot")]
+layout_mode = 2
+disabled = true
+
+[node name="Icon" parent="Slots/Slot2/Header" parent_id_path=PackedInt32Array(422478299, 1255800480) index="0" unique_id=227852279]
+texture = ExtResource("icon2")
+
+[node name="Number" parent="Slots/Slot2/Header" parent_id_path=PackedInt32Array(422478299, 1255800480) index="1" unique_id=1615923446]
+text = "2 FIXED"
+
+[node name="Nameplate" parent="Slots/Slot2" index="1" unique_id=2121942591]
+text = "Quick Load"
+
+[node name="Slot3" parent="Slots" unique_id=185212252 instance=ExtResource("slot")]
+layout_mode = 2
+
+[node name="Icon" parent="Slots/Slot3/Header" parent_id_path=PackedInt32Array(185212252, 1255800480) index="0" unique_id=227852279]
+texture = ExtResource("icon3")
+
+[node name="Number" parent="Slots/Slot3/Header" parent_id_path=PackedInt32Array(185212252, 1255800480) index="1" unique_id=1615923446]
+text = "3"
+
+[node name="Nameplate" parent="Slots/Slot3" index="1" unique_id=2121942591]
+text = "Chamber Reroll"
+
+[node name="Slot4" parent="Slots" unique_id=1460729263 instance=ExtResource("slot")]
+layout_mode = 2
+
+[node name="Icon" parent="Slots/Slot4/Header" parent_id_path=PackedInt32Array(1460729263, 1255800480) index="0" unique_id=227852279]
+texture = ExtResource("icon4")
+
+[node name="Number" parent="Slots/Slot4/Header" parent_id_path=PackedInt32Array(1460729263, 1255800480) index="1" unique_id=1615923446]
+text = "4"
+
+[node name="Nameplate" parent="Slots/Slot4" index="1" unique_id=2121942591]
+text = "Speed Loader"
+
+[node name="Slot5" parent="Slots" unique_id=1054906176 instance=ExtResource("slot")]
+layout_mode = 2
+tooltip_text = "Complete Chapter 1 to equip Wild Chamber."
+disabled = true
+
+[node name="Number" parent="Slots/Slot5/Header" parent_id_path=PackedInt32Array(1054906176, 1255800480) index="1" unique_id=1615923446]
+text = "5"
+
+[node name="Body" type="HBoxContainer" parent="." unique_id=2013879619]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Choices" type="PanelContainer" parent="Body" unique_id=1962828373]
+layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Column" type="VBoxContainer" parent="Body/Choices"]
-theme_override_constants/separation = 2
+[node name="Column" type="VBoxContainer" parent="Body/Choices" unique_id=2018969728]
+layout_mode = 2
+theme_override_constants/separation = 1
 
-[node name="Swap" type="Label" parent="Body/Choices/Column"]
+[node name="Swap" type="Label" parent="Body/Choices/Column" unique_id=1335855916]
 unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 14
 text = "Swap with"
 
-[node name="List" type="ScrollContainer" parent="Body/Choices/Column"]
+[node name="List" type="ScrollContainer" parent="Body/Choices/Column" unique_id=1653236631]
 unique_name_in_owner = true
+layout_mode = 2
 size_flags_vertical = 3
-horizontal_scroll_mode = 0
 follow_focus = true
+horizontal_scroll_mode = 0
 
-[node name="Rows" type="VBoxContainer" parent="Body/Choices/Column/List"]
+[node name="Rows" type="VBoxContainer" parent="Body/Choices/Column/List" unique_id=349090972]
+layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 2
 
-[node name="Available" type="VBoxContainer" parent="Body/Choices/Column/List/Rows"]
+[node name="Available" type="VBoxContainer" parent="Body/Choices/Column/List/Rows" unique_id=44947713]
 unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="switcheroo" parent="Body/Choices/Column/List/Rows/Available" unique_id=1966561395 instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Icon" parent="Body/Choices/Column/List/Rows/Available/switcheroo/Line" parent_id_path=PackedInt32Array(1966561395, 742193332) index="0" unique_id=2020260864]
+texture = ExtResource("icon1")
+
+[node name="Title" parent="Body/Choices/Column/List/Rows/Available/switcheroo/Line" parent_id_path=PackedInt32Array(1966561395, 742193332) index="1" unique_id=502760356]
+text = "Switcheroo"
+
+[node name="quick_load" parent="Body/Choices/Column/List/Rows/Available" unique_id=1221714858 instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Icon" parent="Body/Choices/Column/List/Rows/Available/quick_load/Line" parent_id_path=PackedInt32Array(1221714858, 742193332) index="0" unique_id=2020260864]
+texture = ExtResource("icon2")
+
+[node name="Title" parent="Body/Choices/Column/List/Rows/Available/quick_load/Line" parent_id_path=PackedInt32Array(1221714858, 742193332) index="1" unique_id=502760356]
+text = "Quick Load"
+
+[node name="chamber_reroll" parent="Body/Choices/Column/List/Rows/Available" unique_id=333853837 instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Icon" parent="Body/Choices/Column/List/Rows/Available/chamber_reroll/Line" parent_id_path=PackedInt32Array(333853837, 742193332) index="0" unique_id=2020260864]
+texture = ExtResource("icon3")
+
+[node name="Title" parent="Body/Choices/Column/List/Rows/Available/chamber_reroll/Line" parent_id_path=PackedInt32Array(333853837, 742193332) index="1" unique_id=502760356]
+text = "Chamber Reroll"
+
+[node name="speed_loader" parent="Body/Choices/Column/List/Rows/Available" unique_id=1654678708 instance=ExtResource("row")]
+layout_mode = 2
+
+[node name="Icon" parent="Body/Choices/Column/List/Rows/Available/speed_loader/Line" parent_id_path=PackedInt32Array(1654678708, 742193332) index="0" unique_id=2020260864]
+texture = ExtResource("icon4")
+
+[node name="Title" parent="Body/Choices/Column/List/Rows/Available/speed_loader/Line" parent_id_path=PackedInt32Array(1654678708, 742193332) index="1" unique_id=502760356]
+text = "Speed Loader"
+
+[node name="Locked" type="VBoxContainer" parent="Body/Choices/Column/List/Rows" unique_id=316402474]
+unique_name_in_owner = true
+layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="Locked" type="VBoxContainer" parent="Body/Choices/Column/List/Rows"]
-unique_name_in_owner = true
-theme_override_constants/separation = 2
+[node name="wild_card" parent="Body/Choices/Column/List/Rows/Locked" unique_id=921407283 instance=ExtResource("row")]
+layout_mode = 2
+disabled = true
 
-[node name="Comparison" type="PanelContainer" parent="Body"]
+[node name="Title" parent="Body/Choices/Column/List/Rows/Locked/wild_card/Line" parent_id_path=PackedInt32Array(921407283, 742193332) index="1" unique_id=502760356]
+text = "Wild Chamber"
+
+[node name="eject" parent="Body/Choices/Column/List/Rows/Locked" unique_id=196410997 instance=ExtResource("row")]
+layout_mode = 2
+disabled = true
+
+[node name="Title" parent="Body/Choices/Column/List/Rows/Locked/eject/Line" parent_id_path=PackedInt32Array(196410997, 742193332) index="1" unique_id=502760356]
+text = "Eject"
+
+[node name="jam_buster" parent="Body/Choices/Column/List/Rows/Locked" unique_id=1405031917 instance=ExtResource("row")]
+layout_mode = 2
+disabled = true
+
+[node name="Title" parent="Body/Choices/Column/List/Rows/Locked/jam_buster/Line" parent_id_path=PackedInt32Array(1405031917, 742193332) index="1" unique_id=502760356]
+text = "Grease"
+
+[node name="steady_hand" parent="Body/Choices/Column/List/Rows/Locked" unique_id=1784067627 instance=ExtResource("row")]
+layout_mode = 2
+disabled = true
+
+[node name="Title" parent="Body/Choices/Column/List/Rows/Locked/steady_hand/Line" parent_id_path=PackedInt32Array(1784067627, 742193332) index="1" unique_id=502760356]
+text = "Steady Hand"
+
+[node name="fan_the_hammer" parent="Body/Choices/Column/List/Rows/Locked" unique_id=1827061718 instance=ExtResource("row")]
+layout_mode = 2
+disabled = true
+
+[node name="Title" parent="Body/Choices/Column/List/Rows/Locked/fan_the_hammer/Line" parent_id_path=PackedInt32Array(1827061718, 742193332) index="1" unique_id=502760356]
+text = "Fan the Hammer"
+
+[node name="reverse_spin" parent="Body/Choices/Column/List/Rows/Locked" unique_id=1702961538 instance=ExtResource("row")]
+layout_mode = 2
+disabled = true
+
+[node name="Title" parent="Body/Choices/Column/List/Rows/Locked/reverse_spin/Line" parent_id_path=PackedInt32Array(1702961538, 742193332) index="1" unique_id=502760356]
+text = "Reverse Spin"
+
+[node name="Comparison" type="PanelContainer" parent="Body" unique_id=1988147576]
+layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Column" type="VBoxContainer" parent="Body/Comparison"]
+[node name="Column" type="VBoxContainer" parent="Body/Comparison" unique_id=333866157]
+layout_mode = 2
 theme_override_constants/separation = 3
 
-[node name="Details" type="ScrollContainer" parent="Body/Comparison/Column"]
+[node name="Details" type="ScrollContainer" parent="Body/Comparison/Column" unique_id=1131645681]
 unique_name_in_owner = true
+layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="Summary" type="VBoxContainer" parent="Body/Comparison/Column/Details"]
+[node name="Summary" type="VBoxContainer" parent="Body/Comparison/Column/Details" unique_id=1497934023]
+layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 1
 
-[node name="Contents" type="Label" parent="Body/Comparison/Column/Details/Summary"]
+[node name="Contents" type="Label" parent="Body/Comparison/Column/Details/Summary" unique_id=1530210857]
 unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 10
+text = "Slot 1  /  Switcheroo   1 TP"
 autowrap_mode = 3
 
-[node name="CurrentEffect" type="Label" parent="Body/Comparison/Column/Details/Summary"]
+[node name="CurrentEffect" type="Label" parent="Body/Comparison/Column/Details/Summary" unique_id=962125283]
 unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/line_spacing = -2
+text = "Swap the contents of two adjacent chambers."
 autowrap_mode = 3
 
-[node name="Divider" type="HSeparator" parent="Body/Comparison/Column/Details/Summary"]
+[node name="Divider" type="HSeparator" parent="Body/Comparison/Column/Details/Summary" unique_id=1499215936]
+layout_mode = 2
 
-[node name="Candidate" type="Label" parent="Body/Comparison/Column/Details/Summary"]
+[node name="Candidate" type="Label" parent="Body/Comparison/Column/Details/Summary" unique_id=919756559]
 unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 10
+text = "Speed Loader   2 TP"
 autowrap_mode = 3
 
-[node name="Effect" type="Label" parent="Body/Comparison/Column/Details/Summary"]
+[node name="Effect" type="Label" parent="Body/Comparison/Column/Details/Summary" unique_id=1958629371]
 unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/line_spacing = -2
+text = "Discard your reserve and draw a new hand. Your next Quick Load this turn costs 0."
 autowrap_mode = 3
 
-[node name="Apply" type="Button" parent="Body/Comparison/Column"]
+[node name="Apply" type="Button" parent="Body/Comparison/Column" unique_id=1470827829]
 unique_name_in_owner = true
-text = "Swap"
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Swap slots 1 & 4"
+
+[connection signal="pressed" from="Body/Comparison/Column/Apply" to="." method="apply_choice"]
+
+[editable path="Slots/Slot1"]
+[editable path="Slots/Slot2"]
+[editable path="Slots/Slot3"]
+[editable path="Slots/Slot4"]
+[editable path="Slots/Slot5"]
+[editable path="Body/Choices/Column/List/Rows/Available/switcheroo"]
+[editable path="Body/Choices/Column/List/Rows/Available/quick_load"]
+[editable path="Body/Choices/Column/List/Rows/Available/chamber_reroll"]
+[editable path="Body/Choices/Column/List/Rows/Available/speed_loader"]
+[editable path="Body/Choices/Column/List/Rows/Locked/wild_card"]
+[editable path="Body/Choices/Column/List/Rows/Locked/eject"]
+[editable path="Body/Choices/Column/List/Rows/Locked/jam_buster"]
+[editable path="Body/Choices/Column/List/Rows/Locked/steady_hand"]
+[editable path="Body/Choices/Column/List/Rows/Locked/fan_the_hammer"]
+[editable path="Body/Choices/Column/List/Rows/Locked/reverse_spin"]

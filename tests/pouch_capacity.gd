@@ -38,7 +38,7 @@ func exercise() -> void:
 	var longshot := RunData.new()
 	longshot.revolver = preload("res://data/revolvers/longshot.tres")
 	check(longshot.pouch_capacity == 24, "Longshot shares the same limit")
-	check(runs.economy.removal_price == 4, "Removal costs $4")
+	check(runs.economy.removal_price == 40, "Removal costs $40")
 
 	# Campaign ignores copy limits for both rewards and purchases.
 	var rare: BulletDefinition

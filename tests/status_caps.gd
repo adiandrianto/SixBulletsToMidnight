@@ -40,9 +40,9 @@ func _ready() -> void:
 
 	var economy := EconomyData.new()
 	var prices := economy.ammunition_prices
-	check(prices[BulletDefinition.Rarity.COMMON] == 7 and prices[BulletDefinition.Rarity.UNCOMMON] == 15 and prices[BulletDefinition.Rarity.RARE] == 25, "Round prices $7 / $15 / $25")
+	check(prices[BulletDefinition.Rarity.COMMON] == 70 and prices[BulletDefinition.Rarity.UNCOMMON] == 150 and prices[BulletDefinition.Rarity.RARE] == 250, "Round prices $70 / $150 / $250")
 	var trinket := TrinketData.new()
-	var expected := {BulletDefinition.Rarity.COMMON: 25, BulletDefinition.Rarity.UNCOMMON: 35, BulletDefinition.Rarity.RARE: 45}
+	var expected := {BulletDefinition.Rarity.COMMON: 250, BulletDefinition.Rarity.UNCOMMON: 350, BulletDefinition.Rarity.RARE: 450}
 	for rarity in expected:
 		trinket.rarity = rarity
 		check(economy.price_of_trinket(trinket) == expected[rarity], "Trinket price by rarity: $%d" % expected[rarity])

@@ -16,11 +16,10 @@ group_uniforms Scenery;
 uniform vec4 sky_light : source_color = vec4(0.0);
 uniform float lit_side = -1.0;
 
-// Past the texture border counts as empty, so on a sprite without padding the
-// ring never wraps the opposite edge back into the outline.
-float samp_a(sampler2D tex, vec2 uv) {
-	if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) { return 0.0; }
-	return texture(tex, uv).a;
+// Sample TEXTURE directly in fragment(). Passing the built-in sampler to a
+// helper triggers a shader compiler error on export. Outside the sprite is empty.
+bool inside_sprite(vec2 uv) {
+	return all(greaterThanEqual(uv, vec2(0.0))) && all(lessThanEqual(uv, vec2(1.0)));
 }
 
 varying vec4 vertex_tint;   // modulate and self_modulate, applied at the end
@@ -35,7 +34,8 @@ void fragment() {
 		float daylight = smoothstep(0.26, 0.68, sky_light.g);
 		vec3 light = mix(vec3(0.89, 0.88, 0.86), vec3(1.0, 0.98, 0.94), daylight);
 		col.rgb *= mix(vec3(1.0), light, smoothstep(0.1, 0.75, col.g));
-		float edge_light = 1.0 - samp_a(TEXTURE, UV + vec2(lit_side, -1.0) * TEXTURE_PIXEL_SIZE);
+		vec2 neighbor = UV + vec2(lit_side, -1.0) * TEXTURE_PIXEL_SIZE;
+		float edge_light = inside_sprite(neighbor) ? 1.0 - texture(TEXTURE, neighbor).a : 1.0;
 		col.rgb = max(col.rgb, sky_light.rgb * edge_light * mix(1.45, 0.86, daylight));
 	}
 	col.rgb = mix(col.rgb, vec3(1.0), flash_amount);
@@ -52,8 +52,10 @@ void fragment() {
 		vec2 dir = vec2(1.0, 0.0);
 		float acc = 0.0;
 		for (int i = 0; i < N; i++) {
-			acc += samp_a(TEXTURE, UV + dir * ps);
-			acc += samp_a(TEXTURE, UV + dir * ps * 0.6);
+			vec2 outer_uv = UV + dir * ps;
+			vec2 inner_uv = UV + dir * ps * 0.6;
+			acc += inside_sprite(outer_uv) ? texture(TEXTURE, outer_uv).a : 0.0;
+			acc += inside_sprite(inner_uv) ? texture(TEXTURE, inner_uv).a : 0.0;
 			dir = vec2(dir.x * STEP.x - dir.y * STEP.y, dir.x * STEP.y + dir.y * STEP.x);
 		}
 		acc /= float(N * 2);

@@ -84,7 +84,8 @@ func contract_reward(contract: BountyData) -> int:
 	var base := encounter_enemy(contract).bounty
 	if contract.reward_profile and contract.reward_profile.money >= 0:
 		base = contract.reward_profile.money
-	return roundi(base * stand.money_multiplier()) if stand else maxi(0, base)
+	# Preserve cycle rounding before converting to tens of dollars.
+	return roundi(base / 10.0 * stand.money_multiplier()) * 10 if stand else maxi(0, base)
 
 var owned_trinkets: Array[StringName] = []
 var equipped_trinkets: Array[StringName] = []
@@ -118,16 +119,25 @@ func copies_of(bullet: BulletDefinition) -> int:
 ## An engraved round is its own copy of the definition (same id), so it fires,
 ## counts and packs like any other copy; the level is saved per pouch slot.
 const MAX_ENGRAVING := 2
-const ENGRAVABLE_CATEGORIES := [BulletDefinition.Category.ATTACK, BulletDefinition.Category.GUARD, BulletDefinition.Category.RECOVERY]
-const ENGRAVABLE_EFFECTS := [BulletDefinition.Effect.DAMAGE, BulletDefinition.Effect.BLOCK, BulletDefinition.Effect.HEAL,
-	BulletDefinition.Effect.DOUBLE_HIT, BulletDefinition.Effect.COUNTER]
+const E := BulletDefinition.Effect
+
+static func supports_engraving(bullet: BulletDefinition) -> bool:
+	return bullet != null and bullet.category != BulletDefinition.Category.FOCUS and bullet.effect in [
+		E.DAMAGE, E.BLOCK, E.HEAL, E.DOUBLE_HIT, E.COUNTER, E.LUCKY, E.POISON, E.BURN, E.LOAD, E.COPY]
+
+## A temporary copy for previews, purchases, save restoration and Phantom shots.
+static func boosted_round(base: BulletDefinition, levels: int) -> BulletDefinition:
+	var result := base.duplicate() as BulletDefinition
+	result.amount += levels * (25 if base.effect == E.LOAD else 1)
+	if base.effect in [E.COUNTER, E.LUCKY]:
+		result.secondary += levels
+	return result
 
 static func engraving(bullet: BulletDefinition) -> int:
 	return int(bullet.get_meta(&"engraving", 0)) if bullet else 0
 
 static func can_engrave(bullet: BulletDefinition) -> bool:
-	return bullet != null and bullet.category in ENGRAVABLE_CATEGORIES and bullet.effect in ENGRAVABLE_EFFECTS \
-		and engraving(bullet) < MAX_ENGRAVING
+	return supports_engraving(bullet) and engraving(bullet) < MAX_ENGRAVING
 
 ## Pouch slots that can take an engraving.
 func engravable_slots() -> Array[int]:
@@ -139,12 +149,11 @@ func engravable_slots() -> Array[int]:
 
 ## Engraves one more level on the round in this pouch slot. False if it can't.
 func engrave(slot: int, levels := 1) -> bool:
-	if slot < 0 or slot >= pouch.size() or not can_engrave(pouch[slot]):
+	if levels <= 0 or slot < 0 or slot >= pouch.size() or not can_engrave(pouch[slot]):
 		return false
 	var base := pouch[slot]
 	var level := mini(engraving(base) + levels, MAX_ENGRAVING)
-	var engraved := base.duplicate() as BulletDefinition
-	engraved.amount = base.amount + level - engraving(base)
+	var engraved := boosted_round(base, level - engraving(base))
 	engraved.set_meta(&"engraving", level)
 	pouch[slot] = engraved
 	return true
@@ -160,10 +169,7 @@ func restore_engravings(levels: Array) -> void:
 	for i in mini(levels.size(), pouch.size()):
 		var level := int(levels[i])
 		if level > 0 and engraving(pouch[i]) == 0:
-			var engraved := pouch[i].duplicate() as BulletDefinition
-			engraved.amount += level
-			engraved.set_meta(&"engraving", level)
-			pouch[i] = engraved
+			engrave(i, level)
 
 ## Copies kept in town, keyed by round ID. New purchases are packed automatically.
 var held_back: Dictionary[int, int] = {}

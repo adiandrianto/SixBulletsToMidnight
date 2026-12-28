@@ -8,7 +8,10 @@ extends Node
 ##   --mode duel|run|smoke     duel: single encounters; run: full bounty runs; smoke: CI checks
 ##   --count N                 battles per profile × encounter (duel, default 200)
 ##   --paired                  share starting seeds across run profiles
+##   --seed-profile LABEL      reuse starting seeds from an earlier run profile
 ##   --runs N                  runs per profile (run, default 100)
+##   --fresh-campaign          start a new Campaign with normal trick progression
+##                             from Chapter 1 instead of selecting a chapter
 ##   --seed N                  master seed (default 20261201)
 ##   --profiles matrix|a,b     profile labels like expert/aggressive/tricks[/heal_and_ammo]
 ##   --encounters all|a,b      encounter ids (see PlaytestEncounters)
@@ -196,8 +199,9 @@ func run_runs() -> void:
 	print("Simulating %d runs (%d profiles × %d) → %s" % [players.size() * count, players.size(), count, directory])
 	for profile in players:
 		var wins := 0
+		var seed_profile := option("seed-profile", "paired" if options.has("paired") else profile.label())
 		for i in count:
-			var record: RunRecord = await simulate_run(profile, battle_seed(master, "paired" if options.has("paired") else profile.label(), "run", i))
+			var record: RunRecord = await simulate_run(profile, battle_seed(master, seed_profile, "run", i))
 			wins += int(record.result == "victory")
 			var hp_sum := 0
 			var hp_min := 999
@@ -236,7 +240,10 @@ func simulate_run(profile: PlaytestProfile, seed_value: int) -> RunRecord:
 				unlocked.append(chapter.id)
 			if chapter.id == chapter_id:
 				break
-	runs.start_run(chapter_id)
+	if options.has("fresh-campaign"):
+		runs.new_campaign(true)
+	else:
+		runs.start_run(chapter_id)
 	runs.rng.seed = seed_value
 	runs.data.run_seed = seed_value
 	runs.data.lieutenants = runs.data.chapter.lieutenant_pool.duplicate()
@@ -282,7 +289,7 @@ func simulate_run(profile: PlaytestProfile, seed_value: int) -> RunRecord:
 			"packed": round_ids(data), "owned": data.pouch.size(), "capacity": data.pouch_capacity,
 			"slots": data.max_trinket, "contract": contract.id
 		})
-		visit["item_cost"] = visit.money_before - data.money - visit.ammo_cost - visit.heal_cost
+		visit["item_cost"] = visit.money_before - data.money - visit.ammo_cost - visit.heal_cost - visit.get("engraving_cost", 0)
 		record.hp_entering.append(data.hp)
 		var money_before := data.money_earned
 		town.contract_selected.emit(contract)
@@ -309,6 +316,9 @@ func simulate_run(profile: PlaytestProfile, seed_value: int) -> RunRecord:
 		PlaytestDriver.play(duel, bot, battle)
 		bot.dispose()
 		visit["won"] = battle.won
+		visit["hp_end"] = duel.hp
+		visit["turns"] = duel.turn
+		visit["boss"] = contract == data.chapter.gang_leader
 		visit["money_after"] = data.money
 		if visits:
 			visits.store_line(JSON.stringify(visit))

@@ -93,7 +93,15 @@ func read_campaign(source: String) -> CampaignData:
 	if not entry is Dictionary or not valid_campaign_checkpoint(entry):
 		return null
 	result.campaign.chapter_checkpoint = entry.duplicate(true)
+	if version < 10:
+		scale_saved_cash(result.profile.last_stand_last_run)
+		if result.last_stand:
+			result.last_stand.money = scaled_cash(result.last_stand.money)
+			scale_saved_cash(result.last_stand.statistics)
+			scale_saved_cash(result.last_stand.current_encounter)
 	for state in [result.campaign.checkpoint, result.campaign.chapter_checkpoint]:
+		if version < 10:
+			scale_saved_cash(state)
 		if state.has("combos"):
 			for id in REMOVED_COMBOS:
 				state.combos.erase(id)
@@ -345,6 +353,17 @@ func valid_json_value(value: Variant, depth := 0) -> bool:
 		_:
 			return false
 	return true
+
+## Version 10 multiplies prices and payouts by ten. Preserve old buying power.
+func scaled_cash(amount: int) -> int:
+	return mini(GameLimits.MAX_SAFE_INT, amount * 10)
+
+func scale_saved_cash(state: Dictionary) -> void:
+	for key in ["money", "money_earned"]:
+		if valid_count(state.get(key)):
+			state[key] = scaled_cash(int(state[key]))
+	if state.get("pending") is Dictionary and valid_count(state.pending.get("money")):
+		state.pending.money = scaled_cash(int(state.pending.money))
 
 func valid_count(value: Variant) -> bool:
 	return typeof(value) in [TYPE_INT, TYPE_FLOAT] and value >= 0 and value <= GameLimits.MAX_SAFE_INT and floor(value) == value

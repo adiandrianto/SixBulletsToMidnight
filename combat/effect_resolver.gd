@@ -8,7 +8,11 @@ static func apply(d: Duel, bullet: BulletDefinition, shot: ShotRecord, scale: fl
 	if bullet.effect == E.COPY:
 		if d.previous and d.previous.effect != E.COPY:
 			shot.add("copied_id", d.previous.id)
-			apply(d, d.previous, shot, 1.0)
+			var copied := d.previous
+			var bonus := RunData.engraving(bullet)
+			if bonus > 0 and RunData.supports_engraving(copied):
+				copied = RunData.boosted_round(copied, bonus)
+			apply(d, copied, shot, 1.0)
 		return
 	var base := bullet.amount
 	if bullet.effect in [E.LUCKY, E.RANDOM_TP]:

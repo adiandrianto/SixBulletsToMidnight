@@ -100,26 +100,23 @@ func show_engraving(pouch: Array[BulletDefinition], slots: Array[int]) -> void:
 	_engrave_slots = slots
 	_clear_cards()
 	card_container.columns = 3
-	instruction.text = "Engrave a round: +1 value (up to +%d per round)" % RunData.MAX_ENGRAVING
-	# Copies of the same round at the same level show once.
-	var shown := {}
-	for i in slots.size():
-		var bullet := pouch[slots[i]]
-		var key := "%d/%d" % [bullet.id, RunData.engraving(bullet)]
-		if shown.has(key):
-			shown[key].count += 1
-			continue
-		shown[key] = {"card": _add_card(bullet, _on_engrave.bind(i)), "bullet": bullet, "count": 1}
-	for entry: Dictionary in shown.values():
-		var level := RunData.engraving(entry.bullet)
-		var detail := "+%d → +%d" % [level, level + 1] if level > 0 else "+1"
-		(entry.card as BulletRewardCard).set_action("ENGRAVE", detail + (" · ×%d" % entry.count if entry.count > 1 else ""))
+	instruction.text = "Choose one round to engrave. Two levels per round."
+	var first: Control = skip_button
+	for group in preload("res://run/rewards/engraving_card.gd").groups(pouch):
+		var card := preload("res://run/rewards/engraving_card.tscn").instantiate()
+		card_container.add_child(card)
+		card.display(pouch[group.slot], group.count, true)
+		var index := slots.find(group.slot)
+		if index < 0:
+			card.disabled = true
+		else:
+			card.pressed.connect(_on_engrave.bind(index))
+			if first == skip_button:
+				first = card
 	skip_button.text = "Back"
 	if slots.is_empty():
 		instruction.text = "No round can take an engraving"
-		skip_button.grab_focus()
-	else:
-		card_container.get_child(0).grab_focus()
+	first.grab_focus()
 
 func _clear_cards() -> void:
 	for card in card_container.get_children():

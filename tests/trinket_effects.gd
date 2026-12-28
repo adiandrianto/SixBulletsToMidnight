@@ -102,7 +102,7 @@ func _ready() -> void:
 		payouts += duel.tp
 	check(payouts > 0 and payouts < 100, "Horseshoe can hit or miss")
 	duel.free()
-	check(TrinketManager.ITEMS[&"badge"].amount == 5, "Badge pays five dollars")
+	check(TrinketManager.ITEMS[&"badge"].amount == 50, "Badge pays fifty dollars")
 	check(SaveManager.new().migrate_trinkets(["blood_money", "badge"]) == ["badge"], "Old trinkets merge without duplicate badges")
 
 	var run_data := RunData.new()
@@ -184,7 +184,7 @@ func _ready() -> void:
 	var payout := manager.data.contract_reward(contract)
 	campaign_screen.combat_finished.emit(true, 20, campaign_screen.duel.pouch)
 	await get_tree().process_frame
-	check(manager.data.money == original_money + payout + 5, "Badge adds five dollars to victory payout")
+	check(manager.data.money == original_money + payout + 50, "Badge adds fifty dollars to victory payout")
 	game.free()
 	fixture.clean()
 	print("Trinket effect failures: ", failures)

@@ -32,6 +32,7 @@ window/size/window_height_override=1080
 window/stretch/mode="canvas_items"
 window/stretch/scale_mode="integer"
 window/size/mode.web=3
+window/dpi/allow_hidpi.web=false
 window/stretch/scale_mode.web="fractional"
 window/stretch/aspect.web="expand"
 

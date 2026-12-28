@@ -36,6 +36,6 @@ required_bounty_wins = 2
 title = "Snakebite"
 description = "Opens with Poison."
 max_hp = 44
-bounty = 9
+bounty = 90
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Resource_2axkr")])
 opening_action = 0

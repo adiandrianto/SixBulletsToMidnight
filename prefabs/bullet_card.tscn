@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c8pndexpqy8y1"]
 
 [ext_resource type="FontFile" uid="uid://dh2ecxp0pmrrd" path="res://ui/font/static/Bitter-Bold.ttf" id="4_3f5ng"]
-[ext_resource type="Texture2D" uid="uid://dhdin0sn4oykf" path="res://assets/reserve_bullet_icon.png" id="4_h2q0e"]
+[ext_resource type="Texture2D" uid="uid://ep2shcr2rgum" path="res://assets/bullets_side/bullet_attack_side.png" id="4_h2q0e"]
 [ext_resource type="Script" uid="uid://c82s7q7hmtawu" path="res://prefabs/bullet_card.gd" id="script"]
 [ext_resource type="Theme" uid="uid://d4kuy1n0ww4b2" path="res://prefabs/bullet_theme.tres" id="theme"]
 
