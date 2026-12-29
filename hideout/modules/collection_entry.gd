@@ -19,10 +19,8 @@ func show_entry(resource: Resource, query: Collection) -> void:
 	var id := Collection.id_of(item)
 	locked = not query.is_unlocked(kind, id)
 	requirement = query.requirement_text(kind, id)
-	Style.row(self)
 	text = Collection.title_of(item).trim_suffix(" Round")
 	icon = BulletPresentation.side_art(item) if item is BulletDefinition else item.icon
-	custom_minimum_size.y = 20
 	modulate.a = 0.78 if locked else 1.0
 	if item is BulletDefinition or item is TrinketData:
 		tag = BulletDefinition.Rarity.keys()[item.rarity].capitalize()
@@ -33,8 +31,9 @@ func show_entry(resource: Resource, query: Collection) -> void:
 	elif item is RevolverData:
 		tag = "Revolver"
 
-	var badge := Label.new()
-	Style.label(badge, 8, accent)
+	var badge: Label = %Badge
+	badge.add_theme_color_override("font_color", accent)
+	%Lock.visible = locked
 	badge.text = tag if kind != Collection.Kind.REVOLVER else ""
 	# Reserve the name first. The inspector always repeats the full rarity.
 	var available := 150 - 25 - (14 if locked else 0)
@@ -43,24 +42,12 @@ func show_entry(resource: Resource, query: Collection) -> void:
 		badge.text = ""
 		if width > available:
 			add_theme_font_size_override("font_size", 9)
-	add_child(badge)
-	badge.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
-	badge.position.x -= 4
-	var space := ceili(badge.get_minimum_size().x) + 6
-	if locked:
-		var lock := TextureRect.new()
-		lock.texture = Style.LOCK
-		lock.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		lock.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(lock)
-		lock.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
-		lock.offset_top = -6
-		lock.offset_bottom = 6
-		lock.offset_left = -space - 12
-		lock.offset_right = -space
-		space += 14
+	# Each row needs its own inset. Keep the shared theme unchanged.
+	var space := ceili(badge.get_minimum_size().x) + 6 + (14 if locked else 0)
 	for state in ["normal", "hover", "pressed", "hover_pressed"]:
-		get_theme_stylebox(state).content_margin_right = space
+		var box := get_theme_stylebox(state).duplicate() as StyleBox
+		box.content_margin_right = space
+		add_theme_stylebox_override(state, box)
 
 	var status := requirement
 	if locked and requirement != "Locked":

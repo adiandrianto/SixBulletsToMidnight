@@ -83,6 +83,7 @@ def main() -> None:
     run("elite_art", ["res://tests/elite_art.tscn"], "checks, 0 failures")
     run("retry_help", ["res://tests/retry_help.tscn"], "checks, 0 failures")
     run("scene_tint", ["res://tests/scene_tint.tscn"], "checks, 0 failures")
+    run("hideout_cabin", ["res://tests/hideout_cabin.tscn"], "checks, 0 failures")
     run("finale", ["res://tests/finale.tscn"], "checks, 0 failures")
     run("gunsmith_engraving", ["res://tests/gunsmith_engraving.tscn"], "checks, 0 failures")
     run("status_caps", ["res://tests/status_caps.tscn"], "checks, 0 failures")

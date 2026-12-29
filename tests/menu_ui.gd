@@ -98,7 +98,7 @@ func fresh_menu_and_collection() -> void:
 	career.data.emit_changed()
 	check(home.get_node("%Career/%Rank").text == "Gunslinger" and "420 / 800 XP" in home.get_node("%Career/%ProgressText").text, "Rank bar follows a rank change")
 	# Starting Tricks uses a draft. Only Save changes the profile.
-	home.navigation.item_selected.emit(3)
+	home.navigation.current_tab = 3
 	var picker := home.module.get_node("%Picker")
 	var slots := picker.get_node("%Slots")
 	check(slots.get_child_count() == 5 and slots.get_child(4).disabled, "Locked fifth slot stays visible")
@@ -114,7 +114,7 @@ func fresh_menu_and_collection() -> void:
 	home.module.get_node("%Save").pressed.emit()
 	fits(home.get_node("Layout"), "Starting Tricks")
 	# Collection.
-	home.navigation.item_selected.emit(4)
+	home.navigation.current_tab = 4
 	var tabs: TabBar = home.module.get_node("%Tabs")
 	check(tabs.tab_count == 4, "Collection has a tab per category")
 	var query := career.collection
@@ -124,7 +124,7 @@ func fresh_menu_and_collection() -> void:
 		var count: Vector2i = home.module.completion(query, categories[i])
 		total += count
 		check(tabs.get_tab_title(i).ends_with("%d/%d" % [count.x, count.y]), "Tab %d shows its completion" % i)
-	check(home.module.get_node("Heading").text == "Collection  %d/%d" % [total.x, total.y], "Overall completion count")
+	check(home.module.get_node("%Heading").text == "Collection  %d/%d" % [total.x, total.y], "Overall completion count")
 	check(home.module.get_node("%Contents").get_child_count() == DuelCatalog.BULLETS.size(), "Ammunition tab lists every round")
 	var heavy := find_entry(home, "Heavy")
 	heavy.pressed.emit()
@@ -173,7 +173,7 @@ func campaign_screens() -> void:
 	check(hud.get_node("%MoneyLabel").text == "12", "Money label follows the run wallet")
 	runs.return_to_menu(town)
 	var home := hideout(runs)
-	check(home.get_node("%StartHunt").text == "Continue Campaign" and home.new_campaign_button.visible, "Saved Campaign: Continue and New Campaign")
+	check(home.get_node("%StartHunt").text == "Continue" and home.new_campaign_button.visible, "Saved Campaign: Continue and New Campaign")
 	check("Chapter 1" in home.get_node("%StartHunt").tooltip_text and "In progress" in home.module.get_node("%CampaignStatus").text, "Continue names the chapter")
 	home.new_campaign_button.pressed.emit()
 	check(home.confirm_new_campaign.visible and "will be lost" in home.confirm_new_campaign.dialog_text, "New Campaign asks before overwriting")
@@ -185,7 +185,7 @@ func campaign_screens() -> void:
 	check(result and "Chapter 1" in result.get_node("%DefeatedBy").text, "Defeat names the chapter")
 	fits(result.get_node("Margin"), "Campaign defeat result")
 	(result.get_node("%Return") as Button).pressed.emit()
-	check(hideout(runs).get_node("%StartHunt").text == "Continue Campaign", "After defeat the menu continues from the checkpoint")
+	check(hideout(runs).get_node("%StartHunt").text == "Continue", "After defeat the menu continues from the checkpoint")
 	await close(runs)
 
 func last_stand_screens() -> void:

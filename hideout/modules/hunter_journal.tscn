@@ -1,21 +1,94 @@
 [gd_scene format=3 uid="uid://clesu4mnj1l03"]
 
+[ext_resource type="Theme" path="res://ui/styles/cabin_theme.tres" id="cabin"]
 [ext_resource type="Script" uid="uid://bt1n3swpt1uwx" path="res://hideout/modules/hunter_journal.gd" id="1"]
 
-[node name="HunterJournal" type="VBoxContainer"]
+[ext_resource type="Texture2D" path="res://assets/hideout/pin_red.png" id="pin_red"]
+
+[node name="HunterJournal" type="Control"]
+theme = ExtResource("cabin")
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
 script = ExtResource("1")
 
-[node name="Heading" type="Label" parent="."]
-theme_override_colors/font_color = Color(1, 0.84, 0.57, 1)
-theme_override_font_sizes/font_size = 20
-text = "Hunter Journal"
+[node name="Tally" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 26.0
+offset_right = 168.0
+offset_bottom = 176.0
+theme_type_variation = &"PaperPanel"
 
-[node name="Scroll" type="ScrollContainer" parent="."]
-size_flags_vertical = 3
-horizontal_scroll_mode = 0
+[node name="Lines" type="VBoxContainer" parent="Tally"]
+layout_mode = 2
+theme_override_constants/separation = 1
 
-[node name="Contents" type="Label" parent="Scroll"]
+[node name="Heading" type="Label" parent="Tally/Lines"]
+layout_mode = 2
+theme_type_variation = &"InkTitle"
+text = "Tally"
+
+[node name="StartedCaption" type="Label" parent="Tally/Lines"]
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+text = "Hunts started"
+
+[node name="Started" type="Label" parent="Tally/Lines"]
 unique_name_in_owner = true
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 16
-autowrap_mode = 3
+layout_mode = 2
+theme_type_variation = &"InkFigure"
+text = "0"
+
+[node name="VictoriesCaption" type="Label" parent="Tally/Lines"]
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+text = "Victories"
+
+[node name="Victories" type="Label" parent="Tally/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"InkFigure"
+text = "0"
+
+[node name="ChaptersCaption" type="Label" parent="Tally/Lines"]
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+text = "Chapters completed"
+
+[node name="Chapters" type="Label" parent="Tally/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"InkFigure"
+text = "0 / 6"
+
+[node name="Pin" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 29.0
+offset_right = 91.0
+offset_bottom = 34.0
+mouse_filter = 2
+texture = ExtResource("pin_red")
+
+[node name="Reputation" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 26.0
+offset_right = 472.0
+offset_bottom = 211.0
+theme_type_variation = &"GoldPanel"
+
+[node name="Lines" type="VBoxContainer" parent="Reputation"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Heading" type="Label" parent="Reputation/Lines"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Reputation"
+
+[node name="Ranks" type="VBoxContainer" parent="Reputation/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 3

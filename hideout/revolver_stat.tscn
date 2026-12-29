@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/styles/cabin_theme.tres" id="cabin"]
+
+[node name="Stat" type="VBoxContainer"]
+theme = ExtResource("cabin")
+size_flags_horizontal = 3
+theme_override_constants/separation = -1
+
+[node name="Figure" type="Label" parent="."]
+theme_type_variation = &"FigureLabel"
+horizontal_alignment = 1
+text = "6"
+
+[node name="Caption" type="Label" parent="."]
+theme_type_variation = &"SmallLabel"
+horizontal_alignment = 1
+text = "Chambers"

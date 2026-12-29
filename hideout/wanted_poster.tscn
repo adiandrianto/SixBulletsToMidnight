@@ -1,0 +1,172 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/styles/cabin_theme.tres" id="cabin"]
+[ext_resource type="Script" path="res://hideout/wanted_poster.gd" id="1"]
+[ext_resource type="FontFile" uid="uid://cgumqgeqss84w" path="res://ui/font/Rye-Regular.ttf" id="rye"]
+[ext_resource type="FontFile" uid="uid://dh2ecxp0pmrrd" path="res://ui/font/static/Bitter-Bold.ttf" id="bold"]
+
+[ext_resource type="Texture2D" path="res://assets/hideout/poster_open.png" id="poster_open"]
+[ext_resource type="Texture2D" path="res://assets/hideout/poster_locked.png" id="poster_locked"]
+[ext_resource type="Texture2D" path="res://assets/hideout/poster_paid.png" id="poster_paid"]
+[ext_resource type="Texture2D" path="res://assets/hideout/poster_chosen.png" id="poster_chosen"]
+[ext_resource type="Texture2D" path="res://assets/hideout/poster_highlight.png" id="poster_highlight"]
+[ext_resource type="Texture2D" path="res://assets/hideout/pin_gold.png" id="pin_gold"]
+[ext_resource type="Texture2D" path="res://assets/hideout/pin_red.png" id="pin_red"]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/bosses/rook_idle.png" id="rook"]
+
+[sub_resource type="AtlasTexture" id="portrait"]
+atlas = ExtResource("rook")
+region = Rect2(76, 3, 48, 48)
+
+[sub_resource type="StyleBoxFlat" id="frame"]
+bg_color = Color(0.804, 0.733, 0.573, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.165, 0.102, 0.071, 1)
+
+[sub_resource type="StyleBoxFlat" id="stamp"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.647, 0.204, 0.169, 1)
+
+[node name="WantedPoster" type="Button"]
+theme = ExtResource("cabin")
+custom_minimum_size = Vector2(72, 106)
+theme_type_variation = &"WallItem"
+clip_contents = false
+script = ExtResource("1")
+locked_paper = ExtResource("poster_locked")
+paid_paper = ExtResource("poster_paid")
+chosen_paid_paper = ExtResource("poster_chosen")
+hunted_pin = ExtResource("pin_red")
+
+[node name="Paper" type="NinePatchRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("poster_open")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="Highlight" type="NinePatchRect" parent="."]
+visible = false
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("poster_highlight")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="Heading" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 2.0
+offset_top = 6.0
+offset_right = 70.0
+offset_bottom = 21.0
+mouse_filter = 2
+theme_type_variation = &"InkLabel"
+theme_override_fonts/font = ExtResource("rye")
+theme_override_font_sizes/font_size = 11
+text = "WANTED"
+horizontal_alignment = 1
+
+[node name="Frame" type="Panel" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 11.0
+offset_top = 21.0
+offset_right = 61.0
+offset_bottom = 71.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("frame")
+
+[node name="Portrait" type="TextureRect" parent="Frame"]
+texture = SubResource("portrait")
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 49.0
+offset_bottom = 49.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Leader" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 2.0
+offset_top = 72.0
+offset_right = 70.0
+offset_bottom = 85.0
+mouse_filter = 2
+theme_type_variation = &"InkLabel"
+theme_override_fonts/font = ExtResource("bold")
+theme_override_colors/font_color = Color(0.165, 0.102, 0.071, 1)
+text = "Silas Rook"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="Place" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 2.0
+offset_top = 84.0
+offset_right = 70.0
+offset_bottom = 96.0
+mouse_filter = 2
+theme_type_variation = &"InkLabel"
+theme_override_font_sizes/font_size = 8
+text = "Dustwater"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="Stamp" type="PanelContainer" parent="."]
+visible = false
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 12.0
+offset_top = 49.0
+offset_right = 62.0
+offset_bottom = 70.0
+rotation = -0.22
+mouse_filter = 2
+theme_override_styles/panel = SubResource("stamp")
+
+[node name="Word" type="Label" parent="Stamp"]
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+theme_override_fonts/font = ExtResource("rye")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.647, 0.204, 0.169, 1)
+text = "PAID"
+
+[node name="Pin" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 33.0
+offset_top = 2.0
+offset_right = 38.0
+offset_bottom = 7.0
+mouse_filter = 2
+texture = ExtResource("pin_gold")
+expand_mode = 1

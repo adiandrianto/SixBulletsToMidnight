@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/styles/cabin_theme.tres" id="cabin"]
+[ext_resource type="Script" path="res://hideout/modules/collection_entry.gd" id="1"]
+[ext_resource type="FontFile" path="res://ui/font/static/Bitter-Bold.ttf" id="bold"]
+[ext_resource type="Texture2D" path="res://ui/loadout_lock.svg" id="lock"]
+
+[node name="CollectionEntry" type="Button"]
+theme = ExtResource("cabin")
+custom_minimum_size = Vector2(0, 20)
+size_flags_horizontal = 3
+theme_type_variation = &"RowButton"
+theme_override_constants/icon_max_width = 16
+theme_override_constants/h_separation = 3
+theme_override_font_sizes/font_size = 10
+toggle_mode = true
+clip_text = true
+alignment = 0
+expand_icon = true
+script = ExtResource("1")
+
+[node name="Tags" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_right = -4.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Lock" type="TextureRect" parent="Tags"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(12, 12)
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("lock")
+expand_mode = 1
+
+[node name="Badge" type="Label" parent="Tags"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 8
+text = "Common"

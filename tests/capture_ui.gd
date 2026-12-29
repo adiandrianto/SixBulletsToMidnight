@@ -53,7 +53,7 @@ func run() -> void:
 	var runs := launch()
 	await snap("01_menu_fresh")
 	var home := runs.current as HuntersHideout
-	home.navigation.item_selected.emit(4)
+	home.navigation.current_tab = 4
 	var tabs: TabBar = home.module.get_node("%Tabs")
 	for i in 4:
 		tabs.current_tab = i
@@ -85,7 +85,7 @@ func run() -> void:
 	await snap("09_town_last_stand_elite_due")
 	runs.return_to_menu(runs.current)
 	home = runs.current as HuntersHideout
-	home.navigation.item_selected.emit(0)
+	home.navigation.current_tab = 0
 	await snap("10_menu_last_stand_suspended")
 	home.last_stand_button.pressed.emit()
 	for i in 6:

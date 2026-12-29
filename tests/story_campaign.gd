@@ -208,7 +208,7 @@ func story_flow() -> void:
 	runs.return_to_menu(runs.current)
 	hideout = runs.current as HuntersHideout
 	check(hideout != null and runs.data == null and not on_disk().campaign.checkpoint.is_empty(), "Town returns to the Hideout with its checkpoint saved")
-	check(hideout.get_node("%StartHunt").text == "Continue Campaign" and hideout.new_campaign_button.visible, "Hideout offers Continue and New Campaign")
+	check(hideout.get_node("%StartHunt").text == "Continue" and hideout.new_campaign_button.visible, "Hideout offers Continue and New Campaign")
 	career.data.profile.unlock_flags.append("last_stand")
 	check(runs.start_mode(Mode.LAST_STAND) == OK and runs.active_mode == Mode.LAST_STAND, "Switch to Last Stand")
 	check(runs.load_mode(Mode.CAMPAIGN) == OK and runs.data.money == money and runs.data.chapter.id == &"chapter_01", "Switching back keeps Campaign progress")
@@ -275,7 +275,7 @@ func story_flow() -> void:
 	await close(runs)
 	runs = launch()
 	career = runs.campaign
-	check(runs.current.get_node("%StartHunt").text == "Continue Campaign" and career.find_chapter(&"chapter_02").display_name in runs.current.get_node("%StartHunt").tooltip_text, "After a defeat the Hideout continues the chapter")
+	check(runs.current.get_node("%StartHunt").text == "Continue" and career.find_chapter(&"chapter_02").display_name in runs.current.get_node("%StartHunt").tooltip_text, "After a defeat the Hideout continues the chapter")
 	(runs.current.get_node("%StartHunt") as Button).pressed.emit()
 	run = runs.data
 	check(run and run.chapter.id == &"chapter_02" and run.money == entry_money and run.hp == entry_hp, "Continue after defeat restores the chapter checkpoint")

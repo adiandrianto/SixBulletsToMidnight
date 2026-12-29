@@ -2645,11 +2645,11 @@ index bc3ef71..a9bfe9e 100644
  	check(SaveManager.new(fixture.path).load_campaign().campaign.starting_loadout["revolver"] == PackedStringArray(["longshot"]), "Armory equip persisted")
  	runs.get_parent().free()
 diff --git a/tests/run.py b/tests/run.py
-index 0569833..dd2bcfa 100644
+index f7136fa..ddf0871 100644
 --- a/tests/run.py
 +++ b/tests/run.py
-@@ -82,6 +82,7 @@ def main() -> None:
-     run("group_bounties", ["res://tests/group_bounties.tscn"], "checks, 0 failures")
+@@ -83,6 +83,7 @@ def main() -> None:
+     run("elite_art", ["res://tests/elite_art.tscn"], "checks, 0 failures")
      run("retry_help", ["res://tests/retry_help.tscn"], "checks, 0 failures")
      run("scene_tint", ["res://tests/scene_tint.tscn"], "checks, 0 failures")
 +    run("hideout_cabin", ["res://tests/hideout_cabin.tscn"], "checks, 0 failures")

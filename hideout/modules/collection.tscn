@@ -1,82 +1,112 @@
 [gd_scene format=3 uid="uid://j4wibdiqby6q"]
 
+[ext_resource type="Theme" path="res://ui/styles/cabin_theme.tres" id="cabin"]
 [ext_resource type="Script" uid="uid://b20dgg5bb68jh" path="res://hideout/modules/collection.gd" id="1"]
 
-[node name="Collection" type="VBoxContainer"]
-theme_override_constants/separation = 2
+[ext_resource type="FontFile" path="res://ui/font/static/Bitter-Bold.ttf" id="bold"]
+[ext_resource type="FontFile" path="res://ui/font/static/Bitter-Medium.ttf" id="body"]
+
+[node name="Collection" type="MarginContainer"]
+theme = ExtResource("cabin")
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_right = 6
 script = ExtResource("1")
 
-[node name="Heading" type="Label" parent="."]
+[node name="Frame" type="PanelContainer" parent="."]
+
+[node name="Lines" type="VBoxContainer" parent="Frame"]
+theme_override_constants/separation = 2
+
+[node name="Heading" type="Label" parent="Frame/Lines"]
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.957, 0.769, 0.412, 1)
+unique_name_in_owner = true
 text = "Collection"
 
-[node name="Progress" type="ProgressBar" parent="."]
+[node name="Progress" type="ProgressBar" parent="Frame/Lines"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 5)
 show_percentage = false
 
-[node name="Tabs" type="TabBar" parent="."]
+[node name="Tabs" type="TabBar" parent="Frame/Lines"]
 unique_name_in_owner = true
 clip_tabs = false
 theme_override_font_sizes/font_size = 10
 
-[node name="Body" type="HBoxContainer" parent="."]
+[node name="Body" type="HBoxContainer" parent="Frame/Lines"]
 size_flags_vertical = 3
 theme_override_constants/separation = 4
 
-[node name="List" type="ScrollContainer" parent="Body"]
+[node name="List" type="ScrollContainer" parent="Frame/Lines/Body"]
 unique_name_in_owner = true
 size_flags_horizontal = 3
 horizontal_scroll_mode = 0
 follow_focus = true
 
-[node name="Contents" type="VBoxContainer" parent="Body/List"]
+[node name="Contents" type="VBoxContainer" parent="Frame/Lines/Body/List"]
 unique_name_in_owner = true
 size_flags_horizontal = 3
 theme_override_constants/separation = 1
 
-[node name="Inspector" type="PanelContainer" parent="Body"]
+[node name="Inspector" type="PanelContainer" parent="Frame/Lines/Body"]
+unique_name_in_owner = true
 size_flags_horizontal = 3
 
-[node name="Details" type="ScrollContainer" parent="Body/Inspector"]
+[node name="Details" type="ScrollContainer" parent="Frame/Lines/Body/Inspector"]
 unique_name_in_owner = true
 horizontal_scroll_mode = 0
 focus_mode = 2
 
-[node name="Column" type="VBoxContainer" parent="Body/Inspector/Details"]
+[node name="Column" type="VBoxContainer" parent="Frame/Lines/Body/Inspector/Details"]
 size_flags_horizontal = 3
 theme_override_constants/separation = 2
 
-[node name="Header" type="HBoxContainer" parent="Body/Inspector/Details/Column"]
+[node name="Header" type="HBoxContainer" parent="Frame/Lines/Body/Inspector/Details/Column"]
 theme_override_constants/separation = 3
 
-[node name="Art" type="TextureRect" parent="Body/Inspector/Details/Column/Header"]
+[node name="Art" type="TextureRect" parent="Frame/Lines/Body/Inspector/Details/Column/Header"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 40)
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Labels" type="VBoxContainer" parent="Body/Inspector/Details/Column/Header"]
+[node name="Labels" type="VBoxContainer" parent="Frame/Lines/Body/Inspector/Details/Column/Header"]
 size_flags_horizontal = 3
 alignment = 1
 theme_override_constants/separation = 0
 
-[node name="Title" type="Label" parent="Body/Inspector/Details/Column/Header/Labels"]
+[node name="Title" type="Label" parent="Frame/Lines/Body/Inspector/Details/Column/Header/Labels"]
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 12
 unique_name_in_owner = true
 autowrap_mode = 3
 
-[node name="Tag" type="Label" parent="Body/Inspector/Details/Column/Header/Labels"]
+[node name="Tag" type="Label" parent="Frame/Lines/Body/Inspector/Details/Column/Header/Labels"]
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 10
 unique_name_in_owner = true
 autowrap_mode = 3
 
-[node name="Value" type="Label" parent="Body/Inspector/Details/Column"]
+[node name="Value" type="Label" parent="Frame/Lines/Body/Inspector/Details/Column"]
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.957, 0.769, 0.412, 1)
 unique_name_in_owner = true
 autowrap_mode = 3
 
-[node name="Description" type="Label" parent="Body/Inspector/Details/Column"]
+[node name="Description" type="Label" parent="Frame/Lines/Body/Inspector/Details/Column"]
+theme_override_fonts/font = ExtResource("body")
+theme_override_font_sizes/font_size = 10
+theme_override_constants/line_spacing = -2
 unique_name_in_owner = true
 autowrap_mode = 3
 
-[node name="Rule" type="HSeparator" parent="Body/Inspector/Details/Column"]
+[node name="Rule" type="HSeparator" parent="Frame/Lines/Body/Inspector/Details/Column"]
 
-[node name="Status" type="Label" parent="Body/Inspector/Details/Column"]
+[node name="Status" type="Label" parent="Frame/Lines/Body/Inspector/Details/Column"]
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 9
+theme_override_constants/line_spacing = -2
 unique_name_in_owner = true
 autowrap_mode = 3

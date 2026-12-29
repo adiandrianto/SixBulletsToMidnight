@@ -1,6 +1,7 @@
 extends HideoutModule
 
 const Style := preload("res://ui/loadout_style.gd")
+const ENTRY := preload("res://hideout/modules/collection_entry.tscn")
 const K := Collection.Kind
 const TABS: Array[Collection.Kind] = [K.AMMUNITION, K.TRINKET, K.REVOLVER, K.TRICK]
 const TAB_NAMES := ["Ammo", "Trinkets", "Revolvers", "Tricks"]
@@ -11,15 +12,6 @@ var kind: Collection.Kind = K.AMMUNITION
 
 
 func _ready() -> void:
-	Style.label($Heading, 14, Style.GOLD)
-	Style.panel($Body/Inspector)
-	Style.label(%Title, 12)
-	Style.label(%Value, 13, Style.GOLD)
-	Style.label(%Status, 9)
-	%Status.add_theme_constant_override("line_spacing", -2)
-	%Description.add_theme_font_override("font", preload("res://ui/font/static/Bitter-Medium.ttf"))
-	%Description.add_theme_font_size_override("font_size", 10)
-	%Description.add_theme_constant_override("line_spacing", -2)
 	for title in TAB_NAMES:
 		%Tabs.add_tab(title)
 	%Tabs.tab_changed.connect(func(index: int) -> void:
@@ -50,9 +42,9 @@ func fill() -> void:
 		var count := completion(query, TABS[i])
 		all += count
 		%Tabs.set_tab_title(i, "%s %d/%d" % [TAB_NAMES[i], count.x, count.y])
-	$Heading.text = "Collection  %d/%d" % [all.x, all.y]
-	$Progress.max_value = maxi(1, all.y)
-	$Progress.value = all.x
+	%Heading.text = "Collection  %d/%d" % [all.x, all.y]
+	%Progress.max_value = maxi(1, all.y)
+	%Progress.value = all.x
 	var previous := selected.item if selected else null
 	selected = null
 	for child in %Contents.get_children():
@@ -62,7 +54,7 @@ func fill() -> void:
 	for item: Resource in Collection.items(kind):
 		if Collection.retired(item) and kind != K.AMMUNITION:
 			continue
-		var entry := CollectionEntry.new()
+		var entry := ENTRY.instantiate() as CollectionEntry
 		%Contents.add_child(entry)
 		entry.show_entry(item, query)
 		entry.pressed.connect(inspect.bind(entry))
@@ -85,7 +77,7 @@ func inspect(entry: CollectionEntry) -> void:
 	%Art.texture = entry.icon
 	%Art.custom_minimum_size.x = 62 if item is RevolverData else 40
 	%Title.text = entry.text
-	Style.label(%Tag, 10, entry.accent)
+	%Tag.add_theme_color_override("font_color", entry.accent)
 	%Tag.text = entry.tag
 	%Value.visible = item is BulletDefinition
 	if item is BulletDefinition:

@@ -35,7 +35,7 @@ func exercise() -> void:
 	var disk := SaveManager.new(fixture.path)
 	check(disk.load_campaign().profile.unlocked_ammunition_ids.size() == 9 and notices.is_empty(), "Old save backfilled silently and existing unlock retained")
 	var home := runs.current as HuntersHideout
-	home.navigation.item_selected.emit(4)
+	home.navigation.current_tab = 4
 	var cards: VBoxContainer = home.module.get_node("%Contents")
 	check(cards.get_child_count() == 20 and "Locked" in cards.get_child(8).text and "Bounty Hunter" in cards.get_child(8).text and "Pending redesign" in cards.get_child(14).text, "Collection requirements and Insurance")
 	check(cards.get_child(0).icon != null and "Unlocked" in cards.get_child(0).text and "Common" in cards.get_child(0).text and DuelCatalog.BULLETS[0].description in cards.get_child(0).text, "Collection details")

@@ -1,55 +1,98 @@
 [gd_scene format=3 uid="uid://bu5svlmuqbmr0"]
 
+[ext_resource type="Theme" path="res://ui/styles/cabin_theme.tres" id="cabin"]
 [ext_resource type="Script" uid="uid://wi0fqe48u66" path="res://hideout/modules/armory.gd" id="1"]
 
-[node name="Armory" type="VBoxContainer"]
-theme_override_constants/separation = 2
+[ext_resource type="PackedScene" path="res://hideout/revolver_stat.tscn" id="stat"]
+
+[node name="Armory" type="Control"]
+theme = ExtResource("cabin")
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
 script = ExtResource("1")
 
-[node name="Selection" type="HBoxContainer" parent="."]
-
-[node name="Picker" type="OptionButton" parent="Selection"]
+[node name="Wall" type="HBoxContainer" parent="."]
 unique_name_in_owner = true
-size_flags_horizontal = 3
-fit_to_longest_item = false
-
-[node name="Equip" type="Button" parent="Selection"]
-unique_name_in_owner = true
-
-[node name="Header" type="HBoxContainer" parent="."]
-size_flags_vertical = 3
-theme_override_constants/separation = 9
-
-[node name="Artwork" type="TextureRect" parent="Header"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(154, 76)
-texture_filter = 1
-expand_mode = 1
-stretch_mode = 3
-
-[node name="Specs" type="VBoxContainer" parent="Header"]
-size_flags_horizontal = 3
-theme_override_constants/separation = 0
+layout_mode = 0
+offset_left = 9.0
+offset_top = 36.0
+offset_right = 471.0
+offset_bottom = 142.0
+theme_override_constants/separation = 16
 alignment = 1
 
-[node name="Contents" type="Label" parent="Header/Specs"]
-unique_name_in_owner = true
-theme_override_colors/font_color = Color(1, 0.84, 0.57, 1)
-theme_override_font_sizes/font_size = 18
+[node name="Notes" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 147.0
+offset_right = 471.0
+offset_bottom = 211.0
+theme_type_variation = &"GoldPanel"
 
-[node name="Stats" type="RichTextLabel" parent="Header/Specs"]
-unique_name_in_owner = true
-fit_content = true
-bbcode_enabled = true
-theme_override_font_sizes/normal_font_size = 12
-theme_override_constants/line_separation = 0
+[node name="Row" type="HBoxContainer" parent="Notes"]
+layout_mode = 2
+theme_override_constants/separation = 8
 
-[node name="Divider" type="HSeparator" parent="."]
+[node name="About" type="VBoxContainer" parent="Notes/Row"]
+custom_minimum_size = Vector2(192, 0)
+layout_mode = 2
+theme_override_constants/separation = 0
 
-[node name="Details" type="RichTextLabel" parent="."]
+[node name="Contents" type="Label" parent="Notes/Row/About"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
-focus_mode = 2
-bbcode_enabled = true
-theme_override_font_sizes/normal_font_size = 12
-theme_override_constants/line_separation = 0
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+
+[node name="Details" type="Label" parent="Notes/Row/About"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(192, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Perk" type="Label" parent="Notes/Row/About"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.345, 0.733, 0.655, 1)
+
+[node name="Requirement" type="Label" parent="Notes/Row/About"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(192, 0)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+autowrap_mode = 3
+
+[node name="Numbers" type="VBoxContainer" parent="Notes/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Stats" type="HBoxContainer" parent="Notes/Row/Numbers"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 2
+
+[node name="Chambers" parent="Notes/Row/Numbers/Stats" instance=ExtResource("stat")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Golden" parent="Notes/Row/Numbers/Stats" instance=ExtResource("stat")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MaxTP" parent="Notes/Row/Numbers/Stats" instance=ExtResource("stat")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Reserve" parent="Notes/Row/Numbers/Stats" instance=ExtResource("stat")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Equip" type="Button" parent="Notes/Row/Numbers"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_type_variation = &"AccentButton"
+text = "Equip"

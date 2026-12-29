@@ -46,8 +46,7 @@ func exercise() -> void:
 	runs.abandon_run()
 	var home := runs.current as HuntersHideout
 	home.open_module(1)
-	var picker: OptionButton = home.module.get_node("%Picker")
-	picker.item_selected.emit(DuelCatalog.REVOLVERS.find(LONG))
+	home.module.pegs[DuelCatalog.REVOLVERS.find(LONG)].pressed.emit()
 	home.module.get_node("%Equip").pressed.emit()
 	check(SaveManager.new(fixture.path).load_campaign().campaign.starting_loadout["revolver"] == PackedStringArray(["longshot"]), "Armory equip persisted")
 	runs.get_parent().free()

@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/styles/cabin_theme.tres" id="cabin"]
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxFlat" id="highlight"]
+bg_color = Color(0.3, 0.21, 0.11, 0.8)
+border_color = Color(0.949, 0.761, 0.431, 1)
+border_width_left = 2
+
+[node name="RankRow" type="PanelContainer"]
+theme = ExtResource("cabin")
+theme_override_styles/panel = SubResource("empty")
+
+[node name="Highlight" type="Panel" parent="."]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_styles/panel = SubResource("highlight")
+
+[node name="Padding" type="MarginContainer" parent="."]
+mouse_filter = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_right = 6
+
+[node name="Line" type="HBoxContainer" parent="Padding"]
+mouse_filter = 2
+
+[node name="Names" type="VBoxContainer" parent="Padding/Line"]
+size_flags_horizontal = 3
+theme_override_constants/separation = -2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Padding/Line/Names"]
+unique_name_in_owner = true
+theme_type_variation = &"StrongLabel"
+text = "Drifter"
+
+[node name="Perk" type="Label" parent="Padding/Line/Names"]
+unique_name_in_owner = true
+theme_type_variation = &"SmallLabel"
+text = "No ammo swaps"
+
+[node name="XP" type="Label" parent="Padding/Line"]
+unique_name_in_owner = true
+text = "0 XP"

@@ -1,16 +1,116 @@
 [gd_scene format=3 uid="uid://ca26ai0dns460"]
 
+[ext_resource type="Theme" path="res://ui/styles/cabin_theme.tres" id="cabin"]
 [ext_resource type="Script" uid="uid://karo2fg5wtdj" path="res://hideout/modules/campaign.gd" id="1"]
 
-[node name="Campaign" type="VBoxContainer"]
+[ext_resource type="PackedScene" path="res://hideout/wanted_poster.tscn" id="poster"]
+
+[node name="Campaign" type="Control"]
+theme = ExtResource("cabin")
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
 script = ExtResource("1")
 
-[node name="Heading" type="Label" parent="."]
-theme_override_colors/font_color = Color(1, 0.84, 0.57, 1)
-theme_override_font_sizes/font_size = 20
-text = "Hunts"
-
-[node name="Chapters" type="ItemList" parent="."]
+[node name="Posters" type="Control" parent="."]
 unique_name_in_owner = true
-size_flags_vertical = 3
-theme_override_font_sizes/font_size = 15
+layout_mode = 0
+offset_left = 9.0
+offset_top = 30.0
+offset_right = 471.0
+offset_bottom = 142.0
+mouse_filter = 2
+
+[node name="Poster1" parent="Posters" instance=ExtResource("poster")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 6.0
+offset_right = 72.0
+offset_bottom = 112.0
+
+[node name="Poster2" parent="Posters" instance=ExtResource("poster")]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 3.0
+offset_right = 150.0
+offset_bottom = 109.0
+
+[node name="Poster3" parent="Posters" instance=ExtResource("poster")]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 0.0
+offset_right = 228.0
+offset_bottom = 106.0
+
+[node name="Poster4" parent="Posters" instance=ExtResource("poster")]
+layout_mode = 0
+offset_left = 234.0
+offset_top = 4.0
+offset_right = 306.0
+offset_bottom = 110.0
+
+[node name="Poster5" parent="Posters" instance=ExtResource("poster")]
+layout_mode = 0
+offset_left = 312.0
+offset_top = 2.0
+offset_right = 384.0
+offset_bottom = 108.0
+
+[node name="Poster6" parent="Posters" instance=ExtResource("poster")]
+layout_mode = 0
+offset_left = 390.0
+offset_top = 6.0
+offset_right = 462.0
+offset_bottom = 112.0
+
+[node name="Notes" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 156.0
+offset_right = 471.0
+offset_bottom = 211.0
+theme_type_variation = &"GoldPanel"
+
+[node name="Row" type="HBoxContainer" parent="Notes"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Hunt" type="VBoxContainer" parent="Notes/Row"]
+custom_minimum_size = Vector2(238, 0)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Heading" type="Label" parent="Notes/Row/Hunt"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Chapter 1"
+clip_text = true
+
+[node name="Focus" type="Label" parent="Notes/Row/Hunt"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(238, 0)
+layout_mode = 2
+autowrap_mode = 3
+max_lines_visible = 3
+
+[node name="Status" type="VBoxContainer" parent="Notes/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -1
+
+[node name="CampaignStatus" type="Label" parent="Notes/Row/Status"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+horizontal_alignment = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="LastStandStatus" type="Label" parent="Notes/Row/Status"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+horizontal_alignment = 2
+clip_text = true
+text_overrun_behavior = 3

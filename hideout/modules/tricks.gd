@@ -5,6 +5,8 @@ var draft := PackedStringArray()
 
 
 func _ready() -> void:
+	# The picker is shared with the town. Here it wears the cabin theme.
+	%Picker.theme = null
 	%Picker.draft_changed.connect(update_draft)
 	%Save.pressed.connect(save)
 	%Restore.pressed.connect(restore)

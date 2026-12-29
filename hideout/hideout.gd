@@ -8,22 +8,35 @@ signal new_campaign_requested
 ## Continue the suspended Last Stand, or start a new one.
 signal last_stand_requested
 
-const MODULES: Array[PackedScene] = [
-	preload("uid://ca26ai0dns460"), preload("uid://bu5svlmuqbmr0"),  # res://hideout/modules/campaign.tscn, res://hideout/modules/armory.tscn
-	preload("uid://cuwdvoqrf7rh"), preload("uid://cobprmnkk6ul4"),  # res://hideout/modules/ammunition.tscn, res://hideout/modules/tricks.tscn
-	preload("uid://j4wibdiqby6q"), preload("uid://clesu4mnj1l03"),  # res://hideout/modules/collection.tscn, res://hideout/modules/hunter_journal.tscn
-]
+# F6 preview uses a fresh profile with disk writes disabled.
+class PreviewCampaign extends CampaignManager:
+	func _ready() -> void:
+		storage = SaveManager.new()
+		storage.writable = false
+		data = CampaignData.new()
+		if not chapters.is_empty():
+			data.profile.unlocked_chapter_ids.append(chapters[0].id)
+		sync_unlocks()
+		data.changed.connect(persist)
+
+@export var pages: Array[PackedScene]
 const HIDEOUT_INTRO := preload("uid://ipps2bvp4g23")  # res://sounds/music/hideout_intro.ogg
 const HIDEOUT_LOOP := preload("uid://crculfgo7df3b")  # res://sounds/music/hideout_loop.ogg
 
 var resume_chapter: ChapterData
 var campaign: CampaignManager
-@onready var navigation: ItemList = %Navigation
+@onready var navigation: TabBar = %Navigation
 @onready var host: MarginContainer = %ModuleContainer
 @onready var hideout_music: AudioStreamPlayer = %HideoutMusic
-var module: HideoutModule
+@onready var module: HideoutModule = %Campaign
+@onready var last_stand_button: Button = %LastStand
+@onready var new_campaign_button: Button = %NewCampaign
+@onready var confirm_new_campaign: ConfirmationDialog = %ConfirmNewCampaign
 
 func _ready() -> void:
+	if not campaign:
+		campaign = PreviewCampaign.new()
+		add_child(campaign)
 	var feedback := FeedbackManager
 	%GiveFeedback.visible = feedback.playtest_mode
 	%GiveFeedback.pressed.connect(feedback.open_questionnaire)
@@ -31,46 +44,14 @@ func _ready() -> void:
 	hideout_music.stream = make_hideout_music()
 	hideout_music.play()
 	campaign.in_hideout = true
-	navigation.item_selected.connect(open_module)
+	navigation.tab_changed.connect(open_module)
 	%StartHunt.pressed.connect(hunt_requested.emit)
-	add_new_campaign_controls()
-	add_last_stand_button()
-	campaign.campaign_changed.connect(refresh.unbind(1))
-	navigation.select(0)
-	open_module(0)
-	navigation.grab_focus()
-
-var last_stand_button: Button
-
-## Always shown; locked (disabled) until Chapter 3 has been completed.
-func add_last_stand_button() -> void:
-	last_stand_button = Button.new()
-	last_stand_button.name = "LastStand"
-	last_stand_button.unique_name_in_owner = true
-	%StartHunt.add_sibling(last_stand_button)
-	%StartHunt.get_parent().move_child(last_stand_button, %StartHunt.get_index())
 	last_stand_button.pressed.connect(last_stand_requested.emit)
-
-var new_campaign_button: Button
-var confirm_new_campaign: ConfirmationDialog
-
-## "New Campaign" beside Continue, asking before the unfinished Campaign is replaced.
-func add_new_campaign_controls() -> void:
-	new_campaign_button = Button.new()
-	new_campaign_button.name = "NewCampaign"
-	new_campaign_button.unique_name_in_owner = true
-	new_campaign_button.text = "New Campaign"
-	new_campaign_button.tooltip_text = "Start again from Chapter 1. Unlocks and Hunt Rank are kept."
-	%StartHunt.add_sibling(new_campaign_button)
-	%StartHunt.get_parent().move_child(new_campaign_button, %StartHunt.get_index())
-	confirm_new_campaign = ConfirmationDialog.new()
-	confirm_new_campaign.name = "ConfirmNewCampaign"
-	confirm_new_campaign.title = "Start a new Campaign?"
-	confirm_new_campaign.ok_button_text = "Start new Campaign"
-	confirm_new_campaign.cancel_button_text = "Keep current"
-	add_child(confirm_new_campaign)
 	confirm_new_campaign.confirmed.connect(new_campaign_requested.emit)
 	new_campaign_button.pressed.connect(ask_new_campaign)
+	campaign.campaign_changed.connect(refresh.unbind(1))
+	refresh()
+	navigation.grab_focus()
 
 func ask_new_campaign() -> void:
 	var chapter := campaign.unfinished_chapter()
@@ -128,17 +109,24 @@ func _exit_tree() -> void:
 		campaign.in_hideout = false
 
 func open_module(index: int) -> void:
-	if module:
-		host.remove_child(module)
-		module.queue_free()
-	module = MODULES[index].instantiate() as HideoutModule
+	if index < 0 or index >= pages.size() or not pages[index]:
+		return
+	host.remove_child(module)
+	module.queue_free()
+	module = pages[index].instantiate() as HideoutModule
 	host.add_child(module)
+	# New Campaign and Last Stand belong to the Hunts page.
+	%Modes.visible = index == 0
 	refresh()
 
 func refresh() -> void:
 	var loadout := StartingLoadout.new(campaign.data.profile, campaign.current_rank(), campaign.data.campaign.starting_loadout)
 	var chapter: ChapterData = campaign.chapters[0] if not campaign.chapters.is_empty() else null
 	%Career.display(campaign.data.profile.hunter_xp, campaign.current_rank(), campaign.next_rank())
+	var notice := loadout.notice if not loadout.notice.is_empty() else campaign.loadout_notice
+	%Status.visible = navigation.current_tab == 0 and not notice.is_empty()
+	%Status.text = notice
+	%Status.tooltip_text = notice
 	var blocking: String = loadout.problem if chapter else "No chapters."
 
 	%StartHunt.disabled = not blocking.is_empty()
@@ -146,13 +134,16 @@ func refresh() -> void:
 	%StartHunt.tooltip_text = blocking if not blocking.is_empty() else "Start the story from Chapter 1."
 	if resume_chapter:
 		%StartHunt.disabled = false
-		%StartHunt.text = "Continue Campaign"
+		%StartHunt.text = "Continue"
 		%StartHunt.tooltip_text = campaign_status(campaign)
+	if campaign is PreviewCampaign:
+		%StartHunt.disabled = true
+		%StartHunt.tooltip_text = "Run the full game to start a campaign."
 	if last_stand_button:
 		var saved := campaign.data.last_stand
 		var unlocked := last_stand_unlocked(campaign)
 		last_stand_button.visible = BuildConfig.allows_last_stand()
-		last_stand_button.disabled = not unlocked or (not loadout.problem.is_empty() and not saved)
+		last_stand_button.disabled = campaign is PreviewCampaign or not unlocked or (not loadout.problem.is_empty() and not saved)
 		last_stand_button.text = "Resume Last Stand" if saved and unlocked else "Last Stand"
 		last_stand_button.tooltip_text = last_stand_status(campaign)
 	if new_campaign_button:

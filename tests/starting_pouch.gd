@@ -73,7 +73,7 @@ func exercise() -> void:
 	over.append("1")
 	check(not manager.save_pouch(over).is_empty(), "Extra slot rejected")
 	var home := runs.current as HuntersHideout
-	home.navigation.item_selected.emit(2)
+	home.navigation.current_tab = 2
 	var editor := home.module
 	var heavy := DuelCatalog.bullet_by_id("2")
 	var basic := DuelCatalog.bullet_by_id("8")
@@ -81,7 +81,7 @@ func exercise() -> void:
 	editor.cards[heavy].pressed.emit()
 	var custom := defaults.duplicate()
 	custom[0] = "2"
-	check(editor.draft == custom and editor.get_node("%Slots").get_child(0).text.ends_with("*") and "Budget 2/2" in editor.get_node("%Limits").text, "Modified slot and current budget")
+	check(editor.draft == custom and editor.get_node("%Slots").get_child(0).modified and "Budget 2/2" in editor.get_node("%Limits").text, "Modified slot and current budget")
 	editor.get_node("%Slots").get_child(1).pressed.emit()
 	check(editor.cards[basic].disabled and manager.data.campaign.starting_loadout.get("pouch", defaults) == defaults, "Second replacement disabled and draft remains private")
 	editor.get_node("%Save").pressed.emit()

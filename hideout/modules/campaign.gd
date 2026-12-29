@@ -1,51 +1,91 @@
 extends HideoutModule
 
-@onready var list: ItemList = %Chapters
+## The hunts: one wanted poster per chapter, with notes on the chosen one.
+const POSTER := preload("res://hideout/wanted_poster.tscn")
+
 var manager: CampaignManager
-## Mode status rows above the chapter list.
-var campaign_line: Label
-var last_stand_line: Label
+var posters: Array[WantedPoster] = []
+var chosen: ChapterData
+
 
 func _ready() -> void:
-	list.item_selected.connect(select_chapter)
-	campaign_line = status_row("CampaignStatus")
-	last_stand_line = status_row("LastStandStatus")
-	last_stand_line.visible = BuildConfig.allows_last_stand()
+	%LastStandStatus.visible = BuildConfig.allows_last_stand()
 
-func status_row(row_name: String) -> Label:
-	var label := Label.new()
-	label.name = row_name
-	label.unique_name_in_owner = true
-	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	label.clip_text = true
-	add_child(label)
-	move_child(label, list.get_index())
-	label.owner = self
-	return label
 
 func display(campaign: CampaignManager, _loadout: StartingLoadout) -> void:
 	manager = campaign
-	campaign_line.text = "Campaign  /  %s" % HuntersHideout.campaign_status(campaign)
+	# The panel is narrow: the town name is already in the notes.
+	%CampaignStatus.text = "Campaign:  " + HuntersHideout.campaign_status(campaign).get_slice(",", 0)
 	var stand := HuntersHideout.last_stand_status(campaign)
-	last_stand_line.text = "Last Stand  /  %s" % stand
-	last_stand_line.theme_type_variation = &"" if HuntersHideout.last_stand_unlocked(campaign) else &"MutedLabel"
-	last_stand_line.tooltip_text = stand
-	var selected := manager.preferred_chapter()
-	list.clear()
-	for chapter in manager.chapters:
-		var unlocked := chapter.id in manager.data.profile.unlocked_chapter_ids
-		var status := "Available" if unlocked else "Locked"
-		if chapter.id in manager.data.profile.completed_chapter_ids:
-			status = "Completed"
-		var index := list.add_item("%s   /   %s" % [chapter.display_name, status])
-		list.set_item_metadata(index, chapter)
-		list.set_item_disabled(index, not unlocked or not chapter.roster_problem().is_empty())
-		var focus := "" if chapter.progression_focus.is_empty() else "\n" + chapter.progression_focus
-		list.set_item_tooltip(index, chapter.roster_problem() if not chapter.roster_problem().is_empty() else chapter.description + focus)
-		var leader := list.add_item("    Gang leader   %s" % (chapter.gang_leader.display_name if chapter.gang_leader else "Unassigned"))
-		list.set_item_selectable(leader, false)
-		if chapter == selected:
-			list.select(index)
+	%LastStandStatus.text = "Last Stand:  " + stand
+	%LastStandStatus.tooltip_text = stand
+	if posters.is_empty():
+		hang_posters()
+	var hunted := manager.unfinished_chapter()
+	if not hunted:
+		hunted = manager.preferred_chapter()
+	if not chosen:
+		chosen = hunted
+	for i in posters.size():
+		posters[i].show_chapter(manager.chapters[i], i + 1, state_of(manager.chapters[i]), manager.chapters[i] == hunted)
+	show_notes()
 
-func select_chapter(index: int) -> void:
-	manager.select_chapter(list.get_item_metadata(index) as ChapterData)
+
+func hang_posters() -> void:
+	var count := manager.chapters.size()
+	var slots: int = %Posters.get_child_count()
+	for i in maxi(count, slots):
+		var poster: WantedPoster
+		if i < slots:
+			poster = %Posters.get_child(i)
+		else:
+			poster = POSTER.instantiate()
+			%Posters.add_child(poster)
+		poster.visible = i < count
+		if not poster.visible:
+			continue
+		# Center shorter campaigns while preserving each poster's height.
+		if count != slots:
+			var step := minf(78.0, (462.0 - poster.size.x) / maxf(1, count - 1))
+			poster.position.x = floorf((462.0 - poster.size.x - (count - 1) * step) / 2 + i * step)
+		poster.pressed.connect(choose.bind(manager.chapters[i]))
+		posters.append(poster)
+
+
+func state_of(chapter: ChapterData) -> WantedPoster.State:
+	var profile := manager.data.profile
+	if chapter.id not in profile.unlocked_chapter_ids or not chapter.roster_problem().is_empty():
+		return WantedPoster.State.LOCKED
+	return WantedPoster.State.PAID if chapter.id in profile.completed_chapter_ids else WantedPoster.State.OPEN
+
+
+func choose(chapter: ChapterData) -> void:
+	chosen = chapter
+	# Selecting saves and refreshes this page. A locked chapter is only looked at.
+	manager.select_chapter(chapter)
+	show_notes()
+
+
+func show_notes() -> void:
+	for poster in posters:
+		poster.chosen = poster.chapter == chosen
+	if not chosen:
+		return
+	if state_of(chosen) == WantedPoster.State.LOCKED:
+		%Heading.text = chosen.display_name
+		%Focus.text = locked_text()
+		return
+	%Heading.text = "%s  -  %s" % [chosen.display_name, chosen.town_name]
+	var leader := chosen.gang_leader.display_name if chosen.gang_leader else "Unknown"
+	var prefix := "Paid: " if state_of(chosen) == WantedPoster.State.PAID else "Wanted: "
+	%Focus.text = "%s%s. %s" % [prefix, leader, chosen.progression_focus]
+
+
+func locked_text() -> String:
+	var problem := chosen.roster_problem()
+	if not problem.is_empty():
+		return problem
+	var before := manager.chapters.find(chosen) - 1
+	if before >= 0 and state_of(manager.chapters[before]) != WantedPoster.State.LOCKED:
+		return "Locked. Beat %s to find out who is next." % WantedPoster.leader_name(manager.chapters[before])
+	return "Locked. Finish the earlier chapters first."
