@@ -2,6 +2,7 @@
 .godot/
 .nomedia
 builds/
+addons/
 
 # Godot-specific ignores
 .import/
