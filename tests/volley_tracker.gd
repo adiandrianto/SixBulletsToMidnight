@@ -165,7 +165,7 @@ func run() -> void:
 	for index in 3:
 		duel.fire_next_shot()
 		flashes.append(hud.last_flash.duplicate())
-	check(resolved_titles() == PackedStringArray(["Take Aim", "Deadeye"]) and label_titles() == resolved_titles(), "Take Aim and Deadeye log once each")
+	check(resolved_titles() == PackedStringArray(["Deadeye"]) and label_titles() == resolved_titles(), "Only Deadeye appears for Focus followed by two Attacks")
 	check(flashes[2].indices == [0, 1, 2], "Deadeye flashes all three contributors")
 
 	screen.free()

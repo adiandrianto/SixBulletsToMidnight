@@ -1,0 +1,639 @@
+{
+  "directory": "res://assets/enemies/elites",
+  "source": "OpenAI built-in image generation, 2026-12-29",
+  "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+  "processing": "Cut each generated strip into idle, hurt and attack poses. Fit at a common scale, center on the feet, align baseline and snap to the regular enemy palette. Verified in Godot at 480x270 with chapter lighting.",
+  "canvas": [
+    124,
+    158
+  ],
+  "baseline": 154,
+  "filtering": "nearest",
+  "mipmaps": false,
+  "prompts": {
+    "template": "Use case: stylized-concept. Make ONE transparent horizontal pixel-art sprite strip for a gunfighter in a gothic Wild West game. 3 supplied Drifter sprites are exact style, proportions, front-facing camera and pose references ONLY. Design a NEW character: {design}\nThree separate full-body sprites of THIS SAME character, one row, equal spacing and scale, positions at 1/6, 1/2 and 5/6 of a LANDSCAPE canvas about 2:1. LEFT: idle, faces straight at viewer, weapon held down beside thigh, tall, boots firmly apart. CENTER: hurt, hunched noticeably LOWER at shoulders, head bowed knees bent, one hand clutches stomach, gun lowered. RIGHT: attack, aiming gun DIRECTLY OUT OF THE SCREEN AT VIEWER, strongly foreshortened arm and prominent round barrel opening, same planted stance. Preserve exact clothing, face, silhouette motifs and body proportions across all three. Level boots on same baseline. All hats and boots completely in frame. Leave broad transparent gutters between figures; no touching. No text, captions, frames, grid, scenery, ground shadow, smoke, effects, muzzle flash, or extra items.\nMatch reference GAME SCALE: each sprite should look like a 76x148 pixel figure enlarged with nearest-neighbor. Mature realistic long legs and small head (7.5 heads high), stark graphic spaghetti-western woodcut with huge solid inky blacks, face lost in black shadow, jagged angular sparse warm bone-ivory rim highlights on upper left and restrained flat vermilion red accents. Black dominates. Bold simple pixel clusters, minimal shading, distinct silhouette at thumbnail scale, high contrast like the references. No airbrush, no painterly gradients, no steampunk clutter, no fine line hatching. True transparent alpha background.",
+    "designs": {
+      "quickdraw": "Quickdraw, a wiry lightning-fast adult frontier duelist, tilted flat-brim black gaucho hat with an ivory crown stripe, short black bolero with prominent ivory shoulder panels, bright scarlet waist sash with split ribbon tails flying horizontally to screen right, black boots with spurs, low twin holsters and a single long-barreled silver six-shooter in his right hand, his left hand hovers by the other holster.",
+      "hangman": "The Hangman, a massively built, broad barrel-chested western executioner. Black cloth executioner's sack hood with two ivory eye slits and a pointed folded top, sleeveless black leather vest, monumental ivory rolled-up linen sleeves, wide black belt, red neckerchief tied close around neck and a LARGE coil of ivory lariat rope looped on his left hip. One heavy short double-barreled coach gun, held down in idle, twin round barrels pointing DIRECTLY AT VIEWER in attack.",
+      "snakebite": "Snakebite, a lean outlaw woman with a long black braid, large ivory rattlesnake skin sombrero with a distinctive black diamond band, black bandana covering the lower face, cropped black bolero, bright red asymmetrical triangular rattlesnake-patterned poncho hanging from one shoulder over the chest with one black zigzag design, black riding trousers and pointy cowboy boots. Belt of little poison bottles. A single large ivory-handled Colt revolver.",
+      "billy_kid": "Billy Kid, a rebellious young adult male gunslinger with a messy mane of curly ivory blond hair and a rakish tilted small black bowler cowboy hat pinned far back, dark bandit eye mask in shadow, crooked ivory grin, open short black jacket with tattered elbows, bright red suspenders over a black shirt, red kerchief knotted at one knee, big buckle, boots. Holds one long silver revolver.",
+      "silver_tongue": "Silver Tongue, a slim suave impeccably dressed 35 year old male Western con man with NO hat, neatly swept back ivory hair with a prominent curl, small dark curled mustache, narrow shadow eyes and a crooked white smile. Tailored black tailcoat with long tails and ivory lapels, vermilion red brocade waistcoat and black cravat pin, pocket watch chain, pinstripe black trousers. One hand raised open palm in a theatrical speaking gesture in idle, hidden tiny silver derringer lowered in the other hand; aims derringer toward viewer in attack.",
+      "quicksilver": "Quicksilver, a slim fast male outlaw, identical twin to a suave con man. Age 35, swept back ivory hair with a prominent curled forelock, small curled black mustache, narrow shadow eyes and a tight frown, NO hat. Ivory shirt sleeves rolled up, black button waistcoat, black pants tucked into boots. Vivid red slanted gun belts crossed like an X on his chest. Dual silver six-shooters down at his sides in idle and BOTH aimed toward viewer in attack.",
+      "saboteur": "Saboteur, a lean western mining outlaw with a round black miner's cap carrying a large ivory round headlamp, chunky round cream-lensed goggles, a black dust scarf covering nose and mouth, black overalls, tool belt, small backpack with short pipes over shoulders, three prominent red sticks of dynamite bundled on belt and red work gloves. Holds one stubby flintlock blunderbuss angled downward in idle, big bell muzzle pointed at viewer in attack.",
+      "sheriff": "Iron Sheriff, towering burly elderly lawman with a big ivory walrus moustache and square lower jaw, broad ivory Stetson with black band over shadowed eyes, long open black leather frock coat with squared metal shoulder plates, very prominent large ivory six-point sheriff star on his chest, vivid red necktie. Black boots. Holds a heavy large-frame revolver.",
+      "bounty_killer": "Bounty Killer, imposing tall grim bounty hunter in black with a huge ragged vulture-feather mantle and a striking ivory longhorn cattle skull mask, two short upturned horns and black eye sockets, NO hat. Two blood-red bounty ribbons hanging from the mantle, long split dark leather riding coat, big boots and an ivory cartridge belt. Long-barrel revolver in one hand.",
+      "hex_gunner": "Hex Gunner, a sinister gaunt frontier occultist with a tall crooked pointed wide-brim witch's hat with ivory trim, deep shadow face and two glowing red eye slits. A thick collar of pale bones, huge red occult diamond insignia on chest, tattered black ragged cloak and strips around legs, boot spurs. An ornate huge ivory engraved revolver with one bright red rune on it.",
+      "iron_widow": "Iron Widow, a powerful mature Victorian frontier woman. Stern pale angular face partially hidden behind a short black lace mourning veil, ivory hair in a high updo pinned with a large vermilion rose, high collar, bright vermilion red steel corset, black armored shoulder pauldrons edged in ivory, long black split riding skirt with ivory trim revealing boots. One long-barrel revolver.",
+      "coroner": "The Coroner, sinister thin medical examiner wearing a distinctive long ivory bird-beak plague doctor's mask with round black eye sockets, broad flat black mortician hat, red neck ribbon, stained ivory butcher apron over black Victorian physician's frock coat, long black gloves and boots, medical tools visible tucked at his belt. A silver pistol held down in one hand.",
+      "gravekeeper": "Gravekeeper, a brawny weathered older cemetery guard wearing a tall battered black stovepipe hat, bushy long forked ivory beard, deep-set shadowed eyes. Heavy patched black belted work coat, red scarf hanging down the chest, heavy boots. Carries a tall iron graveyard spade upright by its wooden shaft on screen right with blade resting on ground like a staff, large ring of skeleton keys at belt, large revolver in OTHER hand on screen left. Keeps hold of spade even when aiming gun."
+    },
+    "quicksilver_append_to_design": " Fourth reference is Silver Tongue, his identical twin. Match this twin\u2019s face and hair exactly, with a more serious expression. Replace his clothing with the crossed gun belts and rolled sleeves, no coat, no red vest. Keep BOTH guns.",
+    "reference_poses": [
+      "assets/enemies/regular/drifter_idle.png",
+      "assets/enemies/regular/drifter_hurt.png",
+      "assets/enemies/regular/drifter_attack.png"
+    ],
+    "source_strips": {
+      "quickdraw": "exec-70857a2f-d320-4569-b2fd-c8cc71500f2f.png",
+      "hangman": "exec-9a099a9b-33aa-4287-aa29-e1a36ec3a24c.png",
+      "snakebite": "exec-ed6afc5c-8223-4404-8cfc-a825cef90d33.png",
+      "billy_kid": "exec-2141b61b-1987-4138-a051-4e9a01b44f53.png",
+      "silver_tongue": "exec-4fe64041-6ed7-4626-86a0-7f3a0e14a971.png",
+      "quicksilver": "exec-c7a5ea2c-5085-448e-b8a1-b5138dcab9a3.png",
+      "saboteur": "exec-dd11b900-6690-42e7-bf36-26943c96efed.png",
+      "sheriff": "exec-f4a187c0-00e7-49c3-babb-ebf9828063d4.png",
+      "bounty_killer": "exec-af4b6d84-6cec-4c5e-8dfd-84ce445eeec9.png",
+      "hex_gunner": "exec-d3a5947e-295b-467e-a8fd-9f56ac681989.png",
+      "iron_widow": "exec-6d55e72d-c53a-4e25-a881-a80516d99697.png",
+      "coroner": "exec-b1107757-7a1a-4866-b9c8-d3349b312ddc.png",
+      "gravekeeper": "exec-7426d72d-f387-4d22-b25e-c73070768f4f.png"
+    }
+  },
+  "assets": [
+    {
+      "file": "billy_kid_attack.png",
+      "enemy": "data/enemies/chapter 3/billy_kid.tres",
+      "pose": "attack",
+      "source": "exec-2141b61b-1987-4138-a051-4e9a01b44f53.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        32,
+        7,
+        92,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "billy_kid_hurt.png",
+      "enemy": "data/enemies/chapter 3/billy_kid.tres",
+      "pose": "hurt",
+      "source": "exec-2141b61b-1987-4138-a051-4e9a01b44f53.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        29,
+        31,
+        95,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "billy_kid_idle.png",
+      "enemy": "data/enemies/chapter 3/billy_kid.tres",
+      "pose": "idle",
+      "source": "exec-2141b61b-1987-4138-a051-4e9a01b44f53.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        32,
+        7,
+        92,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "bounty_killer_attack.png",
+      "enemy": "data/enemies/chapter 5/bounty_killer.tres",
+      "pose": "attack",
+      "source": "exec-af4b6d84-6cec-4c5e-8dfd-84ce445eeec9.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 7,
+      "bounds": [
+        28,
+        8,
+        95,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "bounty_killer_hurt.png",
+      "enemy": "data/enemies/chapter 5/bounty_killer.tres",
+      "pose": "hurt",
+      "source": "exec-af4b6d84-6cec-4c5e-8dfd-84ce445eeec9.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 7,
+      "bounds": [
+        28,
+        32,
+        100,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "bounty_killer_idle.png",
+      "enemy": "data/enemies/chapter 5/bounty_killer.tres",
+      "pose": "idle",
+      "source": "exec-af4b6d84-6cec-4c5e-8dfd-84ce445eeec9.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 7,
+      "bounds": [
+        27,
+        7,
+        94,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "coroner_attack.png",
+      "enemy": "data/enemies/chapter 6/coroner.tres",
+      "pose": "attack",
+      "source": "exec-b1107757-7a1a-4866-b9c8-d3349b312ddc.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        33,
+        7,
+        92,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "coroner_hurt.png",
+      "enemy": "data/enemies/chapter 6/coroner.tres",
+      "pose": "hurt",
+      "source": "exec-b1107757-7a1a-4866-b9c8-d3349b312ddc.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        29,
+        28,
+        98,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "coroner_idle.png",
+      "enemy": "data/enemies/chapter 6/coroner.tres",
+      "pose": "idle",
+      "source": "exec-b1107757-7a1a-4866-b9c8-d3349b312ddc.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        32,
+        7,
+        92,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "gravekeeper_attack.png",
+      "enemy": "data/enemies/chapter 6/gravekeeper.tres",
+      "pose": "attack",
+      "source": "exec-7426d72d-f387-4d22-b25e-c73070768f4f.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        26,
+        8,
+        98,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "gravekeeper_hurt.png",
+      "enemy": "data/enemies/chapter 6/gravekeeper.tres",
+      "pose": "hurt",
+      "source": "exec-7426d72d-f387-4d22-b25e-c73070768f4f.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        20,
+        33,
+        99,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "gravekeeper_idle.png",
+      "enemy": "data/enemies/chapter 6/gravekeeper.tres",
+      "pose": "idle",
+      "source": "exec-7426d72d-f387-4d22-b25e-c73070768f4f.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        23,
+        7,
+        97,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "hangman_attack.png",
+      "enemy": "data/enemies/chapter 2/hangman.tres",
+      "pose": "attack",
+      "source": "exec-9a099a9b-33aa-4287-aa29-e1a36ec3a24c.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        27,
+        7,
+        104,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "hangman_hurt.png",
+      "enemy": "data/enemies/chapter 2/hangman.tres",
+      "pose": "hurt",
+      "source": "exec-9a099a9b-33aa-4287-aa29-e1a36ec3a24c.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        22,
+        30,
+        99,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "hangman_idle.png",
+      "enemy": "data/enemies/chapter 2/hangman.tres",
+      "pose": "idle",
+      "source": "exec-9a099a9b-33aa-4287-aa29-e1a36ec3a24c.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        25,
+        7,
+        101,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "hex_gunner_attack.png",
+      "enemy": "data/enemies/chapter 5/hex_gunner.tres",
+      "pose": "attack",
+      "source": "exec-d3a5947e-295b-467e-a8fd-9f56ac681989.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        29,
+        8,
+        102,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "hex_gunner_hurt.png",
+      "enemy": "data/enemies/chapter 5/hex_gunner.tres",
+      "pose": "hurt",
+      "source": "exec-d3a5947e-295b-467e-a8fd-9f56ac681989.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        22,
+        34,
+        103,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "hex_gunner_idle.png",
+      "enemy": "data/enemies/chapter 5/hex_gunner.tres",
+      "pose": "idle",
+      "source": "exec-d3a5947e-295b-467e-a8fd-9f56ac681989.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        27,
+        7,
+        101,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "iron_widow_attack.png",
+      "enemy": "data/enemies/chapter 5/iron_widow.tres",
+      "pose": "attack",
+      "source": "exec-6d55e72d-c53a-4e25-a881-a80516d99697.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        31,
+        8,
+        93,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "iron_widow_hurt.png",
+      "enemy": "data/enemies/chapter 5/iron_widow.tres",
+      "pose": "hurt",
+      "source": "exec-6d55e72d-c53a-4e25-a881-a80516d99697.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        27,
+        24,
+        96,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "iron_widow_idle.png",
+      "enemy": "data/enemies/chapter 5/iron_widow.tres",
+      "pose": "idle",
+      "source": "exec-6d55e72d-c53a-4e25-a881-a80516d99697.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        31,
+        7,
+        92,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "quickdraw_attack.png",
+      "enemy": "data/enemies/chapter 1/quickdraw.tres",
+      "pose": "attack",
+      "source": "exec-70857a2f-d320-4569-b2fd-c8cc71500f2f.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        29,
+        7,
+        106,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "quickdraw_hurt.png",
+      "enemy": "data/enemies/chapter 1/quickdraw.tres",
+      "pose": "hurt",
+      "source": "exec-70857a2f-d320-4569-b2fd-c8cc71500f2f.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        29,
+        30,
+        111,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "quickdraw_idle.png",
+      "enemy": "data/enemies/chapter 1/quickdraw.tres",
+      "pose": "idle",
+      "source": "exec-70857a2f-d320-4569-b2fd-c8cc71500f2f.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        29,
+        7,
+        108,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "quicksilver_attack.png",
+      "enemy": "data/enemies/escorts/quicksilver.tres",
+      "pose": "attack",
+      "source": "exec-c7a5ea2c-5085-448e-b8a1-b5138dcab9a3.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        33,
+        7,
+        91,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "quicksilver_hurt.png",
+      "enemy": "data/enemies/escorts/quicksilver.tres",
+      "pose": "hurt",
+      "source": "exec-c7a5ea2c-5085-448e-b8a1-b5138dcab9a3.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        30,
+        27,
+        94,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "quicksilver_idle.png",
+      "enemy": "data/enemies/escorts/quicksilver.tres",
+      "pose": "idle",
+      "source": "exec-c7a5ea2c-5085-448e-b8a1-b5138dcab9a3.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        33,
+        7,
+        91,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "saboteur_attack.png",
+      "enemy": "data/enemies/chapter 4/saboteur.tres",
+      "pose": "attack",
+      "source": "exec-dd11b900-6690-42e7-bf36-26943c96efed.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        32,
+        7,
+        92,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "saboteur_hurt.png",
+      "enemy": "data/enemies/chapter 4/saboteur.tres",
+      "pose": "hurt",
+      "source": "exec-dd11b900-6690-42e7-bf36-26943c96efed.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        20,
+        29,
+        94,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "saboteur_idle.png",
+      "enemy": "data/enemies/chapter 4/saboteur.tres",
+      "pose": "idle",
+      "source": "exec-dd11b900-6690-42e7-bf36-26943c96efed.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        28,
+        7,
+        92,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "sheriff_attack.png",
+      "enemy": "data/enemies/chapter 4/sheriff.tres",
+      "pose": "attack",
+      "source": "exec-f4a187c0-00e7-49c3-babb-ebf9828063d4.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        24,
+        7,
+        99,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "sheriff_hurt.png",
+      "enemy": "data/enemies/chapter 4/sheriff.tres",
+      "pose": "hurt",
+      "source": "exec-f4a187c0-00e7-49c3-babb-ebf9828063d4.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        19,
+        31,
+        104,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "sheriff_idle.png",
+      "enemy": "data/enemies/chapter 4/sheriff.tres",
+      "pose": "idle",
+      "source": "exec-f4a187c0-00e7-49c3-babb-ebf9828063d4.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        25,
+        7,
+        99,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "silver_tongue_attack.png",
+      "enemy": "data/enemies/chapter 3/silver_tongue.tres",
+      "pose": "attack",
+      "source": "exec-4fe64041-6ed7-4626-86a0-7f3a0e14a971.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 7,
+      "bounds": [
+        29,
+        7,
+        92,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "silver_tongue_hurt.png",
+      "enemy": "data/enemies/chapter 3/silver_tongue.tres",
+      "pose": "hurt",
+      "source": "exec-4fe64041-6ed7-4626-86a0-7f3a0e14a971.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 7,
+      "bounds": [
+        30,
+        26,
+        98,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "silver_tongue_idle.png",
+      "enemy": "data/enemies/chapter 3/silver_tongue.tres",
+      "pose": "idle",
+      "source": "exec-4fe64041-6ed7-4626-86a0-7f3a0e14a971.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 7,
+      "bounds": [
+        31,
+        7,
+        103,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "snakebite_attack.png",
+      "enemy": "data/enemies/chapter 2/snakebite.tres",
+      "pose": "attack",
+      "source": "exec-ed6afc5c-8223-4404-8cfc-a825cef90d33.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        33,
+        7,
+        91,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "snakebite_hurt.png",
+      "enemy": "data/enemies/chapter 2/snakebite.tres",
+      "pose": "hurt",
+      "source": "exec-ed6afc5c-8223-4404-8cfc-a825cef90d33.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        32,
+        29,
+        92,
+        155
+      ],
+      "technical_checks_passed": true
+    },
+    {
+      "file": "snakebite_idle.png",
+      "enemy": "data/enemies/chapter 2/snakebite.tres",
+      "pose": "idle",
+      "source": "exec-ed6afc5c-8223-4404-8cfc-a825cef90d33.png",
+      "license": "Generated for Six Bullets to Midnight using project art as references. No third-party asset pack used.",
+      "colors": 8,
+      "bounds": [
+        34,
+        7,
+        90,
+        155
+      ],
+      "technical_checks_passed": true
+    }
+  ]
+}

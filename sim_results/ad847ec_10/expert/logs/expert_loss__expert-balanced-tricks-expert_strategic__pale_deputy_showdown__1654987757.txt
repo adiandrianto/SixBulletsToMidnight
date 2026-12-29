@@ -1,0 +1,53 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: pale_deputy_showdown · Seed: 1654987757 · Result: LOSS (poison: Abel Crowe, The Firstborn) in 5 turns · HP 0/42
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters pale_deputy_showdown --replay-seed 1654987757
+
+== Turn snapshots and bot actions ==
+T1 | HP 27/42 TP 3 blk 0 psn 0 | Abel Crowe, The Firstborn 92/92 blk 0 · ATTACK 0×1 | [Medic* Heavy Recovery Heavy Fortified Fortified]
+  · Quick Load [(1, 2), (0, 2)]
+  · Quick Load [(1, 1), (0, 0)]
+T2 | HP 15/42 TP 2 blk 0 psn 0 | Abel Crowe, The Firstborn 70/92 blk 12 · BLOCK 12×1 | [Lucky* Heavy Fire Lucky Fortified Fortified]
+  · Quick Load [(1, 0), (0, 4)]
+T3 | HP 15/42 TP 2 blk 0 psn 0 | Abel Crowe, The Firstborn 64/92 blk 0 · ATTACK 9×1 | [Lucky* Heavy Fire Lucky Counter Incendiary]
+  · Quick Load [(1, 0), (0, 5)]
+T4 | HP 3/42 TP 2 blk 0 psn 0 | Abel Crowe, The Firstborn 42/92 blk 0 · POISON 3×1 | [Fire* Heavy Gambler's Lucky Counter Fortified]
+  · Quick Load [(1, 0), (0, 5)]
+  · Quick Load [(1, 1), (0, 4)]
+
+== Combat log ==
+Duel begins against Abel Crowe, The Firstborn.
+Used Quick Load for 1 TP.
+Used Quick Load for 1 TP.
+T1 · #2 Heavy Round — damage 5
+T1 · #3 Heavy Round — damage 5
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 2 bonus damage.
+T1 · #4 Heavy Round — damage 5
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Double the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Abel Crowe, The Firstborn · Attack 6 × 2
+Auto reload · 3 chambers refilled.
+Abel Crowe, The Firstborn · Block 12 × 1
+Used Quick Load for 1 TP.
+T2 · #4 Lucky Round — damage 0
+T2 · #5 Incendiary Round — burn 6
+T2 · #6 Fortified Round — block 6
+T2 | Volley [Attack -> Burn -> Guard] | No combo
+Auto reload · 3 chambers refilled.
+Used Quick Load for 1 TP.
+Dead Man's Coin activated.
+T3 · #1 Lucky Round — damage 8
+T3 · #2 Heavy Round — damage 5
+T3 shot 8 | Double Tap | Attack -> Attack. Deal 2 bonus damage.
+T3 · #3 Fire Round — burn 4
+T3 | Volley [Attack -> Attack -> Burn] | Double Tap
+Abel Crowe, The Firstborn · Attack 12 × 1
+Auto reload · 3 chambers refilled.
+Used Quick Load for 1 TP.
+Used Quick Load for 1 TP.
+T4 · #6 Incendiary Round — burn 6
+T4 · #1 Fire Round — burn 1
+T4 shot 11 | Kindle | Burn -> Burn. Apply 2 Burn.
+Dead Man's Coin activated.
+T4 · #2 Heavy Round — damage 7
+T4 | Volley [Burn -> Burn -> Attack] | Kindle
+Abel Crowe, The Firstborn · Poison 3 × 1

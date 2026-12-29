@@ -56,10 +56,6 @@ const COMBO_EFFECTS := preload("uid://b0yj4q21anf4p")  # res://combat/combo_effe
 
 ## Stands for a jammed chamber in previews and forecasts (category MISFIRE).
 static var JAMMED_ROUND: BulletDefinition = _jammed_round()
-## Combo-category stand-ins for Wild Chamber rounds in previews and forecasts.
-## Cleared at every encounter start so edited definitions never go stale.
-static var _wild_variants: Dictionary[BulletDefinition, BulletDefinition] = {}
-
 ## Shared rules (HP, TP, slots). Assigning a config copies its
 ## values into the fields below; tests and the workbench may still override them.
 @export var config: DuelConfig = DuelConfig.default_config():
@@ -197,19 +193,11 @@ static func _jammed_round() -> BulletDefinition:
 	return marker
 
 
-## A copy of the definition that counts as Wild for combos (same effect).
+## Wild Chamber substitutes a Wild Round only for the upcoming shot.
 static func wild_variant(definition: BulletDefinition) -> BulletDefinition:
 	if definition == null or definition.category == BulletDefinition.Category.WILD:
 		return definition
-	if not _wild_variants.has(definition):
-		var variant := definition.duplicate() as BulletDefinition
-		variant.category = BulletDefinition.Category.WILD
-		_wild_variants[definition] = variant
-	return _wild_variants[definition]
-
-
-static func clear_wild_variants() -> void:
-	_wild_variants.clear()
+	return EffectResolver.WILD
 
 
 func apply_config() -> void:
@@ -297,7 +285,6 @@ func start_group(opponents: Array[EnemyDefinition], health: int, combat_seed: in
 
 
 func reset_encounter() -> void:
-	clear_wild_variants()
 	resolving_shot = false
 	next_shot_id = 1
 	trinkets.used.clear()
@@ -638,10 +625,9 @@ func fire_chamber(index: int) -> ShotRecord:
 		chamber.jammed = false
 		log_event("Turn %d · #%d jammed!" % [turn, index + 1])
 	elif chamber.bullet:
-		var definition := chamber.bullet.definition
+		var definition := preview_definition(chamber)
 		shot.bullet_id = definition.id
-		var fired := preview_definition(chamber)
-		shot.category = combo_category(fired, previous)
+		shot.category = combo_category(definition, previous)
 		chamber.bullet.wild_card = false
 		shot.misfire = false
 		var scale := (golden_multiplier if shot.golden else 1.0) * (1.0 + player_status.loaded / 100.0)
@@ -649,7 +635,7 @@ func fire_chamber(index: int) -> ShotRecord:
 		EffectResolver.apply(self, definition, shot, scale)
 		# Phantom only ever looks back to the latest non-Phantom bullet.
 		if definition.effect != BulletDefinition.Effect.COPY:
-			previous = fired
+			previous = definition
 		ammo.eject(index)
 		var effects := PackedStringArray()
 		for key in shot.values:

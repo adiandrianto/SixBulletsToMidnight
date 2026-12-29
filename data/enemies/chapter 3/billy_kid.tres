@@ -7,6 +7,9 @@
 [ext_resource type="Resource" path="res://data/enemy_actions/block_7.tres" id="5_pu0mt"]
 [ext_resource type="Texture2D" uid="uid://drg1mkpdwkm52" path="res://assets/icons/bounty_portrait_01.png" id="6_outfg"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="7_x2lcm"]
+[ext_resource type="Texture2D" uid="uid://dnd7m04bxilto" path="res://assets/enemies/elites/billy_kid_idle.png" id="pose_idle"]
+[ext_resource type="Texture2D" uid="uid://q20qcm27nqbw" path="res://assets/enemies/elites/billy_kid_hurt.png" id="pose_hurt"]
+[ext_resource type="Texture2D" uid="uid://3lxipgekw37u" path="res://assets/enemies/elites/billy_kid_attack.png" id="pose_attack"]
 
 [sub_resource type="Resource" id="Slot_1"]
 resource_name = "Slot 1"
@@ -32,3 +35,6 @@ description = "Blocks and heals between shots."
 max_hp = 64
 bounty = 100
 actions = Array[ExtResource("1_yf4bv")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])
+pose_idle = ExtResource("pose_idle")
+pose_hurt = ExtResource("pose_hurt")
+pose_attack = ExtResource("pose_attack")

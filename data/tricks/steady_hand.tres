@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="TrickDefinition" format=3 uid="uid://h6jqwcdvykur"]
 
 [ext_resource type="Script" uid="uid://76m27cdu5o00" path="res://data/trick_definition.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://ibe6c51kyg0w" path="res://assets/trick_icons/safety_lock.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dmr2nbq3ne2fa" path="res://assets/trick_icons/steady_hand_hovered.png" id="1_gwk1j"]
+[ext_resource type="Texture2D" uid="uid://criuhp2s6e6dh" path="res://assets/trick_icons/steady_hand.png" id="2_7kwuv"]
 [ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/drifter.tres" id="2_tht2e"]
 [ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="4_tht2e"]
 [ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="5_gwk1j"]
@@ -22,5 +23,6 @@ title = "Steady Hand"
 description = "Choose the chamber your next volley starts from. Once per fight."
 cost = 4
 unlock = SubResource("Resource_jfacn")
-icon = ExtResource("2")
+icon = ExtResource("2_7kwuv")
+hovered_icon = ExtResource("1_gwk1j")
 targeting_mode = 2

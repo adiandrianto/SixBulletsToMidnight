@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cb5twwl0ul7br"]
 
+[ext_resource type="AudioStream" path="res://sounds/sfx/ricochet.ogg" id="ricochet"]
 [ext_resource type="AudioStream" path="res://sounds/ui/midnight_bell.wav" id="midnight_bell"]
 [ext_resource type="AudioStream" uid="uid://dtnq3rsutpq8c" path="res://sounds/sfx/Flinttock Pistol Impact 001.ogg" id="counter_impact"]
 [ext_resource type="AudioStream" uid="uid://b7u101m2hk4w3" path="res://sounds/ui/hovered.ogg" id="3_cn16q"]
@@ -339,6 +340,12 @@ bus = &"SFX"
 
 [node name="ShotSfx" type="AudioStreamPlayer" parent="Weapons" unique_id=39892016]
 stream = SubResource("ShotSfxPlaylist")
+volume_db = -12.0
+max_polyphony = 3
+bus = &"SFX"
+
+[node name="RicochetSfx" type="AudioStreamPlayer" parent="Weapons"]
+stream = ExtResource("ricochet")
 volume_db = -12.0
 max_polyphony = 3
 bus = &"SFX"

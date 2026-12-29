@@ -106,6 +106,7 @@ func categories() -> void:
 			player.stream = null
 		var base_revolver := screen.revolver_panel.position
 		var enemy_before := 200
+		screen.duel.enemy_block = 0
 		var shot := fire(screen, LOADED if title == LOADED.title else bullet(title))
 		check(shot != null and not shot.misfire, "%s fired" % title)
 		var profile := fx.profile_for(shot)
@@ -142,13 +143,15 @@ func categories() -> void:
 			await wait(profile.motion_seconds)
 			check(screen.revolver_panel.position == screen.revolver_rest_position or screen.revolver_panel.position == base_revolver, "%s returns the revolver" % title)
 		# Let audio finish and allow for the particle layer's initial frame cap.
-		await wait(0.45)
+		await wait(0.14)
+		check(not screen.ricochet_sfx.playing, "%s without Block has no ricochet" % title)
+		await wait(0.31)
 		check(not fx.layer.active(), "%s effects finish quickly" % title)
 
 	# The round's real category decides, not the combo marks.
 	fx.events.clear()
 	var wild := fire(screen, bullet("Guard Round"), true)
-	check(wild.category == C.WILD and fx.profile_for(wild).label == &"guard", "A Wild Card Guard round still resolves as Guard")
+	check(wild.category == C.WILD and fx.profile_for(wild) == FEEDBACK.fallback, "Converted Guard uses Wild Round feedback")
 	fire(screen, bullet("Guard Round"))
 	var phantom := fire(screen, preload("uid://bj5mqg4uv2a61"))  # res://data/bullets/phantom.tres (was stale path 18.tres)
 	check(phantom.values.has("copied_id") and fx.profile_for(phantom).label == &"guard", "Phantom copying Guard resolves as Guard")
@@ -244,11 +247,16 @@ func block_impacts() -> void:
 	d.fire_next_shot()
 	check(fx.events.has("shield enemy"), "Block absorbing a shot sparks the enemy shield: %s" % str(fx.events))
 	check(d.enemy_hp == hp and screen.enemy_art.texture != screen.enemy_pose(0, &"hurt"), "Fully blocked shot shows no enemy hurt pose")
+	check(screen.shot_sfx.playing and not screen.ricochet_sfx.playing, "Gunshot precedes ricochet")
+	await wait(0.14)
+	check(screen.ricochet_sfx.playing, "Enemy block plays ricochet")
+	screen.ricochet_sfx.stop()
 	fx.events.clear()
 	d.phase(Duel.State.ENEMY_TURN)
-	d.block = 5
+	d.block = 2
 	d.hurt(true, 3)
-	await get_tree().process_frame
+	await wait(0.14)
+	check(screen.ricochet_sfx.playing, "Partial hunter block plays ricochet")
 	check(fx.events.has("shield player"), "Block absorbing an enemy hit sparks the hunter shield: %s" % str(fx.events))
 	screen.queue_free()
 	await get_tree().process_frame

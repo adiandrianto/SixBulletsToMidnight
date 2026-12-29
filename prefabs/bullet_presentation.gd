@@ -25,7 +25,7 @@ static func show_wild(art: Control, round: RoundInstance, golden := false, anima
 	if marker:
 		marker.display(active, golden, animate)
 	if active:
-		art.tooltip_text = TooltipHelper.colorize("%s\n[color=#8fe6d6]WILD · Wild Chamber[/color]\nCounts as any ammo category for combos until fired.\n\nOriginal effect\n%s" % [round.definition.title, round.definition.description])
+		art.tooltip_text = TooltipHelper.colorize("%s\n[color=#8fe6d6]WILD · Wild Chamber[/color]\nActs as a Wild Round until fired.\n%s" % [round.definition.title, EffectResolver.WILD.description])
 
 static func side_art(bullet: BulletDefinition) -> Texture2D:
 	if not bullet:

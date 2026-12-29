@@ -332,7 +332,7 @@ func show_shot(shot: ShotRecord, _candidate: ComboDefinition) -> void:
 	if shot.misfire:
 		screen.misfire_sfx.play()
 	elif AmmoFeedback.category_for(shot) == BulletDefinition.Category.ATTACK:
-		screen.shot_sfx.play()
+		screen.hit_feedback.play_attack_sound(screen.shot_sfx, outcome[1])
 	screen.pointer.modulate = Color("#ff9477") if shot.misfire else Color("#fff4bb")
 
 

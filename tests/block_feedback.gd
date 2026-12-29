@@ -30,7 +30,15 @@ func run() -> void:
 	opponent.actions = [EnemyActionSlot.new([counter])]
 	screen.launch(opponent, 40, 1)
 	screen.refresh()
-	check(d.foe_status.counter == 10 and screen.enemy_effects.text.contains("Counter 10"), "Prepared Counter is visible before firing")
+	check(d.foe_status.counter == 10 and screen.intent.items[&"primary"].data.amount == 10, "Counter stays armed and visible in the intent")
+	check(screen.enemy_effects.text.is_empty() and not screen.enemy_effects.visible, "Counter alone leaves the enemy status frame empty")
+	screen.launch_group([guard, opponent], 40, 1)
+	d.enemies[1].status.poison = 2
+	d.player_status.counter = 4
+	d.changed.emit()
+	var view := screen.enemy_views[1]
+	check(view.intent.items[&"primary"].data.amount == 10 and view.effects.text == "2", "Group Counter stays in the intent alongside a separate poison status")
+	check(screen.player_effects.text.contains("Counter 4"), "Player Counter remains visible")
 	screen.launch(DuelCatalog.ENEMIES[0], 40, 1)
 	var events: Array[Vector3i] = []
 	var legacy: Array[int] = []

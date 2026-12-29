@@ -1,6 +1,8 @@
 shader_type canvas_item;
 render_mode unshaded;
 
+#include "res://ui/scene_tint.gdshaderinc"
+
 uniform sampler2D mist : repeat_enable, filter_linear;
 uniform vec4 fog_color : source_color = vec4(0.78, 0.72, 0.65, 0.30);
 
@@ -16,5 +18,5 @@ void fragment() {
 	float density = smoothstep(0.36, 0.67, mix(broad, fine, 0.26));
 	density *= mix(0.35, 1.0, smoothstep(0.25, 0.9, UV.y));
 	float dither = mod(pixel.x + pixel.y, 2.0) * 0.5;
-	COLOR = vec4(fog_color.rgb, fog_color.a * floor(density * 5.0 + dither) / 5.0);
+	COLOR = vec4(apply_scene_tint(fog_color.rgb), fog_color.a * floor(density * 5.0 + dither) / 5.0);
 }

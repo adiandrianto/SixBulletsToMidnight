@@ -168,7 +168,7 @@ func _drifter_lessons() -> Array[TutorialLesson]:
 		TutorialLesson.make(&"spin", "A normal spin starts at random and fires 3 chambers clockwise. Order matters for combos. Press SPIN & FIRE.", _turn_prep.bind(1)) \
 			.pointing(func() -> Control: return combat.fire) \
 			.until(func() -> bool: return not _prep()),
-		TutorialLesson.make(&"critical_shot", "Two Attack rounds in a row give a small bonus. A third triggers Critical Shot: the final shot deals double damage. Follow the shots on the volley tracker.", func() -> bool: return combos_seen.has("Critical Shot")) \
+		TutorialLesson.make(&"critical_shot", "Two Attack rounds in a row give a small bonus. A third triggers Critical Shot: the final shot deals triple damage. Follow the shots on the volley tracker.", func() -> bool: return combos_seen.has("Critical Shot")) \
 			.pointing(func() -> Control: return combat.volley_hud) \
 			.until(_next_turn) \
 			.unless(_next_turn),
@@ -239,7 +239,7 @@ func _combat_hints() -> Array[TutorialLesson]:
 			.pointing(func() -> Control: return combat.enemy_views[combat.duel.target_index]),
 		TutorialLesson.make(&"reverse", "Reverse Spin\nFire counterclockwise this turn. Use the Trick again to switch back.", func() -> bool: return combat.duel.reverse_spin) \
 			.pointing(func() -> Control: return combat.fire),
-		TutorialLesson.make(&"wild_chamber", "Wild Chamber\nThe marked round keeps its effect and counts as Wild for combos until fired.", func() -> bool: return _special_slot(&"wild") != null) \
+		TutorialLesson.make(&"wild_chamber", "Wild Chamber\nThe marked round fires once as a Wild Round, dealing 3 damage in place of its usual effect. It matches any ammo category for combos.", func() -> bool: return _special_slot(&"wild") != null) \
 			.pointing(_special_slot.bind(&"wild")),
 		TutorialLesson.make(&"jam", "Jammed\nFiring clears the jam but keeps the round. A jam breaks your combo chain.", func() -> bool: return _special_slot(&"jam") != null) \
 			.pointing(_special_slot.bind(&"jam")),

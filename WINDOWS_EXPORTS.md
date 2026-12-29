@@ -51,7 +51,8 @@ assets/story/chapter_06.png
 assets/story/epilogue.png
 assets/trick_icons/jam_buster.png
 assets/trick_icons/jam_buster_hovered.png
-assets/trick_icons/safety_lock.png
+assets/trick_icons/steady_hand.png
+assets/trick_icons/steady_hand_hovered.png
 assets/trinkets/golden_ace.png
 campaign/chapters/chapter_03.tres
 campaign/chapters/chapter_04.tres

@@ -213,7 +213,7 @@ func roulette() -> void:
 	force_sequence(1, [4, 4, 1])
 	d.spin()
 	d.resolve_spin()
-	check(d.combos.recent[1].combo.title == "Brace" and d.combos.recent[2].combo.title == "Cover Fire", "Pairs earn their own reward")
+	check(d.combos.recent[1].combo.title == "Brace" and d.combos.recent[2].combo == null, "Only Brace triggers for Guard, Guard, Attack")
 	fresh()
 	force_sequence(1, [4, 0, 1])
 	d.spin()

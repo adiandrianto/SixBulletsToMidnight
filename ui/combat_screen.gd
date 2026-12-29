@@ -18,6 +18,7 @@ const TRINKET_PREFAB := preload("uid://c1oy03ksatflk")  # res://prefabs/trinket_
 const ENEMY_VIEW := preload("uid://bae75p6owu3gy")  # res://ui/enemy_view.tscn
 const StatusEffectsLabel := preload("uid://b0uon62v3ppxm")  # res://ui/status_effects_label.gd
 const TrickFeedback := preload("uid://clloiqn1ld0po")  # res://ui/trick_round_feedback.gd
+const SCENE_TINT := preload("res://ui/scene_tint.gdshader")
 const ENEMY_HIT_FLASH := preload("uid://cl6v2i6kt8xlk")  # res://ui/enemy_hit_flash.gdshader
 ## Rounds marked by Wild Chamber.
 const WILD_TINT := BulletPresentation.WILD_TINT
@@ -36,6 +37,8 @@ const REVOLVER_FLASH_TEXTURE := CombatVolleyPresenter.REVOLVER_FLASH_TEXTURE
 const ATTACK_UI_ANIMATION := CombatVolleyPresenter.ATTACK_UI_ANIMATION
 const PLAYER_ACTION_STATES: Array[Duel.State] = [Duel.State.PLAYER_PREPARATION, Duel.State.SELECT_SKILL_TARGET, Duel.State.DEFEAT, Duel.State.VICTORY]
 
+## The chapter's colour mood, set by RunManager (ChapterData.scene_tint).
+var scene_tint := Color(0.5, 0.5, 0.5, 0.0)
 @export_range(0.0, 2.0, 0.05) var spin_seconds := CombatMotion.length(&"wheel_spin")
 @export_range(0.05, 0.5, 0.01) var chamber_step_seconds := CombatMotion.length(&"chamber_step")
 ## Minimum hold after a round applies Burn or Poison to a surviving enemy.
@@ -143,6 +146,7 @@ var tolled_turn := -1
 @onready var hand_animation: AnimationPlayer = $AnimationPlayer
 @onready var spinning_hand: TextureRect = %LeftHand
 @onready var shot_sfx: AudioStreamPlayer = weapon_sfx.get_node("ShotSfx")
+@onready var ricochet_sfx: AudioStreamPlayer = weapon_sfx.get_node("RicochetSfx")
 @onready var combo_sfx: AudioStreamPlayer = weapon_sfx.get_node("ComboSfx")
 @onready var misfire_sfx: AudioStreamPlayer = weapon_sfx.get_node("MisfireSfx")
 @onready var reload_sfx: AudioStreamPlayer = weapon_sfx.get_node("ReloadSfx")
@@ -249,6 +253,18 @@ func _notification(what: int) -> void:
 func _init() -> void:
 	for component: Node in [enemy_sprites, hit_feedback, volley, dialogs]:
 		add_child(component, false, Node.INTERNAL_MODE_FRONT)
+
+
+## Colours the scenery, fog and enemies for the hour. The HUD keeps its own colours.
+func apply_scene_tint() -> void:
+	var backdrop := $Background as TextureRect
+	if backdrop.material == null and scene_tint.a > 0.0:
+		backdrop.material = ShaderMaterial.new()
+		backdrop.material.shader = SCENE_TINT
+	var tinted: Array = enemy_sprites.materials + [backdrop.material, $CombatFog.material]
+	for item: ShaderMaterial in tinted:
+		if item:
+			item.set_shader_parameter(&"scene_tint", scene_tint)
 
 
 func _ready() -> void:
@@ -603,7 +619,7 @@ func refresh_vitals() -> void:
 	player_trail.show_status_damage(duel.player_status)
 	enemy_trail.show_status_damage(duel.foe_status)
 	player_effects.display(duel.player_status, player_trail.poison, duel.hp <= 0)
-	enemy_effects.display(duel.foe_status, enemy_trail.poison, duel.enemy_hp <= 0)
+	enemy_effects.display_enemy(duel.focus, enemy_trail.poison)
 	if post_fx:
 		post_fx.show_vitals(duel.hp, duel.max_hp, duel.player_status)
 
@@ -853,7 +869,7 @@ func reveal_result() -> void:
 
 
 func combat_sound_playing() -> bool:
-	var sources: Array[AudioStreamPlayer] = [combo_sfx, shot_sfx, misfire_sfx, enemy_shot]
+	var sources: Array[AudioStreamPlayer] = [combo_sfx, shot_sfx, ricochet_sfx, misfire_sfx, enemy_shot]
 	if cue_feedback:
 		sources.append_array(cue_feedback.players)
 	for player in sources:

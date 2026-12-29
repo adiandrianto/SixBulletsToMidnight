@@ -1,0 +1,11 @@
+profile,skill,personality,tricks,shop,seed,result,stage_reached,duels,reached_showdown,defeat_by,death_cause,hp_entering_mean,hp_entering_min,money_earned,heals_bought,hp_bought,money_on_healing,ammo_bought,money_on_ammo,pouch_end,trinkets,chapter_reached,retries
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,935391219,defeat,3,13,1,cardsharp,attack: Black Jack,28.31,14,1240,8,131,1200,0,0,27,1,chapter_03,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,935391220,defeat,4,4,1,grave_rider,attack: Silas Rook; The Gravedigger,25.75,21,210,0,0,0,0,0,18,1,chapter_01,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,935391221,defeat,4,8,1,snakebite,poison: Snakebite,26.63,19,550,3,36,350,0,0,22,0,chapter_02,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,935391222,defeat,6,10,1,sister_mercy,poison: Sister Mercy,28.00,17,800,5,76,800,0,0,24,0,chapter_02,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,935391223,defeat,4,14,1,undertaker,attack: Billy Kid,28.64,16,1260,9,143,1250,0,0,28,0,chapter_03,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,935391224,defeat,6,10,1,sister_mercy,attack: Sister Mercy,24.30,10,770,7,90,750,0,0,24,1,chapter_02,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,935391225,defeat,6,10,1,sister_mercy,poison: Sister Mercy,29.00,22,760,4,48,450,0,0,24,1,chapter_02,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,935391226,defeat,5,15,1,silver_tongue,attack: Quicksilver,29.67,21,1730,8,123,1350,0,0,29,2,chapter_03,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,935391227,defeat,5,15,1,silver_tongue,attack: Quicksilver,30.40,21,1380,8,130,1300,0,0,29,0,chapter_03,0
+beginner/balanced/tricks/heal_and_ammo,beginner,balanced,true,heal_and_ammo,935391228,defeat,6,16,1,laughing_jackal,attack: Jack Callahan; The Cardsharp,28.56,16,1530,10,146,1500,0,0,30,1,chapter_03,0

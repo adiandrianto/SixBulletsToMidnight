@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://itcubd6sgn42" path="res://assets/frame_ninepatch_2.png" id="1_gno8v"]
 [ext_resource type="Texture2D" uid="uid://bg7drp3ncfchk" path="res://assets/frame_ninepatch_2_hovered.png" id="1_qi6wu"]
 [ext_resource type="Texture2D" uid="uid://gc2wyrvbci0c" path="res://assets/frame_ninepatch_2_disabled.png" id="1_tyflq"]
-[ext_resource type="FontFile" uid="uid://c2hdnieoudys3" path="res://ui/font/IMFellEnglishSC-Regular.ttf" id="1_ysydt"]
+[ext_resource type="FontFile" uid="uid://bujy3w2ln416k" path="res://ui/font/SixBulletsNumerals.ttf" id="1_ysydt"]
 [ext_resource type="Texture2D" uid="uid://2jpdqppsw3av" path="res://assets/frame_ninepatch_2_selected.png" id="3_tyflq"]
 [ext_resource type="FontFile" uid="uid://dxlrvwa6h0asf" path="res://ui/font/Smokum-Regular.ttf" id="smokum"]
 

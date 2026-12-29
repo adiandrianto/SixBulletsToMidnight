@@ -2,8 +2,20 @@
 
 [ext_resource type="Texture2D" uid="uid://etffxnpynwom" path="res://assets/icons/money.png" id="money"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j67f8"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+bg_color = Color(0.39215687, 0.3254902, 0.29803923, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8980392, 0.84313726, 0.7372549, 1)
+anti_aliasing = false
+
 [node name="BountyRow" type="Button" unique_id=997557292]
 custom_minimum_size = Vector2(0, 28)
+theme_override_styles/hover = SubResource("StyleBoxFlat_j67f8")
 toggle_mode = true
 metadata/sfx = &"ui_select"
 

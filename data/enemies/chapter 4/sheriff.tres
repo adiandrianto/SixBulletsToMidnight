@@ -8,6 +8,9 @@
 [ext_resource type="Resource" path="res://data/enemy_actions/counter_5.tres" id="counter_6"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
+[ext_resource type="Texture2D" uid="uid://daygndi3w6qqt" path="res://assets/enemies/elites/sheriff_idle.png" id="pose_idle"]
+[ext_resource type="Texture2D" uid="uid://diyh8wd7ow7wn" path="res://assets/enemies/elites/sheriff_hurt.png" id="pose_hurt"]
+[ext_resource type="Texture2D" uid="uid://f4uno5q6yme6" path="res://assets/enemies/elites/sheriff_attack.png" id="pose_attack"]
 
 [sub_resource type="Resource" id="Slot_1"]
 resource_name = "Slot 1"
@@ -39,3 +42,6 @@ max_hp = 69
 bounty = 110
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])
 counter_block = 5
+pose_idle = ExtResource("pose_idle")
+pose_hurt = ExtResource("pose_hurt")
+pose_attack = ExtResource("pose_attack")

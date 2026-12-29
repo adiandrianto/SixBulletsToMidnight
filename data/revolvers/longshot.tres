@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="5_5mvut"]
 [ext_resource type="Texture2D" uid="uid://crlbujyokfcr2" path="res://assets/revolver/longshot.png" id="art"]
 [ext_resource type="Resource" uid="uid://3x7qlqyere5y" path="res://data/bosses/grave_rider/grave_rider.tres" id="enemy"]
-[ext_resource type="Texture2D" uid="uid://bmjlapjg2ak8v" path="res://assets/revolver/longshot_cylinder.svg" id="wheel"]
+[ext_resource type="Texture2D" uid="uid://bmjlapjg2ak8v" path="res://assets/revolver/longshot_cylinder.png" id="wheel"]
 
 [sub_resource type="Resource" id="Resource_ee4qj"]
 script = ExtResource("4_5hbw6")

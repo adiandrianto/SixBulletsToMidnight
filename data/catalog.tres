@@ -36,10 +36,10 @@
 [ext_resource type="Resource" uid="uid://bn81sslxqiner" path="res://data/enemies/chapter 2/gambler.tres" id="29_cat"]
 [ext_resource type="Resource" uid="uid://hvtcumjavjmm" path="res://data/enemies/chapter 2/hangman.tres" id="30_cat"]
 [ext_resource type="Resource" uid="uid://dosow7d1qisyx" path="res://data/starting_pouch.tres" id="31_cat"]
+[ext_resource type="Resource" uid="uid://cljnwtte56686" path="res://data/tricks/eject.tres" id="eject"]
+[ext_resource type="Resource" uid="uid://cx5k3rxq01n4o" path="res://data/tricks/reverse_spin.tres" id="reverse"]
 [ext_resource type="Script" uid="uid://dinlfj723nuyy" path="res://data/revolver_data.gd" id="s1_cat"]
 [ext_resource type="Script" uid="uid://ci2rjaljlffhf" path="res://data/bullet_definition.gd" id="s2_cat"]
-[ext_resource type="Resource" path="res://data/tricks/eject.tres" id="eject"]
-[ext_resource type="Resource" path="res://data/tricks/reverse_spin.tres" id="reverse"]
 [ext_resource type="Script" uid="uid://76m27cdu5o00" path="res://data/trick_definition.gd" id="s3_cat"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="s4_cat"]
 

@@ -4,12 +4,18 @@ extends Label
 @export var burn_icon: TextureRect
 @export var burn_count: Label
 
-func display(status: DuelStatuses, poison: int, defeated := false) -> void:
+func display_enemy(foe: EnemyCombatant, poison: int) -> void:
+	# The intent row already shows the retaliation amount, even on multi-effect moves.
+	var counter_intent := foe.selected_effects.any(func(effect: EnemyActionEffect) -> bool:
+		return effect.action_type == EnemyDefinition.Action.COUNTER)
+	display(foe.status, poison, not foe.alive, not counter_intent)
+
+func display(status: DuelStatuses, poison: int, defeated := false, include_counter := true) -> void:
 	poison_icon.visible = poison > 0 and not defeated
 	burn_icon.visible = status.burn > 0 and not defeated
 	burn_count.visible = burn_icon.visible
 	burn_count.text = str(status.burn)
-	var effects := status.labels(false, false)
+	var effects := status.labels(false, false, include_counter)
 	effects.erase("")
 	if poison_icon.visible:
 		effects.insert(0, str(poison))

@@ -149,11 +149,11 @@ func tiers() -> void:
 	var at := {}
 	for definition: ComboDefinition in ComboResolver.ACTIVE_COMBOS.combos:
 		at[definition.id] = definition
-	for pair_id: StringName in [&"AA", &"GG", &"RR", &"FF", &"PP", &"BB", &"GA", &"FA", &"EA"]:
+	for pair_id: StringName in [&"AA", &"GG", &"RR", &"FF", &"PP", &"BB", &"EA"]:
 		check(at.has(pair_id), "%s is active" % pair_id)
-	for ids: Array in [[&"GG", &"GGG"], [&"RR", &"RRR"], [&"PP", &"FPP"], [&"BB", &"FBB"], [&"FA", &"FAA"]]:
+	for ids: Array in [[&"GG", &"GGG"], [&"RR", &"RRR"], [&"PP", &"FPP"], [&"BB", &"FBB"]]:
 		check(at[ids[0]].amount < at[ids[1]].amount, "%s pays less than %s" % ids)
-	check(at[&"FF"].amount < at[&"FFF"].bonus_tp and at[&"GA"].amount < at[&"GAA"].bonus_block, "Clear Head and Cover Fire stay below Perfect Focus and Counter Draw")
+	check(at[&"FF"].amount < at[&"FFF"].bonus_tp, "Clear Head stays below Perfect Focus")
 	# Both add to a shot's own damage, so compare over real Attack values.
 	for damage in range(3, 14):
 		var critical := floori(damage * at[&"AAA"].amount / 100.0)
@@ -209,16 +209,16 @@ func examples() -> void:
 	# 10 Wild (W), 11 Venom (P), 0 empty chamber.
 	var cases: Array[Array] = [
 		[[1, 1, 1], ["", "Double Tap", "Critical Shot"]],
-		[[6, 1, 1], ["", "Take Aim", "Deadeye"]],
+		[[6, 1, 1], ["", "", "Deadeye"]],
 		[[6, 4, 4], ["", "", "Riposte"]],
 		[[4, 4, 4], ["", "Brace", "Iron Fortress"]],
 		[[8, 8, 8], ["", "Patch Up", "Miracle Cure"]],
 		[[6, 6, 6], ["", "Clear Head", "Perfect Focus"]],
-		[[4, 1, 1], ["", "Cover Fire", "Counter Draw"]],
-		# Three different categories only pay for a pair inside them.
+		[[4, 1, 1], ["", "", "Counter Draw"]],
+		# Guard followed by Attack has no pair reward.
 		[[1, 4, 8], ["", "", ""]],
-		[[8, 4, 1], ["", "", "Cover Fire"]],
-		[[4, 1, 4], ["", "Cover Fire", ""]],
+		[[8, 4, 1], ["", "", ""]],
+		[[4, 1, 4], ["", "", ""]],
 		# An Empty takes its own slot; the final Attack can complete E → A.
 		[[1, 0, 1], ["", "", "Breath Hold"]],
 		[[0, 1, 1], ["", "Breath Hold", "Ambush"]],
@@ -235,12 +235,12 @@ func examples() -> void:
 		[[8, 10, 11], ["", "Patch Up", "Seep"]],
 		[[6, 11, 11], ["", "", "Toxic"]],
 		[[6, 14, 14], ["", "", "Ignition"]],
-		[[6, 10, 11], ["", "Take Aim", "Toxic"]],
+		[[6, 10, 11], ["", "Clear Head", "Toxic"]],
 		[[1, 11, 11], ["", "", "Seep"]],
 		[[1, 14, 14], ["", "", "Kindle"]],
-		[[6, 10, 1], ["", "Take Aim", "Deadeye"]],
+		[[6, 10, 1], ["", "Clear Head", "Deadeye"]],
 		# Higher priority wins a tie: Iron Fortress (400) over Counter Draw (300).
-		[[4, 10, 10], ["", "Cover Fire", "Iron Fortress"]],
+		[[4, 10, 10], ["", "Brace", "Iron Fortress"]],
 		[[1, 11, 1], ["", "", ""]],
 	]
 	for test_case in cases:
@@ -286,7 +286,7 @@ func guards_and_integration() -> void:
 		duel.fire_next_shot()
 		var before := duel.enemy_hp
 		duel.fire_next_shot()
-		check(duel.enemy_hp == before - 2 * duel.combos.recent[2].direct_damage, "Critical Shot doubles final damage including Golden")
+		check(duel.enemy_hp == before - 3 * duel.combos.recent[2].direct_damage, "Critical Shot triples final damage including Golden")
 	fresh([1, 1, 1])
 	var tracker := ObjectiveProgress.new()
 	tracker.track(preload("uid://x1oao5h58t4a"), duel)  # res://objectives/combos.tres
@@ -374,7 +374,7 @@ func special_rounds() -> void:
 	duel.fire_next_shot()
 	var copy := duel.fire_next_shot()
 	check(copy.bullet_id == 18 and copy.category == C.ATTACK and copy.direct_damage == 7, "Phantom keeps its identity and copies Deadeye")
-	check(copy.combo != null and copy.combo.id == &"AAA" and duel.enemy_hp == 74, "Phantom completes Critical Shot")
+	check(copy.combo != null and copy.combo.id == &"AAA" and duel.enemy_hp == 67, "Phantom completes Critical Shot")
 	fresh([8, 9, 18])
 	duel.hp = 5
 	duel.player_status.poison = 3

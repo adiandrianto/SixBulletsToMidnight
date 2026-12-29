@@ -1,0 +1,11 @@
+profile,skill,personality,tricks,shop,seed,result,stage_reached,duels,reached_showdown,defeat_by,death_cause,hp_entering_mean,hp_entering_min,money_earned,heals_bought,hp_bought,money_on_healing,ammo_bought,money_on_ammo,pouch_end,trinkets,chapter_reached,retries
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1654987753,victory,5,37,1,,,36.51,22,6160,25,340,3600,8,960,55,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1654987754,victory,5,37,1,,,35.86,22,6090,28,392,3700,3,290,48,6,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1654987755,victory,5,37,1,,,37.11,24,6820,24,314,3350,11,1330,55,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1654987756,defeat,3,35,1,gravekeeper,attack: Gravekeeper,35.34,23,4360,26,380,3400,4,520,49,4,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1654987757,defeat,9,32,1,pale_deputy,poison: Abel Crowe; The Firstborn,34.91,27,4010,33,423,3700,2,300,46,2,chapter_05,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1654987758,victory,5,37,1,,,36.78,21,6100,20,272,3000,10,1260,55,4,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1654987759,victory,5,37,1,,,36.73,26,4970,23,325,3150,6,740,52,4,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1654987760,victory,5,37,1,,,36.46,27,5090,26,320,3400,4,440,52,5,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1654987761,victory,5,37,1,,,36.95,25,6730,23,310,3300,9,1030,54,6,chapter_06,0
+expert/balanced/tricks/expert_strategic,expert,balanced,true,expert_strategic,1654987762,victory,5,37,1,,,36.49,28,6820,21,273,3050,13,1630,58,6,chapter_06,0

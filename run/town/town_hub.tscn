@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://ddup8xlgi3840" path="res://assets/icons/town_hub_bounty.png" id="8_dywi4"]
 [ext_resource type="Texture2D" uid="uid://c2wcsx40frdjm" path="res://assets/icons/town_hub_gunsmith.png" id="8_vned5"]
 [ext_resource type="Texture2D" uid="uid://b7c7w8w4dsnfg" path="res://assets/icons/town_hub_loadout.png" id="11_mr7m6"]
-[ext_resource type="FontFile" uid="uid://c2hdnieoudys3" path="res://ui/font/IMFellEnglishSC-Regular.ttf" id="navigation_font"]
+[ext_resource type="FontFile" path="res://ui/font/SixBulletsNumerals.ttf" id="navigation_font"]
 [ext_resource type="Theme" uid="uid://ctdwby4cs3rwd" path="res://ui/styles/frontier_theme.tres" id="theme"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m3wv5"]

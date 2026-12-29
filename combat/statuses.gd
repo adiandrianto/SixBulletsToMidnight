@@ -30,13 +30,13 @@ func add_burn(amount: int) -> int:
 	burn = clampi(burn + maxi(amount, 0), 0, maxi(BURN_CAP, before))
 	return burn - before
 
-func labels(include_poison := true, include_burn := true) -> PackedStringArray:
+func labels(include_poison := true, include_burn := true, include_counter := true) -> PackedStringArray:
 	var active := PackedStringArray()
 	if burn and include_burn:
 		active.append("Burn %d" % burn + (" (max)" if burn >= BURN_CAP else ""))
 	if poison and include_poison:
 		active.append("Poison %d" % poison + (" (max)" if poison >= POISON_CAP else ""))
-	if counter:
+	if counter and include_counter:
 		active.append("Counter %d" % counter)
 	if loaded:
 		active.append("Loaded +%d%%" % loaded)

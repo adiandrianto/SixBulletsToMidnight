@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c00ilbnwvlwvb" path="res://assets/revolver/quickdraw.png" id="art"]
 [ext_resource type="Resource" uid="uid://d36dmnxh8htx2" path="res://campaign/ranks/gunslinger.tres" id="rank"]
 [ext_resource type="Resource" uid="uid://c8f0xa0an3xxw" path="res://data/tricks/quick_load.tres" id="trick"]
-[ext_resource type="Texture2D" uid="uid://5sapo60cwpld" path="res://assets/revolver/quickdraw_cylinder.svg" id="wheel"]
+[ext_resource type="Texture2D" uid="uid://5sapo60cwpld" path="res://assets/revolver/quickdraw_cylinder.png" id="wheel"]
 
 [sub_resource type="Resource" id="Resource_ehtuq"]
 script = ExtResource("5_4vrfm")

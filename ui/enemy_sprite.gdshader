@@ -1,5 +1,7 @@
 shader_type canvas_item;
 
+#include "res://ui/scene_tint.gdshaderinc"
+
 // Smooth sprite outline for any Sprite2D or TextureRect. The texture needs a little
 // transparent padding for the outline to fit. A full ring of directions (not just
 // 8) keeps the outline round and anti-aliased instead of blocky.
@@ -38,6 +40,7 @@ void fragment() {
 		float edge_light = inside_sprite(neighbor) ? 1.0 - texture(TEXTURE, neighbor).a : 1.0;
 		col.rgb = max(col.rgb, sky_light.rgb * edge_light * mix(1.45, 0.86, daylight));
 	}
+	col.rgb = apply_scene_tint(col.rgb);
 	col.rgb = mix(col.rgb, vec3(1.0), flash_amount);
 	if (outline_width <= 0.0) {
 		// No outline: draw the sprite untouched, without an edge fringe.

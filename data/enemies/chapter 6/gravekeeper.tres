@@ -8,6 +8,9 @@
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Resource" path="res://data/enemy_actions/heal_7.tres" id="heal_8"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
+[ext_resource type="Texture2D" uid="uid://c65pyph37457s" path="res://assets/enemies/elites/gravekeeper_idle.png" id="pose_idle"]
+[ext_resource type="Texture2D" uid="uid://chbcup8bneh8l" path="res://assets/enemies/elites/gravekeeper_hurt.png" id="pose_hurt"]
+[ext_resource type="Texture2D" uid="uid://d11xmpdt1jfcm" path="res://assets/enemies/elites/gravekeeper_attack.png" id="pose_attack"]
 
 [sub_resource type="Resource" id="Slot_1"]
 resource_name = "Slot 1"
@@ -39,3 +42,6 @@ bounty = 130
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])
 damage_bonus_percent = 12
 counter_block = 5
+pose_idle = ExtResource("pose_idle")
+pose_hurt = ExtResource("pose_hurt")
+pose_attack = ExtResource("pose_attack")

@@ -51,6 +51,9 @@ var regular_limit: int:
 @export var regular_sky: ShaderMaterial
 @export var boss_background: Texture2D
 @export var boss_sky: ShaderMaterial
+## Colour mood of the hour, on scenery, fog and enemies only (never the HUD).
+## The hue sets the colour, alpha how strong it is. Alpha 0 = plain noir greys.
+@export var scene_tint := Color(0.5, 0.5, 0.5, 0.0)
 
 @export_group("Story progression")
 ## Scene shown once, the first time this chapter starts in the Campaign.

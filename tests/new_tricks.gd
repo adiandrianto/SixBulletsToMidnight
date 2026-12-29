@@ -92,8 +92,18 @@ func run() -> void:
 	var enemy_before := duel.enemy_hp
 	shots = fire(0)
 	check(shots[1].category == BulletDefinition.Category.WILD and shots[2].combo == miracle_cure, "Fired as Wild: Miracle Cure triggers")
-	check(enemy_before - duel.enemy_hp >= STANDARD.amount, "The round keeps its own effect (damage)")
+	check(enemy_before - duel.enemy_hp >= STANDARD.amount, "The Wild Round deals damage")
 	check(duel.combos.recent[1] and not duel.ammo.discard.any(func(r: RoundInstance) -> bool: return r.wild_card), "Wild Chamber clears once fired")
+
+	fresh([STANDARD, STANDARD, GUARD])
+	var original := duel.ammo.chambers[2].bullet
+	check(use(DuelCatalog.WILD_CARD, 2), "Convert Guard to Wild")
+	var critical := preload("res://data/combos/AAA.tres")
+	check(duel.preview_sequence(0).combo_chances.has(critical), "A A Wild previews Critical Shot")
+	shots = fire(0)
+	check(shots[2].combo == critical and shots[2].direct_damage == 3 and duel.block == 0, "Wild Guard fires for 3 damage and triggers Critical Shot")
+	check(200 - duel.enemy_hp == shots[0].direct_damage + shots[1].direct_damage + 2 + 9, "Double Tap adds 2 and Critical Shot triples the Wild Round to 9")
+	check(duel.ammo.discard.has(original) and original.definition == GUARD and not original.wild_card, "Discard retains the original Guard")
 
 	# --- Steady Hand ---
 	fresh([STANDARD, STANDARD, STANDARD, GUARD, GUARD, GUARD])
@@ -200,7 +210,7 @@ func run() -> void:
 			var art := screen.chambers[i].get_node("BulletArt") as Bullet
 			var marker := art.get_node("WildMarker") as BulletPresentation.WildMarker
 			check(marker.visible and marker.size == art.size and marker.mouse_filter == Control.MOUSE_FILTER_IGNORE, "Wild marker covers art without blocking input")
-			check("WILD" in art.tooltip_text and "until fired" in art.tooltip_text and "Original effect" in art.tooltip_text, "Wild tooltip explains conversion")
+			check("WILD" in art.tooltip_text and "until fired" in art.tooltip_text and "3 damage" in art.tooltip_text, "Wild tooltip explains conversion")
 			d.ammo.chambers[i].modifier = Chamber.Modifier.GOLDEN
 			screen.refresh()
 			check(marker.golden and screen.chambers[i].get_node("GoldenFrame").visible, "Golden and Wild badges use separate corners")

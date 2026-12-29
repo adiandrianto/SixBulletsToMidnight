@@ -8,6 +8,9 @@
 [ext_resource type="Resource" path="res://data/enemy_actions/jam_1.tres" id="jam_1"]
 [ext_resource type="Resource" uid="uid://n1olv005hyk1" path="res://data/enemy_actions/poison_2.tres" id="poison_2"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
+[ext_resource type="Texture2D" uid="uid://km516jbaij57" path="res://assets/enemies/elites/saboteur_idle.png" id="pose_idle"]
+[ext_resource type="Texture2D" uid="uid://do31b741l2h55" path="res://assets/enemies/elites/saboteur_hurt.png" id="pose_hurt"]
+[ext_resource type="Texture2D" uid="uid://d2kv84b5ln5do" path="res://assets/enemies/elites/saboteur_attack.png" id="pose_attack"]
 
 [sub_resource type="Resource" id="Slot_1"]
 resource_name = "Slot 1"
@@ -38,3 +41,6 @@ description = "Jams chambers and inflicts Poison."
 max_hp = 57
 bounty = 110
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])
+pose_idle = ExtResource("pose_idle")
+pose_hurt = ExtResource("pose_hurt")
+pose_attack = ExtResource("pose_attack")

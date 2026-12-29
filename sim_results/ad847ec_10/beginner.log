@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[godot_ai game_helper] registered mcp capture (debugger active=false, logger=true)
+Simulating 10 runs (1 profiles × 10) → sim_results/ad847ec_10/beginner
+  beginner/balanced/tricks/heal_and_ammo · 0/10 runs won · 26s
+Wrote 115 battles, 0 logs to sim_results/ad847ec_10/beginner in 26.1s

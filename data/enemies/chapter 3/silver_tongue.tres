@@ -8,6 +8,9 @@
 [ext_resource type="Resource" path="res://data/enemy_actions/counter_3.tres" id="counter_4"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
+[ext_resource type="Texture2D" uid="uid://btty0htjjxbbo" path="res://assets/enemies/elites/silver_tongue_idle.png" id="pose_idle"]
+[ext_resource type="Texture2D" uid="uid://b2ice64jfkhw7" path="res://assets/enemies/elites/silver_tongue_hurt.png" id="pose_hurt"]
+[ext_resource type="Texture2D" uid="uid://8dctpidp6gxo" path="res://assets/enemies/elites/silver_tongue_attack.png" id="pose_attack"]
 
 [sub_resource type="Resource" id="Slot_1"]
 resource_name = "Slot 1"
@@ -39,3 +42,6 @@ max_hp = 30
 bounty = 100
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])
 counter_block = 3
+pose_idle = ExtResource("pose_idle")
+pose_hurt = ExtResource("pose_hurt")
+pose_attack = ExtResource("pose_attack")

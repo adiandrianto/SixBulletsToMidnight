@@ -22,6 +22,7 @@ script = ExtResource("1")
 regular_background = ExtResource("regular_bg")
 regular_sky = ExtResource("regular_sky")
 boss_background = ExtResource("boss_bg")
+scene_tint = Color(0.290, 0.298, 0.502, 0.5)
 id = &"chapter_06"
 display_name = "Chapter 6"
 town_name = "Dustwater Chapel"

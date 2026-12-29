@@ -100,11 +100,12 @@ func build() -> void:
 		attach_particles(art)
 	for i in arts.size():
 		var definition := duel.enemies[i].definition
-		var boss_art := definition.tier == EnemyDefinition.Tier.BOSS and definition.pose_idle != null
+		var has_art := definition.pose_idle != null or regular_poses.has(i)
+		var boss_art := definition.tier == EnemyDefinition.Tier.BOSS and has_art
 		if i == 0:
 			# The reflected silhouette belongs to the original gunslinger.
-			screen.get_node("Enemy2").visible = not (boss_art or regular_poses.has(i))
-		if regular_poses.has(i) or boss_art:
+			screen.get_node("Enemy2").visible = not has_art
+		if has_art:
 			# Leave the group intent icons and counter text clear of the hats.
 			if arts.size() > 1:
 				arts[i].scale = Vector2.ONE * (0.78 if boss_art else 0.70)
@@ -114,6 +115,7 @@ func build() -> void:
 			light_figure(i)
 		reset(i)
 		status_particles[i].align_to_sprite(arts[i].size, arts[i].texture.get_size())
+	screen.apply_scene_tint()
 	refresh()
 
 

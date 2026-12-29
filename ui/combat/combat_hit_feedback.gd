@@ -16,6 +16,7 @@ const DAMAGE_CLIPS := [&"damage_normal", &"damage_combo", &"damage_critical"]
 const NUMBER_SPOTS: Array[Vector2] = [Vector2(0.25, 0.35), Vector2(0.7, 0.25), Vector2(0.45, 0.5), Vector2(0.75, 0.45)]
 
 var screen: CombatScreen
+var ricochet_delay: Tween
 var tween: Tween
 var pending: Array[Dictionary] = []
 var pending_shot_damage: Array[Dictionary] = []
@@ -114,6 +115,13 @@ func queue(player: bool, amount: int, tier: int, enemy_attack := false, absorbed
 		play_next()
 
 
+func play_attack_sound(gunshot: AudioStreamPlayer, guarded: bool) -> void:
+	gunshot.play()
+	if guarded:
+		ricochet_delay = screen.create_tween().set_ignore_time_scale(true)
+		ricochet_delay.tween_callback(screen.ricochet_sfx.play).set_delay(0.08)
+
+
 func play_next() -> void:
 	if pending.is_empty():
 		return
@@ -123,7 +131,7 @@ func play_next() -> void:
 	if feedback.enemy_attack:
 		var attacker: int = feedback.enemy if feedback.enemy < sprites.arts.size() else 0
 		sprites.arts[attacker].texture = sprites.pose(attacker, &"attack")
-		screen.enemy_shot.play()
+		play_attack_sound(screen.enemy_shot, feedback.absorbed > 0)
 	tween = screen.create_tween().set_ignore_time_scale(true)
 	if feedback.amount > 0:
 		blood.splat(feedback.amount)
@@ -292,6 +300,10 @@ func reset() -> void:
 	shot_cues.clear()
 	sprites.reset_all()
 	screen.enemy_shot.stop()
+	if ricochet_delay:
+		ricochet_delay.kill()
+		ricochet_delay = null
+	screen.ricochet_sfx.stop()
 	if tween:
 		tween.kill()
 		tween = null

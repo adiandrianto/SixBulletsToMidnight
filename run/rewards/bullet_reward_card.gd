@@ -20,6 +20,8 @@ func _ready() -> void:
 		part.reparent(heading, false)
 	%RarityBadge.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	super()
+	# Keep the rarity border visible when the reward screen focuses the first card.
+	hit_area.add_theme_stylebox_override(&"focus", hit_area.get_theme_stylebox(&"hover"))
 
 func display(definition: BulletDefinition) -> void:
 	setup(definition)

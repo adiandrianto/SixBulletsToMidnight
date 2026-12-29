@@ -8,6 +8,9 @@
 [ext_resource type="Resource" uid="uid://4xvo1bimcn84" path="res://data/enemy_actions/heal_6.tres" id="heal_6"]
 [ext_resource type="Resource" path="res://data/enemy_actions/poison_3.tres" id="poison_3"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
+[ext_resource type="Texture2D" uid="uid://c5kf4madrr1pu" path="res://assets/enemies/elites/iron_widow_idle.png" id="pose_idle"]
+[ext_resource type="Texture2D" uid="uid://be66oux5ngecg" path="res://assets/enemies/elites/iron_widow_hurt.png" id="pose_hurt"]
+[ext_resource type="Texture2D" uid="uid://bed8ogp5aao8l" path="res://assets/enemies/elites/iron_widow_attack.png" id="pose_attack"]
 
 [sub_resource type="Resource" id="Slot_1"]
 resource_name = "Slot 1"
@@ -39,3 +42,6 @@ max_hp = 82
 bounty = 120
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])
 damage_bonus_percent = 12
+pose_idle = ExtResource("pose_idle")
+pose_hurt = ExtResource("pose_hurt")
+pose_attack = ExtResource("pose_attack")

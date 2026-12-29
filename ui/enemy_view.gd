@@ -67,7 +67,7 @@ func refresh() -> void:
 	trail.show_status_damage(foe.status)
 	hp_label.text = "%d/%d" % [foe.hp, foe.definition.max_hp]
 	block_label.text = "%d" % foe.block if foe.block else ""
-	effects.display(foe.status, trail.poison, not foe.alive)
+	effects.display_enemy(foe, trail.poison)
 	marker.text = "▼ TARGET" if selected else ("CHOOSE" if duel.awaiting_target and foe.alive else "")
 	#frame.border_color = SELECTED_BORDER if selected else IDLE_BORDER
 	#var width := 2 if selected else 1

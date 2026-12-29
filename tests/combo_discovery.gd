@@ -53,7 +53,7 @@ func run_checks() -> void:
 	for i in screen.duel.ammo.chambers.size():
 		screen.duel.ammo.chambers[i].bullet = RoundInstance.new(ATTACK if i < 3 else GUARD)
 	screen.duel.changed.emit()
-	check(screen.discovered_combo_count() == 0 and ComboResolver.ACTIVE_COMBOS.combos.size() == 22, "Fresh collection count is wrong")
+	check(screen.discovered_combo_count() == 0 and ComboResolver.ACTIVE_COMBOS.combos.size() == 20, "Fresh collection count is wrong")
 	var button_rect := screen.combo_list_button.get_global_rect()
 	check(screen.get_global_rect().encloses(button_rect), "Collection button extends outside combat")
 	check(not button_rect.intersects(screen.volley_hud.get_global_rect()), "Collection button overlaps the volley")
@@ -73,6 +73,7 @@ func run_checks() -> void:
 	var legend := screen.dialog.body.get_node("ComboLegend")
 	check(legend.get_child_count() == 6, "Combo key shows Empty, Wild and Jam")
 	var rows := screen.dialog.body.get_children().slice(legend.get_index() + 2)
+	check(rows.size() == ComboResolver.ACTIVE_COMBOS.combos.size() * 3 - 1, "Combo list ends at the last description without a footer button")
 	for i in ComboResolver.ACTIVE_COMBOS.combos.size():
 		var combo := ComboResolver.ACTIVE_COMBOS.combos[i]
 		var row := rows[i * 3] as HBoxContainer
@@ -92,7 +93,7 @@ func run_checks() -> void:
 	screen.duel.practice_next_chamber = 0
 	screen.fire.pressed.emit()
 	check(await wait_for(func() -> bool: return screen.duel.state == Duel.State.DEFEAT), "Discovery duel did not end in defeat")
-	check(screen.duel.enemy_hp == 83, "First discoveries did not apply Critical Shot")
+	check(screen.duel.enemy_hp == 80, "First discoveries did not apply Critical Shot")
 	check(campaign.data.profile.discovered_combo_ids == PackedStringArray(["AA", "AAA"]), "Losing duel did not retain the discovered combos")
 	check(screen.discovered_combo_count() == 2, "Collection button did not update during combat")
 	check(screen.combo_list_button.icon != null, "Collection icon remains visible")

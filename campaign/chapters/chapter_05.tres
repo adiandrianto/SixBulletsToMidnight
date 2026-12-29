@@ -28,6 +28,7 @@ regular_background = ExtResource("regular_bg")
 regular_sky = ExtResource("regular_sky")
 boss_background = ExtResource("boss_bg")
 boss_sky = ExtResource("boss_sky")
+scene_tint = Color(0.263, 0.478, 0.518, 0.5)
 id = &"chapter_05"
 display_name = "Chapter 5"
 town_name = "Hollow Creek"

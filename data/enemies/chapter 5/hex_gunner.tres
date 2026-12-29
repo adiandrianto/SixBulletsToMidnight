@@ -7,6 +7,9 @@
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
 [ext_resource type="Resource" path="res://data/enemy_actions/jam_1.tres" id="jam_1"]
 [ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
+[ext_resource type="Texture2D" uid="uid://boyujnrt2bj0e" path="res://assets/enemies/elites/hex_gunner_idle.png" id="pose_idle"]
+[ext_resource type="Texture2D" uid="uid://dmjgqpuki0sgf" path="res://assets/enemies/elites/hex_gunner_hurt.png" id="pose_hurt"]
+[ext_resource type="Texture2D" uid="uid://d2l0gpomoduw0" path="res://assets/enemies/elites/hex_gunner_attack.png" id="pose_attack"]
 
 [sub_resource type="Resource" id="Slot_1"]
 resource_name = "Slot 1"
@@ -34,3 +37,6 @@ bounty = 120
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])
 damage_bonus_percent = 12
 counter_block = 5
+pose_idle = ExtResource("pose_idle")
+pose_hurt = ExtResource("pose_hurt")
+pose_attack = ExtResource("pose_attack")

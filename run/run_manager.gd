@@ -1130,6 +1130,7 @@ func begin_encounter(contract: BountyData) -> void:
 		var backdrop := screen.get_node("Background") as TextureRect
 		backdrop.texture = scenery
 		backdrop.material = data.chapter.boss_sky if showdown else data.chapter.regular_sky
+	screen.scene_tint = data.chapter.scene_tint
 	screen.campaign = campaign
 	screen.cylinder_spin_count = campaign.current_spin_count
 	screen.configure_group(group, data.hp, data.max_hp, data.loadout_rounds(), seed_value)

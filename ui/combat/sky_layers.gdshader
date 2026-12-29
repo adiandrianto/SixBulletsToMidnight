@@ -1,5 +1,7 @@
 shader_type canvas_item;
 
+#include "res://ui/scene_tint.gdshaderinc"
+
 // All planes share the foreground's UVs, including the combat screen's overscan.
 uniform vec4 sky_color : source_color = vec4(0.27451, 0.26275, 0.24706, 1.0);
 uniform sampler2D celestial : source_color, filter_nearest, repeat_disable;
@@ -37,5 +39,5 @@ void fragment() {
 		sky = mix(sky, distant.rgb, distant.a);
 		sky = mix(sky, close_cloud.rgb, close_cloud.a);
 	}
-	COLOR = vec4(mix(sky, front.rgb, front.a), 1.0) * tint;
+	COLOR = vec4(apply_scene_tint(mix(sky, front.rgb, front.a)), 1.0) * tint;
 }

@@ -22,7 +22,6 @@ static var WILD_CARD: TrickDefinition = DATA.wild_card
 static var STEADY_HAND: TrickDefinition = DATA.steady_hand
 static var GREASE: TrickDefinition = DATA.grease
 
-
 static func _load_data() -> CatalogData:
 	var data := load(DATA_PATH) as CatalogData
 	assert(data != null, "Missing catalog resource at %s." % DATA_PATH)
@@ -31,13 +30,11 @@ static func _load_data() -> CatalogData:
 		push_error("Catalog is misconfigured: %s" % "; ".join(problems))
 	return data
 
-
 static func revolver_for_id(id: StringName) -> RevolverData:
 	for revolver in REVOLVERS:
 		if revolver.id == id:
 			return revolver
 	return null
-
 
 ## Starting and unlockable Tricks, each listed once.
 static func all_tricks() -> Array[TrickDefinition]:
@@ -47,13 +44,11 @@ static func all_tricks() -> Array[TrickDefinition]:
 			catalogue.append(trick)
 	return catalogue
 
-
 static func default_trick_ids() -> PackedStringArray:
 	var ids := PackedStringArray()
 	for trick in STARTING_TRICKS:
 		ids.append(trick.get_id())
 	return ids
-
 
 static func ammunition_ids_for_xp(xp: int) -> PackedStringArray:
 	var defaults := starting_pouch()
@@ -63,7 +58,6 @@ static func ammunition_ids_for_xp(xp: int) -> PackedStringArray:
 			ids.append(str(bullet.id))
 	return ids
 
-
 static func ammunition_for_ids(ids: PackedStringArray) -> Array[BulletDefinition]:
 	var eligible: Array[BulletDefinition] = []
 	for bullet in BULLETS:
@@ -71,13 +65,11 @@ static func ammunition_for_ids(ids: PackedStringArray) -> Array[BulletDefinition
 			eligible.append(bullet)
 	return eligible
 
-
 static func bullet_by_id(id: String) -> BulletDefinition:
 	for bullet in BULLETS:
 		if str(bullet.id) == id:
 			return bullet
 	return null
-
 
 static func starting_pouch() -> Array[BulletDefinition]:
 	return DATA.starting_pouch.rounds.duplicate()

@@ -54,8 +54,6 @@ enum PatternSlot {
 @export var amount: int
 @export var bonus_block: int
 @export var bonus_tp: int
-# Legacy resource field. Duel keeps history through activations and clears it at turn end.
-@export var consume_history := true
 @export var description: String
 
 func get_id() -> StringName:

@@ -24,6 +24,7 @@ regular_background = ExtResource("regular_bg")
 regular_sky = ExtResource("regular_sky")
 boss_background = ExtResource("boss_bg")
 boss_sky = ExtResource("boss_sky")
+scene_tint = Color(0.690, 0.412, 0.227, 0.45)
 id = &"chapter_01"
 display_name = "Chapter 1"
 description = "Vane bit Lucille and took her to the chapel. Kill him before midnight to stop her turning."

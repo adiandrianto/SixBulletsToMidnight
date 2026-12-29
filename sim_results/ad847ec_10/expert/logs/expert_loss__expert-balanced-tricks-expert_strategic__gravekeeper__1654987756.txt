@@ -1,0 +1,55 @@
+Reason: expert_loss
+Profile: expert/balanced/tricks/expert_strategic · Encounter: gravekeeper · Seed: 1654987756 · Result: LOSS (attack: Gravekeeper) in 3 turns · HP 0/45
+Replay: --mode duel --profiles expert/balanced/tricks/expert_strategic --encounters gravekeeper --replay-seed 1654987756
+
+== Turn snapshots and bot actions ==
+T1 | HP 36/45 TP 5 blk 0 psn 0 | Gravekeeper 78/78 blk 0 · ATTACK 0×1 | [Fortified* Medic Recovery Acid Heavy Heavy]
+  · Steady Hand [(0, 4)]
+  · Quick Load [(1, 0), (0, 0)]
+T2 | HP 20/45 TP 4 blk 0 psn 0 | Gravekeeper 46/78 blk 0 · ATTACK 8×2 | [Acid* Medic Recovery Acid Incendiary Gambler's]
+  · Fan the Hammer []
+  · Quick Load [(1, 1), (0, 5)]
+T3 | HP 14/45 TP 3 blk 0 psn 0 | Gravekeeper 39/78 blk 0 · ATTACK 8×2 | [Heavy* Phantom Recovery Incendiary Incendiary Incendiary]
+  · Fan the Hammer []
+  · Quick Load [(1, 2), (0, 2)]
+
+== Combat log ==
+Pocket Watch activated.
+Duel begins against Gravekeeper.
+Steady Hand · the volley starts at chamber #5.
+Used Steady Hand for 4 TP.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+T1 · #5 Heavy Round — damage 5
+T1 · #6 Heavy Round — damage 5
+Lucky Horseshoe activated.
+T1 shot 2 | Double Tap | Attack -> Attack. Deal 2 bonus damage.
+T1 · #1 Heavy Round — damage 10
+Lucky Horseshoe activated.
+T1 shot 3 | Critical Shot | Attack -> Attack -> Attack. Double the damage of the last bullet
+T1 | Volley [Attack -> Attack -> Attack] | Double Tap, Critical Shot
+Gravekeeper · Attack 8 × 2
+Auto reload · 3 chambers refilled.
+Used Fan the Hammer for 2 TP.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+T2 · #1 Acid Round — poison 7
+T2 · #2 Medic Round — healing 5
+T2 · #3 Recovery Round — healing 3
+T2 shot 6 | Patch Up | Recovery -> Recovery. Restore 2 HP.
+T2 · #4 Acid Round — poison 0
+T2 | Volley [Poison -> Recovery -> Recovery -> Poison] | Patch Up
+Gravekeeper · Attack 8 × 2
+Auto reload · 4 chambers refilled.
+Used Fan the Hammer for 2 TP.
+Copper Casing activated.
+Used Quick Load for 0 TP.
+T3 · #5 Incendiary Round — burn 6
+T3 · #6 Incendiary Round — burn 4
+Lucky Horseshoe activated.
+T3 shot 9 | Kindle | Burn -> Burn. Apply 2 Burn.
+T3 · #1 Heavy Round — damage 10
+T3 · #2 Phantom Round — copied id 2, damage 5
+T3 shot 11 | Double Tap | Attack -> Attack. Deal 2 bonus damage.
+T3 | Volley [Burn -> Burn -> Attack -> Attack] | Kindle, Double Tap
+Gravekeeper · Attack 8 × 2

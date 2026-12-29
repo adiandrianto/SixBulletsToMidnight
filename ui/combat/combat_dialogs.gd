@@ -107,7 +107,6 @@ func show_combo_list() -> void:
 			separator.add_theme_stylebox_override("separator", line_style)
 			separator.add_theme_constant_override("separation", 6)
 			dialog.body.add_child(separator)
-	dialog.button(dialog.body, "Close", close)
 
 
 func show_sequence_odds() -> void:

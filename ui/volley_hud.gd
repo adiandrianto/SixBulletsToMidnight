@@ -125,8 +125,9 @@ func display(source: Duel) -> void:
 				var shot := ShotRecord.new()
 				shot.misfire = chamber.bullet == null
 				if chamber.bullet:
-					shot.bullet_id = chamber.bullet.definition.id
-					shot.category = BulletDefinition.Category.WILD if chamber.bullet.wild_card else chamber.bullet.definition.category
+					var round_def := Duel.wild_variant(chamber.bullet.definition) if chamber.bullet.wild_card else chamber.bullet.definition
+					shot.bullet_id = round_def.id
+					shot.category = round_def.category
 				show_tile(index, shot, chamber.modifier == Chamber.Modifier.GOLDEN, false, false, "Upcoming: " + category_name(shot.category, shot.misfire))
 			else:
 				show_tile(index, null, false, false, false, "Not fired")

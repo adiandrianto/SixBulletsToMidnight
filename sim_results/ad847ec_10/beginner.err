@@ -1,0 +1,19 @@
+WARNING: res://data/revolvers/quickdraw.tres:9 - ext_resource, invalid UID: uid://5sapo60cwpld - using text path instead: res://assets/revolver/quickdraw_cylinder.svg
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_data (res://data/catalog.gd:27)
+       [1] @static_initializer (res://data/catalog.gd:10)
+WARNING: res://data/revolvers/longshot.tres:8 - ext_resource, invalid UID: uid://bmjlapjg2ak8v - using text path instead: res://assets/revolver/longshot_cylinder.svg
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_data (res://data/catalog.gd:27)
+       [1] @static_initializer (res://data/catalog.gd:10)
+WARNING: res://data/tricks/steady_hand.tres:4 - ext_resource, invalid UID: uid://ibe6c51kyg0w - using text path instead: res://assets/trick_icons/safety_lock.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_data (res://data/catalog.gd:27)
+       [1] @static_initializer (res://data/catalog.gd:10)
+WARNING: 65 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 27 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

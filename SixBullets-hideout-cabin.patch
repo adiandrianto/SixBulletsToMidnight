@@ -1,0 +1,3239 @@
+diff --git a/assets/BG/hideout_cabin.png b/assets/BG/hideout_cabin.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..db10b0cc76a16ef7f1f0aebd0eb367b73960e2d9
+GIT binary patch
+literal 13321
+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
+B4~+l-
+
+literal 0
+HcmV?d00001
+
+diff --git a/assets/BG/hideout_cabin.png.import b/assets/BG/hideout_cabin.png.import
+new file mode 100644
+index 0000000..e19b2af
+--- /dev/null
++++ b/assets/BG/hideout_cabin.png.import
+@@ -0,0 +1,40 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://cb4u8nhmqg4ux"
++path="res://.godot/imported/hideout_cabin.png-1ea1d6108c3dcab3f0ac95c696b6da88.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://assets/BG/hideout_cabin.png"
++dest_files=["res://.godot/imported/hideout_cabin.png-1ea1d6108c3dcab3f0ac95c696b6da88.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+diff --git a/hideout/hideout.gd b/hideout/hideout.gd
+index 6cb1481..b12003f 100644
+--- a/hideout/hideout.gd
++++ b/hideout/hideout.gd
+@@ -18,7 +18,7 @@ const HIDEOUT_LOOP := preload("uid://crculfgo7df3b")  # res://sounds/music/hideo
+ 
+ var resume_chapter: ChapterData
+ var campaign: CampaignManager
+-@onready var navigation: ItemList = %Navigation
++@onready var navigation: TabBar = %Navigation
+ @onready var host: MarginContainer = %ModuleContainer
+ @onready var hideout_music: AudioStreamPlayer = %HideoutMusic
+ var module: HideoutModule
+@@ -31,12 +31,11 @@ func _ready() -> void:
+ 	hideout_music.stream = make_hideout_music()
+ 	hideout_music.play()
+ 	campaign.in_hideout = true
+-	navigation.item_selected.connect(open_module)
++	navigation.tab_changed.connect(open_module)
+ 	%StartHunt.pressed.connect(hunt_requested.emit)
+ 	add_new_campaign_controls()
+ 	add_last_stand_button()
+ 	campaign.campaign_changed.connect(refresh.unbind(1))
+-	navigation.select(0)
+ 	open_module(0)
+ 	navigation.grab_focus()
+ 
+@@ -47,22 +46,20 @@ func add_last_stand_button() -> void:
+ 	last_stand_button = Button.new()
+ 	last_stand_button.name = "LastStand"
+ 	last_stand_button.unique_name_in_owner = true
+-	%StartHunt.add_sibling(last_stand_button)
+-	%StartHunt.get_parent().move_child(last_stand_button, %StartHunt.get_index())
++	%Modes.add_child(last_stand_button)
+ 	last_stand_button.pressed.connect(last_stand_requested.emit)
+ 
+ var new_campaign_button: Button
+ var confirm_new_campaign: ConfirmationDialog
+ 
+-## "New Campaign" beside Continue, asking before the unfinished Campaign is replaced.
++## "New Campaign" on the Hunts page, asking before the unfinished Campaign is replaced.
+ func add_new_campaign_controls() -> void:
+ 	new_campaign_button = Button.new()
+ 	new_campaign_button.name = "NewCampaign"
+ 	new_campaign_button.unique_name_in_owner = true
+ 	new_campaign_button.text = "New Campaign"
+ 	new_campaign_button.tooltip_text = "Start again from Chapter 1. Unlocks and Hunt Rank are kept."
+-	%StartHunt.add_sibling(new_campaign_button)
+-	%StartHunt.get_parent().move_child(new_campaign_button, %StartHunt.get_index())
++	%Modes.add_child(new_campaign_button)
+ 	confirm_new_campaign = ConfirmationDialog.new()
+ 	confirm_new_campaign.name = "ConfirmNewCampaign"
+ 	confirm_new_campaign.title = "Start a new Campaign?"
+@@ -133,6 +130,8 @@ func open_module(index: int) -> void:
+ 		module.queue_free()
+ 	module = MODULES[index].instantiate() as HideoutModule
+ 	host.add_child(module)
++	# New Campaign and Last Stand belong to the Hunts page.
++	%Modes.visible = index == 0
+ 	refresh()
+ 
+ func refresh() -> void:
+@@ -146,7 +145,7 @@ func refresh() -> void:
+ 	%StartHunt.tooltip_text = blocking if not blocking.is_empty() else "Start the story from Chapter 1."
+ 	if resume_chapter:
+ 		%StartHunt.disabled = false
+-		%StartHunt.text = "Continue Campaign"
++		%StartHunt.text = "Continue"
+ 		%StartHunt.tooltip_text = campaign_status(campaign)
+ 	if last_stand_button:
+ 		var saved := campaign.data.last_stand
+diff --git a/hideout/hideout.tscn b/hideout/hideout.tscn
+index 8862d5f..5c3294d 100644
+--- a/hideout/hideout.tscn
++++ b/hideout/hideout.tscn
+@@ -1,12 +1,18 @@
+ [gd_scene format=3 uid="uid://cm52u13dnl680"]
+ 
+ [ext_resource type="Script" uid="uid://bfwwcq3ecup8s" path="res://hideout/hideout.gd" id="1"]
+-[ext_resource type="Texture2D" uid="uid://ceb0t5nywbvu7" path="res://ui/BG.png" id="2"]
++[ext_resource type="Texture2D" path="res://assets/BG/hideout_cabin.png" id="2"]
+ [ext_resource type="PackedScene" uid="uid://b7n7rno3vx006" path="res://ui/rank_progress_bar.tscn" id="3"]
+ [ext_resource type="Theme" uid="uid://ctdwby4cs3rwd" path="res://ui/styles/frontier_theme.tres" id="4"]
+-[ext_resource type="FontFile" uid="uid://dxlrvwa6h0asf" path="res://ui/Smokum-Regular.ttf" id="5_exbcu"]
++[ext_resource type="Theme" path="res://ui/styles/cabin_theme.tres" id="5"]
++[ext_resource type="Shader" uid="uid://qtij3rpqa6or" path="res://ui/scene_tint.gdshader" id="6"]
++[ext_resource type="Texture2D" uid="uid://dxewa8vv7yvxk" path="res://assets/icons/spin_and_fire_icon.png" id="7"]
+ 
+-[node name="Hideout" type="Control" unique_id=38774556 groups=["ui_sfx_scope"]]
++[sub_resource type="ShaderMaterial" id="lamplight"]
++shader = ExtResource("6")
++shader_parameter/scene_tint = Color(0.690, 0.412, 0.227, 0.45)
++
++[node name="Hideout" type="Control" groups=["ui_sfx_scope"]]
+ layout_mode = 3
+ anchors_preset = 15
+ anchor_right = 1.0
+@@ -16,15 +22,16 @@ grow_vertical = 2
+ theme = ExtResource("4")
+ script = ExtResource("1")
+ 
+-[node name="HideoutMusic" type="AudioStreamPlayer" parent="." unique_id=1014470999]
++[node name="HideoutMusic" type="AudioStreamPlayer" parent="."]
+ unique_name_in_owner = true
+ volume_db = -10.0
+ bus = &"Music"
+ playback_type = 1
+ 
+-[node name="Background" type="TextureRect" parent="." unique_id=1284822231]
+-modulate = Color(0.42, 0.37, 0.34, 1)
+-layout_mode = 0
++[node name="Background" type="TextureRect" parent="."]
++material = SubResource("lamplight")
++layout_mode = 1
++anchors_preset = 15
+ anchor_right = 1.0
+ anchor_bottom = 1.0
+ mouse_filter = 2
+@@ -32,79 +39,102 @@ texture = ExtResource("2")
+ expand_mode = 1
+ stretch_mode = 6
+ 
+-[node name="Layout" type="VBoxContainer" parent="." unique_id=73425417]
++[node name="Layout" type="Control" parent="."]
++custom_minimum_size = Vector2(480, 270)
++layout_mode = 1
++anchors_preset = 8
++anchor_left = 0.5
++anchor_top = 0.5
++anchor_right = 0.5
++anchor_bottom = 0.5
++offset_left = -240.0
++offset_top = -135.0
++offset_right = 240.0
++offset_bottom = 135.0
++grow_horizontal = 2
++grow_vertical = 2
++mouse_filter = 2
++theme = ExtResource("5")
++
++[node name="Title" type="Label" parent="Layout"]
+ layout_mode = 0
+-anchor_right = 1.0
+-anchor_bottom = 1.0
+ offset_left = 8.0
+-offset_top = 5.0
+-offset_right = -8.0
+-offset_bottom = -6.0
+-theme_override_constants/separation = 4
+-
+-[node name="Header" type="HBoxContainer" parent="Layout" unique_id=210422780]
+-layout_mode = 2
+-theme_override_constants/separation = 6
+-
+-[node name="Title" type="Label" parent="Layout/Header" unique_id=1860070456]
+-layout_mode = 2
+-size_flags_horizontal = 3
+-theme_type_variation = &"HeaderLabel"
+-theme_override_font_sizes/font_size = 23
++offset_top = 2.0
++offset_right = 148.0
++offset_bottom = 24.0
++theme_type_variation = &"SignLabel"
+ text = "Hunter's Hideout"
+-vertical_alignment = 1
+ 
+-[node name="Career" parent="Layout/Header" unique_id=1460231128 instance=ExtResource("3")]
++[node name="GiveFeedback" type="Button" parent="Layout"]
+ unique_name_in_owner = true
+-layout_mode = 2
+-
+-[node name="Body" type="HBoxContainer" parent="Layout" unique_id=2142435891]
+-layout_mode = 2
+-size_flags_vertical = 3
+-theme_override_constants/separation = 4
+-
+-[node name="Navigation" type="ItemList" parent="Layout/Body" unique_id=892545580]
++layout_mode = 0
++offset_left = 150.0
++offset_top = 4.0
++offset_right = 202.0
++offset_bottom = 20.0
++theme_type_variation = &"QuietButton"
++text = "Feedback"
++
++[node name="Career" parent="Layout" instance=ExtResource("3")]
+ unique_name_in_owner = true
+-custom_minimum_size = Vector2(122, 0)
+-layout_mode = 2
+-theme_override_constants/v_separation = 4
+-theme_override_font_sizes/font_size = 14
+-item_count = 6
+-item_0/text = "Hunts"
+-item_1/text = "Armory"
+-item_2/text = "Ammunition"
+-item_3/text = "Tricks"
+-item_4/text = "Collection"
+-item_5/text = "Hunter Journal"
+-
+-[node name="Panel" type="PanelContainer" parent="Layout/Body" unique_id=846641765]
+-layout_mode = 2
+-size_flags_horizontal = 3
++layout_mode = 0
++offset_left = 280.0
++offset_top = 4.0
++offset_right = 472.0
++offset_bottom = 19.0
+ 
+-[node name="ModuleContainer" type="MarginContainer" parent="Layout/Body/Panel" unique_id=1808740030]
++[node name="ModuleContainer" type="MarginContainer" parent="Layout"]
+ unique_name_in_owner = true
+-layout_mode = 2
+-theme_override_constants/margin_left = 5
+-theme_override_constants/margin_right = 5
++layout_mode = 0
++offset_top = 24.0
++offset_right = 480.0
++offset_bottom = 239.0
++mouse_filter = 2
+ 
+-[node name="Footer" type="HBoxContainer" parent="Layout" unique_id=90682282]
+-layout_mode = 2
+-theme_override_constants/separation = 6
++[node name="Modes" type="HBoxContainer" parent="Layout"]
++unique_name_in_owner = true
++layout_mode = 0
++offset_left = 262.0
++offset_top = 210.0
++offset_right = 463.0
++offset_bottom = 229.0
++theme_override_constants/separation = 5
+ alignment = 2
+ 
+-[node name="Quit" type="Button" parent="Layout/Footer" unique_id=211901895]
++[node name="NavigationRow" type="HBoxContainer" parent="Layout"]
++layout_mode = 0
++offset_left = 6.0
++offset_top = 245.0
++offset_right = 474.0
++offset_bottom = 265.0
++theme_override_constants/separation = 5
++
++[node name="Navigation" type="TabBar" parent="Layout/NavigationRow"]
+ unique_name_in_owner = true
+ layout_mode = 2
+-text = "Quit"
+-
+-[node name="GiveFeedback" type="Button" parent="Layout/Footer" unique_id=2007803315]
++size_flags_horizontal = 3
++size_flags_vertical = 4
++clip_tabs = false
++tab_count = 6
++tab_0/title = "Hunts"
++tab_1/title = "Armory"
++tab_2/title = "Ammo"
++tab_3/title = "Tricks"
++tab_4/title = "Collection"
++tab_5/title = "Journal"
++
++[node name="Quit" type="Button" parent="Layout/NavigationRow"]
+ unique_name_in_owner = true
+ layout_mode = 2
+-text = "Give Feedback"
++size_flags_vertical = 4
++theme_type_variation = &"QuietButton"
++text = "Quit"
+ 
+-[node name="StartHunt" type="Button" parent="Layout/Footer" unique_id=297407132]
++[node name="StartHunt" type="Button" parent="Layout/NavigationRow"]
+ unique_name_in_owner = true
+ layout_mode = 2
+ theme_type_variation = &"PrimaryButton"
++theme_override_constants/icon_max_width = 13
+ text = "Ride out"
++icon = ExtResource("7")
+ metadata/sfx = &""
+diff --git a/hideout/hideout_module.gd b/hideout/hideout_module.gd
+index 1459b69..08f7c9d 100644
+--- a/hideout/hideout_module.gd
++++ b/hideout/hideout_module.gd
+@@ -1,5 +1,6 @@
+ class_name HideoutModule
+-extends VBoxContainer
++extends Control
+ 
++## One page of the Hideout. The scene root may be any Control.
+ func display(_campaign: CampaignManager, _loadout: StartingLoadout) -> void:
+ 	pass
+diff --git a/hideout/modules/ammunition.gd b/hideout/modules/ammunition.gd
+index 160ea2f..4856e29 100644
+--- a/hideout/modules/ammunition.gd
++++ b/hideout/modules/ammunition.gd
+@@ -1,32 +1,32 @@
+ extends HideoutModule
+ 
+-const CARD := preload("uid://c0yipxck6fuwt")  # res://run/rewards/bullet_reward_card.tscn
++## The starting pouch on its shelf. Pick a cartridge, then what replaces it.
++const CHOICE := preload("res://hideout/round_choice.tscn")
+ 
+ var campaign: CampaignManager
+ var defaults := StartingPouch.default_ids()
+ var draft := PackedStringArray()
+ var selected := 0
+-var cards: Dictionary[BulletDefinition, BulletRewardCard] = {}
++var cards: Dictionary[BulletDefinition, RoundChoice] = {}
++
+ 
+ func _ready() -> void:
+ 	for i in defaults.size():
+-		var slot := Button.new()
+-		slot.toggle_mode = true
+-		slot.expand_icon = true
+-		slot.custom_minimum_size = Vector2(39, 20)
+-		slot.add_theme_font_size_override("font_size", 13)
++		var slot := PouchSlot.new()
+ 		slot.pressed.connect(select_slot.bind(i))
+ 		%Slots.add_child(slot)
+ 	for bullet in DuelCatalog.BULLETS:
+-		var card := CARD.instantiate() as BulletRewardCard
++		var card := CHOICE.instantiate() as RoundChoice
+ 		%Choices.add_child(card)
+-		card.display(bullet)
+-		card.toggle_mode = true
++		card.show_round(bullet)
+ 		card.pressed.connect(replace_slot.bind(bullet))
++		card.mouse_entered.connect(show_hint.bind(bullet))
++		card.focus_entered.connect(show_hint.bind(bullet))
+ 		cards[bullet] = card
+ 	%Save.pressed.connect(save)
+ 	%Restore.pressed.connect(restore)
+ 
++
+ func display(manager: CampaignManager, _loadout: StartingLoadout) -> void:
+ 	campaign = manager
+ 	if draft.is_empty():
+@@ -35,60 +35,66 @@ func display(manager: CampaignManager, _loadout: StartingLoadout) -> void:
+ 			draft = defaults.duplicate()
+ 	refresh()
+ 
++
+ func saved_ids() -> PackedStringArray:
+ 	return campaign.data.campaign.starting_loadout.get("pouch", defaults)
+ 
++
+ func select_slot(index: int) -> void:
+ 	selected = index
+ 	refresh()
+ 
++
+ func candidate(bullet: BulletDefinition) -> PackedStringArray:
+ 	var ids := draft.duplicate()
+ 	ids[selected] = str(bullet.id)
+ 	return ids
+ 
++
+ func replace_slot(bullet: BulletDefinition) -> void:
+ 	var ids := candidate(bullet)
+ 	if campaign.validate_pouch(ids).problem.is_empty():
+ 		draft = ids
+-		refresh()
++	refresh()
++
+ 
+ func restore() -> void:
+ 	draft = defaults.duplicate()
+ 	refresh()
+ 
++
+ func save() -> void:
+ 	var error := campaign.save_pouch(draft)
+ 	if not error.is_empty():
+-		%Details.text = error
++		%Hint.text = error
++
++
++## What the round does, or why it cannot be packed right now.
++func show_hint(bullet: BulletDefinition) -> void:
++	var reason := campaign.validate_pouch(candidate(bullet)).problem
++	%Hint.text = bullet.description if reason.is_empty() or str(bullet.id) == draft[selected] else reason
++
+ 
+ func refresh() -> void:
+ 	var selection := campaign.validate_pouch(draft)
+ 	var rank := campaign.current_rank()
+-	%Limits.text = "Replacements %d/%d    Budget %d/%d" % [
+-		selection.replacements, rank.pouch_replacements if rank else 0,
+-		selection.cost, rank.pouch_budget if rank else 0]
++	var swaps := rank.pouch_replacements if rank else 0
++	%Limits.text = "Swaps %d/%d    Budget %d/%d" % [selection.replacements, swaps, selection.cost, rank.pouch_budget if rank else 0]
++	%Hint.text = "Pick a round for this slot."
++	if swaps == 0:
++		var next := campaign.next_rank()
++		%Hint.text = "Reach %s (%d XP) to swap rounds." % [next.display_name, next.xp_threshold] if next else ""
+ 	for i in draft.size():
+ 		var bullet := DuelCatalog.bullet_by_id(draft[i])
+-		var slot: Button = %Slots.get_child(i)
+-		var modified := draft[i] != defaults[i]
+-		slot.icon = Bullet.top_art(bullet)
+-		slot.text = "%d%s" % [i + 1, "*" if modified else ""]
+-		slot.tooltip_text = Bullet.describe(bullet)
+-		slot.self_modulate = Color.WHEAT if modified else Color.WHITE
+-		slot.set_pressed_no_signal(i == selected)
++		var slot: PouchSlot = %Slots.get_child(i)
++		slot.show_round(bullet, draft[i] != defaults[i], i == selected)
++		slot.tooltip_text = "Slot %d%s\n%s" % [i + 1, " (swapped)" if slot.modified else "", Bullet.describe(bullet)]
+ 	%Details.text = "Slot %d   /   %s" % [selected + 1, DuelCatalog.bullet_by_id(draft[selected]).title]
+ 	for bullet in cards:
+ 		var id := str(bullet.id)
+ 		var card := cards[bullet]
+-		card.visible = id == defaults[selected] or (bullet.starting_loadout_eligible and not Collection.retired(bullet) and id in campaign.data.profile.unlocked_ammunition_ids)
++		card.visible = id in [defaults[selected], draft[selected]] or (bullet.starting_loadout_eligible and not Collection.retired(bullet) and id in campaign.data.profile.unlocked_ammunition_ids)
+ 		if card.visible:
+-			var reason := campaign.validate_pouch(candidate(bullet)).problem
+-			var equipped := id == draft[selected]
+-			card.set_pressed_no_signal(equipped)
+-			card.set_context("Cost %d · Max %d%s" % [bullet.replacement_cost(), StartingPouch.copy_limit(bullet), " · Equipped" if equipped else ""])
+-			card.set_action("EQUIPPED" if equipped else "EQUIP", "Cost %d" % bullet.replacement_cost())
+-			card.disabled = equipped or not reason.is_empty()
+-			card.tooltip_text = card.text if reason.is_empty() else card.text + "\n" + reason
++			card.show_state(id == draft[selected], campaign.validate_pouch(candidate(bullet)).problem)
+ 	%Save.disabled = draft == saved_ids() or not selection.problem.is_empty()
+ 	%Restore.disabled = draft == defaults
+diff --git a/hideout/modules/ammunition.tscn b/hideout/modules/ammunition.tscn
+index 427fa85..6eced86 100644
+--- a/hideout/modules/ammunition.tscn
++++ b/hideout/modules/ammunition.tscn
+@@ -1,53 +1,117 @@
+ [gd_scene format=3 uid="uid://cuwdvoqrf7rh"]
+ 
+ [ext_resource type="Script" uid="uid://dfmteeum1lsnx" path="res://hideout/modules/ammunition.gd" id="1"]
++[ext_resource type="Texture2D" uid="uid://d0dknevwph0e2" path="res://assets/BG/hub_bounty_board.png" id="2"]
+ 
+-[node name="Ammunition" type="VBoxContainer" unique_id=1602958400]
+-theme_override_constants/separation = 1
++[sub_resource type="AtlasTexture" id="plank"]
++atlas = ExtResource("2")
++region = Rect2(8, 180, 242, 16)
++
++[node name="Ammunition" type="Control"]
++layout_mode = 3
++anchors_preset = 0
++mouse_filter = 2
+ script = ExtResource("1")
+ 
+-[node name="Limits" type="Label" parent="." unique_id=1546947132]
++[node name="Heading" type="Label" parent="."]
++layout_mode = 0
++offset_left = 12.0
++offset_top = 8.0
++offset_right = 160.0
++offset_bottom = 23.0
++theme_type_variation = &"TitleLabel"
++theme_override_colors/font_color = Color(0.937, 0.882, 0.78, 1)
++text = "Starting pouch"
++
++[node name="Limits" type="Label" parent="."]
+ unique_name_in_owner = true
+-layout_mode = 2
+-theme_override_colors/font_color = Color(1, 0.84, 0.57, 1)
+-theme_override_font_sizes/font_size = 15
++layout_mode = 0
++offset_left = 272.0
++offset_top = 10.0
++offset_right = 468.0
++offset_bottom = 22.0
++horizontal_alignment = 2
+ 
+-[node name="Slots" type="GridContainer" parent="." unique_id=1604136846]
++[node name="PlankLeft" type="TextureRect" parent="."]
++layout_mode = 0
++offset_top = 60.0
++offset_right = 242.0
++offset_bottom = 76.0
++mouse_filter = 2
++texture = SubResource("plank")
++
++[node name="PlankRight" type="TextureRect" parent="."]
++layout_mode = 0
++offset_left = 240.0
++offset_top = 60.0
++offset_right = 482.0
++offset_bottom = 76.0
++mouse_filter = 2
++texture = SubResource("plank")
++flip_h = true
++
++[node name="Slots" type="HBoxContainer" parent="."]
+ unique_name_in_owner = true
++layout_mode = 0
++offset_left = 6.0
++offset_top = 29.0
++offset_right = 474.0
++offset_bottom = 63.0
++theme_override_constants/separation = 3
++alignment = 1
++
++[node name="Counter" type="PanelContainer" parent="."]
++layout_mode = 0
++offset_left = 6.0
++offset_top = 81.0
++offset_right = 474.0
++offset_bottom = 212.0
++
++[node name="Lines" type="VBoxContainer" parent="Counter"]
+ layout_mode = 2
+-theme_override_constants/h_separation = 2
+-theme_override_constants/v_separation = 1
+-columns = 6
++theme_override_constants/separation = 1
+ 
+-[node name="Details" type="Label" parent="." unique_id=864810428]
++[node name="Details" type="Label" parent="Counter/Lines"]
+ unique_name_in_owner = true
+ layout_mode = 2
+-theme_override_font_sizes/font_size = 14
++theme_type_variation = &"TitleLabel"
++theme_override_font_sizes/font_size = 11
++clip_text = true
+ 
+-[node name="Scroll" type="ScrollContainer" parent="." unique_id=492795246]
++[node name="Scroll" type="ScrollContainer" parent="Counter/Lines"]
+ layout_mode = 2
+ size_flags_vertical = 3
+ follow_focus = true
+ horizontal_scroll_mode = 0
+ 
+-[node name="Choices" type="GridContainer" parent="Scroll" unique_id=1091027486]
++[node name="Choices" type="GridContainer" parent="Counter/Lines/Scroll"]
+ unique_name_in_owner = true
+ layout_mode = 2
+ size_flags_horizontal = 3
++theme_override_constants/h_separation = 3
++theme_override_constants/v_separation = 2
+ columns = 3
+ 
+-[node name="Actions" type="HBoxContainer" parent="." unique_id=487937346]
++[node name="Actions" type="HBoxContainer" parent="Counter/Lines"]
++layout_mode = 2
++theme_override_constants/separation = 5
++
++[node name="Hint" type="Label" parent="Counter/Lines/Actions"]
++unique_name_in_owner = true
+ layout_mode = 2
++size_flags_horizontal = 3
++theme_type_variation = &"MutedLabel"
++clip_text = true
++text_overrun_behavior = 3
+ 
+-[node name="Save" type="Button" parent="Actions" unique_id=557368484]
++[node name="Restore" type="Button" parent="Counter/Lines/Actions"]
+ unique_name_in_owner = true
+ layout_mode = 2
+-theme_override_font_sizes/font_size = 14
+-text = "Save Loadout"
++tooltip_text = "Put the default rounds back. Save the pouch to keep the change."
++text = "Reset"
+ 
+-[node name="Restore" type="Button" parent="Actions" unique_id=871378096]
++[node name="Save" type="Button" parent="Counter/Lines/Actions"]
+ unique_name_in_owner = true
+ layout_mode = 2
+-tooltip_text = "Reset all 12 slots. Save Loadout to keep the change."
+-theme_override_font_sizes/font_size = 14
+-text = "Restore Default"
++theme_type_variation = &"AccentButton"
++text = "Save pouch"
+diff --git a/hideout/modules/armory.gd b/hideout/modules/armory.gd
+index 3706f68..86728dc 100644
+--- a/hideout/modules/armory.gd
++++ b/hideout/modules/armory.gd
+@@ -1,61 +1,97 @@
+ extends HideoutModule
+ 
++## The revolvers hang on the wall. The panel compares the chosen one with the
++## default revolver.
++const PEG := preload("res://hideout/revolver_peg.tscn")
++const BETTER := Color("58bba7")
++const WORSE := Color("e0705f")
++
+ var campaign: CampaignManager
+ var inspected: RevolverData
+-@onready var picker: OptionButton = %Picker
+-@onready var details: RichTextLabel = %Details
++var pegs: Array[RevolverPeg] = []
+ @onready var equip: Button = %Equip
+ 
++
+ func _ready() -> void:
+-	picker.item_selected.connect(inspect)
+ 	equip.pressed.connect(equip_selected)
++	for i in DuelCatalog.REVOLVERS.size():
++		var peg := PEG.instantiate() as RevolverPeg
++		%Wall.add_child(peg)
++		peg.pressed.connect(inspect.bind(i))
++		pegs.append(peg)
++
+ 
+ func display(manager: CampaignManager, loadout: StartingLoadout) -> void:
+ 	campaign = manager
+ 	if not inspected:
+ 		inspected = loadout.revolver
+-	picker.clear()
+-	for revolver in DuelCatalog.REVOLVERS:
+-		var suffix := ""
+-		if revolver == loadout.revolver:
+-			suffix = " (equipped)"
+-		elif revolver.id not in campaign.data.profile.unlocked_revolver_ids:
+-			suffix = " (locked)"
+-		picker.add_item(revolver.display_name + suffix)
+-	picker.select(DuelCatalog.REVOLVERS.find(inspected))
+ 	show_details(loadout.revolver)
+ 
++
+ func inspect(index: int) -> void:
+ 	inspected = DuelCatalog.REVOLVERS[index]
+ 	show_details(DuelCatalog.revolver_for_id(campaign.data.campaign.starting_loadout["revolver"][0]))
+ 
++
++func is_unlocked(revolver: RevolverData) -> bool:
++	return revolver.id in campaign.data.profile.unlocked_revolver_ids
++
++
+ func show_details(equipped: RevolverData) -> void:
++	for i in pegs.size():
++		var revolver := DuelCatalog.REVOLVERS[i]
++		pegs[i].show_revolver(revolver, is_unlocked(revolver), revolver == equipped, revolver == inspected)
+ 	var base := DuelCatalog.DEFAULT_REVOLVER
+ 	var r := inspected
+ 	%Contents.text = r.display_name
+-	%Artwork.texture = r.icon
++	%Details.text = r.description
++	%Perk.visible = r.free_trick_each_turn != null
++	if r.free_trick_each_turn:
++		%Perk.text = "First %s each turn costs 0 TP." % r.free_trick_each_turn.title
++	var unlocked := is_unlocked(r)
++	%Requirement.visible = not unlocked
++	%Requirement.text = campaign.collection.requirement_text(Collection.Kind.REVOLVER, String(r.id))
+ 	var golden := PackedStringArray()
+ 	for index in r.golden_indices:
+-		golden.append(str(index + 1))
+-	%Stats.text = "%d chambers\nGolden #%s   %s\n%s\n%s" % [
+-		r.chamber_count, ", ".join(golden),
+-		stat("%sx" % r.golden_multiplier, r.golden_multiplier - base.golden_multiplier),
+-		stat("%d max TP" % r.max_tp, r.max_tp - base.max_tp),
+-		stat("%d reserve" % r.reserve_capacity, r.reserve_capacity - base.reserve_capacity)]
+-	details.text = r.description
+-	if r.free_trick_each_turn:
+-		details.text += "\n[color=#a3e2b9]First %s each turn costs 0 TP[/color]" % r.free_trick_each_turn.title
+-	details.text += "\n[color=#ffd991]%s[/color]" % campaign.collection.requirement_text(Collection.Kind.REVOLVER, String(r.id))
+-	var unlocked := r.id in campaign.data.profile.unlocked_revolver_ids
++		golden.append("#%d" % (index + 1))
++	for child in %Stats.get_children():
++		%Stats.remove_child(child)
++		child.queue_free()
++	add_stat("Chambers", str(r.chamber_count), r.chamber_count - base.chamber_count)
++	add_stat("Golden " + ", ".join(golden), plain(r.golden_multiplier) + "x", r.golden_multiplier - base.golden_multiplier)
++	add_stat("Max TP", str(r.max_tp), r.max_tp - base.max_tp)
++	add_stat("Reserve", str(r.reserve_capacity), r.reserve_capacity - base.reserve_capacity)
+ 	equip.disabled = r == equipped or not unlocked
+ 	equip.text = "Equipped" if r == equipped else ("Equip" if unlocked else "Locked")
+ 
+-func stat(label: String, difference: float) -> String:
+-	if is_zero_approx(difference):
+-		return label
+-	return "[color=%s]%s (%+d)[/color]" % ["#a3e2b9" if difference > 0 else "#ffac99", label, difference]
++
++## "2" rather than "2.0", but "1.5" stays.
++static func plain(value: float) -> String:
++	return ("%.2f" % value).rstrip("0").rstrip(".")
++
++
++## A large figure, coloured when it differs from the default revolver.
++func add_stat(caption: String, value: String, difference: float) -> void:
++	var column := VBoxContainer.new()
++	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
++	column.add_theme_constant_override("separation", -1)
++	var figure := Label.new()
++	figure.theme_type_variation = &"FigureLabel"
++	figure.text = value
++	var note := Label.new()
++	note.theme_type_variation = &"SmallLabel"
++	note.text = caption
++	if not is_zero_approx(difference):
++		note.text += " (%s%s)" % ["+" if difference > 0 else "", plain(difference)]
++		figure.add_theme_color_override("font_color", BETTER if difference > 0 else WORSE)
++	for label: Label in [figure, note]:
++		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
++		column.add_child(label)
++	%Stats.add_child(column)
++
+ 
+ func equip_selected() -> void:
+ 	var problem := campaign.equip_revolver(inspected.id)
+ 	if not problem.is_empty():
+-		details.append_text("\n" + problem)
++		%Requirement.show()
++		%Requirement.text = problem
+diff --git a/hideout/modules/armory.tscn b/hideout/modules/armory.tscn
+index fff5bb5..8631f2b 100644
+--- a/hideout/modules/armory.tscn
++++ b/hideout/modules/armory.tscn
+@@ -2,54 +2,77 @@
+ 
+ [ext_resource type="Script" uid="uid://wi0fqe48u66" path="res://hideout/modules/armory.gd" id="1"]
+ 
+-[node name="Armory" type="VBoxContainer"]
+-theme_override_constants/separation = 2
++[node name="Armory" type="Control"]
++layout_mode = 3
++anchors_preset = 0
++mouse_filter = 2
+ script = ExtResource("1")
+ 
+-[node name="Selection" type="HBoxContainer" parent="."]
+-
+-[node name="Picker" type="OptionButton" parent="Selection"]
++[node name="Wall" type="HBoxContainer" parent="."]
+ unique_name_in_owner = true
+-size_flags_horizontal = 3
+-fit_to_longest_item = false
++layout_mode = 0
++offset_left = 9.0
++offset_top = 36.0
++offset_right = 471.0
++offset_bottom = 142.0
++theme_override_constants/separation = 16
++alignment = 1
+ 
+-[node name="Equip" type="Button" parent="Selection"]
+-unique_name_in_owner = true
++[node name="Notes" type="PanelContainer" parent="."]
++layout_mode = 0
++offset_left = 9.0
++offset_top = 147.0
++offset_right = 471.0
++offset_bottom = 211.0
++theme_type_variation = &"GoldPanel"
+ 
+-[node name="Header" type="HBoxContainer" parent="."]
+-size_flags_vertical = 3
+-theme_override_constants/separation = 9
++[node name="Row" type="HBoxContainer" parent="Notes"]
++layout_mode = 2
++theme_override_constants/separation = 8
++
++[node name="About" type="VBoxContainer" parent="Notes/Row"]
++custom_minimum_size = Vector2(192, 0)
++layout_mode = 2
++theme_override_constants/separation = 0
+ 
+-[node name="Artwork" type="TextureRect" parent="Header"]
++[node name="Contents" type="Label" parent="Notes/Row/About"]
+ unique_name_in_owner = true
+-custom_minimum_size = Vector2(154, 76)
+-texture_filter = 1
+-expand_mode = 1
+-stretch_mode = 3
++layout_mode = 2
++theme_type_variation = &"TitleLabel"
+ 
+-[node name="Specs" type="VBoxContainer" parent="Header"]
+-size_flags_horizontal = 3
+-theme_override_constants/separation = 0
+-alignment = 1
++[node name="Details" type="Label" parent="Notes/Row/About"]
++unique_name_in_owner = true
++custom_minimum_size = Vector2(192, 0)
++layout_mode = 2
++autowrap_mode = 3
+ 
+-[node name="Contents" type="Label" parent="Header/Specs"]
++[node name="Perk" type="Label" parent="Notes/Row/About"]
+ unique_name_in_owner = true
+-theme_override_colors/font_color = Color(1, 0.84, 0.57, 1)
+-theme_override_font_sizes/font_size = 18
++layout_mode = 2
++theme_override_colors/font_color = Color(0.345, 0.733, 0.655, 1)
+ 
+-[node name="Stats" type="RichTextLabel" parent="Header/Specs"]
++[node name="Requirement" type="Label" parent="Notes/Row/About"]
+ unique_name_in_owner = true
+-fit_content = true
+-bbcode_enabled = true
+-theme_override_font_sizes/normal_font_size = 12
+-theme_override_constants/line_separation = 0
++custom_minimum_size = Vector2(192, 0)
++layout_mode = 2
++theme_type_variation = &"MutedLabel"
++autowrap_mode = 3
+ 
+-[node name="Divider" type="HSeparator" parent="."]
++[node name="Numbers" type="VBoxContainer" parent="Notes/Row"]
++layout_mode = 2
++size_flags_horizontal = 3
++theme_override_constants/separation = 2
++
++[node name="Stats" type="HBoxContainer" parent="Notes/Row/Numbers"]
++unique_name_in_owner = true
++layout_mode = 2
++size_flags_vertical = 3
++theme_override_constants/separation = 2
+ 
+-[node name="Details" type="RichTextLabel" parent="."]
++[node name="Equip" type="Button" parent="Notes/Row/Numbers"]
+ unique_name_in_owner = true
+-custom_minimum_size = Vector2(0, 48)
+-focus_mode = 2
+-bbcode_enabled = true
+-theme_override_font_sizes/normal_font_size = 12
+-theme_override_constants/line_separation = 0
++custom_minimum_size = Vector2(72, 0)
++layout_mode = 2
++size_flags_horizontal = 8
++theme_type_variation = &"AccentButton"
++text = "Equip"
+diff --git a/hideout/modules/campaign.gd b/hideout/modules/campaign.gd
+index 06d0dae..feed7ee 100644
+--- a/hideout/modules/campaign.gd
++++ b/hideout/modules/campaign.gd
+@@ -1,51 +1,85 @@
+ extends HideoutModule
+ 
+-@onready var list: ItemList = %Chapters
++## The hunts: one wanted poster per chapter, with notes on the chosen one.
++const POSTER := preload("res://hideout/wanted_poster.tscn")
++## Posters hang slightly uneven.
++const HANG: Array[int] = [6, 3, 0, 4, 2, 6]
++
+ var manager: CampaignManager
+-## Mode status rows above the chapter list.
+-var campaign_line: Label
+-var last_stand_line: Label
++var posters: Array[WantedPoster] = []
++var chosen: ChapterData
++
+ 
+ func _ready() -> void:
+-	list.item_selected.connect(select_chapter)
+-	campaign_line = status_row("CampaignStatus")
+-	last_stand_line = status_row("LastStandStatus")
+-	last_stand_line.visible = BuildConfig.allows_last_stand()
+-
+-func status_row(row_name: String) -> Label:
+-	var label := Label.new()
+-	label.name = row_name
+-	label.unique_name_in_owner = true
+-	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+-	label.clip_text = true
+-	add_child(label)
+-	move_child(label, list.get_index())
+-	label.owner = self
+-	return label
++	%LastStandStatus.visible = BuildConfig.allows_last_stand()
++
+ 
+ func display(campaign: CampaignManager, _loadout: StartingLoadout) -> void:
+ 	manager = campaign
+-	campaign_line.text = "Campaign  /  %s" % HuntersHideout.campaign_status(campaign)
++	# The panel is narrow: the town name is already in the notes.
++	%CampaignStatus.text = "Campaign:  " + HuntersHideout.campaign_status(campaign).get_slice(",", 0)
+ 	var stand := HuntersHideout.last_stand_status(campaign)
+-	last_stand_line.text = "Last Stand  /  %s" % stand
+-	last_stand_line.theme_type_variation = &"" if HuntersHideout.last_stand_unlocked(campaign) else &"MutedLabel"
+-	last_stand_line.tooltip_text = stand
+-	var selected := manager.preferred_chapter()
+-	list.clear()
+-	for chapter in manager.chapters:
+-		var unlocked := chapter.id in manager.data.profile.unlocked_chapter_ids
+-		var status := "Available" if unlocked else "Locked"
+-		if chapter.id in manager.data.profile.completed_chapter_ids:
+-			status = "Completed"
+-		var index := list.add_item("%s   /   %s" % [chapter.display_name, status])
+-		list.set_item_metadata(index, chapter)
+-		list.set_item_disabled(index, not unlocked or not chapter.roster_problem().is_empty())
+-		var focus := "" if chapter.progression_focus.is_empty() else "\n" + chapter.progression_focus
+-		list.set_item_tooltip(index, chapter.roster_problem() if not chapter.roster_problem().is_empty() else chapter.description + focus)
+-		var leader := list.add_item("    Gang leader   %s" % (chapter.gang_leader.display_name if chapter.gang_leader else "Unassigned"))
+-		list.set_item_selectable(leader, false)
+-		if chapter == selected:
+-			list.select(index)
+-
+-func select_chapter(index: int) -> void:
+-	manager.select_chapter(list.get_item_metadata(index) as ChapterData)
++	%LastStandStatus.text = "Last Stand:  " + stand
++	%LastStandStatus.tooltip_text = stand
++	if posters.is_empty():
++		hang_posters()
++	var hunted := manager.unfinished_chapter()
++	if not hunted:
++		hunted = manager.preferred_chapter()
++	if not chosen:
++		chosen = hunted
++	for i in posters.size():
++		posters[i].show_chapter(manager.chapters[i], i + 1, state_of(manager.chapters[i]), manager.chapters[i] == hunted)
++	show_notes()
++
++
++func hang_posters() -> void:
++	var count := manager.chapters.size()
++	var step := 78.0 if count <= 6 else 462.0 / count
++	# The demo has fewer chapters: keep its posters in the middle.
++	var start := maxf(0.0, (462.0 - (count * step - 6.0)) / 2.0)
++	for i in count:
++		var poster := POSTER.instantiate() as WantedPoster
++		%Posters.add_child(poster)
++		poster.position = Vector2(floorf(start + i * step), HANG[i % HANG.size()])
++		poster.pressed.connect(choose.bind(manager.chapters[i]))
++		posters.append(poster)
++
++
++func state_of(chapter: ChapterData) -> WantedPoster.State:
++	var profile := manager.data.profile
++	if chapter.id not in profile.unlocked_chapter_ids or not chapter.roster_problem().is_empty():
++		return WantedPoster.State.LOCKED
++	return WantedPoster.State.PAID if chapter.id in profile.completed_chapter_ids else WantedPoster.State.OPEN
++
++
++func choose(chapter: ChapterData) -> void:
++	chosen = chapter
++	# Selecting saves and refreshes this page. A locked chapter is only looked at.
++	manager.select_chapter(chapter)
++	show_notes()
++
++
++func show_notes() -> void:
++	for poster in posters:
++		poster.chosen = poster.chapter == chosen
++	if not chosen:
++		return
++	if state_of(chosen) == WantedPoster.State.LOCKED:
++		%Heading.text = chosen.display_name
++		%Focus.text = locked_text()
++		return
++	%Heading.text = "%s  -  %s" % [chosen.display_name, chosen.town_name]
++	var leader := chosen.gang_leader.display_name if chosen.gang_leader else "Unknown"
++	var prefix := "Paid: " if state_of(chosen) == WantedPoster.State.PAID else "Wanted: "
++	%Focus.text = "%s%s. %s" % [prefix, leader, chosen.progression_focus]
++
++
++func locked_text() -> String:
++	var problem := chosen.roster_problem()
++	if not problem.is_empty():
++		return problem
++	var before := manager.chapters.find(chosen) - 1
++	if before >= 0 and state_of(manager.chapters[before]) != WantedPoster.State.LOCKED:
++		return "Locked. Beat %s to find out who is next." % WantedPoster.leader_name(manager.chapters[before])
++	return "Locked. Finish the earlier chapters first."
+diff --git a/hideout/modules/campaign.tscn b/hideout/modules/campaign.tscn
+index 7cd9ff1..462bc5b 100644
+--- a/hideout/modules/campaign.tscn
++++ b/hideout/modules/campaign.tscn
+@@ -2,15 +2,69 @@
+ 
+ [ext_resource type="Script" uid="uid://karo2fg5wtdj" path="res://hideout/modules/campaign.gd" id="1"]
+ 
+-[node name="Campaign" type="VBoxContainer"]
++[node name="Campaign" type="Control"]
++layout_mode = 3
++anchors_preset = 0
++mouse_filter = 2
+ script = ExtResource("1")
+ 
+-[node name="Heading" type="Label" parent="."]
+-theme_override_colors/font_color = Color(1, 0.84, 0.57, 1)
+-theme_override_font_sizes/font_size = 20
+-text = "Hunts"
++[node name="Posters" type="Control" parent="."]
++unique_name_in_owner = true
++layout_mode = 0
++offset_left = 9.0
++offset_top = 30.0
++offset_right = 471.0
++offset_bottom = 142.0
++mouse_filter = 2
++
++[node name="Notes" type="PanelContainer" parent="."]
++layout_mode = 0
++offset_left = 9.0
++offset_top = 156.0
++offset_right = 471.0
++offset_bottom = 211.0
++theme_type_variation = &"GoldPanel"
++
++[node name="Row" type="HBoxContainer" parent="Notes"]
++layout_mode = 2
++theme_override_constants/separation = 10
++
++[node name="Hunt" type="VBoxContainer" parent="Notes/Row"]
++custom_minimum_size = Vector2(238, 0)
++layout_mode = 2
++theme_override_constants/separation = 0
++
++[node name="Heading" type="Label" parent="Notes/Row/Hunt"]
++unique_name_in_owner = true
++layout_mode = 2
++theme_type_variation = &"TitleLabel"
++text = "Chapter 1"
++clip_text = true
++
++[node name="Focus" type="Label" parent="Notes/Row/Hunt"]
++unique_name_in_owner = true
++custom_minimum_size = Vector2(238, 0)
++layout_mode = 2
++autowrap_mode = 3
++max_lines_visible = 3
++
++[node name="Status" type="VBoxContainer" parent="Notes/Row"]
++layout_mode = 2
++size_flags_horizontal = 3
++theme_override_constants/separation = -1
++
++[node name="CampaignStatus" type="Label" parent="Notes/Row/Status"]
++unique_name_in_owner = true
++layout_mode = 2
++theme_type_variation = &"SmallLabel"
++horizontal_alignment = 2
++clip_text = true
++text_overrun_behavior = 3
+ 
+-[node name="Chapters" type="ItemList" parent="."]
++[node name="LastStandStatus" type="Label" parent="Notes/Row/Status"]
+ unique_name_in_owner = true
+-size_flags_vertical = 3
+-theme_override_font_sizes/font_size = 15
++layout_mode = 2
++theme_type_variation = &"SmallLabel"
++horizontal_alignment = 2
++clip_text = true
++text_overrun_behavior = 3
+diff --git a/hideout/modules/collection.gd b/hideout/modules/collection.gd
+index 793dba1..1f8a4d9 100644
+--- a/hideout/modules/collection.gd
++++ b/hideout/modules/collection.gd
+@@ -11,8 +11,8 @@ var kind: Collection.Kind = K.AMMUNITION
+ 
+ 
+ func _ready() -> void:
+-	Style.label($Heading, 14, Style.GOLD)
+-	Style.panel($Body/Inspector)
++	Style.label(%Heading, 14, Style.GOLD)
++	Style.panel(%Inspector)
+ 	Style.label(%Title, 12)
+ 	Style.label(%Value, 13, Style.GOLD)
+ 	Style.label(%Status, 9)
+@@ -50,9 +50,9 @@ func fill() -> void:
+ 		var count := completion(query, TABS[i])
+ 		all += count
+ 		%Tabs.set_tab_title(i, "%s %d/%d" % [TAB_NAMES[i], count.x, count.y])
+-	$Heading.text = "Collection  %d/%d" % [all.x, all.y]
+-	$Progress.max_value = maxi(1, all.y)
+-	$Progress.value = all.x
++	%Heading.text = "Collection  %d/%d" % [all.x, all.y]
++	%Progress.max_value = maxi(1, all.y)
++	%Progress.value = all.x
+ 	var previous := selected.item if selected else null
+ 	selected = null
+ 	for child in %Contents.get_children():
+diff --git a/hideout/modules/collection.tscn b/hideout/modules/collection.tscn
+index 420b365..3504184 100644
+--- a/hideout/modules/collection.tscn
++++ b/hideout/modules/collection.tscn
+@@ -2,81 +2,90 @@
+ 
+ [ext_resource type="Script" uid="uid://b20dgg5bb68jh" path="res://hideout/modules/collection.gd" id="1"]
+ 
+-[node name="Collection" type="VBoxContainer"]
+-theme_override_constants/separation = 2
++[node name="Collection" type="MarginContainer"]
++theme_override_constants/margin_left = 6
++theme_override_constants/margin_right = 6
+ script = ExtResource("1")
+ 
+-[node name="Heading" type="Label" parent="."]
++[node name="Frame" type="PanelContainer" parent="."]
++
++[node name="Lines" type="VBoxContainer" parent="Frame"]
++theme_override_constants/separation = 2
++
++[node name="Heading" type="Label" parent="Frame/Lines"]
++unique_name_in_owner = true
+ text = "Collection"
+ 
+-[node name="Progress" type="ProgressBar" parent="."]
++[node name="Progress" type="ProgressBar" parent="Frame/Lines"]
++unique_name_in_owner = true
+ custom_minimum_size = Vector2(0, 5)
+ show_percentage = false
+ 
+-[node name="Tabs" type="TabBar" parent="."]
++[node name="Tabs" type="TabBar" parent="Frame/Lines"]
+ unique_name_in_owner = true
+ clip_tabs = false
+ theme_override_font_sizes/font_size = 10
+ 
+-[node name="Body" type="HBoxContainer" parent="."]
++[node name="Body" type="HBoxContainer" parent="Frame/Lines"]
+ size_flags_vertical = 3
+ theme_override_constants/separation = 4
+ 
+-[node name="List" type="ScrollContainer" parent="Body"]
++[node name="List" type="ScrollContainer" parent="Frame/Lines/Body"]
+ unique_name_in_owner = true
+ size_flags_horizontal = 3
+ horizontal_scroll_mode = 0
+ follow_focus = true
+ 
+-[node name="Contents" type="VBoxContainer" parent="Body/List"]
++[node name="Contents" type="VBoxContainer" parent="Frame/Lines/Body/List"]
+ unique_name_in_owner = true
+ size_flags_horizontal = 3
+ theme_override_constants/separation = 1
+ 
+-[node name="Inspector" type="PanelContainer" parent="Body"]
++[node name="Inspector" type="PanelContainer" parent="Frame/Lines/Body"]
++unique_name_in_owner = true
+ size_flags_horizontal = 3
+ 
+-[node name="Details" type="ScrollContainer" parent="Body/Inspector"]
++[node name="Details" type="ScrollContainer" parent="Frame/Lines/Body/Inspector"]
+ unique_name_in_owner = true
+ horizontal_scroll_mode = 0
+ focus_mode = 2
+ 
+-[node name="Column" type="VBoxContainer" parent="Body/Inspector/Details"]
++[node name="Column" type="VBoxContainer" parent="Frame/Lines/Body/Inspector/Details"]
+ size_flags_horizontal = 3
+ theme_override_constants/separation = 2
+ 
+-[node name="Header" type="HBoxContainer" parent="Body/Inspector/Details/Column"]
++[node name="Header" type="HBoxContainer" parent="Frame/Lines/Body/Inspector/Details/Column"]
+ theme_override_constants/separation = 3
+ 
+-[node name="Art" type="TextureRect" parent="Body/Inspector/Details/Column/Header"]
++[node name="Art" type="TextureRect" parent="Frame/Lines/Body/Inspector/Details/Column/Header"]
+ unique_name_in_owner = true
+ custom_minimum_size = Vector2(40, 40)
+ expand_mode = 1
+ stretch_mode = 5
+ 
+-[node name="Labels" type="VBoxContainer" parent="Body/Inspector/Details/Column/Header"]
++[node name="Labels" type="VBoxContainer" parent="Frame/Lines/Body/Inspector/Details/Column/Header"]
+ size_flags_horizontal = 3
+ alignment = 1
+ theme_override_constants/separation = 0
+ 
+-[node name="Title" type="Label" parent="Body/Inspector/Details/Column/Header/Labels"]
++[node name="Title" type="Label" parent="Frame/Lines/Body/Inspector/Details/Column/Header/Labels"]
+ unique_name_in_owner = true
+ autowrap_mode = 3
+ 
+-[node name="Tag" type="Label" parent="Body/Inspector/Details/Column/Header/Labels"]
++[node name="Tag" type="Label" parent="Frame/Lines/Body/Inspector/Details/Column/Header/Labels"]
+ unique_name_in_owner = true
+ autowrap_mode = 3
+ 
+-[node name="Value" type="Label" parent="Body/Inspector/Details/Column"]
++[node name="Value" type="Label" parent="Frame/Lines/Body/Inspector/Details/Column"]
+ unique_name_in_owner = true
+ autowrap_mode = 3
+ 
+-[node name="Description" type="Label" parent="Body/Inspector/Details/Column"]
++[node name="Description" type="Label" parent="Frame/Lines/Body/Inspector/Details/Column"]
+ unique_name_in_owner = true
+ autowrap_mode = 3
+ 
+-[node name="Rule" type="HSeparator" parent="Body/Inspector/Details/Column"]
++[node name="Rule" type="HSeparator" parent="Frame/Lines/Body/Inspector/Details/Column"]
+ 
+-[node name="Status" type="Label" parent="Body/Inspector/Details/Column"]
++[node name="Status" type="Label" parent="Frame/Lines/Body/Inspector/Details/Column"]
+ unique_name_in_owner = true
+ autowrap_mode = 3
+diff --git a/hideout/modules/hunter_journal.gd b/hideout/modules/hunter_journal.gd
+index 07e5cb7..97a3fac 100644
+--- a/hideout/modules/hunter_journal.gd
++++ b/hideout/modules/hunter_journal.gd
+@@ -1,6 +1,60 @@
+ extends HideoutModule
+ 
++## Career totals, and every Hunt Rank with what it allows in the starting pouch.
++const DIM := Color("8d7d66")
++const BRIGHT := Color("f2c26e")
++
++
+ func display(campaign: CampaignManager, _loadout: StartingLoadout) -> void:
+-	var career := campaign.data
+-	%Contents.text = "Hunts started    %d\nVictories    %d\nChapters completed    %d" % [
+-		career.profile.total_attempts, career.profile.total_victories, career.profile.completed_chapter_ids.size()]
++	var profile := campaign.data.profile
++	%Started.text = str(profile.total_attempts)
++	%Victories.text = str(profile.total_victories)
++	%Chapters.text = "%d / %d" % [profile.completed_chapter_ids.size(), campaign.chapters.size()]
++	for child in %Ranks.get_children():
++		%Ranks.remove_child(child)
++		child.queue_free()
++	var current := campaign.current_rank()
++	var reached := campaign.ranks.find(current)
++	for i in campaign.ranks.size():
++		%Ranks.add_child(rank_row(campaign.ranks[i], i <= reached, i == reached))
++
++
++static func perk_text(rank: HunterRankData) -> String:
++	if rank.pouch_replacements == 0:
++		return "No ammo swaps"
++	return "%d ammo swap%s, budget %d" % [rank.pouch_replacements, "" if rank.pouch_replacements == 1 else "s", rank.pouch_budget]
++
++
++func rank_row(rank: HunterRankData, reached: bool, current: bool) -> PanelContainer:
++	var row := PanelContainer.new()
++	var back := StyleBoxFlat.new()
++	back.bg_color = Color(0.3, 0.21, 0.11, 0.8) if current else Color.TRANSPARENT
++	back.border_color = BRIGHT
++	back.border_width_left = 2 if current else 0
++	back.content_margin_left = 6
++	back.content_margin_right = 6
++	row.add_theme_stylebox_override("panel", back)
++	row.tooltip_text = rank.description
++	var line := HBoxContainer.new()
++	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
++	row.add_child(line)
++	var names := VBoxContainer.new()
++	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
++	names.add_theme_constant_override("separation", -2)
++	names.mouse_filter = Control.MOUSE_FILTER_IGNORE
++	line.add_child(names)
++	names.add_child(text_label(rank.display_name, &"StrongLabel", reached))
++	if current:
++		(names.get_child(0) as Label).add_theme_color_override("font_color", BRIGHT)
++	names.add_child(text_label(perk_text(rank), &"SmallLabel", reached))
++	line.add_child(text_label("%d XP" % rank.xp_threshold, &"Label", reached))
++	return row
++
++
++func text_label(text: String, variation: StringName, reached: bool) -> Label:
++	var label := Label.new()
++	label.text = text
++	label.theme_type_variation = variation
++	if not reached:
++		label.add_theme_color_override("font_color", DIM)
++	return label
+diff --git a/hideout/modules/hunter_journal.tscn b/hideout/modules/hunter_journal.tscn
+index 6f7e543..6b1d0de 100644
+--- a/hideout/modules/hunter_journal.tscn
++++ b/hideout/modules/hunter_journal.tscn
+@@ -2,20 +2,98 @@
+ 
+ [ext_resource type="Script" uid="uid://bt1n3swpt1uwx" path="res://hideout/modules/hunter_journal.gd" id="1"]
+ 
+-[node name="HunterJournal" type="VBoxContainer"]
++[sub_resource type="StyleBoxFlat" id="pin"]
++bg_color = Color(0.851, 0.298, 0.286, 1)
++border_width_bottom = 1
++border_color = Color(0, 0, 0, 0.55)
++corner_radius_top_left = 2
++corner_radius_top_right = 2
++corner_radius_bottom_right = 2
++corner_radius_bottom_left = 2
++
++[node name="HunterJournal" type="Control"]
++layout_mode = 3
++anchors_preset = 0
++mouse_filter = 2
+ script = ExtResource("1")
+ 
+-[node name="Heading" type="Label" parent="."]
+-theme_override_colors/font_color = Color(1, 0.84, 0.57, 1)
+-theme_override_font_sizes/font_size = 20
+-text = "Hunter Journal"
++[node name="Tally" type="PanelContainer" parent="."]
++layout_mode = 0
++offset_left = 10.0
++offset_top = 26.0
++offset_right = 168.0
++offset_bottom = 176.0
++theme_type_variation = &"PaperPanel"
++
++[node name="Lines" type="VBoxContainer" parent="Tally"]
++layout_mode = 2
++theme_override_constants/separation = 1
++
++[node name="Heading" type="Label" parent="Tally/Lines"]
++layout_mode = 2
++theme_type_variation = &"InkTitle"
++text = "Tally"
++
++[node name="StartedCaption" type="Label" parent="Tally/Lines"]
++layout_mode = 2
++theme_type_variation = &"InkLabel"
++text = "Hunts started"
++
++[node name="Started" type="Label" parent="Tally/Lines"]
++unique_name_in_owner = true
++layout_mode = 2
++theme_type_variation = &"InkFigure"
++text = "0"
++
++[node name="VictoriesCaption" type="Label" parent="Tally/Lines"]
++layout_mode = 2
++theme_type_variation = &"InkLabel"
++text = "Victories"
++
++[node name="Victories" type="Label" parent="Tally/Lines"]
++unique_name_in_owner = true
++layout_mode = 2
++theme_type_variation = &"InkFigure"
++text = "0"
++
++[node name="ChaptersCaption" type="Label" parent="Tally/Lines"]
++layout_mode = 2
++theme_type_variation = &"InkLabel"
++text = "Chapters completed"
++
++[node name="Chapters" type="Label" parent="Tally/Lines"]
++unique_name_in_owner = true
++layout_mode = 2
++theme_type_variation = &"InkFigure"
++text = "0 / 6"
++
++[node name="Pin" type="Panel" parent="."]
++layout_mode = 0
++offset_left = 86.0
++offset_top = 29.0
++offset_right = 91.0
++offset_bottom = 34.0
++mouse_filter = 2
++theme_override_styles/panel = SubResource("pin")
++
++[node name="Reputation" type="PanelContainer" parent="."]
++layout_mode = 0
++offset_left = 182.0
++offset_top = 26.0
++offset_right = 472.0
++offset_bottom = 211.0
++theme_type_variation = &"GoldPanel"
++
++[node name="Lines" type="VBoxContainer" parent="Reputation"]
++layout_mode = 2
++theme_override_constants/separation = 0
+ 
+-[node name="Scroll" type="ScrollContainer" parent="."]
+-size_flags_vertical = 3
+-horizontal_scroll_mode = 0
++[node name="Heading" type="Label" parent="Reputation/Lines"]
++layout_mode = 2
++theme_type_variation = &"TitleLabel"
++text = "Reputation"
+ 
+-[node name="Contents" type="Label" parent="Scroll"]
++[node name="Ranks" type="VBoxContainer" parent="Reputation/Lines"]
+ unique_name_in_owner = true
+-size_flags_horizontal = 3
+-theme_override_font_sizes/font_size = 16
+-autowrap_mode = 3
++layout_mode = 2
++theme_override_constants/separation = 3
+diff --git a/hideout/modules/tricks.gd b/hideout/modules/tricks.gd
+index 4077484..b65c86a 100644
+--- a/hideout/modules/tricks.gd
++++ b/hideout/modules/tricks.gd
+@@ -5,6 +5,8 @@ var draft := PackedStringArray()
+ 
+ 
+ func _ready() -> void:
++	# The picker is shared with the town. Here it wears the cabin theme.
++	%Picker.theme = null
+ 	%Picker.draft_changed.connect(update_draft)
+ 	%Save.pressed.connect(save)
+ 	%Restore.pressed.connect(restore)
+diff --git a/hideout/modules/tricks.tscn b/hideout/modules/tricks.tscn
+index e49a778..420352b 100644
+--- a/hideout/modules/tricks.tscn
++++ b/hideout/modules/tricks.tscn
+@@ -1,28 +1,31 @@
+ [gd_scene format=3 uid="uid://cobprmnkk6ul4"]
+ 
+-[ext_resource type="Theme" uid="uid://ctdwby4cs3rwd" path="res://ui/styles/frontier_theme.tres" id="theme"]
+ [ext_resource type="Script" uid="uid://bspgo0sl526gk" path="res://hideout/modules/tricks.gd" id="1"]
+ [ext_resource type="PackedScene" path="res://run/town/trick_loadout.tscn" id="2"]
+ 
+-[node name="Tricks" type="VBoxContainer"]
+-theme = ExtResource("theme")
+-theme_override_constants/separation = 3
++[node name="Tricks" type="MarginContainer"]
++theme_override_constants/margin_left = 6
++theme_override_constants/margin_right = 6
+ script = ExtResource("1")
+ 
+-[node name="Picker" parent="." instance=ExtResource("2")]
++[node name="Frame" type="PanelContainer" parent="."]
++
++[node name="Lines" type="VBoxContainer" parent="Frame"]
++theme_override_constants/separation = 3
++
++[node name="Picker" parent="Frame/Lines" instance=ExtResource("2")]
+ unique_name_in_owner = true
+ size_flags_vertical = 3
+ 
+-[node name="Actions" type="HBoxContainer" parent="."]
++[node name="Actions" type="HBoxContainer" parent="Frame/Lines"]
+ 
+-[node name="Restore" type="Button" parent="Actions"]
++[node name="Restore" type="Button" parent="Frame/Lines/Actions"]
+ unique_name_in_owner = true
+ size_flags_horizontal = 3
+-theme_override_font_sizes/font_size = 11
+-text = "Restore Defaults"
++text = "Reset"
+ 
+-[node name="Save" type="Button" parent="Actions"]
++[node name="Save" type="Button" parent="Frame/Lines/Actions"]
+ unique_name_in_owner = true
+ size_flags_horizontal = 3
+-theme_type_variation = &"PrimaryButton"
+-text = "Save Loadout"
++theme_type_variation = &"AccentButton"
++text = "Save tricks"
+diff --git a/hideout/pouch_slot.gd b/hideout/pouch_slot.gd
+new file mode 100644
+index 0000000..2f7a72e
+--- /dev/null
++++ b/hideout/pouch_slot.gd
+@@ -0,0 +1,32 @@
++class_name PouchSlot
++extends Button
++
++## One cartridge of the starting pouch, standing on the shelf. The chosen one is
++## lifted out, and a swapped one carries a gold mark.
++const MARK := Color("f2c26e")
++
++var bullet: BulletDefinition
++var modified := false
++
++
++func _init() -> void:
++	theme_type_variation = &"PouchSlot"
++	toggle_mode = true
++	custom_minimum_size = Vector2(27, 34)
++
++
++func show_round(data: BulletDefinition, swapped: bool, chosen: bool) -> void:
++	bullet = data
++	modified = swapped
++	set_pressed_no_signal(chosen)
++	queue_redraw()
++
++
++func _draw() -> void:
++	if not bullet:
++		return
++	var art := BulletPresentation.side_art(bullet)
++	var top := 4.0 if button_pressed else 32.0 - art.get_height()
++	draw_texture(art, Vector2(floorf((size.x - art.get_width()) / 2.0), top))
++	if modified:
++		draw_rect(Rect2(floorf(size.x / 2.0) - 3, 1 if button_pressed else 7, 6, 2), MARK)
+diff --git a/hideout/pouch_slot.gd.uid b/hideout/pouch_slot.gd.uid
+new file mode 100644
+index 0000000..e137e22
+--- /dev/null
++++ b/hideout/pouch_slot.gd.uid
+@@ -0,0 +1 @@
++uid://bptqjcwx5vvxj
+diff --git a/hideout/revolver_peg.gd b/hideout/revolver_peg.gd
+new file mode 100644
+index 0000000..f572d9e
+--- /dev/null
++++ b/hideout/revolver_peg.gd
+@@ -0,0 +1,54 @@
++class_name RevolverPeg
++extends Button
++
++## A revolver hanging on the cabin wall. Locked ones are only an outline.
++const BRIGHT := Color("f2c26e")
++const CREAM := Color("efe1c7")
++const DIM := Color("8d7d66")
++const EQUIPPED := Color("58bba7")
++const METAL := Color("b1a79a")
++## Where the two pegs hold the frame, as a share of the art's size.
++const PEGS: Array[Vector2] = [Vector2(0.22, 0.32), Vector2(0.62, 0.43)]
++
++var revolver: RevolverData
++var inspected := false
++
++
++func _ready() -> void:
++	draw.connect(draw_line_under)
++	%Art.draw.connect(draw_pegs)
++	for signal_: Signal in [mouse_entered, mouse_exited, focus_entered, focus_exited]:
++		signal_.connect(queue_redraw)
++
++
++func show_revolver(data: RevolverData, unlocked: bool, equipped: bool, open: bool) -> void:
++	revolver = data
++	inspected = open
++	var art := data.icon.get_size() if data.icon else Vector2(154, 76)
++	custom_minimum_size.x = art.x
++	for rect: TextureRect in [%Shadow, %Art]:
++		rect.texture = data.icon
++		rect.size = art
++	%Art.self_modulate = Color.WHITE if unlocked else Color(0.03, 0.025, 0.02)
++	%Title.text = data.display_name
++	%Title.add_theme_color_override("font_color", BRIGHT if open else (CREAM if unlocked else DIM))
++	%State.text = "Equipped" if equipped else ("Owned" if unlocked else "Locked")
++	if equipped:
++		%State.add_theme_color_override("font_color", EQUIPPED)
++	else:
++		%State.remove_theme_color_override("font_color")
++	queue_redraw()
++
++
++func draw_line_under() -> void:
++	if inspected or is_hovered() or has_focus():
++		var width := 72.0 if inspected else 40.0
++		draw_rect(Rect2(floorf((size.x - width) / 2.0), 102, width, 1), BRIGHT)
++
++
++func draw_pegs() -> void:
++	for peg in PEGS:
++		var at := (peg * (%Art.size as Vector2)).floor()
++		# self_modulate darkens a locked gun, so its pegs stay dark as well.
++		%Art.draw_rect(Rect2(at, Vector2(3, 3)), METAL)
++		%Art.draw_rect(Rect2(at + Vector2(0, 3), Vector2(3, 1)), Color("0c0a09"))
+diff --git a/hideout/revolver_peg.gd.uid b/hideout/revolver_peg.gd.uid
+new file mode 100644
+index 0000000..705527a
+--- /dev/null
++++ b/hideout/revolver_peg.gd.uid
+@@ -0,0 +1 @@
++uid://37302jxkaj2h
+diff --git a/hideout/revolver_peg.tscn b/hideout/revolver_peg.tscn
+new file mode 100644
+index 0000000..3fcf5fd
+--- /dev/null
++++ b/hideout/revolver_peg.tscn
+@@ -0,0 +1,51 @@
++[gd_scene format=3]
++
++[ext_resource type="Script" path="res://hideout/revolver_peg.gd" id="1"]
++
++[node name="RevolverPeg" type="Button"]
++custom_minimum_size = Vector2(154, 106)
++theme_type_variation = &"WallItem"
++script = ExtResource("1")
++
++[node name="Shadow" type="TextureRect" parent="."]
++unique_name_in_owner = true
++self_modulate = Color(0, 0, 0, 0.6)
++layout_mode = 0
++offset_left = 2.0
++offset_top = 3.0
++offset_right = 156.0
++offset_bottom = 79.0
++mouse_filter = 2
++expand_mode = 1
++stretch_mode = 2
++
++[node name="Art" type="TextureRect" parent="."]
++unique_name_in_owner = true
++layout_mode = 0
++offset_right = 154.0
++offset_bottom = 76.0
++mouse_filter = 2
++expand_mode = 1
++stretch_mode = 2
++
++[node name="Title" type="Label" parent="."]
++unique_name_in_owner = true
++layout_mode = 1
++anchors_preset = 10
++anchor_right = 1.0
++offset_top = 76.0
++offset_bottom = 91.0
++mouse_filter = 2
++theme_type_variation = &"TitleLabel"
++horizontal_alignment = 1
++
++[node name="State" type="Label" parent="."]
++unique_name_in_owner = true
++layout_mode = 1
++anchors_preset = 10
++anchor_right = 1.0
++offset_top = 89.0
++offset_bottom = 101.0
++mouse_filter = 2
++theme_type_variation = &"MutedLabel"
++horizontal_alignment = 1
+diff --git a/hideout/round_choice.gd b/hideout/round_choice.gd
+new file mode 100644
+index 0000000..835a941
+--- /dev/null
++++ b/hideout/round_choice.gd
+@@ -0,0 +1,28 @@
++class_name RoundChoice
++extends Button
++
++## A round that can go into the chosen pouch slot.
++const BRIGHT := Color("f2c26e")
++const MUTED := Color("a8957a")
++
++var bullet: BulletDefinition
++
++
++func show_round(data: BulletDefinition) -> void:
++	bullet = data
++	%Art.texture = BulletPresentation.side_art(data)
++	%Title.text = data.title.trim_suffix(" Round")
++	%Effect.text = ("%s %s" % [BulletPresentation.effect_values(data), BulletPresentation.category(data)]).strip_edges()
++
++
++## An empty reason means it can be packed.
++func show_state(packed: bool, reason: String) -> void:
++	disabled = not packed and not reason.is_empty()
++	set_pressed_no_signal(packed)
++	modulate.a = 0.55 if disabled else 1.0
++	%Cost.text = "In slot" if packed else "Cost %d" % bullet.replacement_cost()
++	%Cost.add_theme_color_override("font_color", MUTED if packed else BRIGHT)
++	tooltip_text = "%s\n%s\nCost %d, at most %d in the pouch" % [
++		bullet.title, bullet.description, bullet.replacement_cost(), StartingPouch.copy_limit(bullet)]
++	if disabled:
++		tooltip_text += "\n" + reason
+diff --git a/hideout/round_choice.gd.uid b/hideout/round_choice.gd.uid
+new file mode 100644
+index 0000000..5e1a055
+--- /dev/null
++++ b/hideout/round_choice.gd.uid
+@@ -0,0 +1 @@
++uid://bi0wtydaydik
+diff --git a/hideout/round_choice.tscn b/hideout/round_choice.tscn
+new file mode 100644
+index 0000000..9013347
+--- /dev/null
++++ b/hideout/round_choice.tscn
+@@ -0,0 +1,57 @@
++[gd_scene format=3]
++
++[ext_resource type="Script" path="res://hideout/round_choice.gd" id="1"]
++
++[node name="RoundChoice" type="Button"]
++custom_minimum_size = Vector2(0, 27)
++size_flags_horizontal = 3
++theme_type_variation = &"RowButton"
++toggle_mode = true
++script = ExtResource("1")
++
++[node name="Art" type="TextureRect" parent="."]
++unique_name_in_owner = true
++layout_mode = 0
++offset_left = 5.0
++offset_top = 2.0
++offset_right = 21.0
++offset_bottom = 25.0
++mouse_filter = 2
++stretch_mode = 5
++
++[node name="Title" type="Label" parent="."]
++unique_name_in_owner = true
++layout_mode = 0
++offset_left = 25.0
++offset_right = 100.0
++offset_bottom = 14.0
++mouse_filter = 2
++theme_type_variation = &"StrongLabel"
++
++[node name="Effect" type="Label" parent="."]
++unique_name_in_owner = true
++layout_mode = 0
++offset_left = 25.0
++offset_top = 13.0
++offset_right = 100.0
++offset_bottom = 25.0
++mouse_filter = 2
++theme_type_variation = &"SmallLabel"
++
++[node name="Cost" type="Label" parent="."]
++unique_name_in_owner = true
++layout_mode = 1
++anchors_preset = 6
++anchor_left = 1.0
++anchor_top = 0.5
++anchor_right = 1.0
++anchor_bottom = 0.5
++offset_left = -56.0
++offset_top = -7.0
++offset_right = -6.0
++offset_bottom = 7.0
++grow_horizontal = 0
++mouse_filter = 2
++theme_type_variation = &"StrongLabel"
++theme_override_font_sizes/font_size = 9
++horizontal_alignment = 2
+diff --git a/hideout/wanted_poster.gd b/hideout/wanted_poster.gd
+new file mode 100644
+index 0000000..c908c8d
+--- /dev/null
++++ b/hideout/wanted_poster.gd
+@@ -0,0 +1,78 @@
++class_name WantedPoster
++extends Button
++
++## A gang leader on the cabin wall. Who comes next stays a silhouette until the
++## chapter is unlocked.
++enum State { LOCKED, OPEN, PAID }
++
++const PAPER: Dictionary[State, Color] = {
++	State.LOCKED: Color("6b5e48"), State.OPEN: Color("efe1c0"), State.PAID: Color("b5a47e")}
++const EDGE := Color("3c2c1a")
++const BRIGHT := Color("f2c26e")
++const PIN := Color("c9a45c")
++const PIN_HUNTED := Color("d94c49")
++const FACE := 48
++const RYE := preload("res://ui/font/Rye-Regular.ttf")
++const BOLD := preload("res://ui/font/static/Bitter-Bold.ttf")
++const INK := Color("4a3524")
++const INK_LOCKED := Color("241a11")
++
++var chapter: ChapterData
++var state := State.LOCKED
++## The poster whose notes are open below the wall.
++var chosen := false:
++	set(value):
++		chosen = value
++		queue_redraw()
++
++
++func _ready() -> void:
++	for signal_: Signal in [mouse_entered, mouse_exited, focus_entered, focus_exited]:
++		signal_.connect(queue_redraw)
++
++
++func show_chapter(data: ChapterData, number: int, status: State, hunted: bool) -> void:
++	chapter = data
++	state = status
++	var known := state != State.LOCKED
++	var enemy := data.gang_leader.enemy if data.gang_leader else null
++	%Heading.text = "WANTED" if known else "CHAPTER %d" % number
++	%Heading.add_theme_font_override("font", RYE if known else BOLD)
++	%Heading.add_theme_font_size_override("font_size", 11 if known else 8)
++	for label: Label in [%Heading, %Place]:
++		label.add_theme_color_override("font_color", INK if known else INK_LOCKED)
++	%Portrait.texture = face(enemy)
++	%Portrait.self_modulate = Color.WHITE if known else Color.BLACK
++	%Frame.self_modulate = Color.WHITE if known else Color(0.7, 0.67, 0.64)
++	%Leader.text = short_name(data) if known else "???"
++	%Place.text = data.town_name if known else "Locked"
++	%Stamp.visible = state == State.PAID and not hunted
++	var pin := (%Pin.get_theme_stylebox("panel") as StyleBoxFlat).duplicate() as StyleBoxFlat
++	pin.bg_color = PIN_HUNTED if hunted else PIN
++	%Pin.add_theme_stylebox_override("panel", pin)
++	queue_redraw()
++
++
++static func leader_name(data: ChapterData) -> String:
++	return data.gang_leader.display_name.get_slice(",", 0) if data.gang_leader else "Unknown"
++
++
++## Two words fit on the paper: "Marshal Ezekiel Ash" is posted as "Ezekiel Ash".
++static func short_name(data: ChapterData) -> String:
++	return " ".join(leader_name(data).split(" ", false).slice(-2))
++
++
++## Head and shoulders, cut from the leader's standing sprite.
++static func face(enemy: EnemyDefinition) -> Texture2D:
++	if not enemy or not enemy.pose_idle:
++		return null
++	var cut := AtlasTexture.new()
++	cut.atlas = enemy.pose_idle
++	cut.region = Rect2(floorf((enemy.pose_idle.get_width() - FACE) / 2.0), 3, FACE, FACE)
++	return cut
++
++
++func _draw() -> void:
++	var lit := chosen or is_hovered() or has_focus()
++	var paper := PAPER[state] if not (state == State.PAID and chosen) else PAPER[state].lightened(0.2)
++	draw_style_box(PlateBox.make(paper, BRIGHT if lit else EDGE), Rect2(Vector2.ZERO, size))
+diff --git a/hideout/wanted_poster.gd.uid b/hideout/wanted_poster.gd.uid
+new file mode 100644
+index 0000000..9b20465
+--- /dev/null
++++ b/hideout/wanted_poster.gd.uid
+@@ -0,0 +1 @@
++uid://cv3dsaatlb6cb
+diff --git a/hideout/wanted_poster.tscn b/hideout/wanted_poster.tscn
+new file mode 100644
+index 0000000..60e0fb9
+--- /dev/null
++++ b/hideout/wanted_poster.tscn
+@@ -0,0 +1,131 @@
++[gd_scene format=3]
++
++[ext_resource type="Script" path="res://hideout/wanted_poster.gd" id="1"]
++[ext_resource type="FontFile" uid="uid://cgumqgeqss84w" path="res://ui/font/Rye-Regular.ttf" id="rye"]
++[ext_resource type="FontFile" uid="uid://dh2ecxp0pmrrd" path="res://ui/font/static/Bitter-Bold.ttf" id="bold"]
++
++[sub_resource type="StyleBoxFlat" id="frame"]
++bg_color = Color(0.804, 0.733, 0.573, 1)
++border_width_left = 1
++border_width_top = 1
++border_width_right = 1
++border_width_bottom = 1
++border_color = Color(0.165, 0.102, 0.071, 1)
++
++[sub_resource type="StyleBoxFlat" id="stamp"]
++content_margin_left = 4.0
++content_margin_right = 4.0
++draw_center = false
++border_width_left = 2
++border_width_top = 2
++border_width_right = 2
++border_width_bottom = 2
++border_color = Color(0.647, 0.204, 0.169, 1)
++
++[sub_resource type="StyleBoxFlat" id="pin"]
++bg_color = Color(0.788, 0.643, 0.361, 1)
++border_width_bottom = 1
++border_color = Color(0, 0, 0, 0.55)
++corner_radius_top_left = 2
++corner_radius_top_right = 2
++corner_radius_bottom_right = 2
++corner_radius_bottom_left = 2
++
++[node name="WantedPoster" type="Button"]
++custom_minimum_size = Vector2(72, 106)
++theme_type_variation = &"WallItem"
++clip_contents = false
++script = ExtResource("1")
++
++[node name="Heading" type="Label" parent="."]
++unique_name_in_owner = true
++layout_mode = 0
++offset_left = 2.0
++offset_top = 6.0
++offset_right = 70.0
++offset_bottom = 21.0
++mouse_filter = 2
++theme_type_variation = &"InkLabel"
++theme_override_fonts/font = ExtResource("rye")
++theme_override_font_sizes/font_size = 11
++text = "WANTED"
++horizontal_alignment = 1
++
++[node name="Frame" type="Panel" parent="."]
++unique_name_in_owner = true
++layout_mode = 0
++offset_left = 11.0
++offset_top = 21.0
++offset_right = 61.0
++offset_bottom = 71.0
++mouse_filter = 2
++theme_override_styles/panel = SubResource("frame")
++
++[node name="Portrait" type="TextureRect" parent="Frame"]
++unique_name_in_owner = true
++layout_mode = 0
++offset_left = 1.0
++offset_top = 1.0
++offset_right = 49.0
++offset_bottom = 49.0
++mouse_filter = 2
++expand_mode = 1
++stretch_mode = 5
++
++[node name="Leader" type="Label" parent="."]
++unique_name_in_owner = true
++layout_mode = 0
++offset_left = 2.0
++offset_top = 72.0
++offset_right = 70.0
++offset_bottom = 85.0
++mouse_filter = 2
++theme_type_variation = &"InkLabel"
++theme_override_fonts/font = ExtResource("bold")
++theme_override_colors/font_color = Color(0.165, 0.102, 0.071, 1)
++text = "Silas Rook"
++horizontal_alignment = 1
++clip_text = true
++
++[node name="Place" type="Label" parent="."]
++unique_name_in_owner = true
++layout_mode = 0
++offset_left = 2.0
++offset_top = 84.0
++offset_right = 70.0
++offset_bottom = 96.0
++mouse_filter = 2
++theme_type_variation = &"InkLabel"
++theme_override_font_sizes/font_size = 8
++text = "Dustwater"
++horizontal_alignment = 1
++clip_text = true
++
++[node name="Stamp" type="PanelContainer" parent="."]
++unique_name_in_owner = true
++layout_mode = 0
++offset_left = 12.0
++offset_top = 49.0
++offset_right = 62.0
++offset_bottom = 70.0
++rotation = -0.22
++mouse_filter = 2
++theme_override_styles/panel = SubResource("stamp")
++
++[node name="Word" type="Label" parent="Stamp"]
++layout_mode = 2
++theme_type_variation = &"InkLabel"
++theme_override_fonts/font = ExtResource("rye")
++theme_override_font_sizes/font_size = 15
++theme_override_colors/font_color = Color(0.647, 0.204, 0.169, 1)
++text = "PAID"
++
++[node name="Pin" type="Panel" parent="."]
++unique_name_in_owner = true
++layout_mode = 0
++offset_left = 33.0
++offset_top = 2.0
++offset_right = 38.0
++offset_bottom = 7.0
++mouse_filter = 2
++theme_override_styles/panel = SubResource("pin")
+diff --git a/tests/ammunition_unlocks.gd b/tests/ammunition_unlocks.gd
+index 29df175..137b6a5 100644
+--- a/tests/ammunition_unlocks.gd
++++ b/tests/ammunition_unlocks.gd
+@@ -35,7 +35,7 @@ func exercise() -> void:
+ 	var disk := SaveManager.new(fixture.path)
+ 	check(disk.load_campaign().profile.unlocked_ammunition_ids.size() == 9 and notices.is_empty(), "Old save backfilled silently and existing unlock retained")
+ 	var home := runs.current as HuntersHideout
+-	home.navigation.item_selected.emit(4)
++	home.navigation.current_tab = 4
+ 	var cards: VBoxContainer = home.module.get_node("%Contents")
+ 	check(cards.get_child_count() == 20 and "Locked" in cards.get_child(8).text and "Bounty Hunter" in cards.get_child(8).text and "Pending redesign" in cards.get_child(14).text, "Collection requirements and Insurance")
+ 	check(cards.get_child(0).icon != null and "Unlocked" in cards.get_child(0).text and "Common" in cards.get_child(0).text and DuelCatalog.BULLETS[0].description in cards.get_child(0).text, "Collection details")
+diff --git a/tests/capture_ui.gd b/tests/capture_ui.gd
+index c60a865..dda3fc3 100644
+--- a/tests/capture_ui.gd
++++ b/tests/capture_ui.gd
+@@ -53,7 +53,7 @@ func run() -> void:
+ 	var runs := launch()
+ 	await snap("01_menu_fresh")
+ 	var home := runs.current as HuntersHideout
+-	home.navigation.item_selected.emit(4)
++	home.navigation.current_tab = 4
+ 	var tabs: TabBar = home.module.get_node("%Tabs")
+ 	for i in 4:
+ 		tabs.current_tab = i
+@@ -85,7 +85,7 @@ func run() -> void:
+ 	await snap("09_town_last_stand_elite_due")
+ 	runs.return_to_menu(runs.current)
+ 	home = runs.current as HuntersHideout
+-	home.navigation.item_selected.emit(0)
++	home.navigation.current_tab = 0
+ 	await snap("10_menu_last_stand_suspended")
+ 	home.last_stand_button.pressed.emit()
+ 	for i in 6:
+diff --git a/tests/hideout.gd b/tests/hideout.gd
+index 5cf7379..d7ddd2f 100644
+--- a/tests/hideout.gd
++++ b/tests/hideout.gd
+@@ -28,14 +28,14 @@ func exercise() -> void:
+ 	var home := runs.current as HuntersHideout
+ 	var career := runs.campaign
+ 	check(home != null and runs.data == null and career.data.profile.total_attempts == 0, "Startup opens Hideout without an attempt")
+-	var chapters: ItemList = home.module.get_node("%Chapters")
+-	check(chapters.is_item_disabled(2) and "Locked" in chapters.get_item_text(2) and first.gang_leader.display_name in chapters.get_item_text(1), "Campaign shows locked chapter and gang leader")
+-	chapters.item_selected.emit(2)
++	var posters: Array[WantedPoster] = home.module.posters
++	check(posters.size() == 2 and posters[1].get_node("%Place").text == "Locked" and posters[1].get_node("%Leader").text == "???" and WantedPoster.short_name(first) == posters[0].get_node("%Leader").text, "Wall shows the gang leader and hides the locked one")
++	posters[1].pressed.emit()
++	check("Locked" in home.module.get_node("%Focus").text and first.gang_leader.display_name.get_slice(",", 0) in home.module.get_node("%Focus").text, "Locked poster says who to beat")
+ 	check(career.preferred_chapter() == first, "Locked selection rejected")
+ 	var names := ["Campaign", "Armory", "Ammunition", "Tricks", "Collection", "HunterJournal"]
+ 	for i in names.size():
+-		home.navigation.select(i)
+-		home.navigation.item_selected.emit(i)
++		home.navigation.current_tab = i
+ 		check(home.host.get_child_count() == 1 and home.module.name == StringName(names[i]), "Navigation to " + names[i])
+ 		if i == 1:
+ 			check(home.module.get_node("%Contents").text == DuelCatalog.DEFAULT_REVOLVER.display_name, "Armory shows starting revolver")
+@@ -44,7 +44,7 @@ func exercise() -> void:
+ 		if i == 3:
+ 			check(DuelCatalog.STARTING_TRICKS[0].title in home.module.get_node("%Picker/%Contents").text, "Tricks list matches starter")
+ 		if i == 5:
+-			check("Victories    0" in home.module.get_node("%Contents").text, "Journal shows career totals")
++			check(home.module.get_node("%Victories").text == "0" and home.module.get_node("%Ranks").get_child_count() == career.ranks.size(), "Journal shows career totals")
+ 	await process_frame
+ 	check(home.get_global_rect().encloses(home.get_node("%StartHunt").get_global_rect()), "Footer fits viewport")
+ 	career.data.campaign.starting_loadout["pouch"] = PackedStringArray(["unknown"])
+@@ -56,14 +56,14 @@ func exercise() -> void:
+ 	career.data.campaign.starting_loadout["tricks"] = PackedStringArray(["eject"])
+ 	career.data.profile.unlocked_chapter_ids.append(second.id)
+ 	career.data.emit_changed()
+-	home.navigation.item_selected.emit(0)
+-	home.module.get_node("%Chapters").item_selected.emit(2)
++	home.navigation.current_tab = 0
++	home.module.posters[1].pressed.emit()
+ 	check(SaveManager.new(fixture.path).load_campaign().campaign.selected_chapter_id == second.id, "Chapter selection saves immediately")
+ 	runs.get_parent().free()
+ 	runs = launch()
+ 	home = runs.current
+ 	career = runs.campaign
+-	check(career.preferred_chapter() == second and home.module.get_node("%Chapters").is_selected(2), "Selection survives reload")
++	check(career.preferred_chapter() == second and home.module.posters[1].chosen, "Selection survives reload")
+ 	for won: bool in [false, true]:
+ 		home.get_node("%StartHunt").pressed.emit()
+ 		var run := runs.data
+@@ -83,7 +83,7 @@ func exercise() -> void:
+ 		home = runs.current as HuntersHideout
+ 		check(home != null and runs.data == null and career.active_attempt == null, "Return discards finished attempt")
+ 		if won:
+-			check("Completed" in home.module.get_node("%Chapters").get_item_text(2), "Completed chapter still selectable")
++			check(home.module.posters[1].state == WantedPoster.State.PAID and not home.module.posters[1].disabled, "Completed chapter still selectable")
+ 	check(career.data.profile.total_attempts == 2 and career.data.profile.total_victories == 1, "Return and stale retry leave counters intact")
+ 	runs.get_parent().free()
+ 	fixture.clean()
+diff --git a/tests/hideout_cabin.gd b/tests/hideout_cabin.gd
+new file mode 100644
+index 0000000..af65ac0
+--- /dev/null
++++ b/tests/hideout_cabin.gd
+@@ -0,0 +1,212 @@
++extends Node
++
++## The Cabin look of the Hideout: every page stays on screen, no text is cut, and
++## the keyboard or controller reaches every page's controls and Continue.
++## Scene-launched (tests/hideout_cabin.tscn) so autoloads exist.
++
++const SCREEN := Rect2(0, 0, 480, 270)
++var fixture := CampaignFixture.new()
++var failures := 0
++var checks := 0
++var runs: RunManager
++var home: HuntersHideout
++
++
++func check(ok: bool, message: String) -> void:
++	checks += 1
++	if not ok:
++		failures += 1
++		printerr("FAIL: ", message)
++
++
++func _ready() -> void:
++	exercise.call_deferred()
++
++
++func settle() -> void:
++	for i in 3:
++		await get_tree().process_frame
++
++
++func exercise() -> void:
++	var game := fixture.game()
++	add_child(game)
++	await settle()
++	runs = game.get_node("RunManager")
++	await visit("New save")
++	check(home.module.get_script() != null and home.get_node("%Modes").visible, "Hunts opens first")
++	check(home.module.posters[0].state == WantedPoster.State.OPEN and home.module.posters[1].state == WantedPoster.State.LOCKED, "Only Chapter 1 is known on a new save")
++	home.navigation.current_tab = 2
++	await settle()
++	check("150 XP" in home.module.get_node("%Hint").text, "A Drifter is told when swaps unlock")
++	# Everything unlocked: the fullest pages.
++	var career := runs.campaign
++	for chapter in career.chapters:
++		if chapter.id not in career.data.profile.unlocked_chapter_ids:
++			career.data.profile.unlocked_chapter_ids.append(chapter.id)
++		career.data.profile.completed_chapter_ids.append(chapter.id)
++	for bullet in DuelCatalog.BULLETS:
++		career.data.profile.unlocked_ammunition_ids.append(str(bullet.id))
++	for revolver in DuelCatalog.REVOLVERS:
++		if String(revolver.id) not in career.data.profile.unlocked_revolver_ids:
++			career.data.profile.unlocked_revolver_ids.append(String(revolver.id))
++	career.apply_hunt_xp(3000)
++	career.data.emit_changed()
++	await visit("Full save")
++	await hunts_notes()
++	await armory_notes()
++	await pouch()
++	await keys()
++	await mouse()
++	game.queue_free()
++	await settle()
++	fixture.clean()
++	print("Hideout cabin: %d checks, %d failures" % [checks, failures])
++	get_tree().quit(int(failures > 0))
++
++
++## Opens every page and checks its layout.
++func visit(save: String) -> void:
++	home = runs.current as HuntersHideout
++	for tab in home.navigation.tab_count:
++		home.navigation.current_tab = tab
++		await settle()
++		var page := "%s, %s" % [save, home.navigation.get_tab_title(tab)]
++		check(home.get_node("%Modes").visible == (tab == 0), page + ": New Campaign only on Hunts")
++		on_screen(home, page)
++	home.navigation.current_tab = 0
++	await settle()
++
++
++func on_screen(node: Node, page: String) -> void:
++	for child in node.get_children():
++		if child is ScrollContainer or child is Window or (child is CanvasItem and not child.visible):
++			continue
++		if child is Label or child is BaseButton or child is PanelContainer or child is TabBar:
++			var area: Rect2 = child.get_global_rect()
++			check(SCREEN.encloses(area), "%s: %s is on screen %s" % [page, child.name, area])
++		if child is Label:
++			whole(child, page)
++		on_screen(child, page)
++
++
++func whole(label: Label, page: String) -> void:
++	if label.autowrap_mode != TextServer.AUTOWRAP_OFF:
++		check(label.get_visible_line_count() >= label.get_line_count(), "%s: all lines of '%s'" % [page, label.text])
++	elif label.clip_text:
++		var font := label.get_theme_font("font")
++		var width := font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x
++		check(width <= label.size.x + 1, "%s: '%s' is not cut (%.0f of %.0f)" % [page, label.text, width, label.size.x])
++
++
++func hunts_notes() -> void:
++	home.navigation.current_tab = 0
++	for poster: WantedPoster in home.module.posters:
++		poster.pressed.emit()
++		await settle()
++		check(poster.chosen and poster.chapter.town_name in home.module.get_node("%Heading").text, "Notes follow " + poster.chapter.display_name)
++		on_screen(home.module, "Notes on " + poster.chapter.display_name)
++		var notes: Rect2 = home.module.get_node("Notes").get_global_rect()
++		check(notes.end.y <= home.navigation.get_global_rect().position.y, "Notes stay above the tabs")
++
++
++func armory_notes() -> void:
++	home.navigation.current_tab = 1
++	await settle()
++	for peg: RevolverPeg in home.module.pegs:
++		peg.pressed.emit()
++		await settle()
++		check(peg.inspected and home.module.get_node("%Contents").text == peg.revolver.display_name, "Panel follows " + peg.revolver.display_name)
++		on_screen(home.module, "Armory " + peg.revolver.display_name)
++		check(home.module.get_node("Notes").get_global_rect().end.y <= 240, "Panel stays above the tabs")
++	home.module.equip.pressed.emit()
++	await settle()
++	var last: RevolverPeg = home.module.pegs.back()
++	check(last.get_node("%State").text == "Equipped" and home.module.equip.disabled, "Equip updates the wall")
++
++
++func pouch() -> void:
++	home.navigation.current_tab = 2
++	await settle()
++	var page: HideoutModule = home.module
++	check(page.get_node("%Slots").get_child_count() == StartingPouch.default_ids().size(), "Every round stands on the shelf")
++	page.get_node("%Slots").get_child(7).pressed.emit()
++	var heavy := DuelCatalog.bullet_by_id("2")
++	page.cards[heavy].pressed.emit()
++	await settle()
++	check(page.draft[7] == "2" and page.get_node("%Slots").get_child(7).modified and not page.get_node("%Save").disabled, "A swap is marked and can be saved")
++	check(page.cards[heavy].button_pressed and page.cards[heavy].get_node("%Cost").text == "In slot", "The packed round is highlighted")
++	page.cards[heavy].pressed.emit()
++	check(page.cards[heavy].button_pressed, "Pressing the packed round keeps it packed")
++	on_screen(page, "Swapped pouch")
++	page.get_node("%Restore").pressed.emit()
++	check(not page.get_node("%Slots").get_child(7).modified, "Reset clears the mark")
++
++
++## Walks the focus graph from the tabs, as a keyboard or controller would.
++func keys() -> void:
++	for tab in home.navigation.tab_count:
++		home.navigation.current_tab = tab
++		await settle()
++		var seen: Dictionary[Control, bool] = {}
++		var queue: Array[Control] = [home.navigation]
++		while not queue.is_empty():
++			var control: Control = queue.pop_back()
++			if not control or control in seen:
++				continue
++			seen[control] = true
++			for side: Side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
++				queue.append(control.find_valid_focus_neighbor(side))
++		var title := home.navigation.get_tab_title(tab)
++		check(home.get_node("%StartHunt") in seen and home.get_node("%Quit") in seen, title + ": Continue and Quit can be reached")
++		for button: BaseButton in home.module.find_children("*", "BaseButton", true, false):
++			if button.is_visible_in_tree() and not button.disabled:
++				check(button in seen, "%s: %s can be reached" % [title, button.name])
++
++
++func click(control: Control) -> void:
++	var viewport := control.get_viewport()
++	var at := control.get_global_transform_with_canvas() * (control.size / 2.0)
++	var motion := InputEventMouseMotion.new()
++	motion.position = at
++	viewport.push_input(motion, true)
++	for down: bool in [true, false]:
++		var press := InputEventMouseButton.new()
++		press.button_index = MOUSE_BUTTON_LEFT
++		press.pressed = down
++		press.position = at
++		viewport.push_input(press, true)
++	await settle()
++
++
++## Real clicks, so nothing decorative lies on top of a control.
++func mouse() -> void:
++	home.navigation.current_tab = 0
++	await settle()
++	for poster: WantedPoster in home.module.posters:
++		await click(poster)
++		check(poster.chosen, "Click opens " + poster.chapter.display_name)
++	home.navigation.current_tab = 1
++	await settle()
++	for peg: RevolverPeg in home.module.pegs:
++		await click(peg)
++		check(peg.inspected, "Click inspects " + peg.revolver.display_name)
++	await click(home.module.pegs[0])
++	await click(home.module.equip)
++	check(home.module.pegs[0].get_node("%State").text == "Equipped", "Click equips")
++	home.navigation.current_tab = 2
++	await settle()
++	for index: int in [0, 7, home.module.draft.size() - 1]:
++		await click(home.module.get_node("%Slots").get_child(index))
++		check(home.module.selected == index, "Click picks slot %d" % (index + 1))
++	home.navigation.current_tab = 0
++	await settle()
++	await click(home.get_node("%StartHunt"))
++	check(runs.current is TownHub, "Click on the red button starts the hunt")
++	runs.return_to_menu(runs.current)
++	await settle()
++	home = runs.current as HuntersHideout
++	check(home.get_node("%StartHunt").text == "Continue" and home.new_campaign_button.is_visible_in_tree(), "Back in the Hideout: Continue and New Campaign")
++	await click(home.new_campaign_button)
++	check(home.confirm_new_campaign.visible, "New Campaign still asks first")
++	home.confirm_new_campaign.hide()
+diff --git a/tests/hideout_cabin.gd.uid b/tests/hideout_cabin.gd.uid
+new file mode 100644
+index 0000000..0d4f5b1
+--- /dev/null
++++ b/tests/hideout_cabin.gd.uid
+@@ -0,0 +1 @@
++uid://bjib4ip442643
+diff --git a/tests/hideout_cabin.tscn b/tests/hideout_cabin.tscn
+new file mode 100644
+index 0000000..bbc8e46
+--- /dev/null
++++ b/tests/hideout_cabin.tscn
+@@ -0,0 +1,6 @@
++[gd_scene format=3]
++
++[ext_resource type="Script" path="res://tests/hideout_cabin.gd" id="1"]
++
++[node name="HideoutCabin" type="Node"]
++script = ExtResource("1")
+diff --git a/tests/lieutenants.gd b/tests/lieutenants.gd
+index e0d9a9d..0a32935 100644
+--- a/tests/lieutenants.gd
++++ b/tests/lieutenants.gd
+@@ -114,7 +114,7 @@ func exercise() -> void:
+ 	get_tree().root.add_child(game)
+ 	manager = game.get_node("RunManager")
+ 	check(manager.current is HuntersHideout and manager.data == null, "Reload opens the Hideout")
+-	check(manager.current.get_node("%StartHunt").text == "Continue Campaign", "Hideout offers the saved chapter")
++	check(manager.current.get_node("%StartHunt").text == "Continue", "Hideout offers the saved chapter")
+ 	(manager.current.get_node("%StartHunt") as Button).pressed.emit()
+ 	run = manager.data
+ 	check(manager.current is RewardScreen and manager.campaign.data.profile.hunter_xp == xp, "Reward resumes without paying XP twice")
+@@ -129,7 +129,7 @@ func exercise() -> void:
+ 	get_tree().root.add_child(game)
+ 	manager = game.get_node("RunManager")
+ 	check(manager.current is HuntersHideout and manager.data == null, "Reload opens the Hideout")
+-	check(manager.current.get_node("%StartHunt").text == "Continue Campaign", "Hideout offers the saved chapter")
++	check(manager.current.get_node("%StartHunt").text == "Continue", "Hideout offers the saved chapter")
+ 	(manager.current.get_node("%StartHunt") as Button).pressed.emit()
+ 	run = manager.data
+ 	check(run.regular_bounty_wins == 4 and not run.can_hunt(second) and run.can_hunt(first), "Checkpoint restores board")
+diff --git a/tests/menu_ui.gd b/tests/menu_ui.gd
+index 8935309..77607b1 100644
+--- a/tests/menu_ui.gd
++++ b/tests/menu_ui.gd
+@@ -98,7 +98,7 @@ func fresh_menu_and_collection() -> void:
+ 	career.data.emit_changed()
+ 	check(home.get_node("%Career/%Rank").text == "Gunslinger" and "420 / 800 XP" in home.get_node("%Career/%ProgressText").text, "Rank bar follows a rank change")
+ 	# Starting Tricks uses a draft. Only Save changes the profile.
+-	home.navigation.item_selected.emit(3)
++	home.navigation.current_tab = 3
+ 	var picker := home.module.get_node("%Picker")
+ 	var slots := picker.get_node("%Slots")
+ 	check(slots.get_child_count() == 5 and slots.get_child(4).disabled, "Locked fifth slot stays visible")
+@@ -114,7 +114,7 @@ func fresh_menu_and_collection() -> void:
+ 	home.module.get_node("%Save").pressed.emit()
+ 	fits(home.get_node("Layout"), "Starting Tricks")
+ 	# Collection.
+-	home.navigation.item_selected.emit(4)
++	home.navigation.current_tab = 4
+ 	var tabs: TabBar = home.module.get_node("%Tabs")
+ 	check(tabs.tab_count == 4, "Collection has a tab per category")
+ 	var query := career.collection
+@@ -124,7 +124,7 @@ func fresh_menu_and_collection() -> void:
+ 		var count: Vector2i = home.module.completion(query, categories[i])
+ 		total += count
+ 		check(tabs.get_tab_title(i).ends_with("%d/%d" % [count.x, count.y]), "Tab %d shows its completion" % i)
+-	check(home.module.get_node("Heading").text == "Collection  %d/%d" % [total.x, total.y], "Overall completion count")
++	check(home.module.get_node("%Heading").text == "Collection  %d/%d" % [total.x, total.y], "Overall completion count")
+ 	check(home.module.get_node("%Contents").get_child_count() == DuelCatalog.BULLETS.size(), "Ammunition tab lists every round")
+ 	var heavy := find_entry(home, "Heavy")
+ 	heavy.pressed.emit()
+@@ -173,7 +173,7 @@ func campaign_screens() -> void:
+ 	check(hud.get_node("%MoneyLabel").text == "12", "Money label follows the run wallet")
+ 	runs.return_to_menu(town)
+ 	var home := hideout(runs)
+-	check(home.get_node("%StartHunt").text == "Continue Campaign" and home.new_campaign_button.visible, "Saved Campaign: Continue and New Campaign")
++	check(home.get_node("%StartHunt").text == "Continue" and home.new_campaign_button.visible, "Saved Campaign: Continue and New Campaign")
+ 	check("Chapter 1" in home.get_node("%StartHunt").tooltip_text and "In progress" in home.module.get_node("%CampaignStatus").text, "Continue names the chapter")
+ 	home.new_campaign_button.pressed.emit()
+ 	check(home.confirm_new_campaign.visible and "will be lost" in home.confirm_new_campaign.dialog_text, "New Campaign asks before overwriting")
+@@ -185,7 +185,7 @@ func campaign_screens() -> void:
+ 	check(result and "Chapter 1" in result.get_node("%DefeatedBy").text, "Defeat names the chapter")
+ 	fits(result.get_node("Margin"), "Campaign defeat result")
+ 	(result.get_node("%Return") as Button).pressed.emit()
+-	check(hideout(runs).get_node("%StartHunt").text == "Continue Campaign", "After defeat the menu continues from the checkpoint")
++	check(hideout(runs).get_node("%StartHunt").text == "Continue", "After defeat the menu continues from the checkpoint")
+ 	await close(runs)
+ 
+ func last_stand_screens() -> void:
+diff --git a/tests/revolvers.gd b/tests/revolvers.gd
+index bc3ef71..a9bfe9e 100644
+--- a/tests/revolvers.gd
++++ b/tests/revolvers.gd
+@@ -46,8 +46,7 @@ func exercise() -> void:
+ 	runs.abandon_run()
+ 	var home := runs.current as HuntersHideout
+ 	home.open_module(1)
+-	var picker: OptionButton = home.module.get_node("%Picker")
+-	picker.item_selected.emit(DuelCatalog.REVOLVERS.find(LONG))
++	home.module.pegs[DuelCatalog.REVOLVERS.find(LONG)].pressed.emit()
+ 	home.module.get_node("%Equip").pressed.emit()
+ 	check(SaveManager.new(fixture.path).load_campaign().campaign.starting_loadout["revolver"] == PackedStringArray(["longshot"]), "Armory equip persisted")
+ 	runs.get_parent().free()
+diff --git a/tests/run.py b/tests/run.py
+index 0569833..dd2bcfa 100644
+--- a/tests/run.py
++++ b/tests/run.py
+@@ -82,6 +82,7 @@ def main() -> None:
+     run("group_bounties", ["res://tests/group_bounties.tscn"], "checks, 0 failures")
+     run("retry_help", ["res://tests/retry_help.tscn"], "checks, 0 failures")
+     run("scene_tint", ["res://tests/scene_tint.tscn"], "checks, 0 failures")
++    run("hideout_cabin", ["res://tests/hideout_cabin.tscn"], "checks, 0 failures")
+     run("finale", ["res://tests/finale.tscn"], "checks, 0 failures")
+     run("gunsmith_engraving", ["res://tests/gunsmith_engraving.tscn"], "checks, 0 failures")
+     run("status_caps", ["res://tests/status_caps.tscn"], "checks, 0 failures")
+diff --git a/tests/starting_pouch.gd b/tests/starting_pouch.gd
+index 1ac9d28..0a9dbc1 100644
+--- a/tests/starting_pouch.gd
++++ b/tests/starting_pouch.gd
+@@ -73,7 +73,7 @@ func exercise() -> void:
+ 	over.append("1")
+ 	check(not manager.save_pouch(over).is_empty(), "Extra slot rejected")
+ 	var home := runs.current as HuntersHideout
+-	home.navigation.item_selected.emit(2)
++	home.navigation.current_tab = 2
+ 	var editor := home.module
+ 	var heavy := DuelCatalog.bullet_by_id("2")
+ 	var basic := DuelCatalog.bullet_by_id("8")
+@@ -81,7 +81,7 @@ func exercise() -> void:
+ 	editor.cards[heavy].pressed.emit()
+ 	var custom := defaults.duplicate()
+ 	custom[0] = "2"
+-	check(editor.draft == custom and editor.get_node("%Slots").get_child(0).text.ends_with("*") and "Budget 2/2" in editor.get_node("%Limits").text, "Modified slot and current budget")
++	check(editor.draft == custom and editor.get_node("%Slots").get_child(0).modified and "Budget 2/2" in editor.get_node("%Limits").text, "Modified slot and current budget")
+ 	editor.get_node("%Slots").get_child(1).pressed.emit()
+ 	check(editor.cards[basic].disabled and manager.data.campaign.starting_loadout.get("pouch", defaults) == defaults, "Second replacement disabled and draft remains private")
+ 	editor.get_node("%Save").pressed.emit()
+diff --git a/tests/story_campaign.gd b/tests/story_campaign.gd
+index a973321..b4c871f 100644
+--- a/tests/story_campaign.gd
++++ b/tests/story_campaign.gd
+@@ -208,7 +208,7 @@ func story_flow() -> void:
+ 	runs.return_to_menu(runs.current)
+ 	hideout = runs.current as HuntersHideout
+ 	check(hideout != null and runs.data == null and not on_disk().campaign.checkpoint.is_empty(), "Town returns to the Hideout with its checkpoint saved")
+-	check(hideout.get_node("%StartHunt").text == "Continue Campaign" and hideout.new_campaign_button.visible, "Hideout offers Continue and New Campaign")
++	check(hideout.get_node("%StartHunt").text == "Continue" and hideout.new_campaign_button.visible, "Hideout offers Continue and New Campaign")
+ 	career.data.profile.unlock_flags.append("last_stand")
+ 	check(runs.start_mode(Mode.LAST_STAND) == OK and runs.active_mode == Mode.LAST_STAND, "Switch to Last Stand")
+ 	check(runs.load_mode(Mode.CAMPAIGN) == OK and runs.data.money == money and runs.data.chapter.id == &"chapter_01", "Switching back keeps Campaign progress")
+@@ -275,7 +275,7 @@ func story_flow() -> void:
+ 	await close(runs)
+ 	runs = launch()
+ 	career = runs.campaign
+-	check(runs.current.get_node("%StartHunt").text == "Continue Campaign" and career.find_chapter(&"chapter_02").display_name in runs.current.get_node("%StartHunt").tooltip_text, "After a defeat the Hideout continues the chapter")
++	check(runs.current.get_node("%StartHunt").text == "Continue" and career.find_chapter(&"chapter_02").display_name in runs.current.get_node("%StartHunt").tooltip_text, "After a defeat the Hideout continues the chapter")
+ 	(runs.current.get_node("%StartHunt") as Button).pressed.emit()
+ 	run = runs.data
+ 	check(run and run.chapter.id == &"chapter_02" and run.money == entry_money and run.hp == entry_hp, "Continue after defeat restores the chapter checkpoint")
+diff --git a/ui/rank_progress_bar.gd b/ui/rank_progress_bar.gd
+index e3ee31f..5280472 100644
+--- a/ui/rank_progress_bar.gd
++++ b/ui/rank_progress_bar.gd
+@@ -1,17 +1,19 @@
+ class_name RankProgressBar
+-extends VBoxContainer
++extends HBoxContainer
++
++## One line: Hunt Rank, progress and XP. The tooltip names the next rank.
+ 
+ func display(xp: int, current: HunterRankData, upcoming: HunterRankData) -> void:
+ 	%Rank.text = current.display_name if current else "Unranked"
+-	%Icon.texture = current.icon if current else null
+ 	tooltip_text = current.description if current else ""
+ 	var bar: ProgressBar = %Progress
+ 	if upcoming:
+ 		var floor_xp := current.xp_threshold if current else 0
+ 		bar.max_value = upcoming.xp_threshold - floor_xp
+ 		bar.value = clampi(xp - floor_xp, 0, int(bar.max_value))
+-		%ProgressText.text = "%d / %d XP   >   %s" % [xp, upcoming.xp_threshold, upcoming.display_name]
++		%ProgressText.text = "%d / %d XP" % [xp, upcoming.xp_threshold]
++		tooltip_text = "%s\nNext rank: %s" % [tooltip_text, upcoming.display_name]
+ 	else:
+ 		bar.max_value = 1
+ 		bar.value = 1
+-		%ProgressText.text = "%d XP   |   Max rank" % xp
++		%ProgressText.text = "%d XP  -  Max rank" % xp
+diff --git a/ui/rank_progress_bar.tscn b/ui/rank_progress_bar.tscn
+index 2be2a8e..73aceac 100644
+--- a/ui/rank_progress_bar.tscn
++++ b/ui/rank_progress_bar.tscn
+@@ -2,27 +2,25 @@
+ 
+ [ext_resource type="Script" uid="uid://bi1m6cddoo850" path="res://ui/rank_progress_bar.gd" id="1"]
+ 
+-[node name="RankProgressBar" type="VBoxContainer"]
++[node name="RankProgressBar" type="HBoxContainer"]
++theme_override_constants/separation = 5
++alignment = 2
+ script = ExtResource("1")
+-theme_override_constants/separation = 0
+ 
+-[node name="Heading" type="HBoxContainer" parent="."]
+-
+-[node name="Icon" type="TextureRect" parent="Heading"]
+-unique_name_in_owner = true
+-custom_minimum_size = Vector2(14, 14)
+-expand_mode = 1
+-stretch_mode = 5
+-
+-[node name="Rank" type="Label" parent="Heading"]
++[node name="Rank" type="Label" parent="."]
+ unique_name_in_owner = true
+-theme_override_font_sizes/font_size = 16
++layout_mode = 2
++theme_type_variation = &"StrongLabel"
+ 
+ [node name="Progress" type="ProgressBar" parent="."]
+ unique_name_in_owner = true
+-custom_minimum_size = Vector2(160, 5)
++custom_minimum_size = Vector2(46, 5)
++layout_mode = 2
++size_flags_vertical = 4
++mouse_filter = 2
+ show_percentage = false
+ 
+ [node name="ProgressText" type="Label" parent="."]
+ unique_name_in_owner = true
+-theme_override_font_sizes/font_size = 13
++layout_mode = 2
++theme_type_variation = &"MutedLabel"
+diff --git a/ui/styles/cabin_theme.tres b/ui/styles/cabin_theme.tres
+new file mode 100644
+index 0000000..4125068
+--- /dev/null
++++ b/ui/styles/cabin_theme.tres
+@@ -0,0 +1,403 @@
++[gd_resource type="Theme" format=3]
++
++[ext_resource type="Script" path="res://ui/styles/plate_box.gd" id="plate"]
++[ext_resource type="FontFile" path="res://ui/font/static/Bitter-Medium.ttf" id="body"]
++[ext_resource type="FontFile" path="res://ui/font/static/Bitter-Bold.ttf" id="bold"]
++[ext_resource type="FontFile" path="res://ui/font/Rye-Regular.ttf" id="rye"]
++[ext_resource type="FontFile" path="res://ui/font/Smokum-Regular.ttf" id="smokum"]
++
++[sub_resource type="StyleBox" id="button"]
++script = ExtResource("plate")
++fill = Color(0.04706, 0.03922, 0.03529, 0.98)
++edge = Color(0.3529, 0.2784, 0.1922, 1)
++content_margin_left = 6.0
++content_margin_top = 2.0
++content_margin_right = 6.0
++content_margin_bottom = 2.0
++
++[sub_resource type="StyleBox" id="button_hover"]
++script = ExtResource("plate")
++fill = Color(0.1412, 0.102, 0.06667, 0.98)
++edge = Color(0.8431, 0.6745, 0.4235, 1)
++content_margin_left = 6.0
++content_margin_top = 2.0
++content_margin_right = 6.0
++content_margin_bottom = 2.0
++
++[sub_resource type="StyleBox" id="button_pressed"]
++script = ExtResource("plate")
++fill = Color(0.2314, 0.1647, 0.09412, 0.98)
++edge = Color(0.949, 0.7608, 0.4314, 1)
++content_margin_left = 6.0
++content_margin_top = 2.0
++content_margin_right = 6.0
++content_margin_bottom = 2.0
++
++[sub_resource type="StyleBox" id="button_disabled"]
++script = ExtResource("plate")
++fill = Color(0.04706, 0.03922, 0.03529, 0.98)
++edge = Color(0.2275, 0.1804, 0.1333, 1)
++content_margin_left = 6.0
++content_margin_top = 2.0
++content_margin_right = 6.0
++content_margin_bottom = 2.0
++
++[sub_resource type="StyleBox" id="panel"]
++script = ExtResource("plate")
++fill = Color(0.04706, 0.03922, 0.03529, 0.98)
++edge = Color(0.3529, 0.2784, 0.1922, 1)
++content_margin_left = 6.0
++content_margin_top = 4.0
++content_margin_right = 6.0
++content_margin_bottom = 4.0
++
++[sub_resource type="StyleBox" id="panel_gold"]
++script = ExtResource("plate")
++fill = Color(0.04706, 0.03922, 0.03529, 0.98)
++edge = Color(0.8431, 0.6745, 0.4235, 1)
++content_margin_left = 8.0
++content_margin_top = 4.0
++content_margin_right = 8.0
++content_margin_bottom = 4.0
++
++[sub_resource type="StyleBox" id="primary"]
++script = ExtResource("plate")
++fill = Color(0.4196, 0.102, 0.1176, 0.98)
++edge = Color(0.8431, 0.6745, 0.4235, 1)
++content_margin_left = 8.0
++content_margin_top = 3.0
++content_margin_right = 8.0
++content_margin_bottom = 3.0
++
++[sub_resource type="StyleBox" id="primary_hover"]
++script = ExtResource("plate")
++fill = Color(0.5412, 0.1373, 0.1529, 0.98)
++edge = Color(0.949, 0.7608, 0.4314, 1)
++content_margin_left = 8.0
++content_margin_top = 3.0
++content_margin_right = 8.0
++content_margin_bottom = 3.0
++
++[sub_resource type="StyleBox" id="primary_pressed"]
++script = ExtResource("plate")
++fill = Color(0.302, 0.07059, 0.08627, 0.98)
++edge = Color(0.8431, 0.6745, 0.4235, 1)
++content_margin_left = 8.0
++content_margin_top = 3.0
++content_margin_right = 8.0
++content_margin_bottom = 3.0
++
++[sub_resource type="StyleBox" id="primary_disabled"]
++script = ExtResource("plate")
++fill = Color(0.102, 0.07451, 0.06275, 0.98)
++edge = Color(0.3529, 0.2784, 0.1922, 1)
++content_margin_left = 8.0
++content_margin_top = 3.0
++content_margin_right = 8.0
++content_margin_bottom = 3.0
++
++[sub_resource type="StyleBox" id="accent"]
++script = ExtResource("plate")
++fill = Color(0.1725, 0.1255, 0.07451, 0.98)
++edge = Color(0.8431, 0.6745, 0.4235, 1)
++content_margin_left = 8.0
++content_margin_top = 2.0
++content_margin_right = 8.0
++content_margin_bottom = 2.0
++
++[sub_resource type="StyleBox" id="accent_hover"]
++script = ExtResource("plate")
++fill = Color(0.2314, 0.1647, 0.09412, 0.98)
++edge = Color(0.949, 0.7608, 0.4314, 1)
++content_margin_left = 8.0
++content_margin_top = 2.0
++content_margin_right = 8.0
++content_margin_bottom = 2.0
++
++[sub_resource type="StyleBox" id="row"]
++script = ExtResource("plate")
++fill = Color(0.08235, 0.06275, 0.04706, 0.98)
++edge = Color(0.3529, 0.2784, 0.1922, 1)
++content_margin_left = 4.0
++content_margin_top = 2.0
++content_margin_right = 4.0
++content_margin_bottom = 2.0
++
++[sub_resource type="StyleBox" id="row_hover"]
++script = ExtResource("plate")
++fill = Color(0.1412, 0.102, 0.06667, 0.98)
++edge = Color(0.6471, 0.5137, 0.3098, 1)
++content_margin_left = 4.0
++content_margin_top = 2.0
++content_margin_right = 4.0
++content_margin_bottom = 2.0
++
++[sub_resource type="StyleBox" id="row_on"]
++script = ExtResource("plate")
++fill = Color(0.1725, 0.1255, 0.07451, 0.98)
++edge = Color(0.8431, 0.6745, 0.4235, 1)
++content_margin_left = 4.0
++content_margin_top = 2.0
++content_margin_right = 4.0
++content_margin_bottom = 2.0
++
++[sub_resource type="StyleBox" id="row_off"]
++script = ExtResource("plate")
++fill = Color(0.06275, 0.05098, 0.04314, 0.98)
++edge = Color(0.2275, 0.1804, 0.1333, 1)
++content_margin_left = 4.0
++content_margin_top = 2.0
++content_margin_right = 4.0
++content_margin_bottom = 2.0
++
++[sub_resource type="StyleBox" id="tab"]
++script = ExtResource("plate")
++fill = Color(0.04706, 0.03922, 0.03529, 0.98)
++edge = Color(0.3529, 0.2784, 0.1922, 1)
++content_margin_left = 6.0
++content_margin_top = 2.0
++content_margin_right = 6.0
++content_margin_bottom = 2.0
++
++[sub_resource type="StyleBox" id="tab_hover"]
++script = ExtResource("plate")
++fill = Color(0.1412, 0.102, 0.06667, 0.98)
++edge = Color(0.6471, 0.5137, 0.3098, 1)
++content_margin_left = 6.0
++content_margin_top = 2.0
++content_margin_right = 6.0
++content_margin_bottom = 2.0
++
++[sub_resource type="StyleBox" id="tab_on"]
++script = ExtResource("plate")
++fill = Color(0.1725, 0.1255, 0.07451, 0.98)
++edge = Color(0.8431, 0.6745, 0.4235, 1)
++content_margin_left = 6.0
++content_margin_top = 2.0
++content_margin_right = 6.0
++content_margin_bottom = 2.0
++
++[sub_resource type="StyleBox" id="paper"]
++script = ExtResource("plate")
++fill = Color(0.8863, 0.8235, 0.6824, 1)
++edge = Color(0.4196, 0.3059, 0.1686, 1)
++content_margin_left = 9.0
++content_margin_top = 8.0
++content_margin_right = 9.0
++content_margin_bottom = 8.0
++
++[sub_resource type="StyleBox" id="slot_on"]
++script = ExtResource("plate")
++fill = Color(0.1725, 0.1255, 0.07451, 1)
++edge = Color(0.949, 0.7608, 0.4314, 1)
++content_margin_left = 2.0
++content_margin_top = 2.0
++content_margin_right = 2.0
++content_margin_bottom = 2.0
++
++[sub_resource type="StyleBoxFlat" id="fill"]
++bg_color = Color(0.949, 0.7608, 0.4314, 1)
++
++[sub_resource type="StyleBoxFlat" id="slot_hover"]
++bg_color = Color(0.9373, 0.8824, 0.7804, 0.12)
++
++[sub_resource type="StyleBoxEmpty" id="none"]
++
++[sub_resource type="StyleBoxFlat" id="focus"]
++draw_center = false
++border_width_left = 1
++border_width_top = 1
++border_width_right = 1
++border_width_bottom = 1
++border_color = Color(1, 0.8902, 0.6039, 1)
++corner_radius_top_left = 2
++corner_radius_top_right = 2
++corner_radius_bottom_right = 2
++corner_radius_bottom_left = 2
++expand_margin_left = 1.0
++expand_margin_top = 1.0
++expand_margin_right = 1.0
++expand_margin_bottom = 1.0
++anti_aliasing = false
++
++[resource]
++AccentButton/base_type = &"Button"
++AccentButton/colors/font_color = Color(0.949, 0.7608, 0.4314, 1)
++AccentButton/colors/font_disabled_color = Color(0.4902, 0.4196, 0.3294, 1)
++AccentButton/colors/font_focus_color = Color(0.949, 0.7608, 0.4314, 1)
++AccentButton/colors/font_hover_color = Color(0.9373, 0.8824, 0.7804, 1)
++AccentButton/colors/font_hover_pressed_color = Color(0.9373, 0.8824, 0.7804, 1)
++AccentButton/colors/font_pressed_color = Color(0.9373, 0.8824, 0.7804, 1)
++AccentButton/font_sizes/font_size = 9
++AccentButton/fonts/font = ExtResource("bold")
++AccentButton/styles/disabled = SubResource("button_disabled")
++AccentButton/styles/focus = SubResource("focus")
++AccentButton/styles/hover = SubResource("accent_hover")
++AccentButton/styles/hover_pressed = SubResource("accent_hover")
++AccentButton/styles/normal = SubResource("accent")
++AccentButton/styles/pressed = SubResource("accent_hover")
++Button/colors/font_color = Color(0.9373, 0.8824, 0.7804, 1)
++Button/colors/font_disabled_color = Color(0.4902, 0.4196, 0.3294, 1)
++Button/colors/font_focus_color = Color(0.9373, 0.8824, 0.7804, 1)
++Button/colors/font_hover_color = Color(0.949, 0.7608, 0.4314, 1)
++Button/colors/font_hover_pressed_color = Color(0.949, 0.7608, 0.4314, 1)
++Button/colors/font_pressed_color = Color(0.949, 0.7608, 0.4314, 1)
++Button/font_sizes/font_size = 9
++Button/fonts/font = ExtResource("bold")
++Button/styles/disabled = SubResource("button_disabled")
++Button/styles/focus = SubResource("focus")
++Button/styles/hover = SubResource("button_hover")
++Button/styles/hover_pressed = SubResource("button_pressed")
++Button/styles/normal = SubResource("button")
++Button/styles/pressed = SubResource("button_pressed")
++FigureLabel/base_type = &"Label"
++FigureLabel/colors/font_color = Color(0.949, 0.7608, 0.4314, 1)
++FigureLabel/constants/line_spacing = -2
++FigureLabel/font_sizes/font_size = 13
++FigureLabel/fonts/font = ExtResource("bold")
++GoldPanel/base_type = &"PanelContainer"
++GoldPanel/styles/panel = SubResource("panel_gold")
++HeaderLabel/base_type = &"Label"
++HeaderLabel/colors/font_color = Color(0.949, 0.7608, 0.4314, 1)
++HeaderLabel/constants/line_spacing = -2
++HeaderLabel/font_sizes/font_size = 12
++HeaderLabel/fonts/font = ExtResource("bold")
++InkFigure/base_type = &"Label"
++InkFigure/colors/font_color = Color(0.1647, 0.102, 0.07059, 1)
++InkFigure/constants/line_spacing = -2
++InkFigure/constants/shadow_offset_x = 0
++InkFigure/constants/shadow_offset_y = 0
++InkFigure/font_sizes/font_size = 17
++InkFigure/fonts/font = ExtResource("rye")
++InkLabel/base_type = &"Label"
++InkLabel/colors/font_color = Color(0.2902, 0.2078, 0.1412, 1)
++InkLabel/constants/line_spacing = -2
++InkLabel/constants/shadow_offset_x = 0
++InkLabel/constants/shadow_offset_y = 0
++InkLabel/font_sizes/font_size = 9
++InkLabel/fonts/font = ExtResource("body")
++InkTitle/base_type = &"Label"
++InkTitle/colors/font_color = Color(0.1647, 0.102, 0.07059, 1)
++InkTitle/constants/line_spacing = -2
++InkTitle/constants/shadow_offset_x = 0
++InkTitle/constants/shadow_offset_y = 0
++InkTitle/font_sizes/font_size = 15
++InkTitle/fonts/font = ExtResource("rye")
++Label/colors/font_color = Color(0.9373, 0.8824, 0.7804, 1)
++Label/constants/line_spacing = -2
++Label/font_sizes/font_size = 9
++Label/fonts/font = ExtResource("body")
++MutedLabel/base_type = &"Label"
++MutedLabel/colors/font_color = Color(0.6588, 0.5843, 0.4784, 1)
++MutedLabel/constants/line_spacing = -2
++MutedLabel/font_sizes/font_size = 9
++MutedLabel/fonts/font = ExtResource("body")
++Panel/styles/panel = SubResource("panel")
++PanelContainer/styles/panel = SubResource("panel")
++PaperPanel/base_type = &"PanelContainer"
++PaperPanel/styles/panel = SubResource("paper")
++PouchSlot/base_type = &"Button"
++PouchSlot/colors/font_color = Color(0.9373, 0.8824, 0.7804, 1)
++PouchSlot/colors/font_disabled_color = Color(0.4902, 0.4196, 0.3294, 1)
++PouchSlot/colors/font_focus_color = Color(0.9373, 0.8824, 0.7804, 1)
++PouchSlot/colors/font_hover_color = Color(0.9373, 0.8824, 0.7804, 1)
++PouchSlot/colors/font_hover_pressed_color = Color(0.9373, 0.8824, 0.7804, 1)
++PouchSlot/colors/font_pressed_color = Color(0.9373, 0.8824, 0.7804, 1)
++PouchSlot/font_sizes/font_size = 9
++PouchSlot/fonts/font = ExtResource("bold")
++PouchSlot/styles/disabled = SubResource("none")
++PouchSlot/styles/focus = SubResource("focus")
++PouchSlot/styles/hover = SubResource("slot_hover")
++PouchSlot/styles/hover_pressed = SubResource("slot_on")
++PouchSlot/styles/normal = SubResource("none")
++PouchSlot/styles/pressed = SubResource("slot_on")
++PrimaryButton/base_type = &"Button"
++PrimaryButton/colors/font_color = Color(0.9373, 0.8824, 0.7804, 1)
++PrimaryButton/colors/font_disabled_color = Color(0.4902, 0.4196, 0.3294, 1)
++PrimaryButton/colors/font_focus_color = Color(0.9373, 0.8824, 0.7804, 1)
++PrimaryButton/colors/font_hover_color = Color(1, 1, 1, 1)
++PrimaryButton/colors/font_hover_pressed_color = Color(0.9373, 0.8824, 0.7804, 1)
++PrimaryButton/colors/font_pressed_color = Color(0.9373, 0.8824, 0.7804, 1)
++PrimaryButton/font_sizes/font_size = 11
++PrimaryButton/fonts/font = ExtResource("bold")
++PrimaryButton/styles/disabled = SubResource("primary_disabled")
++PrimaryButton/styles/focus = SubResource("focus")
++PrimaryButton/styles/hover = SubResource("primary_hover")
++PrimaryButton/styles/hover_pressed = SubResource("primary_pressed")
++PrimaryButton/styles/normal = SubResource("primary")
++PrimaryButton/styles/pressed = SubResource("primary_pressed")
++ProgressBar/styles/fill = SubResource("fill")
++QuietButton/base_type = &"Button"
++QuietButton/colors/font_color = Color(0.6588, 0.5843, 0.4784, 1)
++QuietButton/colors/font_disabled_color = Color(0.4902, 0.4196, 0.3294, 1)
++QuietButton/colors/font_focus_color = Color(0.9373, 0.8824, 0.7804, 1)
++QuietButton/colors/font_hover_color = Color(0.9373, 0.8824, 0.7804, 1)
++QuietButton/colors/font_hover_pressed_color = Color(0.9373, 0.8824, 0.7804, 1)
++QuietButton/colors/font_pressed_color = Color(0.9373, 0.8824, 0.7804, 1)
++QuietButton/font_sizes/font_size = 9
++QuietButton/fonts/font = ExtResource("body")
++QuietButton/styles/disabled = SubResource("none")
++QuietButton/styles/focus = SubResource("focus")
++QuietButton/styles/hover = SubResource("none")
++QuietButton/styles/hover_pressed = SubResource("none")
++QuietButton/styles/normal = SubResource("none")
++QuietButton/styles/pressed = SubResource("none")
++RowButton/base_type = &"Button"
++RowButton/colors/font_color = Color(0.9373, 0.8824, 0.7804, 1)
++RowButton/colors/font_disabled_color = Color(0.4902, 0.4196, 0.3294, 1)
++RowButton/colors/font_focus_color = Color(0.9373, 0.8824, 0.7804, 1)
++RowButton/colors/font_hover_color = Color(0.9373, 0.8824, 0.7804, 1)
++RowButton/colors/font_hover_pressed_color = Color(0.9373, 0.8824, 0.7804, 1)
++RowButton/colors/font_pressed_color = Color(0.9373, 0.8824, 0.7804, 1)
++RowButton/font_sizes/font_size = 9
++RowButton/fonts/font = ExtResource("bold")
++RowButton/styles/disabled = SubResource("row_off")
++RowButton/styles/focus = SubResource("focus")
++RowButton/styles/hover = SubResource("row_hover")
++RowButton/styles/hover_pressed = SubResource("row_on")
++RowButton/styles/normal = SubResource("row")
++RowButton/styles/pressed = SubResource("row_on")
++SignLabel/base_type = &"Label"
++SignLabel/colors/font_color = Color(0.949, 0.7608, 0.4314, 1)
++SignLabel/font_sizes/font_size = 18
++SignLabel/fonts/font = ExtResource("smokum")
++SmallLabel/base_type = &"Label"
++SmallLabel/colors/font_color = Color(0.6588, 0.5843, 0.4784, 1)
++SmallLabel/constants/line_spacing = -2
++SmallLabel/font_sizes/font_size = 8
++SmallLabel/fonts/font = ExtResource("body")
++StrongLabel/base_type = &"Label"
++StrongLabel/colors/font_color = Color(0.9373, 0.8824, 0.7804, 1)
++StrongLabel/constants/line_spacing = -2
++StrongLabel/font_sizes/font_size = 10
++StrongLabel/fonts/font = ExtResource("bold")
++TabBar/colors/font_hovered_color = Color(0.9373, 0.8824, 0.7804, 1)
++TabBar/colors/font_selected_color = Color(0.949, 0.7608, 0.4314, 1)
++TabBar/colors/font_unselected_color = Color(0.6588, 0.5843, 0.4784, 1)
++TabBar/constants/tab_separation = 3
++TabBar/font_sizes/font_size = 10
++TabBar/fonts/font = ExtResource("bold")
++TabBar/styles/tab_focus = SubResource("focus")
++TabBar/styles/tab_hovered = SubResource("tab_hover")
++TabBar/styles/tab_selected = SubResource("tab_on")
++TabBar/styles/tab_unselected = SubResource("tab")
++TitleLabel/base_type = &"Label"
++TitleLabel/colors/font_color = Color(0.949, 0.7608, 0.4314, 1)
++TitleLabel/constants/line_spacing = -2
++TitleLabel/font_sizes/font_size = 12
++TitleLabel/fonts/font = ExtResource("bold")
++WallItem/base_type = &"Button"
++WallItem/colors/font_color = Color(0.9373, 0.8824, 0.7804, 1)
++WallItem/colors/font_disabled_color = Color(0.4902, 0.4196, 0.3294, 1)
++WallItem/colors/font_focus_color = Color(0.9373, 0.8824, 0.7804, 1)
++WallItem/colors/font_hover_color = Color(0.9373, 0.8824, 0.7804, 1)
++WallItem/colors/font_hover_pressed_color = Color(0.9373, 0.8824, 0.7804, 1)
++WallItem/colors/font_pressed_color = Color(0.9373, 0.8824, 0.7804, 1)
++WallItem/font_sizes/font_size = 9
++WallItem/fonts/font = ExtResource("bold")
++WallItem/styles/disabled = SubResource("none")
++WallItem/styles/focus = SubResource("focus")
++WallItem/styles/hover = SubResource("none")
++WallItem/styles/hover_pressed = SubResource("none")
++WallItem/styles/normal = SubResource("none")
++WallItem/styles/pressed = SubResource("none")
+diff --git a/ui/styles/plate_box.gd b/ui/styles/plate_box.gd
+new file mode 100644
+index 0000000..ec39462
+--- /dev/null
++++ b/ui/styles/plate_box.gd
+@@ -0,0 +1,43 @@
++@tool
++class_name PlateBox
++extends StyleBox
++
++## The stepped one-pixel frame of the combat screen, as a StyleBox for themes.
++@export var fill := Color("0c0a09fa"):
++	set(value):
++		fill = value
++		emit_changed()
++@export var edge := Color("5a4731"):
++	set(value):
++		edge = value
++		emit_changed()
++
++
++static func make(inside: Color, border: Color, padding := Vector2(5, 3)) -> PlateBox:
++	var box := PlateBox.new()
++	box.fill = inside
++	box.edge = border
++	box.content_margin_left = padding.x
++	box.content_margin_right = padding.x
++	box.content_margin_top = padding.y
++	box.content_margin_bottom = padding.y
++	return box
++
++
++func _draw(item: RID, rect: Rect2) -> void:
++	var area := Rect2(rect.position.round(), rect.size.round())
++	_stepped(item, area, edge)
++	_stepped(item, area.grow(-1), fill)
++
++
++## Three overlapping bars leave the corners cut in one-pixel steps without
++## drawing any pixel of a translucent fill twice.
++func _stepped(item: RID, area: Rect2, color: Color) -> void:
++	if area.size.x < 5 or area.size.y < 5:
++		return
++	RenderingServer.canvas_item_add_rect(item, area.grow_individual(0, -2, 0, -2), color)
++	for side in 2:
++		var top := area.position.y if side == 0 else area.end.y - 1
++		var inner := area.position.y + 1 if side == 0 else area.end.y - 2
++		RenderingServer.canvas_item_add_rect(item, Rect2(area.position.x + 2, top, area.size.x - 4, 1), color)
++		RenderingServer.canvas_item_add_rect(item, Rect2(area.position.x + 1, inner, area.size.x - 2, 1), color)
+diff --git a/ui/styles/plate_box.gd.uid b/ui/styles/plate_box.gd.uid
+new file mode 100644
+index 0000000..ee5377a
+--- /dev/null
++++ b/ui/styles/plate_box.gd.uid
+@@ -0,0 +1 @@
++uid://b5cokrotc4yvc

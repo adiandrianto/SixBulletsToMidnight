@@ -25,6 +25,7 @@ regular_background = ExtResource("regular_bg")
 regular_sky = ExtResource("regular_sky")
 boss_background = ExtResource("boss_bg")
 boss_sky = ExtResource("boss_sky")
+scene_tint = Color(0.596, 0.439, 0.416, 0.4)
 id = &"chapter_02"
 display_name = "Chapter 2"
 town_name = "Mercy Springs"

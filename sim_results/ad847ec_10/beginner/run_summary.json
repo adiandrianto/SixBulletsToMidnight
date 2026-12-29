@@ -1,0 +1,1316 @@
+{
+  "battles": 115,
+  "groups": [
+    {
+      "battles": 10,
+      "battles_with_combo": {
+        "AA": 8,
+        "AAA": 2,
+        "FA": 8,
+        "FAA": 4,
+        "FF": 3,
+        "FFF": 1,
+        "FGG": 3,
+        "GA": 8,
+        "GAA": 3,
+        "GG": 3,
+        "GGG": 1,
+        "RR": 3
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AA": 17,
+        "AAA": 2,
+        "FA": 11,
+        "FAA": 4,
+        "FF": 3,
+        "FFF": 1,
+        "FGG": 3,
+        "GA": 19,
+        "GAA": 5,
+        "GG": 7,
+        "GGG": 1,
+        "RR": 3
+      },
+      "death_causes": {},
+      "encounter": "drifter",
+      "hp_end_wins": {
+        "mean": 21.5,
+        "median": 25.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 7.6,
+        "damage_dealt": 34.0,
+        "damage_from_attacks": 10.4,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 10.4,
+        "enemy_blocked": 10.2,
+        "golden_shots": 3.3,
+        "healed": 6.5,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 10.5,
+        "shots": 22.5,
+        "tp_regen": 4.7,
+        "tp_spent": 7.8,
+        "tp_volley": 4.2,
+        "tricks_used": 7.8
+      },
+      "personality": "balanced",
+      "profile": "beginner/balanced/tricks/heal_and_ammo",
+      "shop": "heal_and_ammo",
+      "skill": "beginner",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 18,
+        "Quick Load": 46,
+        "Switcheroo": 14
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 7.8,
+        "median": 7.0,
+        "p10": 6.0,
+        "p90": 10.2,
+        "p95": 11.1
+      },
+      "win_ci95": [
+        0.722459852695465,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 10
+    },
+    {
+      "battles": 115,
+      "battles_with_combo": {
+        "AA": 110,
+        "AAA": 71,
+        "BB": 2,
+        "FA": 89,
+        "FAA": 29,
+        "FF": 43,
+        "FFF": 11,
+        "FGG": 10,
+        "GA": 88,
+        "GAA": 39,
+        "GG": 49,
+        "GGG": 18,
+        "PP": 1,
+        "RR": 41,
+        "RRR": 3
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AA": 269,
+        "AAA": 96,
+        "BB": 2,
+        "FA": 139,
+        "FAA": 30,
+        "FF": 52,
+        "FFF": 11,
+        "FGG": 10,
+        "GA": 174,
+        "GAA": 46,
+        "GG": 67,
+        "GGG": 21,
+        "PP": 1,
+        "RR": 49,
+        "RRR": 3
+      },
+      "death_causes": {
+        "attack: Billy Kid": 1,
+        "attack: Black Jack": 1,
+        "attack: Jack Callahan, The Cardsharp": 1,
+        "attack: Quicksilver": 2,
+        "attack: Silas Rook, The Gravedigger": 1,
+        "attack: Sister Mercy": 1,
+        "poison: Sister Mercy": 2,
+        "poison: Snakebite": 1
+      },
+      "encounter": "ALL",
+      "hp_end_wins": {
+        "mean": 18.9619047619048,
+        "median": 19.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 8.43478260869565,
+        "damage_dealt": 53.0695652173913,
+        "damage_from_attacks": 15.6608695652174,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.634782608695652,
+        "damage_from_poison": 3.65217391304348,
+        "damage_received": 19.9478260869565,
+        "enemy_blocked": 10.5391304347826,
+        "golden_shots": 4.06086956521739,
+        "healed": 8.94782608695652,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 8.80869565217391,
+        "shots": 24.0521739130435,
+        "tp_regen": 5.67826086956522,
+        "tp_spent": 8.59130434782609,
+        "tp_volley": 3.77391304347826,
+        "tricks_used": 8.23478260869565
+      },
+      "personality": "balanced",
+      "profile": "beginner/balanced/tricks/heal_and_ammo",
+      "shop": "heal_and_ammo",
+      "skill": "beginner",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 211,
+        "Quick Load": 475,
+        "Switcheroo": 191,
+        "Wild Chamber": 70
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 8.26086956521739,
+        "median": 8.0,
+        "p10": 5.0,
+        "p90": 12.0,
+        "p95": 13.0
+      },
+      "win_ci95": [
+        0.847301363945007,
+        0.95208203792572
+      ],
+      "win_rate": 0.91304347826087,
+      "wins": 105
+    },
+    {
+      "battles": 10,
+      "battles_with_combo": {
+        "AA": 9,
+        "AAA": 3,
+        "FA": 9,
+        "FAA": 3,
+        "FF": 2,
+        "FFF": 1,
+        "FGG": 2,
+        "GA": 10,
+        "GAA": 3,
+        "GG": 4,
+        "GGG": 4,
+        "RR": 2
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AA": 17,
+        "AAA": 3,
+        "FA": 17,
+        "FAA": 3,
+        "FF": 2,
+        "FFF": 1,
+        "FGG": 2,
+        "GA": 17,
+        "GAA": 4,
+        "GG": 7,
+        "GGG": 4,
+        "RR": 2
+      },
+      "death_causes": {},
+      "encounter": "rustler",
+      "hp_end_wins": {
+        "mean": 17.8,
+        "median": 18.5
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 7.9,
+        "damage_dealt": 37.0,
+        "damage_from_attacks": 18.5,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 18.5,
+        "enemy_blocked": 7.8,
+        "golden_shots": 3.4,
+        "healed": 9.8,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 11.9,
+        "shots": 23.0,
+        "tp_regen": 5.3,
+        "tp_spent": 7.9,
+        "tp_volley": 3.9,
+        "tricks_used": 7.9
+      },
+      "personality": "balanced",
+      "profile": "beginner/balanced/tricks/heal_and_ammo",
+      "shop": "heal_and_ammo",
+      "skill": "beginner",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 15,
+        "Quick Load": 49,
+        "Switcheroo": 15
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 7.9,
+        "median": 7.5,
+        "p10": 6.0,
+        "p90": 11.1,
+        "p95": 11.55
+      },
+      "win_ci95": [
+        0.722459852695465,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 10
+    },
+    {
+      "battles": 10,
+      "battles_with_combo": {
+        "AA": 10,
+        "AAA": 5,
+        "FA": 8,
+        "FF": 3,
+        "FFF": 1,
+        "GA": 9,
+        "GAA": 2,
+        "GG": 5,
+        "GGG": 2,
+        "RR": 4,
+        "RRR": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AA": 16,
+        "AAA": 6,
+        "FA": 12,
+        "FF": 3,
+        "FFF": 1,
+        "GA": 18,
+        "GAA": 3,
+        "GG": 6,
+        "GGG": 2,
+        "RR": 4,
+        "RRR": 1
+      },
+      "death_causes": {},
+      "encounter": "quickdraw",
+      "hp_end_wins": {
+        "mean": 17.1,
+        "median": 16.5
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 7.2,
+        "damage_dealt": 46.0,
+        "damage_from_attacks": 17.3,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 17.3,
+        "enemy_blocked": 0.0,
+        "golden_shots": 4.3,
+        "healed": 12.8,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 16.2,
+        "shots": 22.9,
+        "tp_regen": 5.6,
+        "tp_spent": 7.9,
+        "tp_volley": 3.3,
+        "tricks_used": 7.9
+      },
+      "personality": "balanced",
+      "profile": "beginner/balanced/tricks/heal_and_ammo",
+      "shop": "heal_and_ammo",
+      "skill": "beginner",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 17,
+        "Quick Load": 48,
+        "Switcheroo": 14
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 7.9,
+        "median": 8.0,
+        "p10": 6.0,
+        "p90": 9.1,
+        "p95": 9.55
+      },
+      "win_ci95": [
+        0.722459852695465,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 10
+    },
+    {
+      "battles": 10,
+      "battles_with_combo": {
+        "AA": 10,
+        "AAA": 7,
+        "FA": 6,
+        "FAA": 3,
+        "FF": 6,
+        "FGG": 1,
+        "GA": 9,
+        "GAA": 6,
+        "GG": 5,
+        "GGG": 1,
+        "RR": 4
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AA": 18,
+        "AAA": 8,
+        "FA": 8,
+        "FAA": 3,
+        "FF": 6,
+        "FGG": 1,
+        "GA": 17,
+        "GAA": 6,
+        "GG": 6,
+        "GGG": 2,
+        "RR": 4
+      },
+      "death_causes": {
+        "attack: Silas Rook, The Gravedigger": 1
+      },
+      "encounter": "grave_rider_showdown",
+      "hp_end_wins": {
+        "mean": 18.1111111111111,
+        "median": 21.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 7.9,
+        "damage_dealt": 43.6,
+        "damage_from_attacks": 17.1,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 17.1,
+        "enemy_blocked": 13.9,
+        "golden_shots": 4.5,
+        "healed": 7.6,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 12.3,
+        "shots": 21.6,
+        "tp_regen": 5.1,
+        "tp_spent": 6.9,
+        "tp_volley": 2.9,
+        "tricks_used": 7.6
+      },
+      "personality": "balanced",
+      "profile": "beginner/balanced/tricks/heal_and_ammo",
+      "shop": "heal_and_ammo",
+      "skill": "beginner",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 19,
+        "Quick Load": 34,
+        "Switcheroo": 23
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 7.6,
+        "median": 8.0,
+        "p10": 5.9,
+        "p90": 9.1,
+        "p95": 9.55
+      },
+      "win_ci95": [
+        0.595843613147736,
+        0.982124269008636
+      ],
+      "win_rate": 0.9,
+      "wins": 9
+    },
+    {
+      "battles": 16,
+      "battles_with_combo": {
+        "AA": 15,
+        "AAA": 9,
+        "FA": 14,
+        "FAA": 5,
+        "FF": 7,
+        "FFF": 5,
+        "FGG": 2,
+        "GA": 16,
+        "GAA": 10,
+        "GG": 10,
+        "GGG": 3,
+        "RR": 8
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AA": 54,
+        "AAA": 13,
+        "FA": 26,
+        "FAA": 5,
+        "FF": 11,
+        "FFF": 5,
+        "FGG": 2,
+        "GA": 33,
+        "GAA": 10,
+        "GG": 13,
+        "GGG": 5,
+        "RR": 10
+      },
+      "death_causes": {},
+      "encounter": "gravedigger",
+      "hp_end_wins": {
+        "mean": 27.75,
+        "median": 29.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 11.6875,
+        "damage_dealt": 62.0,
+        "damage_from_attacks": 11.0,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 11.0,
+        "enemy_blocked": 16.5,
+        "golden_shots": 5.1875,
+        "healed": 8.0,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 5.1875,
+        "shots": 31.25,
+        "tp_regen": 7.375,
+        "tp_spent": 11.5625,
+        "tp_volley": 5.125,
+        "tricks_used": 10.625
+      },
+      "personality": "balanced",
+      "profile": "beginner/balanced/tricks/heal_and_ammo",
+      "shop": "heal_and_ammo",
+      "skill": "beginner",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 31,
+        "Quick Load": 89,
+        "Switcheroo": 30,
+        "Wild Chamber": 20
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 10.625,
+        "median": 11.0,
+        "p10": 7.0,
+        "p90": 12.0,
+        "p95": 14.25
+      },
+      "win_ci95": [
+        0.806386590003967,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 16
+    },
+    {
+      "battles": 11,
+      "battles_with_combo": {
+        "AA": 10,
+        "AAA": 7,
+        "FA": 9,
+        "FAA": 3,
+        "FF": 6,
+        "GA": 10,
+        "GAA": 5,
+        "GG": 7,
+        "GGG": 3,
+        "RR": 3
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AA": 20,
+        "AAA": 8,
+        "FA": 15,
+        "FAA": 3,
+        "FF": 7,
+        "GA": 20,
+        "GAA": 7,
+        "GG": 8,
+        "GGG": 3,
+        "RR": 4
+      },
+      "death_causes": {},
+      "encounter": "bootlegger",
+      "hp_end_wins": {
+        "mean": 20.2727272727273,
+        "median": 21.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 8.63636363636364,
+        "damage_dealt": 54.2727272727273,
+        "damage_from_attacks": 10.1818181818182,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 9.27272727272727,
+        "damage_received": 19.4545454545455,
+        "enemy_blocked": 9.81818181818182,
+        "golden_shots": 4.09090909090909,
+        "healed": 9.63636363636364,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 8.27272727272727,
+        "shots": 25.0,
+        "tp_regen": 6.27272727272727,
+        "tp_spent": 9.54545454545455,
+        "tp_volley": 4.0,
+        "tricks_used": 8.63636363636364
+      },
+      "personality": "balanced",
+      "profile": "beginner/balanced/tricks/heal_and_ammo",
+      "shop": "heal_and_ammo",
+      "skill": "beginner",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 20,
+        "Quick Load": 41,
+        "Switcheroo": 21,
+        "Wild Chamber": 13
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 8.63636363636364,
+        "median": 8.0,
+        "p10": 7.0,
+        "p90": 11.0,
+        "p95": 12.0
+      },
+      "win_ci95": [
+        0.741159975528717,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 11
+    },
+    {
+      "battles": 9,
+      "battles_with_combo": {
+        "AA": 9,
+        "AAA": 5,
+        "FA": 7,
+        "FAA": 2,
+        "FF": 5,
+        "FFF": 1,
+        "GA": 5,
+        "GAA": 5,
+        "GG": 5,
+        "GGG": 1,
+        "RR": 4
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AA": 21,
+        "AAA": 6,
+        "FA": 10,
+        "FAA": 2,
+        "FF": 7,
+        "FFF": 1,
+        "GA": 11,
+        "GAA": 6,
+        "GG": 6,
+        "GGG": 1,
+        "RR": 6
+      },
+      "death_causes": {
+        "poison: Snakebite": 1
+      },
+      "encounter": "snakebite",
+      "hp_end_wins": {
+        "mean": 18.625,
+        "median": 17.5
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 8.55555555555556,
+        "damage_dealt": 54.0,
+        "damage_from_attacks": 2.0,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 24.1111111111111,
+        "damage_received": 26.1111111111111,
+        "enemy_blocked": 9.77777777777778,
+        "golden_shots": 3.44444444444444,
+        "healed": 12.2222222222222,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 2.0,
+        "shots": 24.6666666666667,
+        "tp_regen": 5.44444444444444,
+        "tp_spent": 8.55555555555556,
+        "tp_volley": 4.0,
+        "tricks_used": 8.22222222222222
+      },
+      "personality": "balanced",
+      "profile": "beginner/balanced/tricks/heal_and_ammo",
+      "shop": "heal_and_ammo",
+      "skill": "beginner",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 16,
+        "Quick Load": 32,
+        "Switcheroo": 19,
+        "Wild Chamber": 7
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 8.33333333333333,
+        "median": 7.0,
+        "p10": 4.8,
+        "p90": 12.4,
+        "p95": 13.2
+      },
+      "win_ci95": [
+        0.564993798732758,
+        0.980109632015228
+      ],
+      "win_rate": 0.888888888888889,
+      "wins": 8
+    },
+    {
+      "battles": 8,
+      "battles_with_combo": {
+        "AA": 8,
+        "AAA": 6,
+        "FA": 6,
+        "FAA": 1,
+        "FF": 3,
+        "FGG": 1,
+        "GA": 7,
+        "GAA": 3,
+        "GG": 5,
+        "GGG": 1,
+        "RR": 3
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AA": 26,
+        "AAA": 11,
+        "FA": 9,
+        "FAA": 1,
+        "FF": 5,
+        "FGG": 1,
+        "GA": 14,
+        "GAA": 3,
+        "GG": 6,
+        "GGG": 1,
+        "RR": 3
+      },
+      "death_causes": {},
+      "encounter": "hangman",
+      "hp_end_wins": {
+        "mean": 17.125,
+        "median": 16.5
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 10.0,
+        "damage_dealt": 74.75,
+        "damage_from_attacks": 23.0,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 23.0,
+        "enemy_blocked": 8.625,
+        "golden_shots": 6.5,
+        "healed": 9.125,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 18.375,
+        "shots": 29.5,
+        "tp_regen": 6.75,
+        "tp_spent": 10.375,
+        "tp_volley": 4.25,
+        "tricks_used": 10.125
+      },
+      "personality": "balanced",
+      "profile": "beginner/balanced/tricks/heal_and_ammo",
+      "shop": "heal_and_ammo",
+      "skill": "beginner",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 22,
+        "Quick Load": 37,
+        "Switcheroo": 16,
+        "Wild Chamber": 6
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 10.125,
+        "median": 8.5,
+        "p10": 7.4,
+        "p90": 14.9,
+        "p95": 15.95
+      },
+      "win_ci95": [
+        0.675584375858307,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 8
+    },
+    {
+      "battles": 8,
+      "battles_with_combo": {
+        "AA": 8,
+        "AAA": 6,
+        "FA": 6,
+        "FAA": 2,
+        "FF": 2,
+        "FFF": 1,
+        "GA": 5,
+        "GAA": 2,
+        "GG": 4,
+        "GGG": 1,
+        "RR": 4
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AA": 24,
+        "AAA": 10,
+        "FA": 11,
+        "FAA": 3,
+        "FF": 2,
+        "FFF": 1,
+        "GA": 13,
+        "GAA": 2,
+        "GG": 7,
+        "GGG": 1,
+        "RR": 6
+      },
+      "death_causes": {
+        "attack: Sister Mercy": 1,
+        "poison: Sister Mercy": 2
+      },
+      "encounter": "sister_mercy_showdown",
+      "hp_end_wins": {
+        "mean": 10.4,
+        "median": 12.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 10.0,
+        "damage_dealt": 71.75,
+        "damage_from_attacks": 23.25,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 12.625,
+        "damage_received": 35.875,
+        "enemy_blocked": 12.0,
+        "golden_shots": 4.625,
+        "healed": 12.125,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 10.375,
+        "shots": 27.25,
+        "tp_regen": 6.375,
+        "tp_spent": 9.75,
+        "tp_volley": 4.0,
+        "tricks_used": 9.25
+      },
+      "personality": "balanced",
+      "profile": "beginner/balanced/tricks/heal_and_ammo",
+      "shop": "heal_and_ammo",
+      "skill": "beginner",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 18,
+        "Quick Load": 32,
+        "Switcheroo": 14,
+        "Wild Chamber": 10
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 9.5,
+        "median": 7.5,
+        "p10": 5.4,
+        "p90": 14.7,
+        "p95": 17.85
+      },
+      "win_ci95": [
+        0.305737853050232,
+        0.863158226013184
+      ],
+      "win_rate": 0.625,
+      "wins": 5
+    },
+    {
+      "battles": 7,
+      "battles_with_combo": {
+        "AA": 7,
+        "AAA": 6,
+        "FA": 5,
+        "FAA": 2,
+        "FF": 3,
+        "GA": 2,
+        "GG": 1,
+        "GGG": 1,
+        "RR": 2,
+        "RRR": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AA": 16,
+        "AAA": 6,
+        "FA": 7,
+        "FAA": 2,
+        "FF": 3,
+        "GA": 3,
+        "GG": 1,
+        "GGG": 1,
+        "RR": 2,
+        "RRR": 1
+      },
+      "death_causes": {
+        "attack: Black Jack": 1
+      },
+      "encounter": "cardsharp",
+      "hp_end_wins": {
+        "mean": 12.1666666666667,
+        "median": 13.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 6.0,
+        "damage_dealt": 53.0,
+        "damage_from_attacks": 26.2857142857143,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 4.28571428571429,
+        "damage_from_poison": 0.0,
+        "damage_received": 30.5714285714286,
+        "enemy_blocked": 6.0,
+        "golden_shots": 2.85714285714286,
+        "healed": 8.85714285714286,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 3.28571428571429,
+        "shots": 17.1428571428571,
+        "tp_regen": 4.28571428571429,
+        "tp_spent": 6.71428571428571,
+        "tp_volley": 2.85714285714286,
+        "tricks_used": 5.85714285714286
+      },
+      "personality": "balanced",
+      "profile": "beginner/balanced/tricks/heal_and_ammo",
+      "shop": "heal_and_ammo",
+      "skill": "beginner",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 8,
+        "Quick Load": 19,
+        "Switcheroo": 8,
+        "Wild Chamber": 6
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 5.85714285714286,
+        "median": 6.0,
+        "p10": 3.8,
+        "p90": 8.2,
+        "p95": 9.1
+      },
+      "win_ci95": [
+        0.486865490674973,
+        0.974321067333221
+      ],
+      "win_rate": 0.857142857142857,
+      "wins": 6
+    },
+    {
+      "battles": 5,
+      "battles_with_combo": {
+        "AA": 5,
+        "AAA": 5,
+        "FA": 4,
+        "FAA": 3,
+        "FGG": 1,
+        "GA": 2,
+        "RR": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AA": 13,
+        "AAA": 8,
+        "FA": 5,
+        "FAA": 3,
+        "FGG": 1,
+        "GA": 3,
+        "RR": 1
+      },
+      "death_causes": {},
+      "encounter": "posse_rider",
+      "hp_end_wins": {
+        "mean": 17.0,
+        "median": 17.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 6.8,
+        "damage_dealt": 52.0,
+        "damage_from_attacks": 24.0,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 24.0,
+        "enemy_blocked": 12.4,
+        "golden_shots": 2.6,
+        "healed": 6.4,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 4.4,
+        "shots": 18.0,
+        "tp_regen": 4.8,
+        "tp_spent": 6.4,
+        "tp_volley": 2.0,
+        "tricks_used": 6.0
+      },
+      "personality": "balanced",
+      "profile": "beginner/balanced/tricks/heal_and_ammo",
+      "shop": "heal_and_ammo",
+      "skill": "beginner",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 7,
+        "Quick Load": 15,
+        "Switcheroo": 6,
+        "Wild Chamber": 2
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 6.0,
+        "median": 6.0,
+        "p10": 4.4,
+        "p90": 7.6,
+        "p95": 7.8
+      },
+      "win_ci95": [
+        0.565508484840393,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 5
+    },
+    {
+      "battles": 4,
+      "battles_with_combo": {
+        "AA": 4,
+        "AAA": 4,
+        "BB": 1,
+        "FA": 2,
+        "FF": 1,
+        "GA": 2,
+        "RR": 2,
+        "RRR": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AA": 9,
+        "AAA": 8,
+        "BB": 1,
+        "FA": 2,
+        "FF": 1,
+        "GA": 2,
+        "RR": 3,
+        "RRR": 1
+      },
+      "death_causes": {
+        "attack: Billy Kid": 1
+      },
+      "encounter": "undertaker",
+      "hp_end_wins": {
+        "mean": 17.3333333333333,
+        "median": 14.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 6.75,
+        "damage_dealt": 65.0,
+        "damage_from_attacks": 15.25,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 0.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 15.25,
+        "enemy_blocked": 12.5,
+        "golden_shots": 3.5,
+        "healed": 4.75,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 0.0,
+        "shots": 19.5,
+        "tp_regen": 5.5,
+        "tp_spent": 7.25,
+        "tp_volley": 2.5,
+        "tricks_used": 6.75
+      },
+      "personality": "balanced",
+      "profile": "beginner/balanced/tricks/heal_and_ammo",
+      "shop": "heal_and_ammo",
+      "skill": "beginner",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 9,
+        "Quick Load": 12,
+        "Switcheroo": 4,
+        "Wild Chamber": 2
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 6.75,
+        "median": 6.0,
+        "p10": 3.2,
+        "p90": 10.9,
+        "p95": 11.95
+      },
+      "win_ci95": [
+        0.300636053085327,
+        0.954413950443268
+      ],
+      "win_rate": 0.75,
+      "wins": 3
+    },
+    {
+      "battles": 3,
+      "battles_with_combo": {
+        "AA": 3,
+        "AAA": 3,
+        "FA": 1,
+        "FAA": 1,
+        "FF": 2,
+        "FFF": 1,
+        "GA": 2,
+        "PP": 1,
+        "RR": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AA": 12,
+        "AAA": 4,
+        "FA": 1,
+        "FAA": 1,
+        "FF": 2,
+        "FFF": 1,
+        "GA": 3,
+        "PP": 1,
+        "RR": 1
+      },
+      "death_causes": {},
+      "encounter": "stagecoach_guard",
+      "hp_end_wins": {
+        "mean": 14.6666666666667,
+        "median": 11.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 8.66666666666667,
+        "damage_dealt": 60.0,
+        "damage_from_attacks": 10.3333333333333,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 12.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 22.3333333333333,
+        "enemy_blocked": 25.0,
+        "golden_shots": 3.66666666666667,
+        "healed": 6.66666666666667,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 8.33333333333333,
+        "shots": 24.6666666666667,
+        "tp_regen": 6.0,
+        "tp_spent": 9.0,
+        "tp_volley": 3.66666666666667,
+        "tricks_used": 8.33333333333333
+      },
+      "personality": "balanced",
+      "profile": "beginner/balanced/tricks/heal_and_ammo",
+      "shop": "heal_and_ammo",
+      "skill": "beginner",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 6,
+        "Quick Load": 12,
+        "Switcheroo": 5,
+        "Wild Chamber": 2
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 8.33333333333333,
+        "median": 6.0,
+        "p10": 6.0,
+        "p90": 11.6,
+        "p95": 12.3
+      },
+      "win_ci95": [
+        0.43849390745163,
+        1.0
+      ],
+      "win_rate": 1.0,
+      "wins": 3
+    },
+    {
+      "battles": 3,
+      "battles_with_combo": {
+        "AA": 3,
+        "AAA": 2,
+        "BB": 1,
+        "FA": 3,
+        "GA": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AA": 5,
+        "AAA": 2,
+        "BB": 1,
+        "FA": 4,
+        "GA": 1
+      },
+      "death_causes": {
+        "attack: Quicksilver": 2
+      },
+      "encounter": "silver_tongue",
+      "hp_end_wins": {
+        "mean": 5.0,
+        "median": 5.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 4.33333333333333,
+        "damage_dealt": 48.0,
+        "damage_from_attacks": 26.6666666666667,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 1.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 27.6666666666667,
+        "enemy_blocked": 11.6666666666667,
+        "golden_shots": 2.0,
+        "healed": 4.0,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 4.0,
+        "shots": 14.6666666666667,
+        "tp_regen": 3.33333333333333,
+        "tp_spent": 5.66666666666667,
+        "tp_volley": 3.0,
+        "tricks_used": 5.0
+      },
+      "personality": "balanced",
+      "profile": "beginner/balanced/tricks/heal_and_ammo",
+      "shop": "heal_and_ammo",
+      "skill": "beginner",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 4,
+        "Quick Load": 7,
+        "Switcheroo": 2,
+        "Wild Chamber": 2
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 5.0,
+        "median": 5.0,
+        "p10": 5.0,
+        "p90": 5.0,
+        "p95": 5.0
+      },
+      "win_ci95": [
+        0.0614903159439564,
+        0.79234504699707
+      ],
+      "win_rate": 0.333333333333333,
+      "wins": 1
+    },
+    {
+      "battles": 1,
+      "battles_with_combo": {
+        "AA": 1,
+        "AAA": 1,
+        "FA": 1
+      },
+      "battles_with_invariant_failures": 0,
+      "combo_activations": {
+        "AA": 1,
+        "AAA": 1,
+        "FA": 1
+      },
+      "death_causes": {
+        "attack: Jack Callahan, The Cardsharp": 1
+      },
+      "encounter": "laughing_jackal_showdown",
+      "hp_end_wins": {
+        "mean": 0.0,
+        "median": 0.0
+      },
+      "invalid_actions": 0,
+      "means": {
+        "combos": 3.0,
+        "damage_dealt": 35.0,
+        "damage_from_attacks": 16.0,
+        "damage_from_burn": 0.0,
+        "damage_from_counter": 4.0,
+        "damage_from_poison": 0.0,
+        "damage_received": 20.0,
+        "enemy_blocked": 4.0,
+        "golden_shots": 0.0,
+        "healed": 3.0,
+        "jams": 0.0,
+        "misfires": 0.0,
+        "player_blocked": 0.0,
+        "shots": 9.0,
+        "tp_regen": 1.0,
+        "tp_spent": 3.0,
+        "tp_volley": 3.0,
+        "tricks_used": 3.0
+      },
+      "personality": "balanced",
+      "profile": "beginner/balanced/tricks/heal_and_ammo",
+      "shop": "heal_and_ammo",
+      "skill": "beginner",
+      "stuck": 0,
+      "timeouts": 0,
+      "trick_uses": {
+        "Chamber Reroll": 1,
+        "Quick Load": 2
+      },
+      "tricks": true,
+      "turns": {
+        "mean": 3.0,
+        "median": 3.0,
+        "p10": 3.0,
+        "p90": 3.0,
+        "p95": 3.0
+      },
+      "win_ci95": [
+        0.0,
+        0.793456733226776
+      ],
+      "win_rate": 0.0,
+      "wins": 0
+    }
+  ],
+  "mode": "run"
+}
