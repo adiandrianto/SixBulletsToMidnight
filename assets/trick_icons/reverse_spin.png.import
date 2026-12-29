@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cvf3cw5grxcnj"
-path="res://.godot/imported/second_chance.png-ed622b80c4c95058117df5c14c6bb17f.ctex"
+uid="uid://jo5qcjhc6sky"
+path="res://.godot/imported/reverse_spin.png-d90c17931fd4ee7ac93428a6a3ec28af.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/trick_icons/second_chance.png"
-dest_files=["res://.godot/imported/second_chance.png-ed622b80c4c95058117df5c14c6bb17f.ctex"]
+source_file="res://assets/trick_icons/reverse_spin.png"
+dest_files=["res://.godot/imported/reverse_spin.png-d90c17931fd4ee7ac93428a6a3ec28af.ctex"]
 
 [params]
 

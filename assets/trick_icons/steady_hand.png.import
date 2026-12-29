@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btk4davj1464"
-path="res://.godot/imported/empty_2.png-e5ff05780a6733c0eef5c55bdae7788f.ctex"
+uid="uid://criuhp2s6e6dh"
+path="res://.godot/imported/steady_hand.png-1162f64aa628644dfd0ea8cb378ad862.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/trick_icons/empty_2.png"
-dest_files=["res://.godot/imported/empty_2.png-e5ff05780a6733c0eef5c55bdae7788f.ctex"]
+source_file="res://assets/trick_icons/steady_hand.png"
+dest_files=["res://.godot/imported/steady_hand.png-1162f64aa628644dfd0ea8cb378ad862.ctex"]
 
 [params]
 

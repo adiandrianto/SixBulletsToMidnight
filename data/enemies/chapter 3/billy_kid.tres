@@ -29,6 +29,6 @@ tier = 1
 required_bounty_wins = 2
 title = "Billy Kid"
 description = "Blocks and heals between shots."
-max_hp = 56
+max_hp = 64
 bounty = 100
 actions = Array[ExtResource("1_yf4bv")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])

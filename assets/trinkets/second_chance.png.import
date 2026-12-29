@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://co6qeq1a8glx4"
-path="res://.godot/imported/second_chance.svg-19b365a9b62ed37ef4c3e4282247dee4.ctex"
+path="res://.godot/imported/second_chance.png-66b1172a96dd63db6ca9fa06ef905e42.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/trinkets/second_chance.svg"
-dest_files=["res://.godot/imported/second_chance.svg-19b365a9b62ed37ef4c3e4282247dee4.ctex"]
+source_file="res://assets/trinkets/second_chance.png"
+dest_files=["res://.godot/imported/second_chance.png-66b1172a96dd63db6ca9fa06ef905e42.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

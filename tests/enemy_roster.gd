@@ -69,7 +69,7 @@ func exercise() -> void:
 				d.fire_next_shot()
 			d.finish_shot_sequence(true)
 			if contract.id == &"duelist" and i == 0:
-				check(d.hp == hp_before - 4 and d.enemy_hp == definition.max_hp - 1, "Duelist blocks five of six damage and retaliates once")
+				check(d.hp == hp_before - 4 and d.enemy_hp == definition.max_hp, "Duelist blocks all four damage and retaliates once")
 			else:
 				check(d.hp == hp_before, "Offense waits for full volley")
 			d.resolve_enemy_turn(true)

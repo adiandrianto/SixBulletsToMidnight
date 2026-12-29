@@ -38,7 +38,7 @@ func run() -> void:
 	var saved_deadeye: int = deadeye.source.amount
 	check(deadeye.sequence_text == "F → A → A" and deadeye.effect_text == "+%d damage" % saved_deadeye, "Deadeye shown as F → A → A, +%d damage" % saved_deadeye)
 	var breath = entry(lab, "Breath Hold")
-	check(breath and breath.sequence_text == "E → A" and breath.effect_text == "+final shot damage", "Breath Hold appears in the Lab with E and the existing final shot reward")
+	check(breath and breath.sequence_text == "E → A" and breath.effect_text == "+50% final shot damage", "Breath Hold appears in the Lab with E and the existing final shot reward")
 	var empty_sequence := ComboText.parse_sequence("EMPTY -> ATTACK")
 	for removed_pattern in ["XX", "XXY", "XYZ"]:
 		check(not ComboText.parse_sequence(removed_pattern).ok, "Lab rejects removed placeholder pattern " + removed_pattern)
@@ -53,9 +53,9 @@ func run() -> void:
 		check(parsed.ok and parsed.reward == combo.reward and parsed.amount == combo.amount
 			and parsed.bonus_block == 1 and parsed.bonus_tp == 1, "Lab round-trips the status reward and bonuses")
 		status_effects.apply(status_duel, combo, ShotRecord.new(), null)
-	check(status_duel.foe_status.poison == 4 and status_duel.foe_status.burn == 4,
+	check(status_duel.foe_status.poison == 3 and status_duel.foe_status.burn == 3,
 		"Status combo rewards apply stacks directly to the target")
-	check(status_duel.player_status.counter == 6, "Riposte grants Counter to the player")
+	check(status_duel.player_status.counter == 4, "Riposte grants Counter to the player")
 	status_duel.free()
 	var chain := load("uid://c8kpbgdmseh6r") as ComboDefinition  # res://data/combos/SSS.tres
 	var percentage_repeat := ComboText.parse_effect(ComboText.effect_of(chain))

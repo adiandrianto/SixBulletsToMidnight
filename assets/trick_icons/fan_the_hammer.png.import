@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5sapo60cwpld"
-path="res://.godot/imported/quickdraw_cylinder.svg-4bd44992e63226603fcb5ca80e95c4f4.ctex"
+uid="uid://d2ytb3ant7jb1"
+path="res://.godot/imported/fan_the_hammer.png-2c220266a2bf326e21353dc482610e08.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/revolver/quickdraw_cylinder.svg"
-dest_files=["res://.godot/imported/quickdraw_cylinder.svg-4bd44992e63226603fcb5ca80e95c4f4.ctex"]
+source_file="res://assets/trick_icons/fan_the_hammer.png"
+dest_files=["res://.godot/imported/fan_the_hammer.png-2c220266a2bf326e21353dc482610e08.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

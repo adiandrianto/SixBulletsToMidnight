@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgh3cye07ove4"
-path="res://.godot/imported/silver_tongue.png-9a0a903313e715612e79f79613cbdf04.ctex"
+uid="uid://ypfjj05dl6fx"
+path="res://.godot/imported/coin.png-7f61dfc1f21dd871b3e0bb247302ac80.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/trinkets/silver_tongue.png"
-dest_files=["res://.godot/imported/silver_tongue.png-9a0a903313e715612e79f79613cbdf04.ctex"]
+source_file="res://assets/trinkets/coin.png"
+dest_files=["res://.godot/imported/coin.png-7f61dfc1f21dd871b3e0bb247302ac80.ctex"]
 
 [params]
 

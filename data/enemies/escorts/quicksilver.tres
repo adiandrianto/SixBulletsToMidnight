@@ -35,5 +35,5 @@ tier = 1
 required_bounty_wins = 3
 title = "Quicksilver"
 description = "Silver Tongue's twin. Lets his brother talk and shoots first."
-max_hp = 22
+max_hp = 25
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])

@@ -173,6 +173,15 @@ func _ready() -> void:
 	snapshot.campaign.chapter_checkpoint = snapshot.campaign.checkpoint.duplicate(true)
 	var storage := SaveManager.new(fixture.path)
 	check(storage.save_campaign(snapshot) == OK, "Write legacy trinket fixture")
+	var current := storage.read_campaign(fixture.path)
+	check(current.profile.discovered_combo_ids == PackedStringArray(["AA", "PP", "BB", "AAA"]), "Current saves keep two-round combo discoveries")
+	check(current.campaign.chapter_checkpoint.combos.get("PP") == 2, "Current saves keep two-round combo totals")
+	# The same save written by an older build, where those IDs meant removed combos.
+	var fields: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(fixture.path))
+	fields.save_version = 9
+	var legacy := FileAccess.open(fixture.path, FileAccess.WRITE)
+	legacy.store_string(JSON.stringify(fields))
+	legacy.close()
 	var migrated := storage.read_campaign(fixture.path)
 	check(migrated.profile.discovered_combo_ids == PackedStringArray(["FPP", "FBB", "AAA"]), "Keep status combo discoveries")
 	check(migrated.campaign.chapter_checkpoint.combos == {"FPP": 2}, "Update saved combo totals")

@@ -9,5 +9,5 @@ title = "Catch Your Breath"
 pattern = Array[int]([6, 2, 2])
 priority = 300
 reward = 5
-amount = 5
-description = "Restore 5 HP and clear all negative statuses."
+amount = 3
+description = "Restore 3 HP and clear all negative statuses."

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ComboDefinition" format=3]
+
+[ext_resource type="Script" uid="uid://wui3auspnknp" path="res://data/combo_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"BB"
+title = "Kindle"
+pattern = Array[int]([8, 8])
+priority = 200
+reward = 12
+amount = 2
+description = "Apply 2 Burn."

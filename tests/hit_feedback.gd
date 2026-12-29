@@ -96,16 +96,16 @@ func run() -> void:
 	for index in 3:
 		d.fire_next_shot()
 		number = screen.damage_numbers.back()
-		# The active AAA combo resolves on the third shot.
-		var tier := 2 if index == 2 else 0
+		# Double Tap resolves on the second shot, Critical Shot on the third.
+		var tier := index
 		check(number.get_theme_color("font_color") == screen.DAMAGE_COLORS[tier], "Attack sequence uses the matching feedback color")
 		check(number.get_theme_font_size("font_size") == screen.DAMAGE_FONT_SIZES[tier], "Immediate combo bonus uses its matching feedback size")
 		check(screen.pending_shot_damage.is_empty(), "Shot damage is presented exactly once after combo matching")
 		await create_timer(maxf(0.35, CombatMotion.length(screen.HIT_STOP_CLIPS[index]) + 0.05), true, false, true).timeout
 	screen.restart()
-	# Recovery, Guard, Attack ends with ordinary shot feedback.
+	# Guard, Recovery, Attack ends with ordinary shot feedback.
 	d.enemy_block = 0
-	var rounds := [preload("res://data/bullets/recovery.tres"), preload("res://data/bullets/guard.tres"), preload("res://data/bullets/attack.tres")]
+	var rounds := [preload("res://data/bullets/guard.tres"), preload("res://data/bullets/recovery.tres"), preload("res://data/bullets/attack.tres")]
 	for index in 3:
 		screen.debug.set_slot(d.ammo, index, rounds[index])
 	d.debug_next_chamber = 0
@@ -114,7 +114,7 @@ func run() -> void:
 	for index in 3:
 		d.fire_next_shot()
 		if index == 2:
-			check(d.best_match.combo == null, "Recovery, Guard, Attack has no combo")
+			check(d.best_match.combo == null, "Guard, Recovery, Attack has no combo")
 			number = screen.damage_numbers.back()
 			check(number.get_theme_color("font_color") == screen.DAMAGE_COLORS[0], "Ordinary shot uses base damage feedback")
 		await create_timer(1.05 if index == 2 else 0.35, true, false, true).timeout

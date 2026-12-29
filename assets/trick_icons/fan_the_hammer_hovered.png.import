@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ibe6c51kyg0w"
-path="res://.godot/imported/safety_lock.png-7769aa95abbd4a0df806a090ca2938ca.ctex"
+uid="uid://bf6xgdlgndaek"
+path="res://.godot/imported/fan_the_hammer_hovered.png-98ac6d771ec9902a80743f372d065a98.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/trick_icons/safety_lock.png"
-dest_files=["res://.godot/imported/safety_lock.png-7769aa95abbd4a0df806a090ca2938ca.ctex"]
+source_file="res://assets/trick_icons/fan_the_hammer_hovered.png"
+dest_files=["res://.godot/imported/fan_the_hammer_hovered.png-98ac6d771ec9902a80743f372d065a98.ctex"]
 
 [params]
 

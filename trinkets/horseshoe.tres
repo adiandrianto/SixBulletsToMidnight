@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="3_wu852"]
 [ext_resource type="Resource" uid="uid://c8yxjfrw7cehw" path="res://campaign/ranks/bounty_hunter.tres" id="4_e84xt"]
 [ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="5_3b45i"]
-[ext_resource type="Texture2D" uid="uid://bq8mb0myav4se" path="res://assets/trinkets/horseshoe.svg" id="icon"]
+[ext_resource type="Texture2D" uid="uid://bq8mb0myav4se" path="res://assets/trinkets/horseshoe.png" id="icon"]
 
 [sub_resource type="Resource" id="Resource_rg5c0"]
 script = ExtResource("3_wu852")

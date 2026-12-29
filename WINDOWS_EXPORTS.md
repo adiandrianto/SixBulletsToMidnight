@@ -53,7 +53,6 @@ assets/trick_icons/jam_buster.png
 assets/trick_icons/jam_buster_hovered.png
 assets/trick_icons/safety_lock.png
 assets/trinkets/golden_ace.png
-assets/trinkets/silver_tongue.png
 campaign/chapters/chapter_03.tres
 campaign/chapters/chapter_04.tres
 campaign/chapters/chapter_05.tres

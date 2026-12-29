@@ -10,8 +10,8 @@ const ALERT := Color("f35a4c")
 func _ready() -> void:
 	for panel: PanelContainer in [$LeftPanel/TurnPanel, player, $EnemyStatus]:
 		panel.draw.connect(draw_panel.bind(panel))
+		
 	header.draw.connect(draw_loadout)
-	%TrickSlots.child_entered_tree.connect(style_trick)
 	player.item_rect_changed.connect(header.queue_redraw)
 	%TrinketContainer.draw.connect(draw_trinkets)
 	%Intent.child_entered_tree.connect(style_intent)
@@ -94,18 +94,3 @@ func style_button(button: Button) -> void:
 		box.anti_aliasing = false
 		box.set_content_margin_all(2)
 		button.add_theme_stylebox_override(state, box)
-
-
-func style_trick(trick: Trick) -> void:
-	trick.draw.connect(draw_trick.bind(trick))
-
-func draw_trick(trick: Trick) -> void:
-	var edge := GOLD if not trick.has_focus() else Color.WHITE
-	var w := trick.size.x
-	trick.draw_rect(Rect2(2, 0, w - 4, 1), edge)
-	trick.draw_rect(Rect2(0, 2, 1, w - 4), edge)
-	trick.draw_rect(Rect2(2, w - 1, w - 9, 1), edge)
-	trick.draw_rect(Rect2(w - 1, 2, 1, w - 11), edge)
-	for x: float in [1.0, w - 2]:
-		trick.draw_rect(Rect2(x, 1, 1, 1), edge)
-	trick.draw_rect(Rect2(1, w - 2, 1, 1), edge)

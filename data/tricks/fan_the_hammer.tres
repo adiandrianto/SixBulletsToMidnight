@@ -1,7 +1,9 @@
 [gd_resource type="Resource" script_class="TrickDefinition" format=3 uid="uid://qd5pcq2pxjr2"]
 
 [ext_resource type="Script" uid="uid://76m27cdu5o00" path="res://data/trick_definition.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://cvf3cw5grxcnj" path="res://assets/trick_icons/second_chance.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://bf6xgdlgndaek" path="res://assets/trick_icons/fan_the_hammer_hovered.png" id="1_6b6ep"]
+[ext_resource type="Texture2D" uid="uid://d2ytb3ant7jb1" path="res://assets/trick_icons/fan_the_hammer.png" id="2_1kf4m"]
+[ext_resource type="Resource" uid="uid://dtpkpr0mb1w3v" path="res://campaign/ranks/drifter.tres" id="2_4tfxb"]
 [ext_resource type="Script" uid="uid://dd5jbr7legmvg" path="res://data/unlocks/unlock_condition.gd" id="4_4tfxb"]
 [ext_resource type="Script" uid="uid://cv2b6b5mh611p" path="res://data/unlocks/unlock_rule.gd" id="5_6b6ep"]
 
@@ -21,5 +23,6 @@ title = "Fan the Hammer"
 description = "Fire one extra shot this turn. Your block drops to 0 before enemies act."
 cost = 2
 unlock = SubResource("Resource_iunfd")
-icon = ExtResource("2")
+icon = ExtResource("2_1kf4m")
+hovered_icon = ExtResource("1_6b6ep")
 targeting_mode = 3

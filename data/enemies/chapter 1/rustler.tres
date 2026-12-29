@@ -27,6 +27,6 @@ options = Array[ExtResource("action_script")]([ExtResource("block_3")])
 script = ExtResource("def_script")
 title = "Rustler"
 description = "Blocks and mixes single shots with double hits."
-max_hp = 32
+max_hp = 37
 bounty = 40
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])

@@ -55,10 +55,10 @@ func run() -> void:
 func engine_rules() -> void:
 	# Single-enemy encounters keep their legacy shape.
 	fresh([DRIFTER])
-	check(d.enemies.size() == 1 and d.enemy == DRIFTER and d.enemy_hp == 30 and d.target_index == 0, "Single enemy start")
+	check(d.enemies.size() == 1 and d.enemy == DRIFTER and d.enemy_hp == DRIFTER.max_hp and d.target_index == 0, "Single enemy start")
 	# Two enemies: independent HP and targeted damage.
 	fresh([DRIFTER, GAMBLER])
-	check(d.enemies[0].hp == 30 and d.enemies[1].hp == GAMBLER.max_hp and d.enemies[0].status != d.enemies[1].status, "Two enemies own independent state")
+	check(d.enemies[0].hp == DRIFTER.max_hp and d.enemies[1].hp == GAMBLER.max_hp and d.enemies[0].status != d.enemies[1].status, "Two enemies own independent state")
 	open_volley(1, [1, 0, 0])
 	d.fire_next_shot()
 	check(d.enemies[0].hp == 27 and d.enemies[1].hp == GAMBLER.max_hp, "Shot hits the selected enemy only")
@@ -84,7 +84,7 @@ func engine_rules() -> void:
 	open_volley(1, [DuelCatalog.BULLETS.find(DuelCatalog.bullet_by_id("4")) + 1, 0, 0])
 	d.select_enemy(1)
 	d.fire_next_shot()
-	check(d.block == block_before + 3 and d.enemies[0].hp == 30 and d.enemies[1].hp == GAMBLER.max_hp, "Self-targeted Guard ignores enemies")
+	check(d.block == block_before + 3 and d.enemies[0].hp == DRIFTER.max_hp and d.enemies[1].hp == GAMBLER.max_hp, "Self-targeted Guard ignores enemies")
 	# Lethal shot with two survivors pauses for retargeting.
 	fresh([DRIFTER, GAMBLER, RUSTLER])
 	d.enemies[0].hp = 1
@@ -161,7 +161,7 @@ func screen_rules() -> void:
 	var duel := screen.duel
 	check(screen.enemy_roster.visible and not screen.enemy_status.visible and screen.enemy_views.size() == 3, "Group shows one EnemyView per enemy")
 	var view := screen.enemy_views[2]
-	check(view.intent.items.size() > 0 and view.hp_label.text == "32/32", "Each view shows its own HP and intent")
+	check(view.intent.items.size() > 0 and view.hp_label.text == "%d/%d" % [RUSTLER.max_hp, RUSTLER.max_hp], "Each view shows its own HP and intent")
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true

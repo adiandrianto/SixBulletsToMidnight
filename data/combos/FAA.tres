@@ -9,5 +9,5 @@ title = "Deadeye"
 pattern = Array[int]([3, 0, 0])
 priority = 300
 reward = 1
-amount = 8
-description = "Deal 8 bonus damage."
+amount = 5
+description = "Deal 5 bonus damage."

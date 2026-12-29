@@ -25,7 +25,7 @@ resource_name = "Midnight"
 script = ExtResource("action_script")
 title = "Midnight"
 amount = 17
-combo_weakens = 8
+combo_weakens = 4
 
 [sub_resource type="Resource" id="Slot_2"]
 resource_name = "Slot 2"
@@ -58,7 +58,7 @@ script = ExtResource("def_script")
 tier = 2
 title = "Tobias Vane · Last Rites"
 description = "Jams a chamber, then tolls Midnight. Every combo you land weakens the blow."
-max_hp = 50
+max_hp = 57
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3"), SubResource("Slot_4")])
 fixed_order = true
 damage_bonus_percent = 35

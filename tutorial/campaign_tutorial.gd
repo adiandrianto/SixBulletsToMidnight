@@ -168,7 +168,7 @@ func _drifter_lessons() -> Array[TutorialLesson]:
 		TutorialLesson.make(&"spin", "A normal spin starts at random and fires 3 chambers clockwise. Order matters for combos. Press SPIN & FIRE.", _turn_prep.bind(1)) \
 			.pointing(func() -> Control: return combat.fire) \
 			.until(func() -> bool: return not _prep()),
-		TutorialLesson.make(&"critical_shot", "Three Attack rounds in a row trigger Critical Shot. The final shot deals triple damage. Follow the shots on the volley tracker.", func() -> bool: return combos_seen.has("Critical Shot")) \
+		TutorialLesson.make(&"critical_shot", "Two Attack rounds in a row give a small bonus. A third triggers Critical Shot: the final shot deals double damage. Follow the shots on the volley tracker.", func() -> bool: return combos_seen.has("Critical Shot")) \
 			.pointing(func() -> Control: return combat.volley_hud) \
 			.until(_next_turn) \
 			.unless(_next_turn),

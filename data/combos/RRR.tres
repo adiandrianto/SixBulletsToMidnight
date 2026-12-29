@@ -9,5 +9,5 @@ title = "Miracle Cure"
 pattern = Array[int]([2, 2, 2])
 priority = 400
 reward = 5
-amount = 6
-description = "Heal 6 HP and cleanse all negative statuses."
+amount = 4
+description = "Heal 4 HP and cleanse all negative statuses."

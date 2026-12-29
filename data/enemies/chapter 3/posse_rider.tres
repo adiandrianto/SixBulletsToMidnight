@@ -27,6 +27,6 @@ options = Array[ExtResource("action_script")]([ExtResource("attack_5x2")])
 script = ExtResource("def_script")
 title = "Posse Rider"
 description = "Blocks and mixes single shots with double hits."
-max_hp = 45
+max_hp = 52
 bounty = 80
 actions = Array[ExtResource("slot_script")]([SubResource("Slot_1"), SubResource("Slot_2"), SubResource("Slot_3")])

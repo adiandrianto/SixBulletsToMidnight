@@ -68,7 +68,7 @@ func exercise() -> void:
 	d.begin_shot_sequence()
 	d.fire_next_shot()
 	d.fire_next_shot()
-	check(d.enemy_hp == 100 - 3 - 9, "Longshot scales only the Golden shot")
+	check(d.enemy_hp == 100 - 3 - 9 - 2, "Longshot scales only the Golden shot, not Double Tap")
 	check(not d.valid_target(true, 2), "No third reserve target")
 	runs.get_parent().free()
 	# Simulate an existing campaign predating revolvers, with rank and chapter history.

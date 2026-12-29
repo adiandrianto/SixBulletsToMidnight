@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ypfjj05dl6fx"
-path="res://.godot/imported/coin.svg-6486b8efc5de7c32dcee7665582d2b42.ctex"
+uid="uid://cjmgdvv360vrl"
+path="res://.godot/imported/wild_card_hovered.png-7fd2f747957566571f6ce6ff0a5056d4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/trinkets/coin.svg"
-dest_files=["res://.godot/imported/coin.svg-6486b8efc5de7c32dcee7665582d2b42.ctex"]
+source_file="res://assets/trick_icons/wild_card_hovered.png"
+dest_files=["res://.godot/imported/wild_card_hovered.png-7fd2f747957566571f6ce6ff0a5056d4.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

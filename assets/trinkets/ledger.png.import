@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bikx45tw4wwyn"
-path="res://.godot/imported/quick_load_2.png-50b882e02723bc855582fda3ed9f15af.ctex"
+uid="uid://btcoytlcs4y8c"
+path="res://.godot/imported/ledger.png-9bc45447734965beb484567c7e0815d8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/trick_icons/quick_load_2.png"
-dest_files=["res://.godot/imported/quick_load_2.png-50b882e02723bc855582fda3ed9f15af.ctex"]
+source_file="res://assets/trinkets/ledger.png"
+dest_files=["res://.godot/imported/ledger.png-9bc45447734965beb484567c7e0815d8.ctex"]
 
 [params]
 

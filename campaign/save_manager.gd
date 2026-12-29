@@ -3,8 +3,11 @@ extends RefCounted
 
 static var DEFAULT_PATH := BuildConfig.save_path
 const COUNTERS := [&"total_attempts", &"total_victories", &"hunter_xp", &"hunter_rank", &"highest_completed_chapter", &"last_stand_personal_best", &"campaign_victories", &"last_stand_runs", &"last_stand_best_cycle"]
+## Two-round combos of older builds. Only saves before RESTORED_COMBOS_VERSION
+## drop or rename them: the current two-round combos use these IDs again.
 const REMOVED_COMBOS := ["AA", "C15", "FF", "RR", "FA"]
 const RENAMED_COMBOS := {"PP": "FPP", "BB": "FBB"}
+const RESTORED_COMBOS_VERSION := 10
 const REMOVED_TRINKETS := ["tooth", "cylinder", "resolve"]
 const ID_LISTS := [&"unlocked_chapter_ids", &"completed_chapter_ids", &"unlocked_ammunition_ids",
 	&"unlocked_trinket_ids", &"unlocked_revolver_ids", &"unlocked_trick_ids", &"completed_onboarding_milestones",
@@ -102,7 +105,7 @@ func read_campaign(source: String) -> CampaignData:
 	for state in [result.campaign.checkpoint, result.campaign.chapter_checkpoint]:
 		if version < 10:
 			scale_saved_cash(state)
-		if state.has("combos"):
+		if state.has("combos") and version < RESTORED_COMBOS_VERSION:
 			for id in REMOVED_COMBOS:
 				state.combos.erase(id)
 			for id in RENAMED_COMBOS:
@@ -124,14 +127,15 @@ func read_campaign(source: String) -> CampaignData:
 				state.pending.item = ""
 			state.pending.options = migrate_trinkets(state.pending.options, "trinket:")
 	# Preserve discoveries when a status combo gains its Focus opener.
-	var discoveries := PackedStringArray()
-	for id in result.profile.discovered_combo_ids:
-		if id in REMOVED_COMBOS:
-			continue
-		var current: String = RENAMED_COMBOS.get(id, id)
-		if current not in discoveries:
-			discoveries.append(current)
-	result.profile.discovered_combo_ids = discoveries
+	if version < RESTORED_COMBOS_VERSION:
+		var discoveries := PackedStringArray()
+		for id in result.profile.discovered_combo_ids:
+			if id in REMOVED_COMBOS:
+				continue
+			var current: String = RENAMED_COMBOS.get(id, id)
+			if current not in discoveries:
+				discoveries.append(current)
+		result.profile.discovered_combo_ids = discoveries
 	result.profile.unlocked_trinket_ids = PackedStringArray(migrate_trinkets(result.profile.unlocked_trinket_ids))
 	if result.last_stand:
 		result.last_stand.owned_trinkets = PackedStringArray(migrate_trinkets(result.last_stand.owned_trinkets))

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdw5v3fckcksl"
-path="res://.godot/imported/trust_your_gut.png-cf6aa5b2c3d8fff820fa07efff4f08d4.ctex"
+uid="uid://bq8mb0myav4se"
+path="res://.godot/imported/horseshoe.png-d350a91e967196fde0ed55adf18eca82.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/trick_icons/trust_your_gut.png"
-dest_files=["res://.godot/imported/trust_your_gut.png-cf6aa5b2c3d8fff820fa07efff4f08d4.ctex"]
+source_file="res://assets/trinkets/horseshoe.png"
+dest_files=["res://.godot/imported/horseshoe.png-d350a91e967196fde0ed55adf18eca82.ctex"]
 
 [params]
 

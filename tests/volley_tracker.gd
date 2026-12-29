@@ -109,12 +109,12 @@ func run() -> void:
 
 	# --- AAA: Critical Shot --------------------------------
 	duel.fire_next_shot()
-	check(duel.combos.recent[1].combo == null and labels().is_empty(), "Two Attacks show no combo")
+	check(duel.combos.recent[1].combo.title == "Double Tap" and labels().size() == 1 and labels()[0] == "Double Tap +2 DMG", "Two Attacks show Double Tap")
 	check(border(1) == hud.current_border and border(0) == hud.tile_border and tile(1).get_node("GoldenFrame").visible, "Highlight moves to shot 2; golden frame stays after firing")
 	duel.fire_next_shot()
 	var triple := duel.combos.recent[2].combo
-	check(triple != null and triple.pattern.size() == 3 and labels().size() == 1 and labels()[0].begins_with(triple.title + " "), "Shot 3 appends the triple combo")
-	check(labels()[0].contains("+%d DMG" % (2 * duel.combos.recent[2].direct_damage)), "Critical-style bonus reads the resolved shot's direct damage")
+	check(triple != null and triple.pattern.size() == 3 and labels().size() == 2 and labels()[1].begins_with(triple.title + " "), "Shot 3 appends the triple combo")
+	check(labels()[1].contains("+%d DMG" % duel.combos.recent[2].direct_damage), "Critical-style bonus reads the resolved shot's direct damage")
 	check(hud.last_flash.indices == [0, 1, 2] and hud.advanced_punch > hud.basic_punch and is_equal_approx(hud.last_flash.scale, hud.advanced_punch), "Advanced combo uses the stronger punch on all contributors")
 	await process_frame
 	await process_frame
@@ -126,13 +126,13 @@ func run() -> void:
 	# --- Duplicate protection ------------------------------------------------
 	duel.combo_resolved.emit(triple)
 	screen.refresh()
-	check(labels().size() == 1, "Re-emitted or refreshed combo does not duplicate its label")
+	check(labels().size() == 2, "Re-emitted or refreshed combo does not duplicate its label")
 
 	# --- Persistence and turn reset ----------------------------------------
 	duel.finish_shot_sequence(true)
-	check(labels().size() == 1 and border(2) != hud.current_border, "Labels stay after the volley and the highlight clears")
+	check(labels().size() == 2 and border(2) != hud.current_border, "Labels stay after the volley and the highlight clears")
 	duel.resolve_enemy_turn(true)
-	check(labels().size() == 1, "Labels persist through the enemy turn")
+	check(labels().size() == 2, "Labels persist through the enemy turn")
 	duel.complete_turn(true)
 	check(labels().is_empty(), "Next player turn clears combo labels")
 	for index in 3:
@@ -165,7 +165,7 @@ func run() -> void:
 	for index in 3:
 		duel.fire_next_shot()
 		flashes.append(hud.last_flash.duplicate())
-	check(resolved_titles().size() == 1 and label_titles() == resolved_titles(), "Deadeye logs once")
+	check(resolved_titles() == PackedStringArray(["Take Aim", "Deadeye"]) and label_titles() == resolved_titles(), "Take Aim and Deadeye log once each")
 	check(flashes[2].indices == [0, 1, 2], "Deadeye flashes all three contributors")
 
 	screen.free()
