@@ -8,7 +8,6 @@ extends Control
 ## A combatant gained a status. side is &"player" or the enemy index.
 signal status_gained(side: Variant, field: StringName, amount: int)
 
-const FONT := preload("res://ui/font/static/Bitter-Black.ttf")
 const VOICES := 4
 const Sfx := preload("uid://mbu8saa7k4j3")  # res://sounds/ui_sfx.gd
 
@@ -34,8 +33,6 @@ var hurt_voiced: Dictionary[StringName, bool] = {}
 var deaths_voiced: Dictionary[int, bool] = {}
 
 func _ready() -> void:
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	z_index = 20
 	rng.randomize()
 	for i in VOICES:
 		var player := AudioStreamPlayer.new()
@@ -176,14 +173,9 @@ func _show(cue: CombatCue, text: String, centre: Vector2, targets: Array[Control
 		play_cue(cue.sound)
 	for target in targets:
 		_pulse(target, cue.color)
-	var label := Label.new()
+	var label := screen.get_node("FeedbackTemplates/Status").duplicate() as Label
 	label.text = text
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.add_theme_font_override("font", FONT)
-	label.add_theme_font_size_override("font_size", 8)
 	label.add_theme_color_override("font_color", cue.color)
-	label.add_theme_color_override("font_outline_color", Color("241b26"))
-	label.add_theme_constant_override("outline_size", 2)
 	add_child(label)
 	label.size = label.get_minimum_size()
 	# Stagger cues fired close together.

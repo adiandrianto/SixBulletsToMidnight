@@ -1,66 +1,60 @@
-extends MarginContainer
+extends PanelContainer
 
-const Hud := preload("res://ui/combat/duel_hud.gd")
 const Status := ObjectiveProgress.Status
 const Metric := BountyObjectiveData.Metric
-const COMPLETE := Color("8bd9ad")
-const FAILED := Color("ff8476")
+@export var complete_color := Color("8bd9ad")
+@export var failed_color := Color("ff8476")
 
 var state: ObjectiveProgress
-var accent := Hud.GOLD
+@export var empty_color := Color("594937")
+
+@onready var reward_label: Label = %Reward
+@onready var status_label: Label = %Status
 
 # RunManager binds the contract before the combat screen enters the tree.
 func display(progress: ObjectiveProgress) -> void:
+	await _ready()
 	state = progress
 	state.changed.connect(refresh)
-	$Content/Title.text = state.objective.title
-	$Content/Description.text = state.objective.description
+	%Title.text = state.objective.title
+	%Description.text = state.objective.description
 	refresh()
 
 func _ready() -> void:
-	$Content/Footer/Meter.draw.connect(draw_meter)
+	visible = state != null
 
 func refresh() -> void:
 	var objective := state.objective
 	var detail := "%d / %d" % [state.progress, objective.target]
 	var reward := "+$%d" % objective.bonus_money
-	accent = Hud.GOLD
+	var segment: ColorRect = %Segment
+	var accent: Color = %Category.get_theme_color("font_color")
 	match state.status:
 		Status.COMPLETE:
 			detail = "COMPLETE"
-			accent = COMPLETE
+			accent = complete_color
 		Status.FAILED:
 			detail = "FAILED"
-			accent = FAILED
+			accent = failed_color
 			reward = "$0"
 		Status.ACTIVE:
 			if objective.metric == Metric.HP_LOSS:
 				detail = "ON TRACK"
 			elif objective.metric == Metric.TURNS:
 				detail = "LAST TURN" if state.progress == objective.target else "TURN " + detail
-	$Content/Header/Reward.text = reward
-	$Content/Header/Reward.add_theme_color_override("font_color", Color("ffcc61") if state.status == Status.ACTIVE else accent)
-	$Content/Footer/Status.text = detail
-	$Content/Footer/Status.add_theme_color_override("font_color", accent)
-	$Content/Footer/Meter.queue_redraw()
-	queue_redraw()
+	reward_label.text = reward
+	reward_label.add_theme_color_override("font_color", Color("ffcc61") if state.status == Status.ACTIVE else accent)
+	status_label.text = detail
+	status_label.add_theme_color_override("font_color", accent)
 
-func _draw() -> void:
-	Hud.plate(self, Rect2(Vector2.ZERO, size), Hud.INK, accent)
-
-func draw_meter() -> void:
-	var meter: Control = $Content/Footer/Meter
-	var width := floori(meter.size.x)
-	var y := floori(meter.size.y / 2) - 2
-	var target := state.objective.target
-	if state.status != Status.ACTIVE or target == 0:
-		meter.draw_rect(Rect2(0, y + 2, width, 1), accent)
-		return
-	# For deadlines the lit segments represent playable turns, including this one.
+	var meter := segment.get_parent()
+	var active := state.status == Status.ACTIVE and objective.target > 0
+	var count := objective.target if active else 1
+	while meter.get_child_count() < count:
+		meter.add_child(segment.duplicate())
 	var filled := state.progress
-	if state.objective.metric == Metric.TURNS:
-		filled = target - maxi(state.progress - 1, 0)
-	for i in target:
-		var start := floori(float(width + 1) * i / target)
-		var end := floori(float(width + 1) * (i + 1) / target)
-		meter.draw_rect(Rect2(start, y, end - start - 1, 4), accent if i < filled else Color("594937"))
+	if objective.metric == Metric.TURNS:
+		filled = count - maxi(state.progress - 1, 0)
+	for bar: ColorRect in meter.get_children():
+		bar.visible = bar.get_index() < count
+		bar.color = accent if not active or bar.get_index() < filled else empty_color

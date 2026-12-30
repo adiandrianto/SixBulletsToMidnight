@@ -16,29 +16,25 @@ func clear_body() -> void:
 		child.queue_free()
 
 func line(value: String, heading := false) -> Label:
-	var label := Label.new()
+	var label := ($Templates/Heading if heading else $Templates/Line).duplicate() as Label
 	label.text = value
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_size_override("font_size", 13 if heading else 9)
 	body.add_child(label)
 	return label
 
 func row() -> HBoxContainer:
-	var container := HBoxContainer.new()
+	var container := $Templates/Row.duplicate() as HBoxContainer
 	body.add_child(container)
 	return container
 
 func button(parent: Container, title: String, action: Callable) -> Button:
-	var b := Button.new()
+	var b := ($Templates/Choice if parent == body else $Templates/Button).duplicate() as Button
 	b.text = title
-	if parent == body:
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.pressed.connect(action)
 	parent.add_child(b)
 	return b
 
 func choices(parent: Container, items: PackedStringArray, initial := 0) -> OptionButton:
-	var menu := OptionButton.new()
+	var menu := $Templates/Options.duplicate() as OptionButton
 	for item in items:
 		menu.add_item(item)
 	parent.add_child(menu)
@@ -46,7 +42,7 @@ func choices(parent: Container, items: PackedStringArray, initial := 0) -> Optio
 	return menu
 
 func number(parent: Container, value: int, low: int, high: int) -> SpinBox:
-	var spin := SpinBox.new()
+	var spin := $Templates/Number.duplicate() as SpinBox
 	spin.min_value = low
 	spin.max_value = high
 	spin.value = value

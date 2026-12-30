@@ -23,7 +23,7 @@ func run() -> void:
 	d.hurt(false, 1)
 	check(screen.enemy_art.texture == screen.ENEMY_HURT_TEXTURE, "Enemy damage shows hurt pose")
 	var number: Label = screen.damage_numbers.back()
-	check(number.text == "1" and number.get_theme_font("font") == screen.DAMAGE_FONT, "Damage number uses actual damage and PressStart2P")
+	check(number.text == "1" and number.get_theme_font("font") == screen.damage_templates[0].get_theme_font("font"), "Damage number uses actual damage and PressStart2P")
 	check(number.get_theme_font_size("font_size") == 8 and number.get_theme_color("font_color") == Color.WHITE, "Normal damage is small and white")
 	check(screen.enemy_hit_material.get_shader_parameter("flash_amount") == 1.0, "Enemy flashes white immediately on impact")
 	check(Engine.time_scale < 0.1, "Enemy damage starts hitstop")
@@ -98,8 +98,8 @@ func run() -> void:
 		number = screen.damage_numbers.back()
 		# Double Tap resolves on the second shot, Critical Shot on the third.
 		var tier := index
-		check(number.get_theme_color("font_color") == screen.DAMAGE_COLORS[tier], "Attack sequence uses the matching feedback color")
-		check(number.get_theme_font_size("font_size") == screen.DAMAGE_FONT_SIZES[tier], "Immediate combo bonus uses its matching feedback size")
+		check(number.get_theme_color("font_color") == screen.damage_templates[tier].get_theme_color("font_color"), "Attack sequence uses the matching feedback color")
+		check(number.get_theme_font_size("font_size") == screen.damage_templates[tier].get_theme_font_size("font_size"), "Immediate combo bonus uses its matching feedback size")
 		check(screen.pending_shot_damage.is_empty(), "Shot damage is presented exactly once after combo matching")
 		await create_timer(maxf(0.35, CombatMotion.length(screen.HIT_STOP_CLIPS[index]) + 0.05), true, false, true).timeout
 	screen.restart()
@@ -116,7 +116,7 @@ func run() -> void:
 		if index == 2:
 			check(d.best_match.combo == null, "Guard, Recovery, Attack has no combo")
 			number = screen.damage_numbers.back()
-			check(number.get_theme_color("font_color") == screen.DAMAGE_COLORS[0], "Ordinary shot uses base damage feedback")
+			check(number.get_theme_color("font_color") == screen.damage_templates[0].get_theme_color("font_color"), "Ordinary shot uses base damage feedback")
 		await create_timer(1.05 if index == 2 else 0.35, true, false, true).timeout
 	screen.restart()
 

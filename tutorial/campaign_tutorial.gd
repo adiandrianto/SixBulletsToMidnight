@@ -310,7 +310,7 @@ func reward_note(wins: int) -> void:
 
 func trick_unlock_note() -> void:
 	detach()
-	_note(&"trick_unlock", "New Trick unlocked! Open Loadout > Tricks to swap abilities. Quick Load always stays equipped.")
+	_note(&"trick_unlock", "New Trick unlocked! Open Loadout > Tricks to swap any equipped Trick.")
 
 
 ## The Doctor's help after several defeats. Shown even with the tutorial skipped.

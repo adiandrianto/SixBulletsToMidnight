@@ -76,6 +76,7 @@ func exercise_shop() -> void:
 
 	# Select and deselect.
 	var common := item_for(shop, stock[0])
+	check(common.button.tooltip_text == common.title() and common.tag.text == "$%d" % common.price, "Price stays on the tag and out of the tooltip")
 	common.button.pressed.emit()
 	check(common.selected and shop.total() == stock[0].price and shop.get_node("%Count").text == "1 item selected", "Click selects an item")
 	check(shop.buy.disabled and shop.buy.text == "Not enough money" and shop.get_node("%After").text.begins_with("Need $"), "Can't buy what you can't afford")

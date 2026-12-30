@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/enemy_intent_display.tscn" id="base"]
+
+[sub_resource type="StyleBoxFlat" id="Attack"]
+content_margin_left = 3.0
+content_margin_right = 3.0
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.090196, 0.039216, 0.039216, 1.0)
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0.952941, 0.352941, 0.298039, 1.0)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="Block"]
+content_margin_left = 3.0
+content_margin_right = 3.0
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.090196, 0.039216, 0.039216, 1.0)
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0.6, 0.792157, 0.894118, 1.0)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+anti_aliasing = false
+
+[node name="IntentBadge" instance=ExtResource("base")]
+theme_override_styles/panel = SubResource("Attack")
+block_style = SubResource("Block")
+
+[node name="Icon" parent="Content/Value" index="0"]
+custom_minimum_size = Vector2(15, 15)
+
+[node name="Action" parent="Content/Value" index="1"]
+visible = true
+text = "ATTACK"
+
+[node name="Amount" parent="Content/Value" index="2"]
+theme_override_colors/font_color = Color(1, 0.941, 0.831, 1)
+theme_override_font_sizes/font_size = 10
+text = "5"
+
+[node name="TipAnchor" type="Control" parent="."]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="Tip" type="Polygon2D" parent="TipAnchor"]
+position = Vector2(0, 3)
+polygon = PackedVector2Array(-7, 0, 7, 0, 0, 7)
+color = Color(0.95, 0.35, 0.30, 1)

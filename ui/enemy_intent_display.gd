@@ -1,6 +1,8 @@
 class_name EnemyIntentDisplay
 extends PanelContainer
 
+@export var block_style: StyleBoxFlat
+@onready var default_style := get_theme_stylebox("panel")
 @export var style: EnemyIntentStyle = EnemyIntentStyle.new()
 @export_range(0.0, 1.0) var feedback_seconds := CombatMotion.length(&"intent_pulse")
 @onready var icon: TextureRect = $Content/Value/Icon
@@ -19,6 +21,10 @@ func _ready() -> void:
 
 func display(item: EnemyIntentData) -> void:
 	data = item
+	if block_style:
+		var panel := block_style if item.category == EnemyIntentData.Category.BLOCK else default_style
+		add_theme_stylebox_override("panel", panel)
+		$TipAnchor/Tip.color = panel.border_color
 	icon.texture = style.icons.get(item.category, style.fallback_icon)
 
 	value.text = item.value_text()

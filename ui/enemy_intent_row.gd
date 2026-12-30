@@ -1,8 +1,9 @@
 class_name EnemyIntentRow
 extends HBoxContainer
 
-const DISPLAY := preload("uid://1vjhlmkltv5e")  # res://ui/enemy_intent_display.tscn
+@export var display_scene: PackedScene = preload("uid://1vjhlmkltv5e")  # res://ui/enemy_intent_display.tscn
 @export var style: EnemyIntentStyle = EnemyIntentStyle.new()
+@onready var primary: EnemyIntentDisplay = get_node_or_null("PrimaryIntent")
 var duel: Duel
 var items: Dictionary[StringName, EnemyIntentDisplay] = {}
 # -1 follows the duel focus; otherwise always describes this roster index.
@@ -15,6 +16,8 @@ func bind_duel(value: Duel) -> void:
 		duel.damage_resolved.disconnect(on_damage)
 		duel.enemy_action_resolved.disconnect(on_execution)
 	duel = value
+	if not duel:
+		return
 	duel.changed.connect(refresh)
 	duel.damage_resolved.connect(on_damage)
 	duel.enemy_action_resolved.connect(on_execution)
@@ -36,22 +39,25 @@ func refresh() -> void:
 	for entry in entries:
 		keep.append(entry.key)
 		if not items.has(entry.key):
-			var display := DISPLAY.instantiate() as EnemyIntentDisplay
+			var display := primary if primary and entry.key == &"primary" else display_scene.instantiate() as EnemyIntentDisplay
 			display.style = style
-			add_child(display)
-			if show_action_names:
-				display.icon.custom_minimum_size = Vector2(15, 15)
-				display.value.add_theme_font_size_override("font_size", 10)
-				display.value.add_theme_color_override("font_color", Color("fff0d4"))
+			if display != primary:
+				add_child(display)
 			items[entry.key] = display
+		items[entry.key].show()
 		items[entry.key].display(entry)
 		# Keep stacked effects clear of the enemy health panel.
 		items[entry.key].action.visible = show_action_names and entries.size() == 1
+		if items[entry.key].block_style:
+			items[entry.key].get_node("TipAnchor").visible = entries.size() == 1
+	if primary:
+		primary.visible = &"primary" in keep
 	for key in items.keys():
 		if key not in keep:
 			var display := items[key]
-			remove_child(display)
-			display.queue_free()
+			if display != primary:
+				remove_child(display)
+				display.queue_free()
 			items.erase(key)
 
 func on_damage(_player: bool, _absorbed: int, _loss: int) -> void:

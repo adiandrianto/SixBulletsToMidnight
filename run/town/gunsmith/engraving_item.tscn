@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/engraving_tools.png" id="tools"]
+
+[sub_resource type="StyleBoxFlat" id="Idle"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_color = Color(0.91, 0.76, 0.48, 0)
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+bg_color = Color(1, 1, 1, 0.06)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_color = Color(0.91, 0.76, 0.48, 0.35)
+
+[sub_resource type="StyleBoxFlat" id="Selected"]
+bg_color = Color(0.91, 0.76, 0.48, 0.14)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_color = Color(0.91, 0.76, 0.48, 1)
+
+[sub_resource type="StyleBoxFlat" id="Price"]
+content_margin_left = 3.0
+content_margin_right = 3.0
+bg_color = Color(0.85, 0.8, 0.69, 1)
+
+[node name="Engraving" type="VBoxContainer"]
+custom_minimum_size = Vector2(52, 0)
+theme_override_constants/separation = 0
+
+[node name="Engrave" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 31)
+layout_mode = 2
+focus_mode = 2
+texture_filter = 2
+tooltip_text = "Engrave a round"
+icon = ExtResource("tools")
+icon_alignment = 1
+expand_icon = true
+theme_override_styles/normal = SubResource("Idle")
+theme_override_styles/hover = SubResource("Hover")
+theme_override_styles/focus = SubResource("Hover")
+theme_override_styles/pressed = SubResource("Selected")
+theme_override_styles/hover_pressed = SubResource("Selected")
+theme_override_styles/disabled = SubResource("Idle")
+
+[node name="Plank" type="Control" parent="."]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Tag" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("Price")
+theme_override_colors/font_color = Color(0.17, 0.13, 0.10, 1)
+text = "$450"
+horizontal_alignment = 1

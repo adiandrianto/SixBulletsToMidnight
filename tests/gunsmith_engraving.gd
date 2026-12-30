@@ -34,7 +34,10 @@ func run() -> void:
 	data.money = price * 3
 	shop.refresh()
 	# Through the screen, as a player does it.
-	check(not shop.engrave.disabled and "$450" in shop.engrave.text, "The service shows its price")
+	check(not shop.engrave.disabled and shop.engrave.text.is_empty() and shop.engraving_tag.text == "$%d" % data.economy.engraving_price, "The service shows its price")
+	shop.engrave.mouse_entered.emit()
+	check(shop.get_node("%Trinkets").is_ancestor_of(shop.engrave) and shop.engrave.icon != null, "Engraving icon shares the trinket shelf")
+	check(shop.get_node("%DetailArt").texture == shop.engrave.icon and "$" not in shop.engrave.tooltip_text, "Engraving preview leaves price on tag")
 	shop.engrave.pressed.emit()
 	check(shop.bench.visible and shop.bench.confirm.disabled, "The bench opens with nothing chosen")
 	var shown := shop.bench.get_node("%Cards").get_child_count()

@@ -298,7 +298,7 @@ func contextual_hints() -> void:
 	await get_tree().process_frame
 	check(guide.current != null and guide.current.id == &"available", "Unavailable ammunition does not stall an independent lesson")
 	guide.trick_unlock_note()
-	check(guide.prompt.visible and "Quick Load" in guide.prompt_text.text, "First unlock explains the fixed slot")
+	check(guide.prompt.visible and "swap any equipped Trick" in guide.prompt_text.text, "First unlock explains swaps")
 	guide.continue_button.pressed.emit()
 	guide.trick_unlock_note()
 	check(not guide.prompt.visible, "Unlock note appears once")

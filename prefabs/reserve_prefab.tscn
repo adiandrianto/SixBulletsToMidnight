@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ckx11l15fv85a"]
 
+[ext_resource type="PackedScene" path="res://ui/wild_marker.tscn" id="wild"]
 [ext_resource type="Texture2D" uid="uid://ep2shcr2rgum" path="res://assets/bullets_side/bullet_attack_side.png" id="1_67py8"]
 [ext_resource type="FontFile" uid="uid://dh2ecxp0pmrrd" path="res://ui/font/static/Bitter-Bold.ttf" id="5_ffll6"]
 [ext_resource type="Shader" uid="uid://dhpd4s1dru4wa" path="res://prefabs/reserve_hover_outline.gdshader" id="outline"]
@@ -141,3 +142,7 @@ text = "3"
 label_settings = SubResource("LabelSettings_eafik")
 horizontal_alignment = 1
 vertical_alignment = 2
+
+[node name="WildMarker" parent="." instance=ExtResource("wild")]
+visible = false
+layout_mode = 1

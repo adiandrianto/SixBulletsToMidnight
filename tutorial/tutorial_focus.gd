@@ -23,10 +23,7 @@ func target_rect() -> Rect2:
 	var bounds := Rect2(Vector2.ZERO, target.size)
 	if target is RevolverWheel:
 		var wheel := target as RevolverWheel
-		var radius := wheel.cylinder_radius + wheel.rim_width * 0.5
-		bounds = Rect2(-Vector2.ONE * radius, Vector2.ONE * radius * 2.0)
-		for chamber in wheel.get_chambers():
-			bounds = bounds.merge(chamber.get_rect())
+		bounds = wheel.focus_bounds()
 	var transform_to_local := get_global_transform_with_canvas().affine_inverse() * target.get_global_transform_with_canvas()
 	return transform_to_local * bounds
 

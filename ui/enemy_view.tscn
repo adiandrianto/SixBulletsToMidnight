@@ -9,6 +9,9 @@
 [ext_resource type="Script" uid="uid://b0uon62v3ppxm" path="res://ui/status_effects_label.gd" id="effects_label"]
 [ext_resource type="Texture2D" uid="uid://bdcqa483pg46r" path="res://assets/bullets_topdown/poison_topdown_2.png" id="poison_icon"]
 
+[ext_resource type="Script" path="res://ui/health_trail.gd" id="trail"]
+[ext_resource type="Script" path="res://ui/defeated_mark.gd" id="mark"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gnmpg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_djdeo"]
@@ -107,6 +110,47 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_bd7en")
 value = 67.5
 show_percentage = false
 
+[node name="Trail" type="Control" parent="VBoxContainer/PanelContainer/MarginContainer/Rows/HBoxContainer/Bar"]
+layout_mode = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+script = ExtResource("trail")
+
+[node name="Loss" type="ColorRect" parent="VBoxContainer/PanelContainer/MarginContainer/Rows/HBoxContainer/Bar/Trail"]
+layout_mode = 1
+anchor_bottom = 1
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(1.0, 1.0, 1.0, 0.901961)
+
+[node name="Burn" type="ColorRect" parent="VBoxContainer/PanelContainer/MarginContainer/Rows/HBoxContainer/Bar/Trail"]
+layout_mode = 1
+anchor_bottom = 1
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(1.0, 0.607843, 0.258824, 1.0)
+
+[node name="Poison" type="ColorRect" parent="VBoxContainer/PanelContainer/MarginContainer/Rows/HBoxContainer/Bar/Trail"]
+layout_mode = 1
+anchor_bottom = 1
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.419608, 0.576471, 0.219608, 1.0)
+
 [node name="HP" type="Label" parent="VBoxContainer/PanelContainer/MarginContainer/Rows/HBoxContainer/Bar" unique_id=1675145142]
 unique_name_in_owner = true
 layout_mode = 1
@@ -176,3 +220,32 @@ horizontal_alignment = 1
 [node name="Intent" parent="VBoxContainer" unique_id=982976595 instance=ExtResource("2")]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="DefeatedMark" type="Control" parent="."]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("mark")
+
+[node name="Outline1" type="Line2D" parent="DefeatedMark"]
+points = PackedVector2Array(4,4,96,54)
+width = 6.0
+default_color = Color(0.141176, 0.019608, 0.031373, 1.0)
+
+
+[node name="Outline2" type="Line2D" parent="DefeatedMark"]
+points = PackedVector2Array(96,4,4,54)
+width = 6.0
+default_color = Color(0.141176, 0.019608, 0.031373, 1.0)
+
+
+[node name="Strike1" type="Line2D" parent="DefeatedMark"]
+points = PackedVector2Array(4,4,96,54)
+width = 4.0
+default_color = Color(0.858824, 0.098039, 0.098039, 1.0)
+
+
+[node name="Strike2" type="Line2D" parent="DefeatedMark"]
+points = PackedVector2Array(96,4,4,54)
+width = 4.0
+default_color = Color(0.858824, 0.098039, 0.098039, 1.0)

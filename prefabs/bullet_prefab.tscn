@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cdbxovovfdcep" path="res://assets/bullets_topdown/jammed_topdown.png" id="3_jam"]
 [ext_resource type="Shader" uid="uid://dhpd4s1dru4wa" path="res://prefabs/reserve_hover_outline.gdshader" id="4_outline"]
 [ext_resource type="Shader" uid="uid://dth61v8ubbqeu" path="res://prefabs/golden_chamber.gdshader" id="5_golden"]
+[ext_resource type="PackedScene" path="res://ui/wild_marker.tscn" id="wild"]
 
 [sub_resource type="Gradient" id="Gradient_a2on0"]
 interpolation_mode = 1
@@ -64,15 +65,6 @@ expand_margin_top = 1.0
 expand_margin_right = 1.0
 expand_margin_bottom = 1.0
 
-[sub_resource type="StyleBoxFlat" id="GoldenBadgeBox"]
-content_margin_left = 1.0
-content_margin_right = 1.0
-bg_color = Color(1, 0.8, 0.38, 1)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nan86"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 border_width_left = 1
@@ -86,13 +78,22 @@ corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
 corner_detail = 12
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_lhj1x"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_44ika"]
 resource_local_to_scene = true
 shader = ExtResource("4_outline")
 shader_parameter/hovered = false
 shader_parameter/art_scale = 1.0
 shader_parameter/art_center = Vector2(0.5, 0.5)
 shader_parameter/outline_color = Color(0.85098, 0.68235, 0.37255, 1)
+
+[sub_resource type="StyleBoxFlat" id="GoldenBadgeBox"]
+content_margin_left = 1.0
+content_margin_right = 1.0
+bg_color = Color(1, 0.8, 0.38, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [node name="BulletPrefab" type="TextureButton" unique_id=1477761469]
 texture_filter = 1
@@ -141,25 +142,6 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("GoldenFrame")
 
-[node name="GoldenBadge" type="Label" parent="GoldenFrame" unique_id=435403031]
-modulate = Color(1, 1, 1, 0.78431374)
-z_index = 1
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -8.0
-offset_top = -5.0
-offset_right = 8.0
-offset_bottom = 5.0
-grow_horizontal = 2
-theme_override_colors/font_color = Color(0.16, 0.11, 0.05, 1)
-theme_override_font_sizes/font_size = 8
-theme_override_styles/normal = SubResource("GoldenBadgeBox")
-text = "×2"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="TargetFrame" type="Panel" parent="." unique_id=1549045642]
 visible = false
 layout_mode = 1
@@ -179,7 +161,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_nan86")
 
 [node name="BulletArt" parent="." unique_id=29428173 instance=ExtResource("2_bullet")]
 texture_filter = 1
-material = SubResource("ShaderMaterial_lhj1x")
+material = SubResource("ShaderMaterial_44ika")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -195,6 +177,10 @@ grow_vertical = 2
 mouse_filter = 1
 def = ExtResource("3_3qsjt")
 limit_hover_to_parent = true
+
+[node name="WildMarker" parent="BulletArt" unique_id=804433843 instance=ExtResource("wild")]
+visible = false
+layout_mode = 1
 
 [node name="JamOverlay" type="TextureRect" parent="." unique_id=1251651297]
 visible = false
@@ -227,5 +213,25 @@ theme_override_constants/line_spacing = 0
 theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 8
 text = "Empty"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GoldenBadge" type="Label" parent="." unique_id=435403031]
+visible = false
+modulate = Color(1, 1, 1, 0.78431374)
+z_index = 1
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -5.0
+offset_top = -8.0
+offset_right = 11.0
+offset_bottom = 3.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.16, 0.11, 0.05, 1)
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("GoldenBadgeBox")
+text = "×2"
 horizontal_alignment = 1
 vertical_alignment = 1

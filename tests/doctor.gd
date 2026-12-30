@@ -27,6 +27,8 @@ func exercise_doctor() -> void:
 	town.animation.advance(1.0)
 	await get_tree().process_frame
 	var cards := doctor.get_node("%TreatmentList").get_children()
+	for card in cards:
+		check(card.get_node("%ServiceIcon").texture != null, "Treatment has an icon")
 	check(cards.size() == 3 and cards[0].get_node("%MoneyLabel").text == "$ %d" % Doctor.TREATMENTS[0].price, "treatment cards show Money prices")
 	check(Doctor.TREATMENTS.map(func(t: TreatmentData): return t.price) == [50, 100, 200], "Doctor prices")
 	var budget := Doctor.TREATMENTS[0].price + Doctor.TREATMENTS[1].price

@@ -2,18 +2,19 @@
 
 [ext_resource type="Script" uid="uid://byx51kasqwy77" path="res://run/town/doctor/doctor.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://dgpkr8u3el8dd" path="res://assets/BG/hub_doctor.png" id="1_pifqt"]
-[ext_resource type="Texture2D" uid="uid://itcubd6sgn42" path="res://assets/frame_ninepatch_2.png" id="3_pifqt"]
 [ext_resource type="Theme" uid="uid://ctdwby4cs3rwd" path="res://ui/styles/frontier_theme.tres" id="4_neawk"]
+[ext_resource type="Resource" uid="uid://baihno30ymmh8" path="res://run/town/doctor/bandage.tres" id="bandage"]
+[ext_resource type="Texture2D" uid="uid://qjgcwvce5tqc" path="res://assets/icons/doctor_bandage.png" id="BandageIcon"]
+[ext_resource type="PackedScene" uid="uid://dmx6b0yjo1ck" path="res://run/town/doctor/treatment_card.tscn" id="card"]
+[ext_resource type="Texture2D" uid="uid://da6vd14s01tw3" path="res://assets/icons/doctor_full_heal.png" id="FullRecoveryIcon"]
+[ext_resource type="Resource" uid="uid://bhmiteup588mf" path="res://run/town/doctor/full_recovery.tres" id="full_recovery"]
+[ext_resource type="Resource" uid="uid://c53naef13bw76" path="res://run/town/doctor/treatment.tres" id="treatment"]
+[ext_resource type="Texture2D" uid="uid://l1bkvy018yg8" path="res://assets/icons/doctor_treatment.png" id="TreatmentIcon"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4idc8"]
 texture = ExtResource("1_pifqt")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gnmpg"]
-texture = ExtResource("3_pifqt")
-texture_margin_left = 4.0
-texture_margin_top = 4.0
-texture_margin_right = 4.0
-texture_margin_bottom = 4.0
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2guok"]
 
 [node name="Doctor" type="PanelContainer" unique_id=563950229]
 custom_minimum_size = Vector2(480, 270)
@@ -31,13 +32,13 @@ size_flags_horizontal = 3
 
 [node name="MarginContainer" type="MarginContainer" parent="HBoxContainer" unique_id=1276549261]
 layout_mode = 2
-theme_override_constants/margin_top = 32
+theme_override_constants/margin_top = 46
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 64
 
 [node name="PanelContainer" type="PanelContainer" parent="HBoxContainer/MarginContainer" unique_id=318199569]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_gnmpg")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_2guok")
 
 [node name="Services" type="VBoxContainer" parent="HBoxContainer/MarginContainer/PanelContainer" unique_id=1789811889]
 layout_mode = 2
@@ -49,7 +50,49 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("4_neawk")
-theme_override_constants/separation = 8
+theme_override_constants/separation = 2
+
+[node name="Bandage" parent="HBoxContainer/MarginContainer/PanelContainer/Services/TreatmentList" unique_id=782917511 instance=ExtResource("card")]
+layout_mode = 2
+treatment = ExtResource("bandage")
+
+[node name="ServiceIcon" parent="HBoxContainer/MarginContainer/PanelContainer/Services/TreatmentList/Bandage/MarginContainer/HBoxContainer2" parent_id_path=PackedInt32Array(782917511, 509047196) index="0" unique_id=650675815]
+texture = ExtResource("BandageIcon")
+
+[node name="MoneyLabel" parent="HBoxContainer/MarginContainer/PanelContainer/Services/TreatmentList/Bandage/MarginContainer/HBoxContainer2" parent_id_path=PackedInt32Array(782917511, 509047196) index="3" unique_id=1210311786]
+text = "$ 50"
+
+[node name="Treatment" parent="HBoxContainer/MarginContainer/PanelContainer/Services/TreatmentList" unique_id=910556117 instance=ExtResource("card")]
+layout_mode = 2
+treatment = ExtResource("treatment")
+
+[node name="ServiceIcon" parent="HBoxContainer/MarginContainer/PanelContainer/Services/TreatmentList/Treatment/MarginContainer/HBoxContainer2" parent_id_path=PackedInt32Array(910556117, 509047196) index="0" unique_id=650675815]
+texture = ExtResource("TreatmentIcon")
+
+[node name="ServiceName" parent="HBoxContainer/MarginContainer/PanelContainer/Services/TreatmentList/Treatment/MarginContainer/HBoxContainer2/VBoxContainer" parent_id_path=PackedInt32Array(910556117, 1155793759) index="0" unique_id=1810357601]
+text = "Treatment"
+
+[node name="HealthDisplay" parent="HBoxContainer/MarginContainer/PanelContainer/Services/TreatmentList/Treatment/MarginContainer/HBoxContainer2/VBoxContainer" parent_id_path=PackedInt32Array(910556117, 1155793759) index="1" unique_id=1491034322]
+text = "Restore 12 HP"
+
+[node name="MoneyLabel" parent="HBoxContainer/MarginContainer/PanelContainer/Services/TreatmentList/Treatment/MarginContainer/HBoxContainer2" parent_id_path=PackedInt32Array(910556117, 509047196) index="3" unique_id=1210311786]
+text = "$ 100"
+
+[node name="FullRecovery" parent="HBoxContainer/MarginContainer/PanelContainer/Services/TreatmentList" unique_id=1189160132 instance=ExtResource("card")]
+layout_mode = 2
+treatment = ExtResource("full_recovery")
+
+[node name="ServiceIcon" parent="HBoxContainer/MarginContainer/PanelContainer/Services/TreatmentList/FullRecovery/MarginContainer/HBoxContainer2" parent_id_path=PackedInt32Array(1189160132, 509047196) index="0" unique_id=650675815]
+texture = ExtResource("FullRecoveryIcon")
+
+[node name="ServiceName" parent="HBoxContainer/MarginContainer/PanelContainer/Services/TreatmentList/FullRecovery/MarginContainer/HBoxContainer2/VBoxContainer" parent_id_path=PackedInt32Array(1189160132, 1155793759) index="0" unique_id=1810357601]
+text = "Full Recovery"
+
+[node name="HealthDisplay" parent="HBoxContainer/MarginContainer/PanelContainer/Services/TreatmentList/FullRecovery/MarginContainer/HBoxContainer2/VBoxContainer" parent_id_path=PackedInt32Array(1189160132, 1155793759) index="1" unique_id=1491034322]
+text = "Restore full HP"
+
+[node name="MoneyLabel" parent="HBoxContainer/MarginContainer/PanelContainer/Services/TreatmentList/FullRecovery/MarginContainer/HBoxContainer2" parent_id_path=PackedInt32Array(1189160132, 509047196) index="3" unique_id=1210311786]
+text = "$ 200"
 
 [node name="BuyButton" type="Button" parent="HBoxContainer/MarginContainer/PanelContainer/Services" unique_id=1903950022]
 unique_name_in_owner = true
@@ -62,3 +105,7 @@ theme_override_colors/font_hover_pressed_color = Color(1, 0.89, 0.6, 1)
 disabled = true
 text = "BUY SERVICE"
 metadata/sfx = &""
+
+[editable path="HBoxContainer/MarginContainer/PanelContainer/Services/TreatmentList/Bandage"]
+[editable path="HBoxContainer/MarginContainer/PanelContainer/Services/TreatmentList/Treatment"]
+[editable path="HBoxContainer/MarginContainer/PanelContainer/Services/TreatmentList/FullRecovery"]

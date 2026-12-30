@@ -67,14 +67,14 @@ func exercise() -> void:
 	var invalid := defaults.duplicate()
 	invalid[1] = invalid[0]
 	check(not career.save_tricks(invalid).is_empty(), "Duplicate rejected")
-	invalid = defaults.duplicate()
-	invalid[DuelCatalog.RELOAD_SLOT] = "speed_loader"
-	check(not career.save_tricks(invalid).is_empty(), "Reload cannot be replaced")
 	var home := runs.current as HuntersHideout
 	home.open_module(3)
 	var editor := home.module
 	var picker := editor.get_node("%Picker")
-	check(picker.get_node("%Slots").get_child_count() == 5 and picker.get_node("%Slots").get_child(DuelCatalog.RELOAD_SLOT).disabled, "Five slots including fixed Reload")
+	check(picker.get_node("%Slots").get_child_count() == 5 and not picker.get_node("%Slots").get_child(DuelCatalog.RELOAD_SLOT).disabled, "Quick Load slot is enabled")
+	picker.choices[&"quick_load"].pressed.emit()
+	check(editor.draft[0] == "quick_load" and editor.draft[1] == defaults[0], "Swap Quick Load into another slot")
+	picker.choices[StringName(defaults[0])].pressed.emit()
 	picker.choices[&"speed_loader"].pressed.emit()
 	check(editor.draft == custom, "Replace selected slot")
 	editor.get_node("%Save").pressed.emit()

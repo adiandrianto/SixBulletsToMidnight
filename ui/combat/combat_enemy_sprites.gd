@@ -2,10 +2,9 @@ class_name CombatEnemySprites
 extends Node
 
 ## Enemy figures on the combat screen: one sprite per enemy (index 0 is the
-## scene's Enemy node, the rest are built beside it), their poses, flash
+## scene's Enemy node, the rest are the flank nodes), their poses, flash
 ## materials, status particles, defeat fades, target outline and hit-testing.
 
-const ENEMY_STATUS_PARTICLES := preload("uid://d33k16fkrpo1q")  # res://ui/combat_feedback/enemy_status_particles.tscn
 const EnemyStatusParticles := preload("uid://rc0bghcyenpa")  # res://ui/combat_feedback/enemy_status_particles.gd
 ## Template for every enemy sprite: outline settings (colour, width, softness)
 ## come from this resource; flash_amount drives hit feedback on the same material.
@@ -13,6 +12,9 @@ const ENEMY_SPRITE_MATERIAL := preload("uid://jqng0iw7lh0y")  # res://ui/styles/
 const ENEMY_HURT_TEXTURE := preload("uid://cc56amdre3go7")  # res://ui/enemy_hurt.png
 const ENEMY_SHOOT_TEXTURE := preload("uid://ck1leq51b1gje")  # res://ui/enemy_shoot.png
 
+var flank_nodes: Array[TextureRect]
+var flank_offsets: Array[Vector2]
+var base_scales: Array[Vector2]
 var screen: CombatScreen
 ## One sprite per enemy in roster order, with its rest position and material.
 var arts: Array[TextureRect] = []
@@ -42,19 +44,21 @@ func _init(owner_screen: CombatScreen) -> void:
 ## Prepares the scene's main enemy sprite. Called from the screen's _ready.
 func setup() -> void:
 	idle_texture = main_art.texture
-	hit_material = new_material()
-	main_art.material = hit_material
-	# Clicks reach the screen, which hit-tests the drawn figures (see
-	# CombatScreen._gui_input), so this sprite's transparent rect no longer
-	# hides the enemies behind it.
-	main_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rest_position = main_art.position
-	main_art.pivot_offset = main_art.size * 0.5
-	main_art.gui_input.connect(on_art_input.bind(0))
+	flank_nodes = [screen.get_node("LeftEnemy"), screen.get_node("RightEnemy")]
+	for art: TextureRect in [main_art] + flank_nodes:
+		base_scales.append(art.scale)
+		art.material = art.material.duplicate()
+		art.material.set_shader_parameter("flash_amount", 0.0)
+		art.material.set_shader_parameter("outline_width", 0.0)
+		art.gui_input.connect(on_art_input.bind(base_scales.size() - 1))
+	for art in flank_nodes:
+		flank_offsets.append(art.position - rest_position)
+	hit_material = main_art.material
 	arts = [main_art]
 	rests = [rest_position]
 	materials = [hit_material]
-	attach_particles(main_art)
+	status_particles = [main_art.get_node("Statuses")]
 	duel.changed.connect(refresh)
 
 
@@ -66,38 +70,25 @@ func build() -> void:
 	main_art.modulate = Color.WHITE
 	main_art.show()
 	for i in range(arts.size() - 1, 0, -1):
-		arts[i].free()
+		arts[i].hide()
+		status_particles[i].show_statuses(0, 0)
 	arts.resize(1)
 	rests.resize(1)
 	materials.resize(1)
 	status_particles.resize(1)
-	var flanks := mini(duel.enemies.size() - 1, screen.flank_offsets.size())
+	var flanks := mini(duel.enemies.size() - 1, flank_offsets.size())
 	# With a single flank, put the midpoint of the pair on the sight line.
 	var pair_shift := Vector2.ZERO
 	if flanks == 1:
-		pair_shift = Vector2(-screen.flank_offsets[0].x * 0.5, screen.flank_offsets[0].y)
+		pair_shift = Vector2(-flank_offsets[0].x * 0.5, flank_offsets[0].y)
 	rests[0] = rest_position + pair_shift
 	screen.get_node("Enemy2").position.x = rests[0].x
 	for slot in flanks:
-		var art := TextureRect.new()
-		art.name = "Enemy%d" % (slot + 2)
-		art.texture_filter = main_art.texture_filter
-		art.stretch_mode = main_art.stretch_mode
-		art.size = main_art.size
-		art.pivot_offset = main_art.size * 0.5
-		art.scale = Vector2.ONE * screen.flank_scale
-		art.position = rest_position + screen.flank_offsets[slot] + Vector2(pair_shift.x, 0)
-		var flash := new_material()
-		art.material = flash
-		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		screen.add_child(art)
-		# Behind the main enemy, in front of the backdrop.
-		screen.move_child(art, main_art.get_index())
-		art.gui_input.connect(on_art_input.bind(slot + 1))
+		var art := flank_nodes[slot]
 		arts.append(art)
-		rests.append(art.position)
-		materials.append(flash)
-		attach_particles(art)
+		rests.append(rest_position + flank_offsets[slot] + Vector2(pair_shift.x, 0))
+		materials.append(art.material)
+		status_particles.append(art.get_node("Statuses"))
 	for i in arts.size():
 		var definition := duel.enemies[i].definition
 		var has_art := definition.pose_idle != null or regular_poses.has(i)
@@ -105,13 +96,15 @@ func build() -> void:
 		if i == 0:
 			# The reflected silhouette belongs to the original gunslinger.
 			screen.get_node("Enemy2").visible = not has_art
+		arts[i].scale = base_scales[i]
+		arts[i].get_node("ContactShadow").visible = has_art
 		if has_art:
 			# Leave the group intent icons and counter text clear of the hats.
 			if arts.size() > 1:
-				arts[i].scale = Vector2.ONE * (0.78 if boss_art else 0.70)
-				rests[i].y = rest_position.y + (32.0 if boss_art or i > 0 else 25.0)
+				arts[i].scale = Vector2.ONE * (screen.group_boss_scale if boss_art else screen.group_figure_scale)
+				rests[i].y = rest_position.y + (screen.group_figure_drop if boss_art or i > 0 else screen.group_leader_drop)
 			else:
-				arts[i].scale = Vector2.ONE * (0.84 if boss_art else 0.73)
+				arts[i].scale = Vector2.ONE * (screen.solo_boss_scale if boss_art else screen.solo_figure_scale)
 			light_figure(i)
 		reset(i)
 		status_particles[i].align_to_sprite(arts[i].size, arts[i].texture.get_size())
@@ -120,7 +113,6 @@ func build() -> void:
 
 
 func light_figure(index: int) -> void:
-	var art := arts[index]
 	var sky := screen.get_node("Background").material as ShaderMaterial
 	var ambient := Color(0.275, 0.263, 0.247)
 	if sky and sky.get_shader_parameter("sky_color") is Color:
@@ -128,21 +120,6 @@ func light_figure(index: int) -> void:
 	materials[index].set_shader_parameter("sky_light", ambient)
 	# The backlight is near the horizon, left of centre on the night sets.
 	materials[index].set_shader_parameter("lit_side", 1.0 if rests[index].x < rest_position.x else -1.0)
-	if not art.has_node("ContactShadow"):
-		var shadow := Polygon2D.new()
-		shadow.name = "ContactShadow"
-		shadow.show_behind_parent = true
-		shadow.position = (art.size * 0.5).floor() + Vector2(0, 74)
-		shadow.color = Color(0.025, 0.02, 0.018, 0.78)
-		shadow.polygon = PackedVector2Array([Vector2(-42, 0), Vector2(-28, -3),
-			Vector2(26, -3), Vector2(42, 0), Vector2(29, 3), Vector2(-29, 3)])
-		art.add_child(shadow)
-
-
-func attach_particles(art: TextureRect) -> void:
-	var particles := ENEMY_STATUS_PARTICLES.instantiate() as EnemyStatusParticles
-	art.add_child(particles)
-	status_particles.append(particles)
 
 
 func pose(index: int, pose_name: StringName) -> Texture2D:
@@ -179,13 +156,6 @@ func refresh() -> void:
 			fade.tween_callback(art.hide)
 			fades[i] = fade
 	refresh_target_outline()
-
-
-func new_material() -> ShaderMaterial:
-	var material := ENEMY_SPRITE_MATERIAL.duplicate() as ShaderMaterial
-	material.set_shader_parameter("flash_amount", 0.0)
-	material.set_shader_parameter("outline_width", 0.0)
-	return material
 
 
 ## Outlines the selected enemy's sprite; every other sprite has none.

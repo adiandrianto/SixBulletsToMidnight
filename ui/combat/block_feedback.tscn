@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://ui/font/static/Bitter-Black.ttf" id="font"]
+[ext_resource type="Script" path="res://ui/block_feedback.gd" id="script"]
+
+[node name="BlockFeedback" type="Control"]
+mouse_filter = 2
+z_index = 20
+script = ExtResource("script")
+
+[node name="Shield" type="Node2D" parent="."]
+
+[node name="Outline" type="Line2D" parent="Shield"]
+points = PackedVector2Array(-9, -9, 0, -12, 9, -9, 8, 2, 0, 10, -8, 2, -9, -9)
+width = 2.0
+default_color = Color(0.384, 0.749, 1, 1)
+
+[node name="Caption" type="Label" parent="."]
+offset_left = -22.0
+offset_top = 16.0
+mouse_filter = 2
+z_index = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.384314, 0.74902, 1.0, 1.0)
+theme_override_colors/font_outline_color = Color(0.141176, 0.105882, 0.14902, 1.0)
+theme_override_constants/outline_size = 2
+text = "BLOCKED 4"

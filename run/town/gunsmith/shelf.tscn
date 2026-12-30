@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bfiopf4ycjq4a"]
+
+[ext_resource type="PackedScene" path="res://run/town/gunsmith/shelf_item.tscn" id="item"]
+
+[node name="Shelf" type="Control" unique_id=395984077]
+custom_minimum_size = Vector2(0, 47)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 232.0
+offset_bottom = 47.0
+mouse_filter = 2
+
+[node name="PlankGuide" type="ColorRect" parent="." unique_id=1054638177]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -4.0
+offset_top = 31.0
+offset_right = 4.0
+offset_bottom = 36.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.5411765, 0.49019608, 0.4117647, 0)
+
+[node name="Items" type="HBoxContainer" parent="." unique_id=926289525]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Item1" parent="Items" unique_id=1607237159 instance=ExtResource("item")]
+layout_mode = 2
+
+[node name="Item2" parent="Items" unique_id=2134734889 instance=ExtResource("item")]
+layout_mode = 2
+
+[node name="Item3" parent="Items" unique_id=1714477717 instance=ExtResource("item")]
+layout_mode = 2

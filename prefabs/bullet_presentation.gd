@@ -20,7 +20,7 @@ static func show_wild(art: Control, round: RoundInstance, golden := false, anima
 	var marker := art.get_node_or_null("WildMarker") as WildMarker
 	var active := round != null and round.wild_card
 	if active and not marker:
-		marker = WildMarker.new()
+		marker = preload("res://ui/wild_marker.tscn").instantiate() as WildMarker
 		art.add_child(marker)
 	if marker:
 		marker.display(active, golden, animate)

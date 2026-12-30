@@ -2,8 +2,12 @@
 
 [ext_resource type="Script" uid="uid://comipetctkpjw" path="res://run/town/gunsmith/gunsmith.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://0wc4jps2povs" path="res://assets/BG/hub_gunsmith.png" id="1_qvl16"]
-[ext_resource type="PackedScene" path="res://run/town/gunsmith/engraving_bench.tscn" id="bench"]
 [ext_resource type="FontFile" uid="uid://cgumqgeqss84w" path="res://ui/font/Rye-Regular.ttf" id="2_rye"]
+[ext_resource type="PackedScene" path="res://run/town/gunsmith/engraving_bench.tscn" id="bench"]
+[ext_resource type="PackedScene" uid="uid://bfiopf4ycjq4a" path="res://run/town/gunsmith/shelf.tscn" id="shelf"]
+
+[ext_resource type="PackedScene" path="res://run/town/gunsmith/engraving_item.tscn" id="service"]
+[ext_resource type="PackedScene" path="res://run/town/gunsmith/shelf_item.tscn" id="stock"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qeodn"]
 texture = ExtResource("1_qvl16")
@@ -17,6 +21,11 @@ border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.227, 0.192, 0.153, 1)
+
+[sub_resource type="StyleBoxFlat" id="Tip"]
+content_margin_left = 2.0
+content_margin_right = 2.0
+bg_color = Color(0.23, 0.19, 0.15, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_612qp"]
 
@@ -59,6 +68,7 @@ theme_override_styles/panel = SubResource("ArtFrame")
 unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 2
+expand_mode = 1
 stretch_mode = 5
 
 [node name="Text" type="VBoxContainer" parent="MarginContainer/HboxContainer/Details/Row" unique_id=2047639353]
@@ -80,7 +90,9 @@ text = "Pick from the shelf"
 [node name="DetailRarity" type="Label" parent="MarginContainer/HboxContainer/Details/Row/Text/Heading" unique_id=160462750]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(0.81, 0.76, 0.663, 1)
 theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = SubResource("Tip")
 text = "TIP"
 
 [node name="Spacer" type="Control" parent="MarginContainer/HboxContainer/Details/Row/Text/Heading" unique_id=2028103019]
@@ -88,7 +100,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="DetailPrice" type="Label" parent="MarginContainer/HboxContainer/Details/Row/Text/Heading" unique_id=1876204871]
+[node name="DetailStatus" type="Label" parent="MarginContainer/HboxContainer/Details/Row/Text/Heading" unique_id=1876204871]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.616, 0.569, 0.486, 1)
@@ -102,17 +114,6 @@ theme_override_colors/font_color = Color(0.81, 0.76, 0.663, 1)
 theme_override_font_sizes/font_size = 8
 text = "Click items to add them. Click again to put one back."
 autowrap_mode = 3
-
-[node name="Engrave" type="Button" parent="MarginContainer/HboxContainer/Details"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 20)
-layout_mode = 2
-tooltip_text = "Pick a round you own and raise its value by 1."
-size_flags_horizontal = 0
-size_flags_vertical = 8
-theme_type_variation = &"PrimaryButton"
-theme_override_font_sizes/font_size = 12
-text = "Engrave a round · $450"
 
 [node name="Cabinet" type="Control" parent="MarginContainer/HboxContainer" unique_id=1303731575]
 unique_name_in_owner = true
@@ -153,67 +154,73 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 8
+theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 1
+theme_override_constants/margin_bottom = 0
 
 [node name="Shelves" type="VBoxContainer" parent="MarginContainer/HboxContainer/Cabinet/Content" unique_id=846449226]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 2
+theme_override_constants/separation = -4
 
-[node name="Common" type="VBoxContainer" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves" unique_id=325020210]
+[node name="Common" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves" unique_id=325020210 instance=ExtResource("shelf")]
 unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 0
-
-[node name="Fine" type="VBoxContainer" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves" unique_id=585733817]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 0
-
-[node name="Trinkets" type="VBoxContainer" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves" unique_id=1444119325]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 0
-
-[node name="Fill" type="Control" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves" unique_id=469748815]
 layout_mode = 2
 size_flags_vertical = 3
-mouse_filter = 2
 
-[node name="Checkout" type="PanelContainer" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves" unique_id=1922289989]
+[node name="Fine" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves" unique_id=585733817 instance=ExtResource("shelf")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Trinkets" type="HBoxContainer" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves" unique_id=1444119325]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Items" type="HBoxContainer" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves/Trinkets"]
+layout_mode = 2
+
+[node name="Trinket" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves/Trinkets/Items" instance=ExtResource("stock")]
+layout_mode = 2
+
+[node name="Engraving" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves/Trinkets" instance=ExtResource("service")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Checkout" type="PanelContainer" parent="MarginContainer/HboxContainer/Cabinet/Content" unique_id=1922289989]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_styles/panel = SubResource("StyleBoxEmpty_hbkla")
 
-[node name="Row" type="HBoxContainer" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves/Checkout" unique_id=958145617]
+[node name="Row" type="HBoxContainer" parent="MarginContainer/HboxContainer/Cabinet/Content/Checkout" unique_id=958145617]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Summary" type="VBoxContainer" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves/Checkout/Row" unique_id=523946366]
+[node name="Summary" type="VBoxContainer" parent="MarginContainer/HboxContainer/Cabinet/Content/Checkout/Row" unique_id=523946366]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_override_constants/separation = 0
 
-[node name="Count" type="Label" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves/Checkout/Row/Summary" unique_id=1780944923]
+[node name="Count" type="Label" parent="MarginContainer/HboxContainer/Cabinet/Content/Checkout/Row/Summary" unique_id=1780944923]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.616, 0.569, 0.486, 1)
 theme_override_font_sizes/font_size = 8
 text = "Nothing selected"
 
-[node name="After" type="Label" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves/Checkout/Row/Summary" unique_id=1751230711]
+[node name="After" type="Label" parent="MarginContainer/HboxContainer/Cabinet/Content/Checkout/Row/Summary" unique_id=1751230711]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(0.81, 0.76, 0.663, 1)
 theme_override_font_sizes/font_size = 8
 text = "Money $0"
 
-[node name="Total" type="Label" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves/Checkout/Row" unique_id=1216563172]
+[node name="Total" type="Label" parent="MarginContainer/HboxContainer/Cabinet/Content/Checkout/Row" unique_id=1216563172]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.937, 0.882, 0.78, 1)
@@ -221,7 +228,7 @@ theme_override_fonts/font = ExtResource("2_rye")
 theme_override_font_sizes/font_size = 12
 text = "$0"
 
-[node name="Buy" type="Button" parent="MarginContainer/HboxContainer/Cabinet/Content/Shelves/Checkout/Row" unique_id=1345062622]
+[node name="Buy" type="Button" parent="MarginContainer/HboxContainer/Cabinet/Content/Checkout/Row" unique_id=1345062622]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
@@ -229,7 +236,7 @@ theme_type_variation = &"PrimaryButton"
 theme_override_font_sizes/font_size = 9
 text = "Buy selected"
 
-[node name="EngravingBench" parent="." instance=ExtResource("bench")]
+[node name="EngravingBench" parent="." unique_id=1435403282 instance=ExtResource("bench")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2

@@ -74,7 +74,7 @@ func run() -> void:
 	check(d.state == Duel.State.COMBO_RESOLUTION and d.best_match.shot.combo != null, "Animated triple applies combo rewards immediately with the final shot")
 	var red_numbers := 0
 	for number in screen.damage_numbers:
-		if number.get_theme_color("font_color") == screen.DAMAGE_COLORS[2]:
+		if number.get_theme_color("font_color") == screen.damage_templates[2].get_theme_color("font_color"):
 			red_numbers += 1
 	check(red_numbers >= 1, "Triple bonus feedback appears only at resolution")
 	check(screen.enemy_art.texture == screen.ENEMY_HURT_TEXTURE and Engine.time_scale == 0.0, "Triple hurt pose is visible during hitstop")

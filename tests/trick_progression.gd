@@ -13,12 +13,26 @@ func exercise() -> void:
 	seed_save(func(_p: HunterProfile) -> void: pass)
 	var runs := launch()
 	var career := runs.campaign
+	var home := runs.current as HuntersHideout
+	home.open_module(3)
+	var start_picker := home.module.get_node("%Picker")
+	start_picker.choices[&"quick_load"].pressed.emit()
+	home.module.get_node("%Save").pressed.emit()
+	check(on_disk().campaign.starting_loadout.get("tricks", []).find("quick_load") == 0, "Hideout saves Quick Load in slot one")
+	home.module.get_node("%Restore").pressed.emit()
+	home.module.get_node("%Save").pressed.emit()
 	runs.start_run(CH1.id)
 	var data := runs.data
 	var rewards := ["wild_card", "eject", "jam_buster", "steady_hand", "fan_the_hammer", "reverse_spin"]
 	var costs := [2, 1, 1, 4, 2, 2]
 	check(data.starting_tricks.size() == 4 and career.data.profile.unlocked_trick_ids.size() == 4, "Four starters")
-	check(data.starting_tricks[DuelCatalog.RELOAD_SLOT].kind == TrickDefinition.Kind.QUICK_LOAD, "Quick Load fixed")
+	var reordered := DuelCatalog.default_trick_ids()
+	var first := reordered[0]
+	reordered[0] = reordered[1]
+	reordered[1] = first
+	var restored := StartingLoadout.restore_tricks(reordered, career.data.profile)
+	check(restored.size() == 4 and restored[0] == data.starting_tricks[1] and restored[1] == data.starting_tricks[0], "Four-slot save preserves reordered Quick Load")
+	check(data.starting_tricks[DuelCatalog.RELOAD_SLOT].kind == TrickDefinition.Kind.QUICK_LOAD, "Quick Load default")
 	for i in rewards.size():
 		var id: String = rewards[i]
 		check(not career.collection.is_unlocked(K.TRICK, id), "Locked before chapter " + id)
@@ -48,10 +62,23 @@ func exercise() -> void:
 	page.get_node("%Tabs").current_tab = 2
 	await get_tree().process_frame
 	check(tab.get_node("%Slots").get_child_count() == 5, "Scene owns five slots")
-	check(tab.get_node("%Slots").get_child(DuelCatalog.RELOAD_SLOT).disabled, "Quick Load cannot be replaced")
+	check(not tab.get_node("%Slots").get_child(DuelCatalog.RELOAD_SLOT).disabled, "Quick Load can be replaced")
 	check(tab.choices[&"fan_the_hammer"].disabled, "Locked entry")
 	check(tab.get_node("%Available").get_child_count() == 7 and not tab.choices[&"luck_of_the_draw"].disabled, "Chapter 3 offers both rewards")
 	var entry := runs.data.starting_tricks.duplicate()
+	tab.select_slot(0)
+	tab.choose(entry[1])
+	tab.apply_choice()
+	check(runs.data.starting_tricks[0] == entry[1] and runs.data.starting_tricks[1] == entry[0], "Quick Load swaps positions")
+	tab.choose(entry[0])
+	tab.apply_choice()
+	tab.select_slot(1)
+	tab.choose(preload("res://data/tricks/eject.tres"))
+	tab.apply_choice()
+	var ids := PackedStringArray(on_disk().campaign.checkpoint.tricks)
+	check("quick_load" not in ids and StartingLoadout.restore_tricks(ids, career.data.profile) == runs.data.starting_tricks, "Restore a saved kit without Quick Load")
+	tab.choose(entry[1])
+	tab.apply_choice()
 	tab.get_node("%Slots").get_child(2).pressed.emit()
 	tab.choices[&"eject"].pressed.emit()
 	check(runs.data.starting_tricks == entry and tab.get_node("%Apply").text == "Equip in slot 3", "Preview leaves the run unchanged")

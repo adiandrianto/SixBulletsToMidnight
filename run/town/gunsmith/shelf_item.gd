@@ -7,8 +7,13 @@ signal toggled_item(item: ShelfItem)
 signal hovered(item: ShelfItem)
 
 const RARITY_THEME := preload("res://prefabs/bullet_theme.tres")
-const TRINKET_COLOR := Color(0.37, 0.48, 0.54)
-const GOLD := Color(0.91, 0.76, 0.48)
+@export var trinket_color := Color(0.37, 0.48, 0.54)
+@export_range(0.0, 1.0) var disabled_opacity := 0.45
+@export_group("Price tag")
+@export var selected_tag: StyleBox
+@export var short_tag: StyleBox
+@export var unavailable_tag: StyleBox
+@export var short_ink := Color(0.85, 0.52, 0.47)
 
 ## A round offer, or null when this is the trinket.
 var offer: AmmunitionOffer
@@ -28,13 +33,14 @@ var affordable := true
 @onready var tag: Label = %Tag
 
 
+@onready var normal_tag: StyleBox = tag.get_theme_stylebox("normal")
+@onready var normal_ink: Color = tag.get_theme_color("font_color")
+
+
 func _ready() -> void:
 	button.pressed.connect(func() -> void: toggled_item.emit(self))
 	button.mouse_entered.connect(func() -> void: hovered.emit(self))
 	button.focus_entered.connect(func() -> void: hovered.emit(self))
-	var badge := StyleBoxFlat.new()
-	badge.bg_color = GOLD
-	check_badge.add_theme_stylebox_override(&"normal", badge)
 
 
 func show_round(item: AmmunitionOffer) -> void:
@@ -71,7 +77,7 @@ func rarity_name() -> String:
 
 func rarity_color() -> Color:
 	if not offer:
-		return TRINKET_COLOR
+		return trinket_color
 	return RARITY_THEME.get_color(BulletPresentation.rarity(offer.bullet).to_lower(), &"Bullet")
 
 
@@ -81,37 +87,20 @@ func refresh() -> void:
 	if sold:
 		selected = false
 	button.disabled = sold or not (selected or available)
-	button.tooltip_text = "%s · $%d" % [title(), price]
-	button.add_theme_stylebox_override(&"normal", _frame(selected))
-	button.add_theme_stylebox_override(&"hover", _frame(selected, true))
-	button.add_theme_stylebox_override(&"pressed", _frame(selected, true))
-	button.add_theme_stylebox_override(&"focus", _frame(selected, true))
-	button.add_theme_stylebox_override(&"disabled", _frame(false))
+	button.tooltip_text = title()
+	button.set_pressed_no_signal(selected)
 	check_badge.visible = selected
 	stamp.visible = sold
-	art.self_modulate.a = 0.45 if sold or not (selected or available) else 1.0
+	art.self_modulate.a = disabled_opacity if sold or not (selected or available) else 1.0
 	tag.text = "Sold" if sold else "$%d" % price
-	var paper := Color(0.85, 0.80, 0.69)
-	var ink := Color(0.17, 0.13, 0.10)
+	var style := normal_tag
+	var ink := normal_ink
 	if selected:
-		paper = GOLD
+		style = selected_tag
 	elif not sold and not affordable:
-		paper = Color(0.23, 0.11, 0.09)
-		ink = Color(0.85, 0.52, 0.47)
+		style = short_tag
+		ink = short_ink
 	elif sold or not available:
-		paper = Color(0.35, 0.32, 0.28)
-	var box := StyleBoxFlat.new()
-	box.bg_color = paper
-	box.content_margin_left = 3
-	box.content_margin_right = 3
-	tag.add_theme_stylebox_override(&"normal", box)
+		style = unavailable_tag
+	tag.add_theme_stylebox_override(&"normal", style)
 	tag.add_theme_color_override(&"font_color", ink)
-
-
-func _frame(on: bool, hover := false) -> StyleBoxFlat:
-	var box := StyleBoxFlat.new()
-	box.bg_color = Color(GOLD, 0.14) if on else (Color(1, 1, 1, 0.06) if hover else Color(0, 0, 0, 0))
-	box.border_color = GOLD if on else Color(GOLD, 0.35 if hover else 0.0)
-	box.set_border_width_all(1)
-	box.border_width_bottom = 0
-	return box

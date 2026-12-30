@@ -102,7 +102,7 @@ func fresh_menu_and_collection() -> void:
 	var picker := home.module.get_node("%Picker")
 	var slots := picker.get_node("%Slots")
 	check(slots.get_child_count() == 5 and slots.get_child(4).disabled, "Locked fifth slot stays visible")
-	check(slots.get_child(DuelCatalog.RELOAD_SLOT).disabled, "Quick Load is fixed")
+	check(not slots.get_child(DuelCatalog.RELOAD_SLOT).disabled, "Quick Load is swappable")
 	var original := DuelCatalog.default_trick_ids()
 	picker.choices[&"speed_loader"].pressed.emit()
 	check(home.module.draft[0] == "speed_loader" and home.module.draft[3] == original[0], "Swap both slots in draft")

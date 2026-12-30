@@ -5,11 +5,7 @@ extends Node
 ## shot captions, Block shields, blood and hit-stop. Player hits queue one at a
 ## time; enemy hits always belong to the shot that just fired.
 
-const BLOCK_FEEDBACK := preload("uid://cdkriaescuxv7")
-const DAMAGE_FONT := preload("res://ui/font/static/Bitter-Black.ttf")
 const JAMMED_ICON := preload("uid://cdbxovovfdcep")  # res://ui/bullets_topdown/jammed_topdown.png
-const DAMAGE_FONT_SIZES := [8, 11, 15]
-const DAMAGE_COLORS := [Color.WHITE, Color("ffdc55"), Color("ff514d")]
 const HIT_STOP_CLIPS := [&"hit_stop_normal", &"hit_stop_combo", &"hit_stop_critical"]
 const HIT_CLIPS := [&"hit_normal", &"hit_combo", &"hit_critical"]
 const DAMAGE_CLIPS := [&"damage_normal", &"damage_combo", &"damage_critical"]
@@ -44,14 +40,11 @@ func _init(owner_screen: CombatScreen) -> void:
 	name = "HitFeedback"
 
 
-## Creates the shared effect layers. Called from the screen's _ready.
+## Binds the shared effect layers. Called from the screen's _ready.
 func setup() -> void:
-	player_block_feedback = BLOCK_FEEDBACK.new()
-	enemy_block_feedback = BLOCK_FEEDBACK.new()
-	screen.add_child(player_block_feedback)
-	screen.add_child(enemy_block_feedback)
-	blood = BloodSplatter.new()
-	screen.add_child(blood)
+	player_block_feedback = screen.get_node("PlayerBlockFeedback")
+	enemy_block_feedback = screen.get_node("EnemyBlockFeedback")
+	blood = screen.get_node("Blood")
 	capture_rest()
 
 
@@ -185,30 +178,14 @@ func enemy_take_hit(amount: int, tier: int, enemy_index := 0, shot: ShotRecord =
 
 
 func show_damage_number(amount: int, tier: int, enemy_index := 0, shot: ShotRecord = null) -> void:
-	var number := Label.new()
+	var number := screen.damage_templates[tier].duplicate() as Label
 	number.text = str(amount)
-	number.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	number.z_index = 10
-	number.add_theme_font_override("font", DAMAGE_FONT)
-	number.add_theme_font_size_override("font_size", DAMAGE_FONT_SIZES[tier])
-	number.add_theme_color_override("font_color", DAMAGE_COLORS[tier])
-	number.add_theme_color_override("font_outline_color", Color("241b26"))
-	number.add_theme_constant_override("outline_size", 2)
 	screen.add_child(number)
-	number.size = number.get_minimum_size()
+	number.reset_size()
 	number.pivot_offset = number.size * 0.5
-	var texture: Texture2D = Bullet.shot_art(shot) if shot else null
-	if texture:
-		var icon := TextureRect.new()
-		icon.name = "ImpactIcon"
-		icon.texture = texture
-		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.size = Vector2(36, 36)
-		icon.position = Vector2(-38, (number.size.y - 36) * 0.5)
-		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		number.add_child(icon)
+	var icon: TextureRect = number.get_node("ImpactIcon")
+	icon.texture = Bullet.shot_art(shot) if shot else null
+	icon.visible = icon.texture != null
 	# Alternate positions around the upper body, without consuming combat RNG.
 	var spot: Vector2 = NUMBER_SPOTS[damage_number_index % NUMBER_SPOTS.size()]
 	damage_number_index += 1
@@ -224,34 +201,13 @@ func show_damage_number(amount: int, tier: int, enemy_index := 0, shot: ShotReco
 
 ## Caption (and category icon) for a shot that dealt no damage.
 func show_shot_cue(shot: ShotRecord, caption: String) -> void:
-	var cue := Control.new()
-	cue.name = "ShotCue"
-	cue.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cue.z_index = 10
+	var cue := screen.get_node("FeedbackTemplates/ShotCue").duplicate() as HBoxContainer
+	var icon: TextureRect = cue.get_node("Icon")
+	icon.texture = JAMMED_ICON if shot.jammed else Bullet.shot_art(shot)
+	icon.visible = icon.texture != null
+	cue.get_node("Caption").text = caption
 	screen.add_child(cue)
-	var texture: Texture2D = JAMMED_ICON if shot.jammed else Bullet.shot_art(shot)
-	var icon_width := 0.0
-	if texture:
-		var icon := TextureRect.new()
-		icon.texture = texture
-		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.size = Vector2(30, 30)
-		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		cue.add_child(icon)
-		icon_width = 32.0
-	var label := Label.new()
-	label.text = caption
-	label.position = Vector2(icon_width, 10)
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.add_theme_font_override("font", DAMAGE_FONT)
-	label.add_theme_font_size_override("font_size", 8)
-	label.add_theme_color_override("font_color", Color("ffdc55"))
-	label.add_theme_color_override("font_outline_color", Color("241b26"))
-	label.add_theme_constant_override("outline_size", 2)
-	cue.add_child(label)
-	cue.size = Vector2(icon_width + label.get_minimum_size().x, 30)
+	cue.reset_size()
 	var at := sprites.point(maxi(duel.focus_index, 0), Vector2(0.5, 0.35))
 	if shot.category in [BulletDefinition.Category.GUARD, BulletDefinition.Category.RECOVERY, BulletDefinition.Category.FOCUS]:
 		at = screen.get_global_transform().affine_inverse() * (screen.player_bar.get_global_transform() * (screen.player_bar.size * 0.5))

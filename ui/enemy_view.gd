@@ -5,8 +5,6 @@ extends PanelContainer
 ## Clicking the portrait or the panel requests this enemy as the target.
 signal target_requested(index: int)
 
-const SELECTED_BORDER := Color("ffd36b")
-const IDLE_BORDER := Color("7a5a32")
 
 @onready var title: Label = %Title
 @onready var bar: ProgressBar = %Bar
@@ -20,23 +18,22 @@ const StatusEffectsLabel := preload("uid://b0uon62v3ppxm")  # res://ui/status_ef
 var duel: Duel
 var index := -1
 var shown_hp := -1
-var frame: StyleBoxFlat
 var pulse_tween: Tween
 var trail: HealthTrail
-var idle_background: Color
 ## Big red X shown over the panel once this enemy is defeated.
 var defeated_mark: DefeatedMark
-const DEFEATED_BACKGROUND := Color(0.06, 0.04, 0.05, 0.96)
 const DEFEATED_CONTENT := Color(0.32, 0.28, 0.28)
 
 func _ready() -> void:
-	#frame = (get_theme_stylebox("panel") as StyleBoxFlat).duplicate() as StyleBoxFlat
-	#add_theme_stylebox_override("panel", frame)
-	#idle_background = frame.bg_color
-	defeated_mark = DefeatedMark.new()
-	add_child(defeated_mark)
-	defeated_mark.hide()
-	trail = HealthTrail.attach(bar)
+	defeated_mark = $DefeatedMark
+	trail = bar.get_node("Trail")
+
+func unbind() -> void:
+	if duel:
+		duel.changed.disconnect(refresh)
+		intent.bind_duel(null)
+		duel = null
+		index = -1
 
 func bind(value: Duel, enemy_index: int) -> void:
 	duel = value
@@ -46,6 +43,7 @@ func bind(value: Duel, enemy_index: int) -> void:
 	duel.changed.connect(refresh)
 	shown_hp = -1
 	refresh()
+	trail.snap()
 
 func _gui_input(event: InputEvent) -> void:
 	var click := event as InputEventMouseButton
@@ -69,14 +67,6 @@ func refresh() -> void:
 	block_label.text = "%d" % foe.block if foe.block else ""
 	effects.display_enemy(foe, trail.poison)
 	marker.text = "▼ TARGET" if selected else ("CHOOSE" if duel.awaiting_target and foe.alive else "")
-	#frame.border_color = SELECTED_BORDER if selected else IDLE_BORDER
-	#var width := 2 if selected else 1
-	#frame.border_width_left = width
-	#frame.border_width_top = width
-	#frame.border_width_right = width
-	#frame.border_width_bottom = width
-	## Defeated: dark panel, dimmed contents, big red X on top.
-	#frame.bg_color = idle_background if foe.alive else DEFEATED_BACKGROUND
 	%Rows.modulate = Color.WHITE if foe.alive else DEFEATED_CONTENT
 	defeated_mark.visible = not foe.alive
 	tooltip_text = "%s · %d/%d HP%s" % [foe.definition.title, foe.hp, foe.definition.max_hp, "" if foe.alive else " · Defeated"]

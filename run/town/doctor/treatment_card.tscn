@@ -30,6 +30,8 @@ layout_mode = 2
 
 [node name="ServiceIcon" type="TextureRect" parent="MarginContainer/HBoxContainer2" unique_id=650675815]
 unique_name_in_owner = true
+visible = false
+texture_filter = 1
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 stretch_mode = 5
@@ -48,7 +50,7 @@ text = "Bandage"
 [node name="HealthDisplay" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer" unique_id=1491034322]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Fuasdn"
+text = "Restore 5 HP"
 
 [node name="Money" type="TextureRect" parent="MarginContainer/HBoxContainer2" unique_id=495822797]
 visible = false

@@ -33,8 +33,8 @@ var revolver_flash_tween: Tween
 var revolver_flash_player: AnimationPlayer
 var revolver_firing := false
 var revolver_rest_position: Vector2
-var finish_material := ShaderMaterial.new()
-var wheel_material := ShaderMaterial.new()
+var finish_material: ShaderMaterial
+var wheel_material: ShaderMaterial
 var recoil := Vector2.ZERO
 
 var duel: Duel:
@@ -51,10 +51,8 @@ func _init(owner_screen: CombatScreen) -> void:
 ## Captures the revolver's resting look. Called from the screen's _ready,
 ## which also connects the Duel signals in their presentation order.
 func setup() -> void:
-	finish_material.shader = preload("res://ui/combat/revolver_finish.gdshader")
-	screen.revolver_panel.material = finish_material
-	wheel_material.shader = preload("res://ui/combat/cylinder_glint.gdshader")
-	screen.cylinder_art.material = wheel_material
+	finish_material = screen.revolver_panel.material
+	wheel_material = screen.cylinder_art.material
 	revolver_idle_texture = screen.revolver_panel.texture
 	revolver_rest_position = screen.revolver_panel.position
 
@@ -500,7 +498,6 @@ func show_turn_banner(enemy_turn: bool) -> void:
 		label.text = "ENEMY TURN"
 	else:
 		label.text = "PLAYER TURN"
-		screen.turn_count_label.text = str(duel.turn)
 	screen.turn_label.self_modulate = Color("ff9477") if enemy_turn else Color("85d7bc")
 	screen.turn_label.modulate.a = 0.0
 	screen.turn_label.show()

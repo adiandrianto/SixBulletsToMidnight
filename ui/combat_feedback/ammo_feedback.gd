@@ -29,9 +29,7 @@ func bind(owner_screen: CombatScreen, feedback_set: AmmoFeedbackSet, cue_feedbac
 	duel = screen.duel
 	feedback = feedback_set
 	cues = cue_feedback
-	layer = FeedbackParticles.new()
-	layer.name = "AmmoParticles"
-	screen.add_child(layer)
+	layer = screen.get_node("AmmoParticles")
 	if not feedback:
 		return
 	duel.status_damage_resolved.connect(_on_status_tick)

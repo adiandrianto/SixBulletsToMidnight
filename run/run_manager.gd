@@ -22,7 +22,6 @@ const RESULT := preload("uid://btjlli41hckxj")  # res://run/run_result.tscn
 const BossUnlocks := preload("res://run/boss_unlocks.gd")
 const BOSS_BANNER := preload("res://ui/boss_unlock_banner.tscn")
 const REWARD := preload("uid://fupkhf4gspp3")  # res://run/rewards/reward_screen.tscn
-const OBJECTIVE_TRACKER := preload("uid://c7qlxnqk6hvie")  # res://objectives/objective_tracker.tscn
 const TUTORIAL := preload("res://tutorial/campaign_tutorial.tscn")
 const CHAPTER_INTRO := preload("res://campaign/story/chapter_intro_screen.tscn")
 
@@ -1186,9 +1185,7 @@ func bind_combat(screen: CombatScreen, contract: BountyData) -> void:
 	if objective:
 		data.active_objective = ObjectiveProgress.new()
 		data.active_objective.track(objective, duel)
-		var tracker := OBJECTIVE_TRACKER.instantiate()
-		screen.get_node("%ObjectiveSlot").add_child(tracker)
-		tracker.display(data.active_objective)
+		screen.get_node("%ObjectiveTracker").display(data.active_objective)
 	duel.starting_trinkets.clear()
 	duel.trinkets.equipped.assign(data.equipped_trinkets)
 	screen.combat_finished.connect(finish_combat.bind(screen), CONNECT_DEFERRED | CONNECT_ONE_SHOT)

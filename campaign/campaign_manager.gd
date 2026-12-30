@@ -104,7 +104,7 @@ func save_tricks(ids: PackedStringArray) -> String:
 	if not in_hideout or active_attempt:
 		return "Return to the Hideout to equip Tricks."
 	if StartingLoadout.resolve_tricks(ids, data.profile).is_empty():
-		return "Equip four or five distinct unlocked Tricks with Quick Load in its fixed slot."
+		return "Equip four or five distinct unlocked Tricks."
 	return _save_loadout_slot("tricks", ids)
 
 func _save_loadout_slot(slot: String, ids: PackedStringArray) -> String:

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://fbjnbp036d8v"]
 
 [ext_resource type="Script" uid="uid://dorv4q55nlhxj" path="res://ui/duel_dialog.gd" id="dialog"]
+[ext_resource type="Texture2D" uid="uid://cdbxovovfdcep" path="res://assets/bullets_topdown/jammed_topdown.png" id="jam"]
+[ext_resource type="Script" uid="uid://g5d1u8cgq6mp" path="res://ui/combo_icon_row.gd" id="pattern"]
 
 [sub_resource type="StyleBoxFlat" id="Surface"]
 bg_color = Color(0.14902, 0.16471, 0.14902, 1)
@@ -13,6 +15,9 @@ corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxLine" id="Rule"]
+color = Color(0.392, 0.325, 0.333, 1)
 
 [node name="DuelDialog" type="ColorRect" unique_id=375910084]
 z_index = 2
@@ -39,27 +44,27 @@ theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 6
 theme_override_constants/margin_bottom = 6
 
-[node name="Layout" type="VBoxContainer" parent="Panel/Margin"]
+[node name="Layout" type="VBoxContainer" parent="Panel/Margin" unique_id=1387145100]
 layout_mode = 2
 
-[node name="Header" type="HBoxContainer" parent="Panel/Margin/Layout"]
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Layout" unique_id=563192923]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 
-[node name="Heading" type="Label" parent="Panel/Margin/Layout/Header"]
+[node name="Heading" type="Label" parent="Panel/Margin/Layout/Header" unique_id=1423912400]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 13
 autowrap_mode = 3
 
-[node name="CloseButton" type="Button" parent="Panel/Margin/Layout/Header"]
+[node name="CloseButton" type="Button" parent="Panel/Margin/Layout/Header" unique_id=763586226]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(24, 22)
 layout_mode = 2
-mouse_default_cursor_shape = 2
 tooltip_text = "Close combo list"
+mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 16
 text = "×"
 
@@ -71,4 +76,91 @@ size_flags_vertical = 3
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Templates" type="VBoxContainer" parent="." unique_id=471321604]
+visible = false
+layout_mode = 0
+offset_right = 300.0
 theme_override_constants/separation = 4
+
+[node name="Heading" type="Label" parent="Templates" unique_id=1581029003]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Heading"
+autowrap_mode = 3
+
+[node name="Line" type="Label" parent="Templates" unique_id=147945649]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Description"
+autowrap_mode = 3
+
+[node name="Row" type="HBoxContainer" parent="Templates" unique_id=1337187075]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Templates" unique_id=1754755110]
+layout_mode = 2
+text = "Action"
+
+[node name="Choice" type="Button" parent="Templates" unique_id=1986951460]
+layout_mode = 2
+text = "Choice"
+autowrap_mode = 3
+
+[node name="Options" type="OptionButton" parent="Templates" unique_id=1692447196]
+layout_mode = 2
+
+[node name="Number" type="SpinBox" parent="Templates" unique_id=1814183556]
+layout_mode = 2
+
+[node name="Divider" type="HSeparator" parent="Templates" unique_id=787884934]
+layout_mode = 2
+theme_override_constants/separation = 6
+theme_override_styles/separator = SubResource("Rule")
+
+[node name="ComboLegend" type="HBoxContainer" parent="Templates" unique_id=96958276]
+layout_mode = 2
+
+[node name="EmptyIcons" type="HBoxContainer" parent="Templates/ComboLegend" unique_id=988423112]
+layout_mode = 2
+script = ExtResource("pattern")
+
+[node name="Text0" type="Label" parent="Templates/ComboLegend" unique_id=1806949386]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Empty"
+
+[node name="WildIcons" type="HBoxContainer" parent="Templates/ComboLegend" unique_id=1782641000]
+layout_mode = 2
+script = ExtResource("pattern")
+
+[node name="Text1" type="Label" parent="Templates/ComboLegend" unique_id=1365879804]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Wild"
+
+[node name="Jam" type="TextureRect" parent="Templates/ComboLegend" unique_id=294878966]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("jam")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text2" type="Label" parent="Templates/ComboLegend" unique_id=1104585559]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Jam breaks the chain"
+
+[node name="Recipe" type="HBoxContainer" parent="Templates" unique_id=1305208874]
+layout_mode = 2
+
+[node name="ComboIcons" type="HBoxContainer" parent="Templates/Recipe" unique_id=59149588]
+layout_mode = 2
+script = ExtResource("pattern")
+
+[node name="Text0" type="Label" parent="Templates/Recipe" unique_id=1711130741]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Combo"

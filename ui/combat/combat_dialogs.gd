@@ -65,49 +65,19 @@ func block_focus(control: Control) -> void:
 		blocked_focus.append(control)
 		control.focus_mode = Control.FOCUS_NONE
 
-
 func show_combo_list() -> void:
 	open("Combos · %d/%d discovered" % [screen.discovered_combo_count(), ComboResolver.ACTIVE_COMBOS.combos.size()], true)
-	var legend := dialog.row()
-	legend.name = "ComboLegend"
-	for category in [BulletDefinition.Category.MISFIRE, BulletDefinition.Category.WILD]:
-		var icon := ComboIconRow.new()
-		legend.add_child(icon)
-		icon.set_pattern([category])
-		var label := Label.new()
-		label.text = ComboIconRow.CATEGORY_NAMES[category]
-		label.add_theme_font_size_override("font_size", 9)
-		legend.add_child(label)
-	var jam := TextureRect.new()
-	jam.texture = CombatHitFeedback.JAMMED_ICON
-	jam.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	jam.custom_minimum_size = Vector2.ONE * ComboIconRow.ICON_SIZE
-	legend.add_child(jam)
-	var jam_label := Label.new()
-	jam_label.text = "Jam breaks the chain"
-	jam_label.add_theme_font_size_override("font_size", 9)
-	legend.add_child(jam_label)
-	dialog.line("Read left to right. Wild can replace a round, never an Empty.")
+
 	var combos := ComboResolver.ACTIVE_COMBOS.combos
 	for index in combos.size():
 		var combo: ComboDefinition = combos[index]
-		var title_row := dialog.row()
-		var icons := ComboIconRow.new()
-		title_row.add_child(icons)
-		icons.set_pattern(combo.pattern)
-		var title := Label.new()
-		title.text = combo.title
-		title.add_theme_font_size_override("font_size", 9)
-		title_row.add_child(title)
+		var title_row := dialog.get_node("Templates/Recipe").duplicate()
+		dialog.body.add_child(title_row)
+		title_row.get_node("ComboIcons").set_pattern(combo.pattern)
+		title_row.get_node("Text0").text = combo.title
 		dialog.line(combo.description)
 		if index < combos.size() - 1:
-			var separator := HSeparator.new()
-			var line_style := StyleBoxLine.new()
-			line_style.color = Color("#645355")
-			separator.add_theme_stylebox_override("separator", line_style)
-			separator.add_theme_constant_override("separation", 6)
-			dialog.body.add_child(separator)
-
+			dialog.body.add_child(dialog.get_node("Templates/Divider").duplicate())
 
 func show_sequence_odds() -> void:
 	open("Spin odds · six possible starts")

@@ -6,10 +6,10 @@
 [ext_resource type="Resource" path="res://data/enemy_actions/attack_4.tres" id="attack_4"]
 [ext_resource type="Resource" path="res://data/enemy_actions/attack_6.tres" id="attack_6"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="def_script"]
-[ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
-[ext_resource type="Texture2D" uid="uid://cluvmc7fgu1sj" path="res://assets/enemies/elites/quickdraw_idle.png" id="pose_idle"]
-[ext_resource type="Texture2D" uid="uid://c1nrlusgges5l" path="res://assets/enemies/elites/quickdraw_hurt.png" id="pose_hurt"]
 [ext_resource type="Texture2D" uid="uid://onlobtfy6e4v" path="res://assets/enemies/elites/quickdraw_attack.png" id="pose_attack"]
+[ext_resource type="Texture2D" uid="uid://c1nrlusgges5l" path="res://assets/enemies/elites/quickdraw_hurt.png" id="pose_hurt"]
+[ext_resource type="Texture2D" uid="uid://cluvmc7fgu1sj" path="res://assets/enemies/elites/quickdraw_idle.png" id="pose_idle"]
+[ext_resource type="Script" uid="uid://bmao2adrtpffh" path="res://data/enemy_actions/enemy_action_slot.gd" id="slot_script"]
 
 [sub_resource type="Resource" id="Slot_1"]
 resource_name = "Slot 1"

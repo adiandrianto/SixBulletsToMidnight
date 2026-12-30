@@ -13,18 +13,12 @@ signal hit_feedback_finished
 signal combat_finished(won: bool, remaining_hp: int, pouch: Array[BulletDefinition])
 
 const Sfx := preload("uid://mbu8saa7k4j3")  # res://sounds/ui_sfx.gd
-const TRICK_PREFAB := preload("uid://d5ffd3mc7w3c")  # res://prefabs/trick_prefab.tscn
 const TRINKET_PREFAB := preload("uid://c1oy03ksatflk")  # res://prefabs/trinket_prefab.tscn
-const ENEMY_VIEW := preload("uid://bae75p6owu3gy")  # res://ui/enemy_view.tscn
 const StatusEffectsLabel := preload("uid://b0uon62v3ppxm")  # res://ui/status_effects_label.gd
 const TrickFeedback := preload("uid://clloiqn1ld0po")  # res://ui/trick_round_feedback.gd
-const SCENE_TINT := preload("res://ui/scene_tint.gdshader")
 const ENEMY_HIT_FLASH := preload("uid://cl6v2i6kt8xlk")  # res://ui/enemy_hit_flash.gdshader
 ## Rounds marked by Wild Chamber.
 const WILD_TINT := BulletPresentation.WILD_TINT
-const DAMAGE_FONT := CombatHitFeedback.DAMAGE_FONT
-const DAMAGE_FONT_SIZES := CombatHitFeedback.DAMAGE_FONT_SIZES
-const DAMAGE_COLORS := CombatHitFeedback.DAMAGE_COLORS
 const HIT_STOP_CLIPS := CombatHitFeedback.HIT_STOP_CLIPS
 const HIT_CLIPS := CombatHitFeedback.HIT_CLIPS
 const DAMAGE_CLIPS := CombatHitFeedback.DAMAGE_CLIPS
@@ -50,10 +44,15 @@ var scene_tint := Color(0.5, 0.5, 0.5, 0.0)
 @export_range(0.0, 2.0, 0.05, "suffix:s") var enemy_attack_seconds := 0.50
 @export_range(0.0, 5.0, 0.1) var enemy_reload_delay := CombatMotion.length(&"enemy_reload_wait")
 @export_range(0.0, 3.0, 0.05) var turn_banner_seconds := CombatMotion.length(&"turn_banner")
-## Where extra enemies of a group stand, relative to the main enemy sprite.
-## Two enemies use the first offset; three use both.
-@export var flank_offsets: Array[Vector2] = [Vector2(-104, 14), Vector2(104, 14)]
-@export_range(0.3, 1.0, 0.05) var flank_scale := 0.8
+@export var tint_material: ShaderMaterial
+@export var solo_figure_scale := 0.73
+@export var solo_boss_scale := 0.84
+@export var group_figure_scale := 0.70
+@export var group_boss_scale := 0.78
+@export var group_leader_drop := 25.0
+@export var group_figure_drop := 32.0
+@export var crowded_objective_right := 86.0
+@onready var objective_right: float = %ObjectiveSlot.offset_right
 ## Seconds a defeated enemy's sprite takes to fade away in group fights.
 @export_range(0.0, 2.0, 0.05, "suffix:s") var defeated_fade_seconds := CombatMotion.length(&"enemy_defeat")
 ## Outline the targeted enemy in single-enemy fights too (it is always the target).
@@ -97,8 +96,9 @@ var handoff_music_to_result := false
 var practice_gate: Callable
 var run := BountyRun.new()
 var seed_source := RandomNumberGenerator.new()
-var cue_feedback: CombatCueFeedback
-var ammo_feedback: AmmoFeedback
+@onready var damage_templates: Array[Label] = [$FeedbackTemplates/Normal, $FeedbackTemplates/Combo, $FeedbackTemplates/Critical]
+@onready var cue_feedback: CombatCueFeedback = $Cues
+@onready var ammo_feedback: AmmoFeedback = $AmmoFeedback
 var player_trail: HealthTrail
 var enemy_trail: HealthTrail
 
@@ -113,6 +113,7 @@ var dialogs := CombatDialogs.new(self)
 @onready var duel: Duel = $Duel
 @onready var wheel: Control = %Wheel
 @onready var cylinder_art: Sprite2D = %CylinderArt
+@onready var default_cylinder := cylinder_art.texture
 @onready var first_shot_marker: AnimatedSprite2D = %FirstShotMarker
 @onready var revolver_panel: TextureRect = $RevolverPanel/Visual
 @onready var hud: Label = %Hud
@@ -129,7 +130,7 @@ var dialogs := CombatDialogs.new(self)
 @onready var volley_hud: VolleyHud = %VolleyHud
 @onready var combo_list_button: Button = %ComboList
 ## Pops, bursts and rings when the golden chamber fires.
-var golden_feedback: GoldenShotFeedback
+@onready var golden_feedback: GoldenShotFeedback = $GoldenShotFeedback
 @onready var hint: Label = %Hint
 @onready var banner: Label = %Banner
 @onready var pointer: Label = %Pointer
@@ -259,8 +260,7 @@ func _init() -> void:
 func apply_scene_tint() -> void:
 	var backdrop := $Background as TextureRect
 	if backdrop.material == null and scene_tint.a > 0.0:
-		backdrop.material = ShaderMaterial.new()
-		backdrop.material.shader = SCENE_TINT
+		backdrop.material = tint_material
 	var tinted: Array = enemy_sprites.materials + [backdrop.material, $CombatFog.material]
 	for item: ShaderMaterial in tinted:
 		if item:
@@ -282,13 +282,9 @@ func _ready() -> void:
 			banner.text = item.title
 		duel.log_event(item.title + " activated."))
 	hit_feedback.setup()
-	player_trail = HealthTrail.attach(player_bar)
-	enemy_trail = HealthTrail.attach(enemy_bar)
-	cue_feedback = CombatCueFeedback.new()
-	add_child(cue_feedback)
+	player_trail = player_bar.get_node("Trail")
+	enemy_trail = enemy_bar.get_node("Trail")
 	cue_feedback.bind(self, combat_cues)
-	ammo_feedback = AmmoFeedback.new()
-	add_child(ammo_feedback)
 	ammo_feedback.bind(self, ammo_feedback_set, cue_feedback)
 	enemy_sprites.setup()
 	hit_feedback.capture_rest()
@@ -319,9 +315,6 @@ func _ready() -> void:
 	duel.state_changed.connect(volley.update_attack_presentation)
 	duel.shot_selected.connect(volley.animate_spin)
 	duel.shot_resolved.connect(volley.show_shot)
-	golden_feedback = GoldenShotFeedback.new()
-	golden_feedback.name = "GoldenShotFeedback"
-	add_child(golden_feedback)
 	golden_feedback.setup(self)
 	duel.damage_resolved.connect(hit_feedback.show_damage)
 	duel.damage_resolved.connect(flash_post_fx)
@@ -375,7 +368,6 @@ func _exit_tree() -> void:
 	combo_sfx.stop()
 	reload_sfx.stop()
 
-
 ## Concurrent effects use the same library resources as the editor's AnimationPlayer.
 func create_playback(library: StringName, autoplay: StringName = &"") -> AnimationPlayer:
 	var playback := AnimationPlayer.new()
@@ -389,11 +381,8 @@ func attack_input_roots() -> Array[Control]:
 	return [
 		%Intent,
 		%RightPanel,
-		$MarginContainer/LeftPanel/TurnPanel,
-		$MarginContainer/LeftPanel/TPHBoxContainer,
-		$MarginContainer/LeftPanel/TricksPanelContainer,
-		%ReserveTitle,
-		$MarginContainer/LeftPanel/ReservePanelContainer,
+		%TurnPanel,
+		%LoadoutFrame,
 		%TrinketContainer,
 	]
 
@@ -428,7 +417,7 @@ func launch(enemy: EnemyDefinition, health: int, seed_value: int) -> void:
 	launch_group([enemy], health, seed_value)
 
 func launch_group(enemies: Array[EnemyDefinition], health: int, seed_value: int) -> void:
-	cylinder_art.texture = duel.revolver.cylinder_art if duel.revolver.cylinder_art else preload("res://assets/cylinder_only.png")
+	cylinder_art.texture = duel.revolver.cylinder_art if duel.revolver.cylinder_art else default_cylinder
 	trick_feedback.clear()
 	result_id += 1
 	tolled_turn = -1
@@ -475,14 +464,14 @@ func restart() -> void:
 ## Single-enemy fights keep the original status panel. Groups replace it with
 ## one reusable EnemyView per enemy, each clickable to choose the target.
 func build_enemy_roster() -> void:
-	for view in enemy_views:
-		# Free now so stale views stop listening to the restarted duel.
-		view.free()
+	for view: EnemyView in enemy_roster.get_children():
+		view.unbind()
+		view.hide()
 	enemy_views.clear()
 	enemy_sprites.build()
 	var group := duel.enemies.size() > 1
 	# Leave room for the leftmost target in the three-enemy roster.
-	%ObjectiveSlot.offset_right = 86 if duel.enemies.size() >= 3 else 129
+	%ObjectiveSlot.offset_right = crowded_objective_right if duel.enemies.size() >= 3 else objective_right
 	enemy_roster.visible = group
 	enemy_status.visible = not group
 	# Group fights show each intent on that enemy's own panel; the shared row
@@ -491,10 +480,11 @@ func build_enemy_roster() -> void:
 	if not group:
 		return
 	for foe in duel.enemies:
-		var view := ENEMY_VIEW.instantiate() as EnemyView
-		enemy_roster.add_child(view)
+		var view := enemy_roster.get_node("Target%d" % (foe.index + 1)) as EnemyView
+		view.show()
 		view.bind(duel, foe.index)
-		view.target_requested.connect(request_target)
+		if not view.target_requested.is_connected(request_target):
+			view.target_requested.connect(request_target)
 		enemy_views.append(view)
 	# Panels read left to right in the same order the sprites stand.
 	var order := range(enemy_views.size())
@@ -566,6 +556,7 @@ func set_chamber_bullet_outline(index: int, hovered: bool) -> void:
 # --- Display ---------------------------------------------------------------------
 
 func refresh() -> void:
+	turn_count_label.text = str(duel.turn)
 	var reloading := reload_tween != null
 	var ammo_busy := reloading or trick_feedback.playing
 	refresh_vitals()
@@ -660,9 +651,9 @@ func refresh_chambers(ammo_busy: bool) -> Dictionary:
 		var bullet_art: Bullet = b.get_node("BulletArt")
 		var jam_overlay: TextureRect = b.get_node("JamOverlay")
 		b.get_node("TargetFrame").visible = valid or chosen
-		b.get_node("GoldenFrame").visible = golden
+		#b.get_node("GoldenFrame").visible = golden
 		b.get_node("GoldenGlow").visible = golden and slot.bullet != null and not slot.jammed
-		b.get_node("GoldenFrame/GoldenBadge").text = GoldenShotFeedback.times(duel.golden_multiplier)
+		b.get_node("GoldenBadge").text = GoldenShotFeedback.times(duel.golden_multiplier)
 		bullet_art.amount_scale = duel.golden_multiplier if golden else 1.0
 		b.disabled = ammo_busy or not valid
 		caption.text = "Jammed" if slot.jammed else "Empty"
@@ -705,15 +696,11 @@ var spinning_for_life := false
 
 func show_second_chance(chamber: int, restored: int) -> void:
 	spinning_for_life = true
-	var overlay := preload("res://ui/second_chance_spin.gd").new()
 	var previous_mode := process_mode
-	overlay.process_mode = Node.PROCESS_MODE_ALWAYS
-	add_child(overlay)
 	process_mode = Node.PROCESS_MODE_DISABLED
 	if spin_seconds > 0:
 		spin_sfx.play()
-	await overlay.play(chamber, restored, 1.25 if spin_seconds > 0 else 0.0)
-	overlay.queue_free()
+	await $SecondChance.play(chamber, restored, 1.25 if spin_seconds > 0 else 0.0)
 	process_mode = previous_mode
 	spinning_for_life = false
 	refresh()
@@ -740,16 +727,14 @@ func refresh_result() -> void:
 		dialogs.show_defeat()
 
 func refresh_trinket_slots() -> void:
-	while trinket_container.get_child_count() > duel.max_trinket:
-		var extra := trinket_container.get_child(trinket_container.get_child_count() - 1)
-		trinket_container.remove_child(extra)
-		extra.queue_free()
 	while trinket_container.get_child_count() < duel.max_trinket:
 		trinket_container.add_child(TRINKET_PREFAB.instantiate())
 	%TrinketContainer.visible = duel.max_trinket > 0 and not duel.trinkets.equipped.is_empty()
 	trinket_slots.clear()
 	for child in trinket_container.get_children():
-		trinket_slots.append(child as CombatTrinket)
+		child.visible = child.get_index() < duel.max_trinket
+		if child.visible:
+			trinket_slots.append(child as CombatTrinket)
 	for index in trinket_slots.size():
 		var item: TrinketData
 		if index < duel.trinkets.equipped.size():
@@ -761,31 +746,22 @@ func refresh_tp_bars() -> void:
 
 func refresh_tricks(reloading: bool) -> void:
 	var equipped := Trick.limit_loadout(duel.tricks, duel.max_trick)
-	var rebuild := tricks.size() != equipped.size()
-	if not rebuild:
-		for i in tricks.size():
-			if tricks[i].def != equipped[i]:
-				rebuild = true
-				break
-	if rebuild:
-		for trick in tricks:
-			trick_slots.remove_child(trick)
-			trick.queue_free()
-		tricks.clear()
-		for definition in equipped:
-			var trick := TRICK_PREFAB.instantiate() as Trick
-			trick.reloading = reloading
-			trick.setup(duel, definition)
-			trick_slots.add_child(trick)
-			trick.custom_minimum_size = Vector2.ONE * (19 if equipped.size() > 4 else 23)
-			trick.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-			trick.tp_cost_label.add_theme_font_override("font", tp_bars.get_theme_font("font"))
-			trick.tp_cost_label.add_theme_font_size_override("font_size", 9)
-			tricks.append(trick)
-			dialogs.block_focus(trick)
-	for trick in tricks:
+	tricks.clear()
+	while trick_slots.get_child_count() < equipped.size():
+		trick_slots.add_child(preload("res://prefabs/trick_prefab.tscn").instantiate())
+	for trick: Trick in trick_slots.get_children():
+		var index := trick.get_index()
+		trick.visible = index < equipped.size()
+		if not trick.visible:
+			trick.disabled = true
+			continue
 		trick.reloading = reloading
-		trick.refresh()
+		if trick.duel != duel or trick.def != equipped[index]:
+			trick.setup(duel, equipped[index])
+			dialogs.block_focus(trick)
+		else:
+			trick.refresh()
+		tricks.append(trick)
 
 
 func show_trick_rounds(kind: TrickDefinition.Kind, first: int, destination: int, before: Array, after: Array) -> void:
@@ -933,56 +909,43 @@ func start_cylinder_spin() -> void:
 func equip_shooting_revolver() -> void:
 	volley.equip_shooting_revolver()
 
-
 func show_shot(shot: ShotRecord, candidate: ComboDefinition) -> void:
 	volley.show_shot(shot, candidate)
-
 
 func show_revolver_shot(misfire: bool, flash_override: Texture2D = null) -> void:
 	volley.show_revolver_shot(misfire, flash_override)
 
-
 func reset_revolver() -> void:
 	volley.reset_revolver()
-
 
 func set_attack_presentation(active: bool, immediate := false) -> void:
 	volley.set_attack_presentation(active, immediate)
 
-
 func show_automatic_reload(indices: Array[int]) -> void:
 	volley.show_automatic_reload(indices)
-
 
 func open_dialog(title: String) -> DuelDialog:
 	return dialogs.open(title)
 
-
 func close_dialog() -> void:
 	dialogs.close()
-
 
 func show_combo_list() -> void:
 	if combo_list_button.disabled:
 		return
 	dialogs.show_combo_list()
 
-
 func show_sequence_odds() -> void:
 	dialogs.show_sequence_odds()
-
 
 func show_pouch() -> void:
 	dialogs.show_pouch()
 
-
 func show_debug() -> void:
 	dialogs.show_debug()
 
-
 func claim_reward(i: int) -> void:
 	dialogs.claim_reward(i)
-
 
 func advance() -> void:
 	dialogs.advance()

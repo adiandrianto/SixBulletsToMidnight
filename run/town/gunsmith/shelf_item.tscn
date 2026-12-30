@@ -2,16 +2,72 @@
 
 [ext_resource type="Script" path="res://run/town/gunsmith/shelf_item.gd" id="1"]
 
+[ext_resource type="Texture2D" path="res://assets/bullets_side/bullet_focus_side.png" id="preview"]
+
+[sub_resource type="StyleBoxFlat" id="Idle"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_color = Color(0.91, 0.76, 0.48, 0)
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+bg_color = Color(1, 1, 1, 0.06)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_color = Color(0.91, 0.76, 0.48, 0.35)
+
+[sub_resource type="StyleBoxFlat" id="Selected"]
+bg_color = Color(0.91, 0.76, 0.48, 0.14)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_color = Color(0.91, 0.76, 0.48, 1)
+
+[sub_resource type="StyleBoxFlat" id="Badge"]
+bg_color = Color(0.91, 0.76, 0.48, 1)
+
+[sub_resource type="StyleBoxFlat" id="Price"]
+content_margin_left = 3.0
+content_margin_right = 3.0
+bg_color = Color(0.85, 0.8, 0.69, 1)
+
+[sub_resource type="StyleBoxFlat" id="Chosen"]
+content_margin_left = 3.0
+content_margin_right = 3.0
+bg_color = Color(0.91, 0.76, 0.48, 1)
+
+[sub_resource type="StyleBoxFlat" id="Short"]
+content_margin_left = 3.0
+content_margin_right = 3.0
+bg_color = Color(0.23, 0.11, 0.09, 1)
+
+[sub_resource type="StyleBoxFlat" id="Unavailable"]
+content_margin_left = 3.0
+content_margin_right = 3.0
+bg_color = Color(0.35, 0.32, 0.28, 1)
+
 [node name="ShelfItem" type="VBoxContainer"]
 custom_minimum_size = Vector2(52, 0)
 theme_override_constants/separation = 0
 script = ExtResource("1")
+selected_tag = SubResource("Chosen")
+short_tag = SubResource("Short")
+unavailable_tag = SubResource("Unavailable")
 
 [node name="Button" type="Button" parent="."]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(52, 31)
 layout_mode = 2
 focus_mode = 2
+toggle_mode = true
+theme_override_styles/normal = SubResource("Idle")
+theme_override_styles/hover = SubResource("Hover")
+theme_override_styles/focus = SubResource("Hover")
+theme_override_styles/pressed = SubResource("Selected")
+theme_override_styles/hover_pressed = SubResource("Selected")
+theme_override_styles/disabled = SubResource("Idle")
 
 [node name="Art" type="TextureRect" parent="Button"]
 unique_name_in_owner = true
@@ -27,6 +83,7 @@ offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
+texture = ExtResource("preview")
 stretch_mode = 5
 texture_filter = 1
 
@@ -43,6 +100,7 @@ offset_bottom = 10.0
 grow_horizontal = 0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.165, 0.114, 0.063, 1)
+theme_override_styles/normal = SubResource("Badge")
 theme_override_font_sizes/font_size = 8
 text = "✓"
 horizontal_alignment = 1
@@ -81,5 +139,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("Price")
+theme_override_colors/font_color = Color(0.17, 0.13, 0.10, 1)
 text = "$50"
 horizontal_alignment = 1

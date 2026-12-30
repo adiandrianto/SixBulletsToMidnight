@@ -1,7 +1,7 @@
 class_name TreatmentCard
 extends Button
 
-var treatment: TreatmentData
+@export var treatment: TreatmentData
 
 @onready var service_name: Label = %ServiceName
 @onready var health_display: Label = %HealthDisplay

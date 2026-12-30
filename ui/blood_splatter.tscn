@@ -1,0 +1,118 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/blood_splatter.gd" id="Blood"]
+
+[node name="Blood" type="Control"]
+layout_mode = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+z_index = 0
+script = ExtResource("Blood")
+
+[node name="Splat" type="Node2D" parent="."]
+position = Vector2(34, 36)
+
+[node name="Drips" type="Node2D" parent="Splat"]
+
+
+[node name="Drip1" type="Line2D" parent="Splat/Drips"]
+points = PackedVector2Array(-6, 0, -6, 14)
+width = 2.0
+end_cap_mode = 2
+default_color = Color(0.560784, 0.160784, 0.160784, 0.784314)
+
+[node name="Drip2" type="Line2D" parent="Splat/Drips"]
+points = PackedVector2Array(0, 0, 0, 22)
+width = 3.0
+end_cap_mode = 2
+default_color = Color(0.560784, 0.160784, 0.160784, 0.784314)
+
+[node name="Drip3" type="Line2D" parent="Splat/Drips"]
+points = PackedVector2Array(6, 0, 6, 11)
+width = 1.0
+end_cap_mode = 2
+default_color = Color(0.560784, 0.160784, 0.160784, 0.784314)
+
+[node name="Splash" type="Node2D" parent="Splat"]
+
+
+[node name="Shadow" type="Polygon2D" parent="Splat/Splash"]
+polygon = PackedVector2Array(-11.2, -3.36, -8.96, -6.72, -4.48, -6.72, -11.2, -17.92, -1.12, -10.08, 3.36, -12.32, 6.72, -10.08, 6.72, -5.6, 16.8, -8.96, 10.08, -2.24, 11.2, 2.24, 8.96, 5.6, 4.48, 5.6, 2.24, 10.08, -3.36, 8.96, -6.72, 5.6, -16.8, 10.08, -10.08, 1.12)
+position = Vector2(0, 0)
+color = Color(0.560784, 0.160784, 0.160784, 0.784314)
+
+[node name="Body" type="Polygon2D" parent="Splat/Splash"]
+polygon = PackedVector2Array(-10, -3, -8, -6, -4, -6, -10, -16, -1, -9, 3, -11, 6, -9, 6, -5, 15, -8, 9, -2, 10, 2, 8, 5, 4, 5, 2, 9, -3, 8, -6, 5, -15, 9, -9, 1)
+position = Vector2(-0.5, -0.5)
+color = Color(0.85098, 0.298039, 0.286275, 0.784314)
+
+[node name="Drop1" type="Polygon2D" parent="Splat/Splash"]
+position = Vector2(-12, -18)
+scale = Vector2(2, 2)
+polygon = PackedVector2Array(-1,-1,1,-1,1,1,-1,1)
+color = Color(0.85098, 0.298039, 0.286275, 0.784314)
+
+[node name="Drop2" type="Polygon2D" parent="Splat/Splash"]
+position = Vector2(-15, -22)
+scale = Vector2(1, 1)
+polygon = PackedVector2Array(-1,-1,1,-1,1,1,-1,1)
+color = Color(0.85098, 0.298039, 0.286275, 0.784314)
+
+[node name="Drop3" type="Polygon2D" parent="Splat/Splash"]
+position = Vector2(-4, 13)
+scale = Vector2(1, 1)
+polygon = PackedVector2Array(-1,-1,1,-1,1,1,-1,1)
+color = Color(0.85098, 0.298039, 0.286275, 0.784314)
+
+[node name="Drop4" type="Polygon2D" parent="Splat/Splash"]
+position = Vector2(16, 4)
+scale = Vector2(2, 2)
+polygon = PackedVector2Array(-1,-1,1,-1,1,1,-1,1)
+color = Color(0.85098, 0.298039, 0.286275, 0.784314)
+
+[node name="Drop5" type="Polygon2D" parent="Splat/Splash"]
+position = Vector2(19, 6)
+scale = Vector2(1, 1)
+polygon = PackedVector2Array(-1,-1,1,-1,1,1,-1,1)
+color = Color(0.85098, 0.298039, 0.286275, 0.784314)
+
+[node name="Drop6" type="Polygon2D" parent="Splat/Splash"]
+position = Vector2(-19, 12)
+scale = Vector2(2, 2)
+polygon = PackedVector2Array(-1,-1,1,-1,1,1,-1,1)
+color = Color(0.85098, 0.298039, 0.286275, 0.784314)
+
+[node name="Drop7" type="Polygon2D" parent="Splat/Splash"]
+position = Vector2(-23, 15)
+scale = Vector2(1, 1)
+polygon = PackedVector2Array(-1,-1,1,-1,1,1,-1,1)
+color = Color(0.85098, 0.298039, 0.286275, 0.784314)
+
+[node name="Drop8" type="Polygon2D" parent="Splat/Splash"]
+position = Vector2(18, -10)
+scale = Vector2(1, 1)
+polygon = PackedVector2Array(-1,-1,1,-1,1,1,-1,1)
+color = Color(0.85098, 0.298039, 0.286275, 0.784314)
+
+[node name="Drop9" type="Polygon2D" parent="Splat/Splash"]
+position = Vector2(9, 16)
+scale = Vector2(1, 1)
+polygon = PackedVector2Array(-1,-1,1,-1,1,1,-1,1)
+color = Color(0.85098, 0.298039, 0.286275, 0.784314)
+
+[node name="Drop10" type="Polygon2D" parent="Splat/Splash"]
+position = Vector2(10, -14)
+scale = Vector2(2, 2)
+polygon = PackedVector2Array(-1,-1,1,-1,1,1,-1,1)
+color = Color(0.85098, 0.298039, 0.286275, 0.784314)
+
+[node name="Drop11" type="Polygon2D" parent="Splat/Splash"]
+position = Vector2(-17, -5)
+scale = Vector2(1, 1)
+polygon = PackedVector2Array(-1,-1,1,-1,1,1,-1,1)
+color = Color(0.85098, 0.298039, 0.286275, 0.784314)

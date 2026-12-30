@@ -91,7 +91,7 @@ func can_equip(id: StringName) -> bool:
 
 
 func select_slot(index: int) -> void:
-	if index == DuelCatalog.RELOAD_SLOT or index >= equipped.size():
+	if index < 0 or index >= equipped.size():
 		return
 	selected = index
 	refresh()
@@ -121,13 +121,13 @@ func preview(trick: TrickDefinition) -> void:
 
 
 func apply_choice() -> void:
-	if not candidate or selected >= equipped.size() or selected == DuelCatalog.RELOAD_SLOT:
+	if not candidate or selected >= equipped.size():
 		return
 	if not can_equip(candidate.get_id()):
 		return
 	var next := equipped.duplicate()
 	var other := next.find(candidate)
-	if other == selected or other == DuelCatalog.RELOAD_SLOT:
+	if other == selected:
 		return
 	if other >= 0:
 		next[other] = next[selected]
@@ -149,9 +149,8 @@ func refresh() -> void:
 	%Heading.text = "%s    %d / %d" % [starting_heading if starting else equipped_heading, equipped.size(), DuelCatalog.MAX_TRICKS]
 	for slot: Button in %Slots.get_children():
 		var i := slot.get_index()
-		var fixed := i == DuelCatalog.RELOAD_SLOT
 		var filled := i < equipped.size()
-		slot.disabled = fixed or not filled
+		slot.disabled = not filled
 		slot.set_pressed_no_signal(i == selected and filled)
 		var nameplate: Label = slot.get_node("Nameplate")
 		var icon: TextureRect = slot.get_node("Header/Icon")
@@ -159,7 +158,7 @@ func refresh() -> void:
 			var trick := equipped[i]
 			icon.texture = trick.icon
 			nameplate.text = trick.title
-			slot.tooltip_text = "%s   %d TP%s\n%s" % [trick.title, trick.cost, " (fixed)" if fixed else "", trick.description]
+			slot.tooltip_text = "%s   %d TP\n%s" % [trick.title, trick.cost, trick.description]
 		else:
 			icon.texture = lock_icon
 			nameplate.text = locked_caption
@@ -178,7 +177,7 @@ func refresh() -> void:
 		var id := trick.get_id()
 		var row := choices[id]
 		var index := equipped.find(trick)
-		row.visible = index != selected and index != DuelCatalog.RELOAD_SLOT
+		row.visible = index != selected
 		var locked := not can_equip(id)
 		row.disabled = not row.visible or locked
 		row.get_node("Line/Icon").texture = lock_icon if locked else trick.icon

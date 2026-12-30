@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://lio0pa2aggcx" path="res://assets/trick_icons/quick_load.png" id="1_rva0b"]
 [ext_resource type="Script" uid="uid://d3era646u220r" path="res://prefabs/trick_prefab.gd" id="2_0rb4b"]
 
+[ext_resource type="FontFile" path="res://ui/font/static/Bitter-Bold.ttf" id="cost"]
+
 [sub_resource type="Animation" id="Animation_67py8"]
 length = 0.001
 tracks/0/type = "value"
@@ -43,7 +45,7 @@ _data = {
 
 [node name="Trick" type="TextureButton" unique_id=1060827592]
 texture_filter = 1
-custom_minimum_size = Vector2(16, 16)
+custom_minimum_size = Vector2(16, 23)
 offset_right = 16.0
 offset_bottom = 16.0
 offset_transform_enabled = true
@@ -64,7 +66,8 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(2, 2)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 0
-theme_override_font_sizes/font_size = 10
+theme_override_fonts/font = ExtResource("cost")
+theme_override_font_sizes/font_size = 9
 text = "2"
 horizontal_alignment = 2
 vertical_alignment = 2

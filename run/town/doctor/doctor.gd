@@ -3,7 +3,6 @@ extends PanelContainer
 
 signal treatment_requested(treatment: TreatmentData)
 
-const CARD := preload("uid://dmx6b0yjo1ck")  # res://run/town/doctor/treatment_card.tscn
 const TREATMENTS: Array[TreatmentData] = [
 	preload("uid://baihno30ymmh8"),  # res://run/town/doctor/bandage.tres
 	preload("uid://c53naef13bw76"),  # res://run/town/doctor/treatment.tres
@@ -19,11 +18,9 @@ var choices := ButtonGroup.new()
 func _ready() -> void:
 	buy_button.pressed.connect(_buy_selected)
 	choices.pressed.connect(func(_card: BaseButton) -> void: _update_buy_button())
-	for treatment in TREATMENTS:
-		var card := CARD.instantiate() as TreatmentCard
+	for card: TreatmentCard in %TreatmentList.get_children():
 		card.button_group = choices
-		%TreatmentList.add_child(card)
-		card.display(treatment)
+		card.display(card.treatment)
 	_update_buy_button()
 
 func refresh(run_data: RunData, purchase_check: Callable) -> void:

@@ -42,13 +42,12 @@ text = "Switcheroo"
 
 [node name="Slot2" parent="Slots" unique_id=422478299 instance=ExtResource("slot")]
 layout_mode = 2
-disabled = true
 
 [node name="Icon" parent="Slots/Slot2/Header" parent_id_path=PackedInt32Array(422478299, 1255800480) index="0" unique_id=227852279]
 texture = ExtResource("icon2")
 
 [node name="Number" parent="Slots/Slot2/Header" parent_id_path=PackedInt32Array(422478299, 1255800480) index="1" unique_id=1615923446]
-text = "2 FIXED"
+text = "2"
 
 [node name="Nameplate" parent="Slots/Slot2" index="1" unique_id=2121942591]
 text = "Quick Load"

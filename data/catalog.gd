@@ -3,7 +3,7 @@ extends RefCounted
 
 ## Each pack ships only its own resource graph.
 static var DATA_PATH := "res://data/catalog_demo.tres" if BuildConfig.is_demo else "res://data/catalog.tres"
-## Quick Load's fixed slot in every starting loadout.
+## Quick Load's position in the default kit.
 const RELOAD_SLOT := 1
 const MAX_TRICKS := 5
 

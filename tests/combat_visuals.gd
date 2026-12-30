@@ -213,7 +213,7 @@ func check_editor_timelines(screen: CombatScreen) -> void:
 	var editor := screen.hand_animation
 	check(screen.get_children().filter(func(child: Node) -> bool: return child is AnimationPlayer) == [editor], "Combat has one scene-level AnimationPlayer in the editor")
 	var track_root := editor.get_node(editor.root_node)
-	for library in [&"tricks", &"feedback", &"weapon", &"atmosphere", &"lighting"]:
+	for library in [&"tricks", &"feedback", &"weapon", &"atmosphere", &"ui"]:
 		var paths_valid := true
 		for clip in editor.get_animation_library(library).get_animation_list():
 			var animation := editor.get_animation("%s/%s" % [library, clip])

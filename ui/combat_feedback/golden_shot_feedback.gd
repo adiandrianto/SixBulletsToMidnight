@@ -5,11 +5,10 @@ extends Node
 ## and a heavier shot plays with a bright metallic ring on top. During a volley
 ## the cylinder is hidden, so this plays on the shot's tile in the volley
 ## tracker; when the cylinder is on screen it plays on the chamber.
-## CombatScreen creates it; it listens to Duel.shot_resolved.
+## Listens to Duel.shot_resolved.
 
 const THUMP := preload("res://sounds/sfx/Flinttock Pistol Impact 001.ogg")
 const CHIME := preload("res://sounds/sfx/S&WModel29_BulletCase_001.ogg")
-const GOLD := Color(1.0, 0.8, 0.38)
 
 var screen: CombatScreen
 var thump: AudioStreamPlayer
@@ -80,13 +79,10 @@ func _pop(frame: Control) -> void:
 
 ## A copy of the ring expands and fades.
 func _burst(chamber: Control, frame: Control) -> void:
-	var ring := Panel.new()
-	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ring.add_theme_stylebox_override(&"panel", frame.get_theme_stylebox(&"panel"))
+	var ring := screen.get_node("FeedbackTemplates/Burst").duplicate() as Panel
 	ring.size = frame.size
 	ring.position = frame.position
 	ring.pivot_offset = frame.size / 2.0
-	ring.z_index = 5
 	chamber.add_child(ring)
 	var tween := ring.create_tween()
 	tween.tween_property(ring, ^"scale", Vector2.ONE * 2.4, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -96,15 +92,9 @@ func _burst(chamber: Control, frame: Control) -> void:
 
 ## "GOLDEN ×2" rises from the chamber and fades.
 func _caption(chamber: Control) -> void:
-	var label := Label.new()
+	var label := screen.get_node("FeedbackTemplates/Golden").duplicate() as Label
 	label.text = "GOLDEN " + times(screen.duel.golden_multiplier)
-	label.add_theme_font_size_override(&"font_size", 10)
-	label.add_theme_color_override(&"font_color", GOLD)
-	label.add_theme_color_override(&"font_outline_color", Color(0.12, 0.08, 0.03))
-	label.add_theme_constant_override(&"outline_size", 3)
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.top_level = true
-	label.z_index = 20
 	screen.add_child(label)
 	label.reset_size()
 	var start := chamber.get_global_rect().get_center() - Vector2(label.size.x / 2.0, label.size.y + 10.0)

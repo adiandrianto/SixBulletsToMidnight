@@ -19,6 +19,8 @@ const DEFAULT_ICON := preload("uid://ou0vx5fagcdl")  # res://ui/trick_icons/swit
 		if def != null:
 			def.changed.connect(refresh)
 		if is_node_ready():
+			texture_normal = def.icon if def else DEFAULT_ICON
+			texture_hover = def.hovered_icon if def else DEFAULT_ICON
 			refresh()
 			
 @onready var animation_player: AnimationPlayer = $AnimationPlayer

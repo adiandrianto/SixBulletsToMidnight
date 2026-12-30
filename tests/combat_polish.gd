@@ -78,20 +78,22 @@ func combat_checks() -> void:
 	var impact_icon_seen := false
 	var combo_in_volley := false
 	var banner_named := false
-	var prep_panel := screen.get_node("MarginContainer/LeftPanel/TricksPanelContainer") as Control
+	var prep_panel := screen.get_node("%LoadoutFrame") as Control
+	var tricks_title := screen.get_node("%TPHBoxContainer/TricksTitle") as Label
 	var right_panel := screen.get_node("MarginContainer/RightPanel") as Control
-	var player_status := screen.get_node("MarginContainer/LeftPanel/HBoxContainer/PlayerStatus") as Control
+	var player_status := screen.get_node("MarginContainer/LeftPanel/PlayerStatus") as Control
 	var prep_position := prep_panel.global_position
 	var fire_focus := screen.fire.focus_mode
 	var combo_filter := screen.combo_list_button.mouse_filter
 	var combo_focus := screen.combo_list_button.focus_mode
 	var status_position := player_status.global_position
 	var enemy_status_position := screen.enemy_status.global_position
-	check(screen.hand_animation.has_animation(&"ui/attack_ui") and screen.hand_animation.get_animation(&"ui/attack_ui").get_track_count() == 9, "Attack slide uses the existing AnimationPlayer")
+	check(screen.hand_animation.has_animation(&"ui/attack_ui"), "Attack slide uses the existing AnimationPlayer")
 	d.spin()
 	check(screen.attack_presentation_active and prep_panel.visible, "Spin starts a slide without hiding the preparation panel")
 	await wait(screen.hand_animation.get_animation(&"ui/attack_ui").length + 0.05)
 	check(not prep_panel.get_global_rect().intersects(screen.get_viewport_rect()), "Preparation panel slides offscreen")
+	check(not tricks_title.get_global_rect().intersects(screen.get_viewport_rect()) and not screen.trick_slots.get_global_rect().intersects(screen.get_viewport_rect()), "Tricks heading and slots slide offscreen together")
 	check(not right_panel.get_global_rect().intersects(screen.get_viewport_rect()), "Fire controls slide offscreen on the right")
 	check(screen.fire.focus_mode == Control.FOCUS_NONE, "Offscreen controls cannot receive focus")
 	check(player_status.global_position.distance_to(status_position) < 1.0 and screen.enemy_status.global_position.distance_to(enemy_status_position) < 1.0, "Status panels stay in place")

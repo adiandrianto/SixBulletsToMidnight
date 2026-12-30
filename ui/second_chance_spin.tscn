@@ -1,0 +1,275 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/second_chance_spin.gd" id="spin"]
+[sub_resource type="StyleBoxFlat" id="Drum"]
+content_margin_left = 0.0
+content_margin_right = 0.0
+content_margin_top = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.341176, 0.231373, 0.196078, 1.0)
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(1.0, 0.807843, 0.470588, 1.0)
+corner_radius_top_left = 48
+corner_radius_top_right = 48
+corner_radius_bottom_left = 48
+corner_radius_bottom_right = 48
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="Hub"]
+content_margin_left = 0.0
+content_margin_right = 0.0
+content_margin_top = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.152941, 0.105882, 0.105882, 1.0)
+border_width_left = 3
+border_width_right = 3
+border_width_top = 3
+border_width_bottom = 3
+border_color = Color(1.0, 0.807843, 0.470588, 1.0)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="Hole"]
+content_margin_left = 0.0
+content_margin_right = 0.0
+content_margin_top = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.090196, 0.058824, 0.062745, 1.0)
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0.635294, 0.482353, 0.333333, 1.0)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_left = 13
+corner_radius_bottom_right = 13
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="Life"]
+content_margin_left = 0.0
+content_margin_right = 0.0
+content_margin_top = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.709804, 0.266667, 0.211765, 1.0)
+border_width_left = 3
+border_width_right = 3
+border_width_top = 3
+border_width_bottom = 3
+border_color = Color(1.0, 0.807843, 0.470588, 1.0)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+anti_aliasing = false
+
+[node name="SecondChance" type="ColorRect"]
+process_mode = 3
+z_index = 200
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.025, 0.025, 0.89)
+script = ExtResource("spin")
+
+[node name="Wheel" type="Panel" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -48.0
+offset_right = 48.0
+offset_bottom = 48.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Drum")
+pivot_offset = Vector2(48, 48)
+
+[node name="Hub" type="Panel" parent="Wheel"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Hub")
+
+[node name="Chamber1" type="Panel" parent="Wheel"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -44.0
+offset_right = 13.0
+offset_bottom = -18.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Hole")
+
+[node name="Life" type="Panel" parent="Wheel/Chamber1"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.0
+offset_top = -9.0
+offset_right = 9.0
+offset_bottom = 9.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Life")
+
+[node name="Vertical" type="ColorRect" parent="Wheel/Chamber1/Life"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1.0
+offset_top = -5.0
+offset_right = 1.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(1.0, 0.945098, 0.8, 1.0)
+
+[node name="Horizontal" type="ColorRect" parent="Wheel/Chamber1/Life"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0
+offset_top = -1.0
+offset_right = 5.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1.0, 0.945098, 0.8, 1.0)
+
+[node name="Chamber2" type="Panel" parent="Wheel"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 14.0
+offset_top = -29.0
+offset_right = 40.0
+offset_bottom = -3.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Hole")
+
+[node name="Chamber3" type="Panel" parent="Wheel"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 14.0
+offset_top = 2.0
+offset_right = 40.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Hole")
+
+[node name="Chamber4" type="Panel" parent="Wheel"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = 18.0
+offset_right = 13.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Hole")
+
+[node name="Chamber5" type="Panel" parent="Wheel"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = 3.0
+offset_right = -14.0
+offset_bottom = 29.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Hole")
+
+[node name="Chamber6" type="Panel" parent="Wheel"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -29.0
+offset_right = -14.0
+offset_bottom = -3.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Hole")
+
+[node name="Center" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Pointer" type="Polygon2D" parent="Center"]
+polygon = PackedVector2Array(-7,-60,7,-60,0,-46)
+color = Color(1.0, 0.807843, 0.470588, 1.0)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -88.0
+offset_right = 150.0
+offset_bottom = -64.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1.0, 0.807843, 0.470588, 1.0)
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "SECOND CHANCE"
+
+[node name="Outcome" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = 54.0
+offset_right = 150.0
+offset_bottom = 78.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1.0, 0.945098, 0.8, 1.0)
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "One life bullet in six"
