@@ -81,6 +81,22 @@ func reroll_chamber(index: int) -> bool:
 	chambers[index].bullet = replacement
 	return true
 
+## Draw the complete cylinder before returning any outgoing rounds to the pile.
+## Recycle those rounds only when the pouch runs short. Jams stay on the chambers.
+func redraw_cylinder() -> Array[int]:
+	var replacements: Array[RoundInstance] = []
+	for chamber in chambers:
+		replacements.append(draw())
+	for chamber in chambers:
+		eject(chamber.index)
+	var loaded: Array[int] = []
+	for chamber in chambers:
+		var round := replacements[chamber.index]
+		chamber.bullet = round if round else draw()
+		if chamber.bullet:
+			loaded.append(chamber.index)
+	return loaded
+
 func jammed_count() -> int:
 	var count := 0
 	for chamber in chambers:

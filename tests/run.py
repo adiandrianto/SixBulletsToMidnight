@@ -128,6 +128,7 @@ def main() -> None:
     run("playtest_smoke", ["res://tests/playtest/playtest_runner.tscn", "--", "--mode", "smoke"], "Playtest smoke:")
     if "checks, 0 failures" not in (logs / "playtest_smoke.log").read_text(errors="replace"):
         raise SystemExit("playtest_smoke reported failures")
+    run("boss_unlock_banner", ["res://tests/boss_unlock_banner.tscn", "--fixed-fps", "60", "--quit-after", "1800"], "checks, 0 failures")
     run("new_tricks", ["res://tests/new_tricks.tscn"], "New tricks:")
     if "checks, 0 failures" not in (logs / "new_tricks.log").read_text(errors="replace"):
         raise SystemExit("new_tricks reported failures")

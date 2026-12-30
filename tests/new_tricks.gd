@@ -64,6 +64,30 @@ func fire(start := -1) -> Array[ShotRecord]:
 	return shots
 
 func run() -> void:
+	var luck := preload("res://data/tricks/luck_of_the_draw.tres")
+	fresh([])
+	check(luck in duel.tricks and luck.icon != null and luck.hovered_icon != null, "Luck is catalogued with both icons")
+	var ammo := duel.ammo
+	var reserve := ammo.hand.duplicate()
+	ammo.eject(1)
+	ammo.chambers[2].jammed = true
+	var outgoing := ammo.chambers.map(func(c: Chamber): return c.bullet)
+	var reloads: Array[int] = []
+	duel.automatic_reload.connect(func(indices: Array[int]) -> void: reloads.assign(indices))
+	duel.tp = 2
+	check(not use(luck) and duel.tp == 2 and not ammo.chambers[1].bullet, "Luck needs 3 TP")
+	duel.tp = 3
+	check(use(luck) and duel.tp == 0 and reloads.size() == ammo.chambers.size(), "Luck immediately reloads the whole cylinder for 3 TP")
+	for chamber in ammo.chambers:
+		check(chamber.bullet != null and chamber.bullet not in outgoing, "Draw fresh rounds before recycling")
+	check(ammo.hand == reserve and ammo.chambers[2].jammed, "Luck preserves reserve and jams")
+	ammo.draw_pile.clear()
+	ammo.discard.clear()
+	duel.tp = 3
+	check(not use(luck) and duel.tp == 3, "No draw available means no TP spent")
+	ammo.eject(0)
+	check(use(luck) and ammo.loaded_count() == ammo.chambers.size() and not ammo.can_draw(), "A short pouch recycles exactly the remaining rounds")
+
 	# --- Fan the Hammer ---
 	fresh([GUARD, GUARD, GUARD, STANDARD, STANDARD, STANDARD])
 	var tp := duel.tp

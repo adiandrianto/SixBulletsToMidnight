@@ -204,6 +204,13 @@ disabled = true
 [node name="Title" parent="Body/Choices/Column/List/Rows/Locked/reverse_spin/Line" parent_id_path=PackedInt32Array(1702961538, 742193332) index="1" unique_id=502760356]
 text = "Reverse Spin"
 
+[node name="luck_of_the_draw" parent="Body/Choices/Column/List/Rows/Locked" unique_id=1742085061 instance=ExtResource("row")]
+layout_mode = 2
+disabled = true
+
+[node name="Title" parent="Body/Choices/Column/List/Rows/Locked/luck_of_the_draw/Line" parent_id_path=PackedInt32Array(1742085061, 742193332) index="1" unique_id=502760356]
+text = "Luck of the Draw"
+
 [node name="Comparison" type="PanelContainer" parent="Body" unique_id=1988147576]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -280,3 +287,4 @@ text = "Swap slots 1 & 4"
 [editable path="Body/Choices/Column/List/Rows/Locked/steady_hand"]
 [editable path="Body/Choices/Column/List/Rows/Locked/fan_the_hammer"]
 [editable path="Body/Choices/Column/List/Rows/Locked/reverse_spin"]
+[editable path="Body/Choices/Column/List/Rows/Locked/luck_of_the_draw"]

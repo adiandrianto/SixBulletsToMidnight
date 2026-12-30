@@ -6,7 +6,7 @@
 script = ExtResource("1")
 id = &"combo_discipline"
 title = "Combo Discipline"
-description = "Trigger at least 3 different combos."
+description = "Trigger at least 5 different combos."
 metric = 7
-target = 3
+target = 5
 bonus_money = 50

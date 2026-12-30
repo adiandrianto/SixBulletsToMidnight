@@ -114,7 +114,7 @@ func run() -> void:
 
 	# Combo Discipline and the retired objective.
 	var discipline := preload("uid://cpwo28u0sxtbh") as BountyObjectiveData  # res://objectives/combo_discipline.tres
-	check(discipline.title == "Combo Discipline" and discipline.target == 3, "Combo Discipline definition")
+	check(discipline.title == "Combo Discipline" and discipline.target == 5, "Combo Discipline definition")
 	d = fresh([1, 1, 1])
 	var progress := ObjectiveProgress.new()
 	progress.track(discipline, d)
@@ -124,7 +124,10 @@ func run() -> void:
 	d.combo_resolved.emit(preload("uid://q54503neh1bf"))  # res://data/combos/AAA.tres
 	check(progress.progress == 2, "A repeated combo type does not count again")
 	d.combo_resolved.emit(preload("uid://smffciexp6j5"))  # res://data/combos/GGG.tres
-	check(progress.status == ObjectiveProgress.Status.COMPLETE, "Third distinct combo completes Combo Discipline")
+	d.combo_resolved.emit(preload("res://data/combos/BB.tres"))
+	check(progress.progress == 4 and progress.status == ObjectiveProgress.Status.ACTIVE, "Four distinct combos leave Combo Discipline active")
+	d.combo_resolved.emit(preload("res://data/combos/FF.tres"))
+	check(progress.status == ObjectiveProgress.Status.COMPLETE, "Fifth distinct combo completes Combo Discipline")
 
 	# Intel is gone from contracts and run state.
 	check(not "intelligence_reward" in BountyData.new() and not "intelligence" in RunData.new(), "Intel removed")

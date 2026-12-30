@@ -1,6 +1,9 @@
 class_name HuntersHideout
 extends Control
 
+const HIDEOUT_INTRO := preload("uid://dyfnmgitfhw34") # res://sounds/music/hideout_intro.ogg
+const HIDEOUT_LOOP := preload("uid://bw4gs8u4qmfn5")  # res://sounds/music/hideout_loop.ogg
+
 ## Continue the unfinished Campaign, or start / replay one when there is none.
 signal hunt_requested
 ## Start a new Campaign over an unfinished one (already confirmed by the player).
@@ -20,8 +23,7 @@ class PreviewCampaign extends CampaignManager:
 		data.changed.connect(persist)
 
 @export var pages: Array[PackedScene]
-const HIDEOUT_INTRO := preload("uid://ipps2bvp4g23")  # res://sounds/music/hideout_intro.ogg
-const HIDEOUT_LOOP := preload("uid://crculfgo7df3b")  # res://sounds/music/hideout_loop.ogg
+
 
 var resume_chapter: ChapterData
 var campaign: CampaignManager

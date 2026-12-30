@@ -19,6 +19,8 @@ const HIDEOUT := preload("uid://cm52u13dnl680")  # res://hideout/hideout.tscn
 const TOWN := preload("uid://6y8pnvtsngoi")  # res://run/town/town_hub.tscn
 const COMBAT := preload("uid://7vp1qae610lr")  # res://ui/combat_screen.tscn
 const RESULT := preload("uid://btjlli41hckxj")  # res://run/run_result.tscn
+const BossUnlocks := preload("res://run/boss_unlocks.gd")
+const BOSS_BANNER := preload("res://ui/boss_unlock_banner.tscn")
 const REWARD := preload("uid://fupkhf4gspp3")  # res://run/rewards/reward_screen.tscn
 const OBJECTIVE_TRACKER := preload("uid://c7qlxnqk6hvie")  # res://objectives/objective_tracker.tscn
 const TUTORIAL := preload("res://tutorial/campaign_tutorial.tscn")
@@ -291,13 +293,6 @@ func open_reward(contract: BountyData, recovered: int, choices: Array, payout: i
 	if boss:
 		screen.title.text = "%s · Showdown won" % contract.display_name
 		screen.add_note("+%d Max HP" % RewardRules.BOSS_MAX_HP)
-		for id in data.new_trick_ids:
-			var trick := Collection.find(Collection.Kind.TRICK, id) as TrickDefinition
-			if trick and trick.unlock:
-				for condition in trick.unlock.conditions:
-					var chapter := campaign.find_chapter(condition.chapter_id)
-					if chapter and chapter.gang_leader.id == contract.id:
-						screen.add_note("Trick unlocked: %s (%d TP)" % [trick.title, trick.cost])
 	if data.loadout_rounds().size() >= data.pouch_capacity:
 		screen.note_full_bandolier(data.pouch_capacity)
 	var after := enter_after_boss if boss else show_town
@@ -372,10 +367,43 @@ func enter_after_boss() -> void:
 	enter_chapter()
 
 
-func show_result(_won: bool) -> void:
+func open_boss_reward(beaten: ChapterData, choices: Array, payout: int, reveal: Dictionary) -> void:
+	var screen := open_reward(beaten.gang_leader, 0, choices, payout, null, null, true)
+	var focus := screen.skip_button as Control
+	if screen.card_container.get_child_count():
+		focus = screen.card_container.get_child(0)
+	show_boss_unlocks(screen, screen.get_node("Margin"), focus, beaten, reveal)
+
+
+func show_boss_unlocks(screen: Control, content: Control, focus: Control, beaten: ChapterData, reveal: Dictionary) -> void:
+	if reveal.is_empty():
+		return
+	var banner := BOSS_BANNER.instantiate()
+	screen.add_child(banner)
+	content.hide()
+	banner.dismissed.connect(func() -> void:
+		if not router.is_current(screen):
+			return
+		banner.hide()
+		banner.queue_free()
+		content.show()
+		focus.grab_focus()
+		if screen is RewardScreen:
+			var saves := campaign.data.campaign
+			for snapshot: Dictionary in [saves.checkpoint, saves.chapter_checkpoint]:
+				if snapshot.has("pending"):
+					snapshot.pending.erase("reveal")
+			campaign.data.emit_changed()
+	, CONNECT_ONE_SHOT)
+	banner.display(campaign, beaten, reveal)
+
+
+func show_result(_won: bool, reveal := {}) -> void:
 	var result := router.open(RESULT) as RunResult
 	result.chapter_count = campaign.chapters.size()
 	result.display(data)
+	if not reveal.is_empty():
+		show_boss_unlocks(result, result.get_node("Center"), result.focus_target, data.chapter, reveal)
 	if data.stand:
 		result.retry_requested.connect(func() -> void: if router.is_current(result): start_last_stand(), CONNECT_ONE_SHOT)
 	else:
@@ -1199,8 +1227,11 @@ func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition],
 			set_hp(health)
 			end_last_stand(screen)
 		return
+	var grants: BossUnlocks
 	if won:
 		var showdown := contract == data.chapter.gang_leader
+		if showdown:
+			grants = BossUnlocks.new(data, campaign.data.profile)
 		data.completed_ids.append(contract.id)
 		campaign.reward_encounter(data, contract, objective_complete)
 		var payout := data.contract_reward(contract)
@@ -1243,8 +1274,10 @@ func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition],
 				generate_offers()
 				# Commit the win (and the boss reward still to pick) before the
 				# player can leave during a story scene.
-				checkpoint(reward_pending(contract, rewards, 0, payout, null, null, true))
-				var reward := open_reward.bind(contract, 0, rewards, payout, null, null, true)
+				var pending := reward_pending(contract, rewards, 0, payout, null, null, true)
+				pending.reveal = grants.collect(data, campaign, beaten)
+				checkpoint(pending)
+				var reward := open_boss_reward.bind(beaten, rewards, payout, pending.reveal)
 				if play_story and farewell:
 					screen.show_boss_dialogue(farewell).finished.connect(func() -> void: reward.call(), CONNECT_ONE_SHOT)
 				else:
@@ -1260,11 +1293,12 @@ func finish_combat(won: bool, remaining_hp: int, pouch: Array[BulletDefinition],
 	close_run(not won)
 	campaign.resolving_encounter = false
 	run_finished.emit(data)
+	var finale := grants.collect(data, campaign, data.chapter) if grants else {}
 	if won and play_story and data.chapter.after_boss:
-		show_story(data.chapter.after_boss, show_result.bind(true))
+		show_story(data.chapter.after_boss, show_result.bind(true, finale))
 	else:
 		screen.handoff_music_to_result = true
-		show_result(won)
+		show_result(won, finale)
 
 
 ## A regular or lieutenant hunt was won: advance the stage and show its reward.
@@ -1393,7 +1427,9 @@ func checkpoint(pending := {}, encounter: StringName = &"") -> void:
 	if campaign.data.campaign.chapter_checkpoint.get("chapter", "") == data.chapter.id:
 		campaign.resolving_encounter = false
 		return
-	state = run_snapshot({}, &"")
+	# A pending boss choice belongs to the next chapter entry until claimed.
+	if not pending.get("boss", false):
+		state = run_snapshot({}, &"")
 	campaign.data.campaign.checkpoint = state.duplicate(true)
 	campaign.data.campaign.chapter_checkpoint = state.duplicate(true)
 	campaign.resolving_encounter = false
@@ -1574,7 +1610,11 @@ func restore_run(state: Dictionary, chapter: ChapterData, stand: LastStandRun = 
 	if not stand and pending.get("boss", false):
 		for beaten in campaign.chapters:
 			if beaten.gang_leader and beaten.gang_leader.id == pending.contract:
-				open_reward(beaten.gang_leader, 0, parse_choices(pending.options, beaten), int(pending.money), null, null, true)
+				var reveal: Variant = pending.get("reveal", {})
+				# Presentation data is optional. Never block a saved reward on it.
+				if not reveal is Dictionary or not campaign.storage.valid_strings(reveal.get("entries", [])) or not reveal.get("next", "") is String:
+					reveal = {}
+				open_boss_reward(beaten, parse_choices(pending.options, beaten), int(pending.money), reveal)
 				return
 	var reward_contracts := chapter.contract_pool + data.lieutenants
 	if stand and chapter.gang_leader:

@@ -8,6 +8,8 @@ signal gunsmith_opened(shop: Gunsmith)
 var chosen_contract: BountyData
 
 const Loadout := preload("res://run/town/loadout.gd")
+const TOWN_INTRO := preload("uid://dyfnmgitfhw34") # res://sounds/music/hideout_intro.ogg
+const TOWN_LOOP := preload("uid://bw4gs8u4qmfn5")  # res://sounds/music/hideout_loop.ogg
 
 enum Service { BOARD, DOCTOR, GUNSMITH, LOADOUT }
 const SERVICES: Array[PackedScene] = [
@@ -23,6 +25,8 @@ const SERVICES: Array[PackedScene] = [
 @onready var hud: RunHUD = %RunHUD
 @onready var pages: Control = %Pages
 @onready var animation: AnimationPlayer = $AnimationPlayer
+@onready var audio_player: AudioStreamPlayer = %AudioPlayer
+
 var services: Container
 var current_page: Control
 var current_service: int:
@@ -39,6 +43,9 @@ var slide_progress: float:
 			current_page.position.x = distance * (value - 1.0)
 
 func _ready() -> void:
+	audio_player.stream = make_town_hub_music()
+	audio_player.play()
+	
 	for tab in navigation.tab_count:
 		if not navigation.is_tab_disabled(tab):
 			_service_tabs.append(tab)
@@ -52,6 +59,24 @@ var offers: Array[BountyData]
 var leader: BountyData
 var can_purchase: Callable
 
+func make_town_hub_music() -> AudioStreamInteractive:
+	var intro := TOWN_INTRO.duplicate() as AudioStreamOggVorbis
+	var main_loop := TOWN_LOOP.duplicate() as AudioStreamOggVorbis
+	intro.loop = false
+	main_loop.loop = true
+	main_loop.loop_offset = 0.0
+	var music := AudioStreamInteractive.new()
+	music.clip_count = 2
+	music.set_clip_name(0, &"Intro")
+	music.set_clip_name(1, &"Loop")
+	music.set_clip_stream(0, intro)
+	music.set_clip_stream(1, main_loop)
+	music.set_clip_auto_advance(0, AudioStreamInteractive.AUTO_ADVANCE_ENABLED)
+	music.set_clip_auto_advance_next_clip(0, 1)
+	music.add_transition(0, 1, AudioStreamInteractive.TRANSITION_FROM_TIME_END,
+		AudioStreamInteractive.TRANSITION_TO_TIME_START, AudioStreamInteractive.FADE_DISABLED, 0.0)
+	return music
+	
 func display(run_data: RunData, available: Array[BountyData], boss: BountyData, treatment_check: Callable) -> void:
 	data = run_data
 	offers = available

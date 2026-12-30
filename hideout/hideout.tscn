@@ -1,25 +1,24 @@
 [gd_scene format=3 uid="uid://cm52u13dnl680"]
 
 [ext_resource type="Script" uid="uid://bfwwcq3ecup8s" path="res://hideout/hideout.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/BG/hideout_cabin.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://cb4u8nhmqg4ux" path="res://assets/BG/hideout_cabin.png" id="2"]
 [ext_resource type="PackedScene" uid="uid://b7n7rno3vx006" path="res://ui/rank_progress_bar.tscn" id="3"]
 [ext_resource type="Theme" uid="uid://ctdwby4cs3rwd" path="res://ui/styles/frontier_theme.tres" id="4"]
 [ext_resource type="Theme" path="res://ui/styles/cabin_theme.tres" id="5"]
 [ext_resource type="Shader" uid="uid://qtij3rpqa6or" path="res://ui/scene_tint.gdshader" id="6"]
 [ext_resource type="Texture2D" uid="uid://dxewa8vv7yvxk" path="res://assets/icons/spin_and_fire_icon.png" id="7"]
-
-[ext_resource type="PackedScene" path="res://hideout/modules/campaign.tscn" id="campaign"]
-[ext_resource type="PackedScene" path="res://hideout/modules/armory.tscn" id="armory"]
-[ext_resource type="PackedScene" path="res://hideout/modules/ammunition.tscn" id="ammunition"]
-[ext_resource type="PackedScene" path="res://hideout/modules/tricks.tscn" id="tricks"]
-[ext_resource type="PackedScene" path="res://hideout/modules/collection.tscn" id="collection"]
-[ext_resource type="PackedScene" path="res://hideout/modules/hunter_journal.tscn" id="hunter_journal"]
+[ext_resource type="PackedScene" uid="uid://cuwdvoqrf7rh" path="res://hideout/modules/ammunition.tscn" id="ammunition"]
+[ext_resource type="PackedScene" uid="uid://bu5svlmuqbmr0" path="res://hideout/modules/armory.tscn" id="armory"]
+[ext_resource type="PackedScene" uid="uid://ca26ai0dns460" path="res://hideout/modules/campaign.tscn" id="campaign"]
+[ext_resource type="PackedScene" uid="uid://j4wibdiqby6q" path="res://hideout/modules/collection.tscn" id="collection"]
+[ext_resource type="PackedScene" uid="uid://clesu4mnj1l03" path="res://hideout/modules/hunter_journal.tscn" id="hunter_journal"]
+[ext_resource type="PackedScene" uid="uid://cobprmnkk6ul4" path="res://hideout/modules/tricks.tscn" id="tricks"]
 
 [sub_resource type="ShaderMaterial" id="lamplight"]
 shader = ExtResource("6")
-shader_parameter/scene_tint = Color(0.690, 0.412, 0.227, 0.45)
+shader_parameter/scene_tint = Color(0.69, 0.412, 0.227, 0.45)
 
-[node name="Hideout" type="Control" groups=["ui_sfx_scope"]]
+[node name="Hideout" type="Control" unique_id=315472355 groups=["ui_sfx_scope"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -30,24 +29,26 @@ theme = ExtResource("4")
 script = ExtResource("1")
 pages = Array[PackedScene]([ExtResource("campaign"), ExtResource("armory"), ExtResource("ammunition"), ExtResource("tricks"), ExtResource("collection"), ExtResource("hunter_journal")])
 
-[node name="HideoutMusic" type="AudioStreamPlayer" parent="."]
+[node name="HideoutMusic" type="AudioStreamPlayer" parent="." unique_id=265293486]
 unique_name_in_owner = true
 volume_db = -10.0
 bus = &"Music"
 playback_type = 1
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=24014110]
 material = SubResource("lamplight")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("2")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Layout" type="Control" parent="."]
+[node name="Layout" type="Control" parent="." unique_id=2101646621]
 custom_minimum_size = Vector2(480, 270)
 layout_mode = 1
 anchors_preset = 8
@@ -64,7 +65,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("5")
 
-[node name="Title" type="Label" parent="Layout"]
+[node name="Title" type="Label" parent="Layout" unique_id=1867299431]
 layout_mode = 0
 offset_left = 8.0
 offset_top = 2.0
@@ -73,7 +74,7 @@ offset_bottom = 24.0
 theme_type_variation = &"SignLabel"
 text = "Hunter's Hideout"
 
-[node name="GiveFeedback" type="Button" parent="Layout"]
+[node name="GiveFeedback" type="Button" parent="Layout" unique_id=1866547249]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 150.0
@@ -83,7 +84,7 @@ offset_bottom = 20.0
 theme_type_variation = &"QuietButton"
 text = "Feedback"
 
-[node name="Career" parent="Layout" instance=ExtResource("3")]
+[node name="Career" parent="Layout" unique_id=502129261 instance=ExtResource("3")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 280.0
@@ -91,7 +92,7 @@ offset_top = 4.0
 offset_right = 472.0
 offset_bottom = 19.0
 
-[node name="ModuleContainer" type="MarginContainer" parent="Layout"]
+[node name="ModuleContainer" type="MarginContainer" parent="Layout" unique_id=1400816666]
 unique_name_in_owner = true
 layout_mode = 0
 offset_top = 24.0
@@ -99,11 +100,11 @@ offset_right = 480.0
 offset_bottom = 239.0
 mouse_filter = 2
 
-[node name="Campaign" parent="Layout/ModuleContainer" instance=ExtResource("campaign")]
+[node name="Campaign" parent="Layout/ModuleContainer" unique_id=1360831659 instance=ExtResource("campaign")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Status" type="Label" parent="Layout"]
+[node name="Status" type="Label" parent="Layout" unique_id=988499941]
 unique_name_in_owner = true
 visible = false
 layout_mode = 0
@@ -111,14 +112,14 @@ offset_left = 9.0
 offset_top = 24.0
 offset_right = 471.0
 offset_bottom = 51.0
+mouse_filter = 1
 theme_type_variation = &"SmallLabel"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 max_lines_visible = 2
-mouse_filter = 1
 
-[node name="Modes" type="HBoxContainer" parent="Layout"]
+[node name="Modes" type="HBoxContainer" parent="Layout" unique_id=1654452706]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 262.0
@@ -128,19 +129,19 @@ offset_bottom = 229.0
 theme_override_constants/separation = 5
 alignment = 2
 
-[node name="NewCampaign" type="Button" parent="Layout/Modes"]
+[node name="NewCampaign" type="Button" parent="Layout/Modes" unique_id=1000237681]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 tooltip_text = "Start again from Chapter 1. Unlocks and Hunt Rank are kept."
 text = "New Campaign"
 
-[node name="LastStand" type="Button" parent="Layout/Modes"]
+[node name="LastStand" type="Button" parent="Layout/Modes" unique_id=1696826869]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Last Stand"
 
-[node name="NavigationRow" type="HBoxContainer" parent="Layout"]
+[node name="NavigationRow" type="HBoxContainer" parent="Layout" unique_id=1961206367]
 layout_mode = 0
 offset_left = 6.0
 offset_top = 245.0
@@ -148,11 +149,12 @@ offset_right = 474.0
 offset_bottom = 265.0
 theme_override_constants/separation = 5
 
-[node name="Navigation" type="TabBar" parent="Layout/NavigationRow"]
+[node name="Navigation" type="TabBar" parent="Layout/NavigationRow" unique_id=878127426]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+current_tab = 0
 clip_tabs = false
 tab_count = 6
 tab_0/title = "Hunts"
@@ -162,14 +164,14 @@ tab_3/title = "Tricks"
 tab_4/title = "Collection"
 tab_5/title = "Journal"
 
-[node name="Quit" type="Button" parent="Layout/NavigationRow"]
+[node name="Quit" type="Button" parent="Layout/NavigationRow" unique_id=732358815]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
 theme_type_variation = &"QuietButton"
 text = "Quit"
 
-[node name="StartHunt" type="Button" parent="Layout/NavigationRow"]
+[node name="StartHunt" type="Button" parent="Layout/NavigationRow" unique_id=40152383]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"PrimaryButton"
@@ -178,7 +180,7 @@ text = "Ride out"
 icon = ExtResource("7")
 metadata/sfx = &""
 
-[node name="ConfirmNewCampaign" type="ConfirmationDialog" parent="."]
+[node name="ConfirmNewCampaign" type="ConfirmationDialog" parent="." unique_id=1918581508]
 unique_name_in_owner = true
 title = "Start a new Campaign?"
 ok_button_text = "Start new Campaign"

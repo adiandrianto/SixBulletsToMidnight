@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="TrickDefinition" format=3]
+
+[ext_resource type="Script" path="res://data/trick_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/trick_icons/luck_of_the_draw.png" id="icon"]
+[ext_resource type="Texture2D" path="res://assets/trick_icons/luck_of_the_draw_hovered.png" id="hover"]
+[ext_resource type="Script" path="res://data/unlocks/unlock_condition.gd" id="condition"]
+[ext_resource type="Script" path="res://data/unlocks/unlock_rule.gd" id="rule"]
+
+[sub_resource type="Resource" id="boss"]
+script = ExtResource("condition")
+kind = 1
+chapter_id = &"chapter_02"
+
+[sub_resource type="Resource" id="unlock"]
+script = ExtResource("rule")
+conditions = Array[ExtResource("condition")]([SubResource("boss")])
+
+[resource]
+script = ExtResource("1")
+kind = 10
+title = "Luck of the Draw"
+description = "Reload every chamber with a random round from your pouch. Jams remain."
+cost = 3
+unlock = SubResource("unlock")
+icon = ExtResource("icon")
+hovered_icon = ExtResource("hover")
+targeting_mode = 3

@@ -1,0 +1,306 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://ui/font/Rye-Regular.ttf" id="f0"]
+[ext_resource type="FontFile" path="res://ui/font/static/Bitter-Bold.ttf" id="f1"]
+[ext_resource type="FontFile" path="res://ui/font/static/Bitter-Medium.ttf" id="f2"]
+[ext_resource type="Script" path="res://ui/boss_unlock_banner.gd" id="logic"]
+[ext_resource type="PackedScene" path="res://ui/unlock_entry.tscn" id="entry"]
+[ext_resource type="Texture2D" path="res://assets/hideout/panel_gold.png" id="panel"]
+[ext_resource type="Texture2D" path="res://assets/turn_banner_01.png" id="ribbon"]
+[ext_resource type="Texture2D" path="res://assets/hideout/mark.png" id="rule"]
+[ext_resource type="Texture2D" path="res://assets/BG/combat/chapter_02_boss.png" id="street"]
+[ext_resource type="Texture2D" path="res://assets/trick_icons/luck_of_the_draw.png" id="luck"]
+[ext_resource type="AudioStream" path="res://sounds/ui/reward_collected.wav" id="sound"]
+[ext_resource type="Theme" path="res://ui/styles/cabin_theme.tres" id="theme"]
+
+[sub_resource type="StyleBoxFlat" id="normal"]
+bg_color = Color(0.96, 0.74, 0.36, 1)
+draw_center = true
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0.39, 0.24, 0.11, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+bg_color = Color(0.98, 0.91, 0.75, 1)
+draw_center = true
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0.39, 0.24, 0.11, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="focus"]
+bg_color = Color(0.96, 0.74, 0.36, 1)
+draw_center = false
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0.98, 0.91, 0.75, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+anti_aliasing = false
+
+[sub_resource type="Animation" id="intro"]
+resource_name = "reveal"
+length = 0.45
+tracks/0/type = "value"
+tracks/0/path = NodePath("Shade:modulate:a")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.2), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [0.0, 1.0]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Layout/Ribbon:position:y")
+tracks/1/keys = {"times": PackedFloat32Array(0.1, 0.28), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [-9.0, 8.0]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Layout/Ribbon:modulate:a")
+tracks/2/keys = {"times": PackedFloat32Array(0.1, 0.22), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [0.0, 1.0]}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Layout/Panel:modulate:a")
+tracks/3/keys = {"times": PackedFloat32Array(0.25, 0.45), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [0.0, 1.0]}
+
+[sub_resource type="AnimationLibrary" id="clips"]
+_data = {&"reveal": SubResource("intro")}
+
+[node name="BossUnlockBanner" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+script = ExtResource("logic")
+
+[node name="Street" type="TextureRect" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("street")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Shade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.035, 0.017, 0.009, 0.42)
+
+[node name="Layout" type="Control" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -135.0
+offset_right = 240.0
+offset_bottom = 135.0
+mouse_filter = 2
+
+[node name="Ribbon" type="TextureRect" parent="Layout"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 84.0
+offset_top = 8.0
+offset_right = 396.0
+offset_bottom = 44.0
+mouse_filter = 2
+texture = ExtResource("ribbon")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Chapter" type="Label" parent="Layout/Ribbon"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 312.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("f0")
+theme_override_colors/font_outline_color = Color(0.33,0.08,0.045,1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.98, 0.91, 0.75, 1)
+text = "CHAPTER II CLEARED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+
+[node name="Panel" type="NinePatchRect" parent="Layout"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 57.0
+offset_top = 51.0
+offset_right = 423.0
+offset_bottom = 223.0
+mouse_filter = 2
+texture = ExtResource("panel")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="Heading" type="Label" parent="Layout/Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 25.0
+offset_top = 4.0
+offset_right = 341.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("f0")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.96, 0.74, 0.36, 1)
+text = "New Tricks Unlocked"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+
+[node name="LeftRule" type="TextureRect" parent="Layout/Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 12.0
+offset_top = 16.0
+offset_right = 66.0
+offset_bottom = 17.0
+mouse_filter = 2
+texture = ExtResource("rule")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="RightRule" type="TextureRect" parent="Layout/Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 300.0
+offset_top = 16.0
+offset_right = 354.0
+offset_bottom = 17.0
+mouse_filter = 2
+texture = ExtResource("rule")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Scroll" type="ScrollContainer" parent="Layout/Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 9.0
+offset_top = 30.0
+offset_right = 357.0
+offset_bottom = 148.0
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Rows" type="VBoxContainer" parent="Layout/Panel/Scroll"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Row" type="HBoxContainer" parent="Layout/Panel/Scroll/Rows"]
+alignment = 1
+theme_override_constants/separation = 2
+
+[node name="First" parent="Layout/Panel/Scroll/Rows/Row" instance=ExtResource("entry")]
+
+[node name="Divider" type="TextureRect" parent="Layout/Panel/Scroll/Rows/Row"]
+custom_minimum_size = Vector2(1, 0)
+self_modulate = Color(0.62, 0.53, 0.39, 1)
+texture = ExtResource("rule")
+expand_mode = 1
+
+[node name="Second" parent="Layout/Panel/Scroll/Rows/Row" instance=ExtResource("entry")]
+
+[node name="Icon" parent="Layout/Panel/Scroll/Rows/Row/Second/Tile" index="0"]
+texture = ExtResource("luck")
+
+[node name="Name" parent="Layout/Panel/Scroll/Rows/Row/Second" index="1"]
+text = "Luck of the Draw"
+
+[node name="Type" parent="Layout/Panel/Scroll/Rows/Row/Second" index="2"]
+text = "3 TP"
+
+[node name="Detail" parent="Layout/Panel/Scroll/Rows/Row/Second" index="3"]
+text = "Reload every chamber with a random round from your pouch. Jams remain."
+
+[node name="Foot" type="Label" parent="Layout/Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 5.0
+offset_top = 149.0
+offset_right = 361.0
+offset_bottom = 167.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("f1")
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.96, 0.74, 0.36, 1)
+text = "Available in your Loadout"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+
+[node name="Continue" type="Button" parent="Layout"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 178.0
+offset_top = 232.0
+offset_right = 302.0
+offset_bottom = 258.0
+text = "Continue"
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/pressed = SubResource("hover")
+theme_override_styles/focus = SubResource("focus")
+theme_override_fonts/font = ExtResource("f0")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.12, 0.07, 0.04, 1)
+theme_override_colors/font_focus_color = Color(0.12, 0.07, 0.04, 1)
+theme_override_colors/font_hover_color = Color(0.12, 0.07, 0.04, 1)
+theme_override_colors/font_pressed_color = Color(0.12, 0.07, 0.04, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.12, 0.07, 0.04, 1)
+
+[node name="Intro" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("clips")}
+
+[node name="Chime" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("sound")
+volume_db = -9.0
+bus = &"SFX"
+
+[node name="Accent0" type="TextureRect" parent="Layout/Panel"]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 14.0
+offset_right = 74.0
+offset_bottom = 19.0
+pivot_offset = Vector2(2.5, 2.5)
+rotation = 0.785398
+mouse_filter = 2
+texture = ExtResource("rule")
+expand_mode = 1
+
+[node name="Accent1" type="TextureRect" parent="Layout/Panel"]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 14.0
+offset_right = 295.0
+offset_bottom = 19.0
+pivot_offset = Vector2(2.5, 2.5)
+rotation = 0.785398
+mouse_filter = 2
+texture = ExtResource("rule")
+expand_mode = 1
+
+[editable path="Layout/Panel/Scroll/Rows/Row/Second"]

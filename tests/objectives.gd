@@ -76,7 +76,10 @@ func exercise() -> void:
 				duel.combo_resolved.emit(preload("uid://q54503neh1bf"))  # res://data/combos/AAA.tres
 				check(tracker.status == ObjectiveProgress.Status.ACTIVE, "Two combo types are not enough")
 				duel.combo_resolved.emit(preload("uid://cdma1c2y2a0d3"))  # res://data/combos/FFF.tres
-				check(tracker.status == ObjectiveProgress.Status.COMPLETE, "Third distinct combo completes the objective")
+				duel.combo_resolved.emit(preload("res://data/combos/BB.tres"))
+				check(tracker.status == ObjectiveProgress.Status.ACTIVE, "Four combo types are not enough")
+				duel.combo_resolved.emit(preload("res://data/combos/FF.tres"))
+				check(tracker.status == ObjectiveProgress.Status.COMPLETE, "Fifth distinct combo completes the objective")
 			BountyObjectiveData.Metric.BLOCK:
 				duel.block = 15
 				duel.hurt(false, 2)

@@ -120,7 +120,7 @@ static func can_use(duel: Duel, trick: TrickDefinition) -> bool:
 			return not duel.steady_hand_used
 		TrickDefinition.Kind.GREASE:
 			return duel.ammo.jammed_count() > 0
-		TrickDefinition.Kind.CHAMBER_REROLL:
+		TrickDefinition.Kind.CHAMBER_REROLL, TrickDefinition.Kind.LUCK_OF_THE_DRAW:
 			return duel.ammo.can_draw()
 		TrickDefinition.Kind.QUICK_LOAD:
 			return duel.ammo.hand.count(null) < duel.ammo.hand.size()
@@ -137,6 +137,10 @@ static func use_skill(duel: Duel, trick: TrickDefinition) -> void:
 	if duel.active_skill != trick:
 		return
 	match trick.kind:
+		TrickDefinition.Kind.LUCK_OF_THE_DRAW:
+			var loaded := duel.ammo.redraw_cylinder()
+			complete_trick(duel)
+			duel.automatic_reload.emit(loaded)
 		TrickDefinition.Kind.SPEED_LOADER:
 			var outgoing := duel.ammo.hand.duplicate()
 			duel.ammo.redraw_hand()

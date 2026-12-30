@@ -28,13 +28,14 @@
 [ext_resource type="Script" uid="uid://76m27cdu5o00" path="res://data/trick_definition.gd" id="s3_cat"]
 [ext_resource type="Script" uid="uid://bfc7s1qlkhx3n" path="res://data/enemy_definition.gd" id="s4_cat"]
 [ext_resource type="Resource" uid="uid://cljnwtte56686" path="res://data/tricks/eject.tres" id="eject"]
+[ext_resource type="Resource" path="res://data/tricks/luck_of_the_draw.tres" id="luck"]
 
 [resource]
 script = ExtResource("1_cat")
 revolvers = Array[ExtResource("s1_cat")]([ExtResource("2_cat"), ExtResource("3_cat"), ExtResource("4_cat")])
 bullets = Array[ExtResource("s2_cat")]([ExtResource("5_cat"), ExtResource("6_cat"), ExtResource("11_cat"), ExtResource("9_cat"), ExtResource("18_cat"), ExtResource("13_cat"), ExtResource("14_cat"), ExtResource("8_cat"), ExtResource("17_cat")])
 starting_tricks = Array[ExtResource("s3_cat")]([ExtResource("19_cat"), ExtResource("20_cat"), ExtResource("21_cat"), ExtResource("22_cat")])
-unlockable_tricks = Array[ExtResource("s3_cat")]([ExtResource("23_cat"), ExtResource("eject")])
+unlockable_tricks = Array[ExtResource("s3_cat")]([ExtResource("23_cat"), ExtResource("eject"), ExtResource("luck")])
 enemies = Array[ExtResource("s4_cat")]([ExtResource("27_cat"), ExtResource("29_cat"), ExtResource("30_cat")])
 starting_pouch = ExtResource("31_cat")
 speed_loader = ExtResource("22_cat")
